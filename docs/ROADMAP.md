@@ -31,6 +31,12 @@
 - **A2 パネル本体** ✅：ExtendScript（JSX）ScriptUIドッキング可能パネル（aftereffects_practical_lab/panel/CG_Practical_Lab.jsx、単一ファイル）。CEPを使わない標準スクリプトパネル方式。Lesson JSON読み込み（スクリプト隣のLessons/）、判定エンジン（STATE／PROPERTY／STRUCTURE／MANUAL／VISUAL→本人確認への縮退）、進捗のローカルJSON保存（Documents/CG_Practical_Lab/progress.json）、練習環境（Projectパネル内 PL_Practice フォルダへの隔離とリセット）。JSONポリフィルを内蔵
 - **A3 実機検証** ⬜：After Effects実機での描画・動作確認は未実施（作成環境にAE本体が無いため）。検証はNode.js上で実施：ディレクティブ行を除去したJSXの構文チェック＋オブジェクトモデルスタブによるロジック検証27項目すべてパス（記録: aftereffects_practical_lab/tests/README.md）。実機確認はデモプレイ工程で最初に行う
 
+## 統合アプリのマイルストーン
+
+- **H1 統合アプリ本体** ✅：ゼロビルドのローカルWebアプリ（hub_app/、素のHTML/CSS/JS、サーバー・ネットワーク不要、file:// で動作）。ダッシュボード（3領域＋全体の進捗バー）、カリキュラム閲覧（全99 Lessons、キーワード検索・領域/進捗フィルタ）、進捗統合（各ホストの progress.json をファイル選択／ドラッグ＆ドロップで取り込み、localStorage に保存、統合JSONの書き出し対応）、はじめに（各ホストの導入手順と接続点 BL-30→BL-31→UN-07 を明記）
+- **H2 データ生成** ✅：tools/build_hub_data.py が3ホストの catalog + 全 Lesson JSON を統合し、hub_app/data/curriculum.js（window.CPL_CURRICULUM への代入形式。fetch を使わないための方式）と curriculum.json を生成。件数検証済み（99 Lessons / 番号付き789 + Summary 99 + 補足演習10 = 898 Module）。進捗取り込みはホスト側2形式（Blender/Unity の lessons ネスト形式、AE の modules フラット形式）の両対応を Node スタブテストで検証済み
+- 進捗率の分母は番号付き + Summary の888件（補足演習 EX は任意課題のため別枠表示）
+
 ## カリキュラム確定値（2026-12-05）
 
 - 99 Lessons（Blender 33 / Unity 37 / After Effects 29）

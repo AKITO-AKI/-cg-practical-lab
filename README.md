@@ -16,6 +16,7 @@
 | `blender_practical_lab/` | Blenderアドオン（Python / Blender 4.5 LTS） |
 | `unity_practical_lab/` | Unity Editor拡張（C# / Unity 2022 LTS想定、UPMパッケージ `com.cg-practical-lab.unity`） |
 | `aftereffects_practical_lab/` | After Effects ScriptUIパネル（ExtendScript / AE 2024・2025想定、`panel/CG_Practical_Lab.jsx`） |
+| `hub_app/` | 統合アプリ（ゼロビルドのローカルWebアプリ。ダッシュボード・カリキュラム閲覧・3領域の進捗統合。`index.html` をブラウザで開くだけで動作） |
 | `docs/` | ロードマップ等のドキュメント |
 
 カリキュラム確定文書（統合マスター最終版v3）は Google Drive に保管しています（01_CG・映像 フォルダ）。
