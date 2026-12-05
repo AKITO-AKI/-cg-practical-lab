@@ -385,24 +385,160 @@
 
     // ------------------------------------------------------------------
     // 進捗の保存・読み込み
-    // 形式: {version, updated_at, modules: {moduleId:
-    //         {status, attempts, cleared_at, manual}}}
+    // 形式は Blender 編 / Unity 編と共通のネスト形式:
+    //   {schema_version, course_id, ae_version, updated_at,
+    //    lessons: {lessonId: {status, modules: {moduleId:
+    //      {status, attempts, cleared_at, last_attempt_at, manual}}}}}
     // status は NOT_STARTED / IN_PROGRESS / CLEARED
+    //
+    // 後方互換: 旧形式（{version, updated_at, modules: {moduleId: ...}}
+    // というフラット形式）の progress.json が残っている場合は、
+    // 読み込み時にネスト形式へ移行し、その場で保存し直す。
     // ------------------------------------------------------------------
-    var Progress = { version: 1, updated_at: null, modules: {} };
+    var PROGRESS_SCHEMA_VERSION = 1;
+    var COURSE_ID = "cg_practical_lab";
+
+    function emptyProgress() {
+        return {
+            schema_version: PROGRESS_SCHEMA_VERSION,
+            course_id: COURSE_ID,
+            ae_version: (typeof app !== "undefined" && app.version) ?
+                String(app.version) : null,
+            updated_at: null,
+            lessons: {}
+        };
+    }
+
+    var Progress = emptyProgress();
+
+    // "AE-00-01" / "AE-00-SUMMARY" -> "AE-00"
+    function lessonIdOfModule(moduleId) {
+        var parts = String(moduleId).split("-");
+        return parts.length >= 2 ? parts[0] + "-" + parts[1] : moduleId;
+    }
+
+    function lessonEntry(lessonId) {
+        if (!Progress.lessons) { Progress.lessons = {}; }
+        if (!Progress.lessons[lessonId]) {
+            Progress.lessons[lessonId] = {
+                status: "NOT_STARTED", modules: {}
+            };
+        }
+        return Progress.lessons[lessonId];
+    }
+
+    function moduleEntry(lessonId, moduleId) {
+        var lesson = lessonEntry(lessonId);
+        if (!lesson.modules) { lesson.modules = {}; }
+        if (!lesson.modules[moduleId]) {
+            lesson.modules[moduleId] = {
+                status: "NOT_STARTED", attempts: 0,
+                cleared_at: null, last_attempt_at: null, manual: false
+            };
+        }
+        return lesson.modules[moduleId];
+    }
+
+    function moduleStatus(lessonId, moduleId) {
+        var lessons = Progress.lessons || {};
+        var lesson = lessons[lessonId];
+        var entry = (lesson && lesson.modules) ?
+            lesson.modules[moduleId] : null;
+        return entry ? entry.status : "NOT_STARTED";
+    }
+
+    // Lesson 側の状態を Module の記録に追随させる
+    // （Blender 編 core/progress.py / Unity 編 ProgressStore と同じ規則:
+    //   全 Module が記録済みで全て CLEARED なら Lesson も CLEARED、
+    //   1つでも着手済みなら IN_PROGRESS。CLEARED は安易に格下げしない）
+    function refreshLessonStatus(lessonId) {
+        var lesson = lessonEntry(lessonId);
+        var modules = lesson.modules || {};
+        var recordedIds = [];
+        for (var k in modules) {
+            if (modules.hasOwnProperty(k)) { recordedIds.push(k); }
+        }
+        if (recordedIds.length === 0) { return; }
+        var anyStarted = false;
+        for (var i = 0; i < recordedIds.length; i++) {
+            if (modules[recordedIds[i]].status !== "NOT_STARTED") {
+                anyStarted = true;
+                break;
+            }
+        }
+        var lessonData = loadLesson(lessonId);
+        var allCleared = false;
+        if (lessonData && lessonData.modules &&
+                lessonData.modules.length > 0) {
+            allCleared = true;
+            for (var j = 0; j < lessonData.modules.length; j++) {
+                var mid = lessonData.modules[j].id;
+                if (!modules[mid] || modules[mid].status !== "CLEARED") {
+                    allCleared = false;
+                    break;
+                }
+            }
+        }
+        if (allCleared) {
+            lesson.status = "CLEARED";
+        } else if (anyStarted && lesson.status !== "CLEARED") {
+            lesson.status = "IN_PROGRESS";
+        }
+    }
+
+    // 旧フラット形式 {modules: {moduleId: entry}} をネスト形式へ変換する
+    function migrateFlatProgress(data) {
+        var migrated = emptyProgress();
+        migrated.updated_at = data.updated_at || null;
+        var flat = data.modules || {};
+        for (var moduleId in flat) {
+            if (!flat.hasOwnProperty(moduleId)) { continue; }
+            var src = flat[moduleId] || {};
+            var lessonId = lessonIdOfModule(moduleId);
+            if (!migrated.lessons[lessonId]) {
+                migrated.lessons[lessonId] = {
+                    status: "NOT_STARTED", modules: {}
+                };
+            }
+            migrated.lessons[lessonId].modules[moduleId] = {
+                status: src.status || "NOT_STARTED",
+                attempts: src.attempts || 0,
+                cleared_at: (src.cleared_at !== undefined) ?
+                    src.cleared_at : null,
+                last_attempt_at: (src.last_attempt_at !== undefined) ?
+                    src.last_attempt_at : null,
+                manual: !!src.manual
+            };
+        }
+        var saved = Progress;
+        Progress = migrated;
+        for (var lid in migrated.lessons) {
+            if (migrated.lessons.hasOwnProperty(lid)) {
+                refreshLessonStatus(lid);
+            }
+        }
+        Progress = saved;
+        return migrated;
+    }
 
     function loadProgress() {
         var text = readTextFile(progressFile());
         if (text) {
             try {
                 var data = CPL_JSON.parse(text);
-                if (data && data.modules) {
+                if (data && data.lessons) {
                     Progress = data;
+                    return;
+                }
+                if (data && data.modules) {
+                    // 旧フラット形式 → ネスト形式へ移行し、保存し直す
+                    Progress = migrateFlatProgress(data);
+                    saveProgress();
                     return;
                 }
             } catch (e) { /* 壊れていたら初期状態で続行 */ }
         }
-        Progress = { version: 1, updated_at: null, modules: {} };
+        Progress = emptyProgress();
     }
 
     function saveProgress() {
@@ -410,25 +546,14 @@
         writeTextFile(progressFile(), CPL_JSON.stringify(Progress, 2));
     }
 
-    function moduleEntry(moduleId) {
-        if (!Progress.modules[moduleId]) {
-            Progress.modules[moduleId] = {
-                status: "NOT_STARTED", attempts: 0,
-                cleared_at: null, manual: false
-            };
-        }
-        return Progress.modules[moduleId];
-    }
-
-    function moduleStatus(moduleId) {
-        var entry = Progress.modules[moduleId];
-        return entry ? entry.status : "NOT_STARTED";
-    }
-
     function isUnlocked(moduleData) {
+        var lessonId = moduleData.lesson_id ||
+            lessonIdOfModule(moduleData.id);
         var prereqs = moduleData.prerequisites || [];
         for (var i = 0; i < prereqs.length; i++) {
-            if (moduleStatus(prereqs[i]) !== "CLEARED") { return false; }
+            if (moduleStatus(lessonId, prereqs[i]) !== "CLEARED") {
+                return false;
+            }
         }
         return true;
     }
@@ -437,11 +562,13 @@
         var total = 0, cleared = 0;
         if (!Catalog) { return { total: 0, cleared: 0, ratio: 0 }; }
         for (var i = 0; i < Catalog.lessons.length; i++) {
-            var lesson = loadLesson(Catalog.lessons[i].id);
+            var lessonId = Catalog.lessons[i].id;
+            var lesson = loadLesson(lessonId);
             if (!lesson) { continue; }
             for (var j = 0; j < lesson.modules.length; j++) {
                 total++;
-                if (moduleStatus(lesson.modules[j].id) === "CLEARED") {
+                if (moduleStatus(lessonId, lesson.modules[j].id) ===
+                        "CLEARED") {
                     cleared++;
                 }
             }
@@ -921,8 +1048,9 @@
     function checkCurrentModule() {
         var moduleData = findModule(Session.lessonId, Session.moduleId);
         if (!moduleData) { return null; }
-        var entry = moduleEntry(Session.moduleId);
+        var entry = moduleEntry(Session.lessonId, Session.moduleId);
         entry.attempts += 1;
+        entry.last_attempt_at = nowIso();
         if (entry.status === "NOT_STARTED") {
             entry.status = "IN_PROGRESS";
         }
@@ -935,6 +1063,7 @@
             entry.manual = false;
             entry.cleared_at = nowIso();
         }
+        refreshLessonStatus(Session.lessonId);
         saveProgress();
         return { results: results, summary: summary };
     }
@@ -955,23 +1084,26 @@
                 return { ok: false, reason: "auto_fail", results: results };
             }
         }
-        var entry = moduleEntry(Session.moduleId);
+        var entry = moduleEntry(Session.lessonId, Session.moduleId);
         entry.attempts += 1;
+        entry.last_attempt_at = nowIso();
         entry.status = "CLEARED";
         entry.manual = true;
         entry.cleared_at = nowIso();
+        refreshLessonStatus(Session.lessonId);
         saveProgress();
         return { ok: true, results: results };
     }
 
     function retryCurrentModule() {
-        var entry = moduleEntry(Session.moduleId);
+        var entry = moduleEntry(Session.lessonId, Session.moduleId);
         entry.status = "NOT_STARTED";
         entry.manual = false;
         entry.cleared_at = null;
         Session.lastResults = null;
         Session.lastSummary = null;
         Session.stepIndex = 0;
+        refreshLessonStatus(Session.lessonId);
         saveProgress();
     }
 
@@ -983,7 +1115,9 @@
 var UI = {};
 
 function statusMark(moduleData) {
-var status = moduleStatus(moduleData.id);
+var status = moduleStatus(
+moduleData.lesson_id || lessonIdOfModule(moduleData.id),
+moduleData.id);
 if (status === "CLEARED") { return "[済]";}
 if (!isUnlocked(moduleData)) { return "[鍵]";}
 if (status === "IN_PROGRESS") { return "[進]";}
@@ -1096,7 +1230,7 @@ UI.conditionsText.text = "";
 UI.resultText.text = "";
 return;
 }
-var entry = moduleEntry(moduleData.id);
+var entry = moduleEntry(Session.lessonId, moduleData.id);
 UI.moduleTitle.text = moduleData.id + " " + moduleData.title +
 "（試行 " + entry.attempts + " 回）";
 UI.objectiveText.text = moduleData.objective || "";
@@ -1122,7 +1256,7 @@ UI.prevStepBtn.enabled = Session.stepIndex > 0;
 UI.nextStepBtn.enabled = Session.stepIndex < steps.length - 1;
 UI.conditionsText.text = conditionsText(moduleData);
 UI.resultText.text = resultsText();
-var status = moduleStatus(moduleData.id);
+var status = moduleStatus(Session.lessonId, moduleData.id);
 UI.checkBtn.enabled = status!== "CLEARED";
 UI.manualBtn.enabled = status!== "CLEARED" &&
 !!moduleData.allow_manual_completion;
@@ -1156,7 +1290,7 @@ if (lesson && lesson.modules.length > 0) {
 // 最初の未Clear（無ければ先頭）を選ぶ
 var pick = lesson.modules[0];
 for (var i = 0; i < lesson.modules.length; i++) {
-if (moduleStatus(lesson.modules[i].id)!== "CLEARED") {
+if (moduleStatus(lessonId, lesson.modules[i].id)!== "CLEARED") {
 pick = lesson.modules[i];
 break;
 }
@@ -1180,9 +1314,10 @@ Session.moduleId = moduleId;
 Session.stepIndex = 0;
 Session.lastResults = null;
 Session.lastSummary = null;
-var entry = moduleEntry(moduleId);
+var entry = moduleEntry(Session.lessonId, moduleId);
 if (entry.status === "NOT_STARTED") {
 entry.status = "IN_PROGRESS";
+refreshLessonStatus(Session.lessonId);
 saveProgress();
 }
 refreshAll();
@@ -1394,6 +1529,9 @@ loadCatalog: loadCatalog,
 loadLesson: loadLesson,
 moduleStatus: moduleStatus,
 isUnlocked: isUnlocked,
+loadProgress: loadProgress,
+saveProgress: saveProgress,
+lessonIdOfModule: lessonIdOfModule,
 _setLessonsFolder: function (folder) {
 _lessonsFolderCache = folder;
 },

@@ -2,15 +2,33 @@
 
 ## フェーズ
 
-1. **Blender実装** — Blenderアドオン（NパネルUI、Lesson JSON、Validator、進捗保存）
-2. **Unity実装** — Unity Editor拡張
-3. **After Effects実装**
-4. **統合アプリ作成** — 3領域を束ねるアプリ
-5. **環境構築**
-6. **通し統合（プロダクト仮完成）**
-7. **デモプレイ** — 制作者自身が学習者として通しで使う
-8. **フィードバック**
-9. **ブラッシュアップ** — 完成後、情報デザイン部へ寄贈
+1. **Blender実装** ✅ — Blenderアドオン（NパネルUI、Lesson JSON、Validator、進捗保存）
+2. **Unity実装** ✅ — Unity Editor拡張
+3. **After Effects実装** ✅
+4. **統合アプリ作成** ✅ — 3領域を束ねるアプリ
+5. **環境構築** ✅ — `setup/SETUP.md`（統合セットアップガイド＋フォルダマップ＋初回スモークチェック）
+6. **通し統合（プロダクト仮完成）** ✅ — 進捗フォーマット統一（下記 P6）と全スイート監査を完了し仮完成
+7. **デモプレイ** ⬜ — 制作者自身が学習者として通しで使う
+8. **フィードバック** ⬜
+9. **ブラッシュアップ** ⬜ — 完成後、情報デザイン部へ寄贈
+
+## 環境構築・通し統合のマイルストーン
+
+- **P5 環境構築** ✅：`setup/SETUP.md` に新規マシン向けの統合手順を一本化（必要ソフトとバージョン、導入順、各ホストの導入手順と進捗ファイルの場所、製品フォルダマップ、初回スモークチェック）。Unity の対象バージョンは文書基準 6.3 LTS とパッケージ互換 2022.3 を併記し、最終確定は利用者判断として明示
+- **P6 通し統合** ✅：
+  - **進捗フォーマット統一**: AE パネルがフラット形式（トップレベル `modules`）で書いていた progress.json を、Blender / Unity と共通のネスト形式（`lessons → modules`）へ変更。旧フラット形式のファイルは読み込み時に自動移行（状態・試行回数・手動完了フラグを保持し、Lesson 状態を再計算して保存し直す）。AE テストに移行ケースを追加し 35 件全パス。統合アプリは両形式対応のまま（後方互換として維持）
+  - **全スイート監査（2026-12-05）**: Blender スタブテスト 54 件全パス / AE ロジックテスト 35 件全パス / 統合アプリ スモークテスト 9 件全パス（`hub_app/tests/run_hub_smoke.js` として新規に保存）/ Unity C# 機械チェック OK / `tools/build_hub_data.py` 再生成で 99 Lessons・番号付き 789・Summary 99・補足演習 10 を再確認
+  - **データ整合性監査**: 3 ホスト全 Lesson JSON のパース、Module ID の全域一意性（898 件・重複 0）、各ホストの catalog と Lesson ファイルの一致、module の lesson_id 整合、前提（prerequisites）参照の存在と同一 Lesson 内であることを検証し、問題 0 件
+
+## 残っている作業
+
+1. **実機検証**（`setup/REAL_MACHINE_CHECKLIST.md`）— 作成環境に各ホスト本体が無いため未実施。主な項目:
+   - Blender: 実機でのパネル描画、BL-00 の通し Clear フロー（自動判定 BL-00-04 / BL-00-06 を含む）
+   - Unity: 実機コンパイル、UN-00 のガイド進行と UN-01〜UN-09 の PROPERTY 自動判定、変換分自動判定 3 件
+   - After Effects: パネルレイアウトと日本語表示、Null レイヤー判定ヒューリスティクスの実測、Property ツリー走査の速度
+   - 統合アプリ: 実機で作られた 3 ホストの progress.json 取り込み
+2. **Unity バージョンの最終確定**（6.3 LTS / 2022.3）— 利用者判断
+3. **デモプレイ**（フェーズ7、利用者）→ フィードバック → ブラッシュアップ
 
 ## Blenderアドオンのマイルストーン
 
@@ -34,7 +52,7 @@
 ## 統合アプリのマイルストーン
 
 - **H1 統合アプリ本体** ✅：ゼロビルドのローカルWebアプリ（hub_app/、素のHTML/CSS/JS、サーバー・ネットワーク不要、file:// で動作）。ダッシュボード（3領域＋全体の進捗バー）、カリキュラム閲覧（全99 Lessons、キーワード検索・領域/進捗フィルタ）、進捗統合（各ホストの progress.json をファイル選択／ドラッグ＆ドロップで取り込み、localStorage に保存、統合JSONの書き出し対応）、はじめに（各ホストの導入手順と接続点 BL-30→BL-31→UN-07 を明記）
-- **H2 データ生成** ✅：tools/build_hub_data.py が3ホストの catalog + 全 Lesson JSON を統合し、hub_app/data/curriculum.js（window.CPL_CURRICULUM への代入形式。fetch を使わないための方式）と curriculum.json を生成。件数検証済み（99 Lessons / 番号付き789 + Summary 99 + 補足演習10 = 898 Module）。進捗取り込みはホスト側2形式（Blender/Unity の lessons ネスト形式、AE の modules フラット形式）の両対応を Node スタブテストで検証済み
+- **H2 データ生成** ✅：tools/build_hub_data.py が3ホストの catalog + 全 Lesson JSON を統合し、hub_app/data/curriculum.js（window.CPL_CURRICULUM への代入形式。fetch を使わないための方式）と curriculum.json を生成。件数検証済み（99 Lessons / 番号付き789 + Summary 99 + 補足演習10 = 898 Module）。進捗取り込みは両形式対応（P6 で 3 ホストともネスト形式に統一済み。旧 AE フラット形式は後方互換として取り込み可能）で、`hub_app/tests/run_hub_smoke.js` の Node スモークテストで検証
 - 進捗率の分母は番号付き + Summary の888件（補足演習 EX は任意課題のため別枠表示）
 
 ## カリキュラム確定値（2026-12-05）

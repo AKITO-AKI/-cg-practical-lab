@@ -310,16 +310,77 @@ check("summarizeResults FAIL 優先",
 check("summarizeResults 全 PASS",
   CGPL.summarizeResults([{ status: "PASS" }]) === "PASS");
 
-// 12. ロック判定（prerequisites）
-CGPL._setProgress({ version: 1, updated_at: null, modules: {} });
+// 12. ロック判定（prerequisites）— 進捗はネスト形式で与える
+CGPL._setProgress({ schema_version: 1, course_id: "cg_practical_lab",
+  ae_version: null, updated_at: null, lessons: {} });
 const m2 = ae00.modules.find((m) => m.id === "AE-00-02");
 check("未Clear の前提がある Module はロック",
   CGPL.isUnlocked(m2) === false);
-CGPL._setProgress({ version: 1, updated_at: null, modules: {
-  "AE-00-01": { status: "CLEARED", attempts: 1,
-    cleared_at: "2026-12-05T00:00:00.000", manual: true } } });
+CGPL._setProgress({ schema_version: 1, course_id: "cg_practical_lab",
+  ae_version: null, updated_at: null, lessons: {
+    "AE-00": { status: "IN_PROGRESS", modules: {
+      "AE-00-01": { status: "CLEARED", attempts: 1,
+        cleared_at: "2026-12-05T00:00:00.000",
+        last_attempt_at: "2026-12-05T00:00:00.000", manual: true } } } } });
 check("前提 Clear 後は解放",
   CGPL.isUnlocked(m2) === true);
+check("moduleStatus はネスト形式を読む",
+  CGPL.moduleStatus("AE-00", "AE-00-01") === "CLEARED" &&
+  CGPL.moduleStatus("AE-00", "AE-00-02") === "NOT_STARTED");
+
+// 13. 進捗フォーマット移行（旧フラット形式 → ネスト形式）
+// 旧形式の progress.json を Documents/CG_Practical_Lab/ に置き、
+// loadProgress がネスト形式へ移行して保存し直すことを確認する。
+const dataDir = path.join(tmpDocs, "CG_Practical_Lab");
+fs.mkdirSync(dataDir, { recursive: true });
+const progressPath = path.join(dataDir, "progress.json");
+const flatProgress = {
+  version: 1, updated_at: "2026-12-01T10:00:00.000",
+  modules: {
+    "AE-00-01": { status: "CLEARED", attempts: 2,
+      cleared_at: "2026-12-01T09:00:00.000", manual: true },
+    "AE-00-02": { status: "IN_PROGRESS", attempts: 1,
+      cleared_at: null, manual: false },
+    "AE-01-03": { status: "CLEARED", attempts: 3,
+      cleared_at: "2026-12-01T09:30:00.000", manual: false },
+  },
+};
+fs.writeFileSync(progressPath, JSON.stringify(flatProgress), "utf8");
+CGPL._setProgress({ schema_version: 1, course_id: "cg_practical_lab",
+  ae_version: null, updated_at: null, lessons: {} });
+CGPL.loadProgress();
+const migrated = CGPL._getProgress();
+check("移行: トップレベルは lessons 形式（modules は無い）",
+  !!migrated.lessons && migrated.modules === undefined &&
+  migrated.schema_version === 1 &&
+  migrated.course_id === "cg_practical_lab");
+check("移行: Module の状態・試行回数・手動完了が保持される",
+  migrated.lessons["AE-00"].modules["AE-00-01"].status === "CLEARED" &&
+  migrated.lessons["AE-00"].modules["AE-00-01"].attempts === 2 &&
+  migrated.lessons["AE-00"].modules["AE-00-01"].manual === true &&
+  migrated.lessons["AE-00"].modules["AE-00-01"].cleared_at ===
+    "2026-12-01T09:00:00.000" &&
+  migrated.lessons["AE-00"].modules["AE-00-02"].status === "IN_PROGRESS" &&
+  migrated.lessons["AE-01"].modules["AE-01-03"].status === "CLEARED");
+check("移行: Lesson 状態が再計算される（AE-00 は IN_PROGRESS）",
+  migrated.lessons["AE-00"].status === "IN_PROGRESS" &&
+  migrated.lessons["AE-01"].status === "IN_PROGRESS");
+check("移行: lessonIdOfModule が Lesson ID を導出",
+  CGPL.lessonIdOfModule("AE-00-01") === "AE-00" &&
+  CGPL.lessonIdOfModule("AE-28-SUMMARY") === "AE-28");
+const onDisk = JSON.parse(fs.readFileSync(progressPath, "utf8"));
+check("移行: ファイルがネスト形式で保存し直される",
+  !!onDisk.lessons && onDisk.modules === undefined &&
+  onDisk.lessons["AE-00"].modules["AE-00-01"].status === "CLEARED");
+check("移行後も前提ロック判定が移行データで動く",
+  CGPL.isUnlocked(m2) === true);
+// ネスト形式ファイルの再読み込みで壊れないこと
+CGPL._setProgress({ schema_version: 1, course_id: "cg_practical_lab",
+  ae_version: null, updated_at: null, lessons: {} });
+CGPL.loadProgress();
+check("移行: ネスト形式はそのまま読み戻せる",
+  CGPL.moduleStatus("AE-01", "AE-01-03") === "CLEARED" &&
+  CGPL.moduleStatus("AE-00", "AE-00-02") === "IN_PROGRESS");
 
 console.log("");
 console.log("結果: " + passed + " passed, " + failed + " failed");

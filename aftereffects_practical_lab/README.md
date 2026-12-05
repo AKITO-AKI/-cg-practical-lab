@@ -46,6 +46,11 @@ aftereffects_practical_lab/
 
 進捗は Module ごとに `NOT_STARTED / IN_PROGRESS / CLEARED`、
 試行回数、Clear 日時、手動完了かどうかを記録します。
+保存形式は Blender 編 / Unity 編と共通のネスト形式
+（`lessons → modules`）に統一されています。旧バージョンの
+フラット形式（トップレベル `modules`）の progress.json が残って
+いる場合は、起動時の読み込みでネスト形式へ自動移行し、
+保存し直します（記録内容は保持されます）。
 
 ## 対応バージョン
 

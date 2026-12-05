@@ -9,26 +9,49 @@
 - 各Moduleに学習目標・操作手順・Clear条件・判定方式（STATE / PROPERTY / STRUCTURE / VISUAL / MANUAL）・ヒント・注意事項を定義
 - 学習者側にAI・API・ネット接続を要求しない設計
 
-## 構成
+## 製品構成
 
 | ディレクトリ | 内容 |
 |---|---|
 | `blender_practical_lab/` | Blenderアドオン（Python / Blender 4.5 LTS） |
-| `unity_practical_lab/` | Unity Editor拡張（C# / Unity 2022 LTS想定、UPMパッケージ `com.cg-practical-lab.unity`） |
+| `unity_practical_lab/` | Unity Editor拡張（C# / UPMパッケージ `com.cg-practical-lab.unity`。バージョンは下記「現状」参照） |
 | `aftereffects_practical_lab/` | After Effects ScriptUIパネル（ExtendScript / AE 2024・2025想定、`panel/CG_Practical_Lab.jsx`） |
 | `hub_app/` | 統合アプリ（ゼロビルドのローカルWebアプリ。ダッシュボード・カリキュラム閲覧・3領域の進捗統合。`index.html` をブラウザで開くだけで動作） |
+| `setup/` | セットアップガイド（`SETUP.md`）と実機検証チェックリスト（`REAL_MACHINE_CHECKLIST.md`） |
+| `tools/` | カリキュラム変換・統合データ生成ツール |
 | `docs/` | ロードマップ等のドキュメント |
+
+導入手順は `setup/SETUP.md` に一本化しています。
+3 ホストの進捗ファイル（progress.json）は
+`lessons → modules` のネスト形式で統一されています
+（AE の旧フラット形式は読み込み時に自動移行）。
 
 カリキュラム確定文書（統合マスター最終版v3）は Google Drive に保管しています（01_CG・映像 フォルダ）。
 
+## 現状（2026-12-05、プロダクト仮完成）
+
+- フェーズ 1〜6（Blender実装 / Unity実装 / After Effects実装 /
+  統合アプリ作成 / 環境構築 / 通し統合）が完了し、**仮完成**の状態
+- 機械検証は全スイート通過: Blender スタブテスト 54 件、
+  AE ロジックテスト 35 件、統合アプリ スモークテスト 9 件、
+  カリキュラム整合性監査（99 Lessons / 番号付き 789 +
+  Summary 99 + 補足演習 10 = 898 Module、ID の全域一意性・
+  カタログ整合・前提参照を検証、問題 0 件）
+- 残るのは **実機検証**（`setup/REAL_MACHINE_CHECKLIST.md`。
+  作成環境に各ホスト本体が無いため未実施）→ デモプレイ →
+  フィードバック → ブラッシュアップ
+- 未確定事項: Unity の対象バージョン（文書基準は 6.3 LTS、
+  パッケージ互換は 2022.3。コードは両対応の API のみ使用。
+  最終確定は利用者判断）
+
 ## ロードマップ
 
-1. Blender実装
-2. Unity実装
-3. After Effects実装
-4. 統合アプリ作成
-5. 環境構築
-6. 通し統合（プロダクト仮完成）
+1. Blender実装 ✅
+2. Unity実装 ✅
+3. After Effects実装 ✅
+4. 統合アプリ作成 ✅
+5. 環境構築 ✅
+6. 通し統合（プロダクト仮完成）✅
 7. デモプレイ
 8. フィードバック
 9. ブラッシュアップ → 情報デザイン部へ寄贈

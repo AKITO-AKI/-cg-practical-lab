@@ -28,14 +28,19 @@ CG PRACTICAL LAB 全体の「入口」になるローカル Web アプリです�
 
 ## 進捗ファイルの形式について
 
-ホストごとに progress.json の構造が2種類あります。本アプリは両方に対応します。
+3ホストの progress.json は `lessons → modules` のネスト形式に
+統一されました（After Effects 編は旧バージョンがフラット形式で
+書き出していましたが、現行パネルは読み込み時にネスト形式へ
+自動移行します）。
 
 | ホスト | 場所 | 構造 |
 |---|---|---|
 | Blender | ユーザーフォルダ内 `cg_practical_lab/progress.json` | `lessons → modules` のネスト形式 |
 | Unity | プロジェクト内 `Library/CgPracticalLab/progress.json` | 同上（ネスト形式） |
-| After Effects | `Documents/CG_Practical_Lab/progress.json` | `modules` のフラット形式 |
+| After Effects | `Documents/CG_Practical_Lab/progress.json` | 同上（ネスト形式。旧フラット形式は自動移行） |
 
+- 本アプリは後方互換のため、旧フラット形式（トップレベル
+  `modules`）のファイルも引き続き読み込めます。
 - どちらの形式でも Module ID の接頭辞（BL- / UN- / AE-）で領域を判定します。
 - 同じ Module に複数の記録がある場合は、より進んでいる状態
   （Clear > 進行中 > 未着手）を採用し、同状態なら試行回数が多い方、

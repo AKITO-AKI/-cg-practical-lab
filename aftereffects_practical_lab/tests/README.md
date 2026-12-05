@@ -18,7 +18,7 @@ Node.js でパースできない。検証では先頭が `#` の行を除去し�
 ExtendScript のオブジェクトモデル（`app.project` / CompItem /
 FootageItem / FolderItem / Layer 各種 / Property ツリー）と
 File / Folder I/O をスタブで再現し、UI を起動せずにパネルの
-中核ロジックだけを実行して検証する。27 項目すべてパス（2026-12-05）。
+中核ロジックだけを実行して検証する。35 項目すべてパス（2026-12-05）。
 
 - 自前 JSON ポリフィルで catalog + 全 29 Lesson（253 Module:
   番号付き 224 + Summary 29）をパースできること
@@ -35,6 +35,11 @@ File / Folder I/O をスタブで再現し、UI を起動せずにパネルの
   AE-02-01 は自動通過 + 本人確認待ち）
 - summarizeResults の優先順位（FAIL > MANUAL_PENDING > PASS）
 - prerequisites による Module ロック/解放
+- 進捗フォーマットの統一（2026-12-05）: ネスト形式
+  （`lessons → modules`、Blender 編 / Unity 編と共通）での
+  読み書きと、旧フラット形式 progress.json の読み込み時移行
+  （状態・試行回数・手動完了フラグの保持、Lesson 状態の再計算、
+  移行後のファイル保存し直し、移行データでのロック判定）
 
 ### 3. カリキュラム変換の検証（tools/convert_ae.py）
 
