@@ -1,5 +1,78 @@
 # Unity 編の検証記録
 
+## ガイドUI刷新と UN-10〜36 コンテンツ拡充（2026-12-05）
+
+Blender 編ガイドに合わせた UI 刷新と、変換データのままだった
+UN-10〜36 の全 Module のコンテンツ拡充を実施した。
+
+### UI（PracticalLabWindow.cs）
+
+- ガイド表示順を Blender 編と統一: 目標 → 解説 → 達成条件 →
+  やること（手順）→ 確認結果 → 注意事項 → ボタン群。
+- 達成条件に条件ごとの状態マーカーを追加（［未確認］［合格］
+  ［未達成］［要確認］）。「確認する」実行時の ModuleResult を
+  条件オブジェクト参照で突き合わせて表示する。MANUAL / VISUAL
+  （= ManualPending）と未実装タイプは、本人が確認するまで
+  ［要確認］のまま。
+- 手順は1件ずつ表示を廃止し、全手順を番号付き一覧表示
+  （現在 ▶＋太字、完了 ✓、未達 ・）。前の手順／次の手順ボタンは
+  強調移動として存続。現在手順のヒントは常時表示（トグル廃止）。
+- 現在手順の【場所：…】表示（StepData.Location）と
+  「操作先を表示」ボタンを追加。focus 定義
+  （object / inspector / asset）から対象を解決できた場合のみ
+  ボタンを出し、選択＋Ping＋Scene ビューの FrameSelected を行う。
+  解決・表示はすべて例外ガード付きで、失敗しても Editor は落とさない。
+
+### データモデル（LessonData.cs）
+
+- StepData に Location（string）と Focus（FocusData: kind / name /
+  component / path）を追加し、ParseModule で読み込む。
+  location / focus の無い UN-00〜09 のデータでも従来どおり動作する
+  （場所行・ボタンは出ない）。
+
+### コンテンツ拡充（UN-10〜36、全244 Module）
+
+- 対象: 番号付き 207 + 補足演習 10 + Summary 27 = 244 Module、
+  手順 1,007 件、全手順に location、focus 200 件。
+- 全 Module に解説（2〜4文）／手順3〜6件（どこで・どのように・
+  期待される結果＋手順固有ヒント）／達成条件の平易な書き換え＋
+  チェックリスト／モジュール固有の注意事項／目安時間を設定。
+  定型文の残存 0 件、ヒント文のモジュール間重複 0 件（監査済み）。
+- 保持検証: 適用前スナップショットとの照合で、ID・タイトル・
+  学習目標・prerequisites・retry_policy・source_judgment・
+  allow_manual_completion・全 Clear 条件の判定仕様
+  （type/target/property/operator/value/check/component/
+  name_pattern/tag/parent_pattern）の差分 0 件。
+  作業記録は `hidden_files/enrich_unity/`（specs/docx/data/apply.py/
+  audit.py/backup/）。
+- 補完フラグ: docx 詳細表は大半のモジュールで「操作手順1行＋
+  Clear条件短文」のみのため、具体的なオブジェクト名・数値・
+  コード断片は標準的な Unity 6.x 操作から補った箇所が多い
+  （例: UN-19 の moveSpeed=5f / gravity=-20f 等の教授用数値、
+  UN-26 の RaycastPractice 等の Script 名例、UN-31 の
+  `rb.linearVelocity` を使う Unity 6 形式のコード）。
+  モジュール単位の補完一覧は上記 enrich_unity の作業報告に残した。
+  UN-17-07 では Input System（UN-18 の範囲）より前の段階として
+  旧 Input Manager API（Input.GetKeyDown）を意図的に使っている。
+
+### 検証
+
+- スタブコンパイル: UnityEngine / UnityEditor スタブを
+  `hidden_files/unity_stub/` に恒久保存し（従来の /tmp ハーネスは
+  セッション間で消えるため移設）、Editor 全6ファイルを
+  .NET SDK 8.0.404 でコンパイル → **0 エラー / 0 警告**。
+  再実行: `~/.dotnet-sdk/dotnet build
+  hidden_files/unity_stub/unity_stub.csproj
+  -p:PackageEditorDir=<Editor フォルダの絶対パス>`。
+- check_cs_balance.py: 全6ファイル OK。
+- Hub データ再生成: 99 Lessons / 898 Modules のアサーション通過。
+- 反映先: 本体パッケージ、リリース同梱コピー（フォルダ版と .tgz
+  両方。中身の location / focus / 新 UI コードの存在を抽出確認）、
+  リリース側 Hub データ、リリース zip 再構築済み。
+- 未検証（従来どおり実機確認が必要）: 新レイアウトの実機描画、
+  「操作先を表示」の実挙動（SceneView の寄せ・Asset の Ping）、
+  UN-10〜36 の拡充手順どおりに操作した場合の自動判定の実挙動。
+
 ## 実機コンパイルエラーと修正（2026-12-05）
 
 - 利用者の Unity 6.3 実機で初回コンパイル時に CS0266 が2件発生した

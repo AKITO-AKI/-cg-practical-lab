@@ -5,7 +5,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "2Dテンプレートのプロジェクトが作成され、Editorが正常に開いている。（確認対象は上記手順の最終状態とする）",
+          "checklist": [
+            "2Dテンプレートを選んでプロジェクトを作成した",
+            "プロジェクト名が UN30_2D_Basics になっている",
+            "Editorが開いて操作できる状態になった"
+          ],
+          "description": "2Dテンプレートのプロジェクト「UN30_2D_Basics」が作成され、Unity Editorが正常に開いている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -13,44 +18,39 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 10,
+      "explanation": "2Dテンプレートでプロジェクトを作ると、カメラが最初から2D向けの設定になり、Spriteを扱うための初期状態がそろいます。3Dテンプレートで始めて後から直す手間を避けるための、2D制作の入口です。作成が終われば、以降のレッスンで使う作業場が1つ決まります。",
       "id": "UN-30-01",
       "lesson_id": "UN-30",
-      "notes": "テンプレート選択後にCreate projectを押す。初回起動は時間がかかる場合がある。",
+      "notes": "テンプレート選択後にCreate projectを押してください。初回起動はパッケージの読み込みで時間がかかる場合があるので、途中でHubを閉じないでください。",
       "objective": "2Dテンプレートのプロジェクトが作成され、Editorが正常に開いている。",
       "prerequisites": [],
       "retry_policy": "FAILED_ITEMS_ONLY",
       "source_judgment": "STATE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Unity HubからNew projectを選ぶ"
+          "expected_action": "OPEN_NEW_PROJECT",
+          "hint": "Hubが開いていない場合はデスクトップやアプリ一覧から Unity Hub を起動してください。",
+          "instruction": "Unity Hubを開き、左側の「Projects」を選んで右上の「New project」ボタンを押します。テンプレート選択画面が表示されることを確認します。",
+          "location": "Unity Hub > Projects"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "2Dテンプレートを選択"
+          "expected_action": "SELECT_2D_TEMPLATE",
+          "hint": "似た名前の「2D (URP)」とは別物です。教材では素の「2D」を選びます。",
+          "instruction": "テンプレート一覧から「2D」を選択します。選択中のテンプレートが枠線や色で強調され、右側に2D向けの説明が表示される状態にします。",
+          "location": "Unity Hub > New project（テンプレート一覧）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Project nameを「UN30_2D_Basics」と入力"
+          "expected_action": "SET_PROJECT_NAME",
+          "hint": "保存先のパスはスクリーンショットやメモで残しておくと、次回開くときに迷いません。",
+          "instruction": "Project name欄に「UN30_2D_Basics」と入力し、保存先（Location）は後で探せるフォルダを選びます。名前の打ち間違いがないか一文字ずつ確認します。",
+          "location": "Unity Hub > New project（Project name / Location）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "保存先を選ぶ"
-        },
-        {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Create project"
-        },
-        {
-          "expected_action": "",
-          "hint": "2Dテンプレートを選んだか、プロジェクト名と保存先を確認する。",
-          "instruction": "Editor起動を確認。"
+          "expected_action": "CREATE_PROJECT",
+          "hint": "初回は数分かかることがあります。Editorが開いたら作成完了です。",
+          "instruction": "右下の「Create project」を押し、読み込みが終わってUnity Editorの画面が開くまで待ちます。途中の進捗バーが止まって見えても、しばらく待ってください。",
+          "location": "Unity Hub > New project（Create project）"
         }
       ],
       "title": "2Dプロジェクトの作成"
@@ -59,7 +59,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Scene・Game・Hierarchy・Project・Inspectorの役割を識別できる。（確認対象は上記手順の最終状態とする）",
+          "checklist": [
+            "SceneとGameの違いを言える",
+            "HierarchyとProjectの違いを言える",
+            "Inspectorが選択中の物の設定を表示すると言える"
+          ],
+          "description": "Scene・Game・Hierarchy・Project・Inspectorの5つの領域を、それぞれ指さして役割を説明できる",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -67,10 +72,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 6,
+      "explanation": "Unity Editorは役割の違う窓の集まりで、どこを見れば何が分かるかが決まっています。Sceneは制作中の現場、Gameは実際の見え方、Hierarchyは配置物の一覧、Projectは素材置き場、Inspectorは選択物の設定、と区別できると、今後のすべての操作で迷子にならなくなります。",
       "id": "UN-30-02",
       "lesson_id": "UN-30",
-      "notes": "レイアウトを崩してもWindowメニューから戻せる。まだ設定変更はしない。",
+      "notes": "レイアウトを崩してもWindowメニューから各ウィンドウを出し直せます。この段階では設定変更はせず、場所の確認だけを行ってください。",
       "objective": "Scene・Game・Hierarchy・Project・Inspectorの役割を識別できる。",
       "prerequisites": [
         "UN-30-01"
@@ -79,29 +85,33 @@
       "source_judgment": "MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Editor上部でSceneとGameタブを順に開く"
+          "expected_action": "SWITCH_SCENE_GAME_TABS",
+          "hint": "Gameビューが真っ暗な場合は、まだ何も配置していないためです。故障ではありません。",
+          "instruction": "Editor中央上部のタブで「Scene」を開き、続けて「Game」タブを開きます。Sceneが編集用の画面、Gameがプレイ時の見え方を示す画面だと見比べます。",
+          "location": "Sceneビュー（2D）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Hierarchyの空欄を確認"
+          "expected_action": "CHECK_HIERARCHY",
+          "hint": "Hierarchyの項目をクリックすると、その物が選択状態になりInspectorの中身が切り替わります。",
+          "instruction": "左側のHierarchyを見て、最初から入っている「Main Camera」などが並んでいることを確認します。ここはSceneに置かれた物の名前一覧です。",
+          "location": "Hierarchy"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Project内のAssetsを開く"
+          "expected_action": "OPEN_ASSETS_FOLDER",
+          "hint": "Projectはパソコンのフォルダと連動しています。ここで消したファイルは元に戻しにくいので注意してください。",
+          "instruction": "下部のProjectウィンドウで「Assets」フォルダを開き、中が素材やファイルの置き場になっていることを確認します。",
+          "location": "Projectウィンドウ > Assets"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Inspectorを表示"
-        },
-        {
-          "expected_action": "",
-          "hint": "5つの領域をそれぞれ正しく説明または指差しできる。",
-          "instruction": "各領域を指差し確認。"
+          "expected_action": "CHECK_INSPECTOR",
+          "focus": {
+            "component": "Camera",
+            "kind": "inspector",
+            "name": "Main Camera"
+          },
+          "hint": "Inspectorは「今選んでいる物の設定表」です。何も選んでいないときは空に近い表示になります。",
+          "instruction": "Hierarchyで「Main Camera」を選択し、右側のInspectorにCameraやTransformの設定が表示されることを確認します。選択を変えるとInspectorも変わることを見ます。",
+          "location": "Inspector"
         }
       ],
       "title": "2D用Editor画面の確認"
@@ -110,7 +120,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "画像素材がProject内に入り、Spriteとして設定されている。（確認対象は上記手順の最終状態とする）",
+          "checklist": [
+            "PNGがProjectのAssets内に表示されている",
+            "Texture Typeが Sprite (2D and UI) になっている",
+            "Apply後にプレビューで画像が見える"
+          ],
+          "description": "教材のPNGがAssets内に入り、Texture TypeがSprite (2D and UI)に設定されてプレビューが表示されている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -118,10 +133,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": "PNG画像は、そのままではUnityにとってただの画像ファイルで、2Dの絵として使うにはTexture TypeをSpriteに変える必要があります。この設定を済ませて初めて、Sceneへ置けるSpriteとして扱えます。Import設定は素材ごとに効くので、新しい画像を入れるたびに確認する習慣が大切です。",
       "id": "UN-30-03",
       "lesson_id": "UN-30",
-      "notes": "画像をSceneへ直接ドラッグする前にImport設定をApplyする。",
+      "notes": "画像をSceneへ直接ドラッグする前に、Import設定を変更してApplyを押してください。Apply前は設定が確定していません。",
       "objective": "画像素材がProject内に入り、Spriteとして設定されている。",
       "prerequisites": [
         "UN-30-02"
@@ -130,29 +146,28 @@
       "source_judgment": "PROPERTY",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "教材のPNGをAssetsへドラッグ"
+          "expected_action": "IMPORT_PNG_TO_ASSETS",
+          "hint": "ドラッグ先はSceneビューではなくProjectウィンドウです。Sceneへ落とすと設定前の状態で置かれてしまいます。",
+          "instruction": "教材のPNGファイルを、UnityのProjectウィンドウのAssetsフォルダへドラッグ＆ドロップします。Project内に画像のアイコンが追加されることを確認します。",
+          "location": "Projectウィンドウ > Assets"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Projectで画像を選択"
+          "expected_action": "SELECT_IMPORTED_IMAGE",
+          "hint": "画像本体ではなくImport設定がInspectorに出ます。普段のGameObjectのInspectorとは表示が違います。",
+          "instruction": "Project内で追加した画像をクリックして選択し、右側のInspectorにImport Settingsが表示されることを確認します。",
+          "location": "Inspector（Import Settings）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "InspectorのTexture TypeをSprite (2D and UI)に設定"
+          "expected_action": "SET_TEXTURE_TYPE_SPRITE",
+          "hint": "初期値が Default になっている画像が多いです。DefaultのままではSpriteとして配置できません。",
+          "instruction": "Inspector上部の「Texture Type」を「Sprite (2D and UI)」に切り替えます。切り替え直後はまだ確定していないので、次の手順で必ずApplyします。",
+          "location": "Inspector > Texture Type"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Apply"
-        },
-        {
-          "expected_action": "",
-          "hint": "選択素材のTexture TypeがSpriteで、プレビューが表示される。",
-          "instruction": "プレビューを確認。"
+          "expected_action": "APPLY_AND_CHECK_PREVIEW",
+          "hint": "プレビューが表示されればSprite化は完了です。真っ白な場合は画像形式や選択ミスを確認してください。",
+          "instruction": "Inspector下部の「Apply」を押して設定を確定し、下部のプレビューに画像がそのまま表示されることを確認します。",
+          "location": "Inspector（プレビュー）"
         }
       ],
       "title": "Sprite素材のImport"
@@ -162,17 +177,23 @@
       "clear_conditions": [
         {
           "check": "component_exists",
+          "checklist": [
+            "HierarchyにSpriteのGameObjectが追加されている",
+            "Sprite Rendererに教材画像が入っている",
+            "Gameビューで画像が表示される"
+          ],
           "component": "SpriteRenderer",
-          "description": "SpriteがScene内のGameObjectとして配置されている。（確認対象は上記手順の最終状態とする）",
+          "description": "SpriteがScene内のGameObjectとして配置され、Sprite Rendererが教材画像を参照してGameビューに映っている",
           "operator": ">=",
           "type": "STRUCTURE",
           "value": 1
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 6,
+      "explanation": "SpriteをSceneへ置くと、画像がGameObjectとして存在し、位置を動かしたり部品を付けたりできるようになります。表示の実体はSprite RendererというComponentで、どの画像を描くかを保持しています。ここで「素材」と「Scene上の物」が別物だと理解できます。",
       "id": "UN-30-04",
       "lesson_id": "UN-30",
-      "notes": "Sprite Rendererが見えない場合は、対象ObjectのInspectorを確認する。",
+      "notes": "Sprite Rendererが見えない場合は、配置したObjectを選択した状態でInspectorを確認してください。別のObjectを選んでいると表示されません。",
       "objective": "SpriteがScene内のGameObjectとして配置されている。",
       "prerequisites": [
         "UN-30-03"
@@ -181,24 +202,32 @@
       "source_judgment": "STRUCTURE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Project内のSpriteをSceneビューへドラッグ"
+          "expected_action": "DRAG_SPRITE_TO_SCENE",
+          "hint": "Sceneビューの見えている範囲へ落としてください。遠くへ落とすと探しにくくなります。",
+          "instruction": "ProjectウィンドウでSprite化した画像を、Sceneビューの中央付近へドラッグします。Scene上に画像が絵として現れることを確認します。",
+          "location": "Sceneビュー（2D）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Hierarchyに追加されたObjectを選択"
+          "expected_action": "SELECT_PLACED_SPRITE",
+          "hint": "名前は元の画像ファイル名を引き継ぎます。分かりにくければ後のモジュールで扱う命名整理の対象です。",
+          "instruction": "Hierarchyに追加された、画像と同じ名前のGameObjectをクリックして選択します。Scene上で枠が表示され、選択状態になることを確認します。",
+          "location": "Hierarchy"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "InspectorでSprite Rendererを確認"
+          "expected_action": "CHECK_SPRITE_RENDERER",
+          "focus": {
+            "component": "Sprite Renderer",
+            "kind": "inspector"
+          },
+          "hint": "Sprite欄が None のままだと何も描かれません。その場合はProjectから画像を入れ直してください。",
+          "instruction": "Inspectorで「Sprite Renderer」を開き、「Sprite」欄に教材画像が入っていることを確認します。ここが表示画像の参照元です。",
+          "location": "Inspector > Sprite Renderer"
         },
         {
-          "expected_action": "",
-          "hint": "HierarchyにSprite Objectがあり、Sprite Rendererが対象画像を参照している。",
-          "instruction": "Gameビューに映るか確認。"
+          "expected_action": "CHECK_IN_GAME_VIEW",
+          "hint": "Gameビューはカメラが捉えた範囲だけを表示します。Sceneで見えていてもGameで見えないことがあります。",
+          "instruction": "上部の「Game」タブを開き、配置したSpriteが実際のゲーム画面にも映っていることを確認します。映らない場合は次のCameraのモジュールの範囲も関係します。",
+          "location": "Gameビュー"
         }
       ],
       "title": "SpriteのScene配置"
@@ -207,7 +236,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "SpriteのPosition・Rotation・Scaleを数値で変更できる。（確認対象は上記手順の最終状態とする）",
+          "checklist": [
+            "Position X/Yを数値で変えて移動を確認した",
+            "Rotation Zを数値で変えて傾きを確認した",
+            "Scale X/Yを数値で変えて大きさを確認した",
+            "最後に値を指定値へ戻した"
+          ],
+          "description": "SpriteのPosition・Rotation・ScaleをInspectorの数値で変更でき、変更がSceneとGameの表示に反映されたうえで、最後に指定値へ戻っている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -215,10 +250,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "Transformの数値を直接書き換えると、Spriteの位置・傾き・大きさを正確に決められます。ドラッグ操作だけでは再現しにくい配置も、数値なら同じ結果を何度でも作れます。2Dでは主にPositionのX/Y、RotationのZ、ScaleのX/Yを使います。",
       "id": "UN-30-05",
       "lesson_id": "UN-30",
-      "notes": "2D平面では通常Z位置とX/Y回転を不用意に変更しない。",
+      "notes": "2D平面では通常、Z位置とX/Y回転を不用意に変更しないでください。傾けて見えなくなる原因になります。",
       "objective": "SpriteのPosition・Rotation・Scaleを数値で変更できる。",
       "prerequisites": [
         "UN-30-04"
@@ -227,34 +263,38 @@
       "source_judgment": "PROPERTY",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Spriteを選択"
+          "expected_action": "OPEN_TRANSFORM",
+          "focus": {
+            "component": "Transform",
+            "kind": "inspector"
+          },
+          "hint": "TransformはすべてのGameObjectが持つ基本Componentです。選択を間違えると別物を動かしてしまいます。",
+          "instruction": "Hierarchyで配置済みのSpriteを選択し、Inspector最上部の「Transform」を開きます。Position・Rotation・Scaleの3行が見える状態にします。",
+          "location": "Inspector > Transform"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "InspectorのTransformを開く"
+          "expected_action": "CHANGE_POSITION_XY",
+          "hint": "入力後はEnterで確定してください。フォーカスが残ったままだと次の操作が数値入力になってしまいます。",
+          "instruction": "PositionのXに「1」、Yに「0.5」と入力してEnterを押します。SceneビューでSpriteが右上へ移動することを確認します。",
+          "location": "Inspector > Transform > Position"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Position X/Yを変更"
+          "expected_action": "CHANGE_ROTATION_Z",
+          "hint": "2Dの傾きはZだけを変えます。XやYを変えると絵が裏返ったり細くなったりして見えます。",
+          "instruction": "RotationのZに「30」と入力してEnterを押します。Spriteが反時計回りに30度傾くことをSceneビューで確認します。",
+          "location": "Inspector > Transform > Rotation"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Rotation Zを変更"
+          "expected_action": "CHANGE_SCALE_XY",
+          "hint": "Xだけ変えると横に伸びた絵になります。比率を保ちたいときはXとYに同じ値を入れます。",
+          "instruction": "ScaleのXとYに「1.5」と入力してEnterを押します。縦横の比率を保ったままSpriteが1.5倍に大きくなることを確認します。",
+          "location": "Inspector > Transform > Scale"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Scale X/Yを変更"
-        },
-        {
-          "expected_action": "",
-          "hint": "Transformの数値変更がScene/Game表示に反映され、最後に指定値へ戻っている。",
-          "instruction": "値を教材指定値へ戻す。"
+          "expected_action": "RESTORE_TRANSFORM_VALUES",
+          "hint": "この「戻す」までが手順です。実験した値のまま残すと、後のSortingやCameraの確認がずれてしまいます。",
+          "instruction": "Positionを「0, 0」、Rotation Zを「0」、Scaleを「1, 1」に戻してEnterを押し、最初の配置に戻ったことを確認します。",
+          "location": "Inspector > Transform"
         }
       ],
       "title": "SpriteのTransform調整"
@@ -263,7 +303,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "前後表示の順序をSorting LayerとOrderで制御できる。（確認対象は上記手順の最終状態とする）",
+          "checklist": [
+            "BackgroundとForegroundのSorting Layerを作成した",
+            "背景と前景に別々のLayerを割り当てた",
+            "Order in Layerを変えて前後の変化を見た"
+          ],
+          "description": "背景SpriteがBackground、前景SpriteがForegroundに設定され、Order in Layerの変更で前後の描画が入れ替わることを確認できる",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -271,10 +316,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 9,
+      "explanation": "2Dでは奥行きがない代わりに、Sorting LayerとOrder in Layerで「どちらを手前に描くか」を決めます。背景とキャラクターが重なったときに前後が入れ替わる問題は、座標ではなくこの描画順設定で直します。Layerは大きな分類、Orderは同じLayer内での細かい順番です。",
       "id": "UN-30-06",
       "lesson_id": "UN-30",
-      "notes": "Hierarchyの上下順ではなくRendererの描画順設定を使う。",
+      "notes": "Hierarchyの上下順ではなく、Sprite Rendererの描画順設定を使ってください。Hierarchyの並び替えでは描画順は変わりません。",
       "objective": "前後表示の順序をSorting LayerとOrderで制御できる。",
       "prerequisites": [
         "UN-30-05"
@@ -283,29 +329,32 @@
       "source_judgment": "PROPERTY",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Sprite Rendererを開く"
+          "expected_action": "OPEN_SORTING_LAYER",
+          "focus": {
+            "component": "Sprite Renderer",
+            "kind": "inspector"
+          },
+          "hint": "Sorting LayerはSprite Rendererの中にあります。Transformには無いので探す場所に注意してください。",
+          "instruction": "背景用Spriteを選択し、InspectorのSprite Renderer下部にある「Sorting Layer」のプルダウンを開きます。一覧と「Add Sorting Layer」への入口を確認します。",
+          "location": "Inspector > Sprite Renderer"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Sorting Layerの追加画面から「Background」を作成"
+          "expected_action": "CREATE_SORTING_LAYERS",
+          "hint": "一覧の並び自体が大まかな描画順で、上にあるものほど奥に描かれます。",
+          "instruction": "プルダウンの「Add Sorting Layer」からTags and Layers画面を開き、Sorting Layersの「＋」で「Background」と「Foreground」を追加します。Backgroundが上、Foregroundが下に並ぶ順序にします。",
+          "location": "Project Settings > Tags and Layers"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "背景Spriteへ設定"
+          "expected_action": "ASSIGN_SORTING_LAYERS",
+          "hint": "重なる位置に置かないと前後の確認ができません。少しずらして重ねると違いが見えます。",
+          "instruction": "背景SpriteのSorting Layerを「Background」に、もう1つのSpriteのSorting Layerを「Foreground」にそれぞれ設定します。2つのSpriteがSceneで重なる位置に置き、背景が奥、前景が手前に描かれることを確認します。",
+          "location": "Inspector > Sprite Renderer > Sorting Layer"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "別Spriteを「Foreground」に設定"
-        },
-        {
-          "expected_action": "",
-          "hint": "背景Spriteが背面、前景Spriteが前面に描画される。",
-          "instruction": "Order in Layerを変更して比較。"
+          "expected_action": "COMPARE_ORDER_IN_LAYER",
+          "hint": "Orderは同じSorting Layer同士の勝負にだけ効きます。Layerが違えばLayerの方が優先されます。",
+          "instruction": "前景Spriteの「Order in Layer」を「0」から「-1」や「1」に変えてEnterを押し、同じLayer内でも数値が大きい方が手前に描かれることをSceneビューで比べます。確認後は見やすい値に戻します。",
+          "location": "Inspector > Sprite Renderer > Order in Layer"
         }
       ],
       "title": "Sorting LayerとOrder"
@@ -314,7 +363,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Orthographic CameraのSizeと位置で2D画面を調整できる。（確認対象は上記手順の最終状態とする）",
+          "checklist": [
+            "Projectionが Orthographic であることを確認した",
+            "CameraのPosition X/Yを調整した",
+            "Sizeを変えて表示範囲の変化を比べた",
+            "指定のSpriteがGameビューに収まる値に設定した"
+          ],
+          "description": "Main CameraがOrthographicになっており、PositionとSizeの調整で指定のSpriteがGameビューに収まっている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -322,10 +377,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "2DのカメラはOrthographic（平行投影）で、遠近による縮小がなく、Sizeの値がそのまま画面に映る縦方向の範囲を決めます。Spriteが見切れる・小さすぎるといった問題の多くは、素材ではなくカメラの位置とSizeで解決できます。Gameビューで結果を見ることが調整の近道です。",
       "id": "UN-30-07",
       "lesson_id": "UN-30",
-      "notes": "Sizeを小さくすると画面に映る範囲が狭くなる。",
+      "notes": "Sizeを小さくすると画面に映る範囲が狭くなり、被写体は大きく見えます。大きくしすぎると全体は入りますがキャラクターが小さくなります。",
       "objective": "Orthographic CameraのSizeと位置で2D画面を調整できる。",
       "prerequisites": [
         "UN-30-06"
@@ -334,34 +390,37 @@
       "source_judgment": "PROPERTY",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Main Cameraを選択"
+          "expected_action": "CHECK_ORTHOGRAPHIC",
+          "focus": {
+            "component": "Camera",
+            "kind": "inspector",
+            "name": "Main Camera"
+          },
+          "hint": "2Dテンプレートなら初期状態でOrthographicです。切り替えた場合は表示が大きく変わります。",
+          "instruction": "Hierarchyで「Main Camera」を選択し、InspectorのCameraで「Projection」が「Orthographic」になっていることを確認します。PerspectiveになっていたらOrthographicへ切り替えます。",
+          "location": "Inspector > Camera"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "ProjectionがOrthographicであることを確認"
+          "expected_action": "ADJUST_CAMERA_POSITION",
+          "focus": {
+            "kind": "object",
+            "name": "Main Camera"
+          },
+          "hint": "カメラのZは通常 -10 のままにします。Zを0にするとSpriteが見えなくなることがあります。",
+          "instruction": "TransformのPosition X/Yを、配置したSpriteの位置に合わせて調整します。GameビューでSpriteが中央付近に寄ることを確認します。",
+          "location": "Inspector > Transform > Position"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Position X/Yを調整"
+          "expected_action": "CHANGE_CAMERA_SIZE",
+          "hint": "Sizeは画面の縦方向の半分の範囲です。半分という感覚で捉えると見積もりやすくなります。",
+          "instruction": "Cameraの「Size」を今の値から小さくしたり大きくしたりして、その都度Gameビューで映る範囲がどう変わるかを比べます。",
+          "location": "Inspector > Camera > Size"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Sizeを変更"
-        },
-        {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Gameビューで範囲を比較"
-        },
-        {
-          "expected_action": "",
-          "hint": "Gameビューに指定Spriteが収まり、CameraがOrthographicになっている。",
-          "instruction": "指定値に設定。"
+          "expected_action": "FINALIZE_CAMERA_FRAMING",
+          "hint": "横方向の範囲は画面のアスペクト比で決まります。縦が収まっても横が見切れる場合はPositionも見直してください。",
+          "instruction": "Sprite全体がGameビューに収まり、余白が極端でないSizeに落ち着かせて確定します。SceneビューではなくGameビューを最終判断に使います。",
+          "location": "Gameビュー"
         }
       ],
       "title": "Cameraと2D表示範囲"
@@ -370,7 +429,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Sceneを保存し、再度開いて配置状態を再現できる。（確認対象は上記手順の最終状態とする）",
+          "checklist": [
+            "Assets/Scenes に UN30_2DScene として保存した",
+            "一度閉じるか別のSceneを開いた",
+            "開き直して配置と描画が保持されていることを確認した"
+          ],
+          "description": "Sceneが「UN30_2DScene」としてAssets/Scenesに保存され、開き直してもSprite・Camera・Sortingの設定が保持されている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -378,39 +442,43 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": "作ったSceneは保存して初めて成果として残り、開き直しても同じ状態が再現されます。保存はプロジェクト全体ではなくSceneファイル単位で行う、という区別がここでの要点です。再度開いて崩れていないことを確認するまでが保存作業です。",
       "id": "UN-30-EX01",
       "lesson_id": "UN-30",
-      "notes": "SceneファイルとProject自体の保存先を混同しない。",
+      "notes": "SceneファイルとProject自体の保存先を混同しないでください。SceneはAssets/Scenesの中のファイルとして保存します。",
       "objective": "Sceneを保存し、再度開いて配置状態を再現できる。",
       "prerequisites": [],
       "retry_policy": "FAILED_ITEMS_ONLY",
       "source_judgment": "STATE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "File > Save As"
+          "expected_action": "SAVE_SCENE_AS",
+          "hint": "Scenesフォルダが無い場合は、保存ダイアログやProjectウィンドウで先にフォルダを作ってください。",
+          "instruction": "メニューの「File > Save As」を開き、保存先をAssets内の「Scenes」フォルダ（無ければ作成）に指定して、ファイル名「UN30_2DScene」で保存します。",
+          "location": "メニュー > File > Save As"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Assets/Scenesに「UN30_2DScene」と保存"
+          "expected_action": "VERIFY_SAVED_SCENE",
+          "focus": {
+            "kind": "asset",
+            "path": "Assets/Scenes/UN30_2DScene.unity"
+          },
+          "hint": "タイトルバーからも現在のScene名が読み取れます。アスタリスク表示が残る場合は未保存です。",
+          "instruction": "ProjectウィンドウのAssets/Scenesに「UN30_2DScene」が現れたことを確認します。これが再現可能な成果ファイルです。",
+          "location": "Projectウィンドウ > Assets/Scenes"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Sceneを閉じるか別Sceneを開く"
+          "expected_action": "CLOSE_SCENE_ONCE",
+          "hint": "この手順は「本当に保存できているか」を試すためのものです。消えたように見えてもファイルは残っています。",
+          "instruction": "別の空のSceneを新規作成して開くか、現在のSceneを閉じて、画面から配置したSpriteが消えた状態にします。保存を求められたら保存を選んでください。",
+          "location": "Hierarchy"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "ProjectからUN30_2DSceneを再度開く"
-        },
-        {
-          "expected_action": "",
-          "hint": "保存したSceneを再度開いてSprite・Camera・Sortingが保持されている。",
-          "instruction": "配置と描画を確認。"
+          "expected_action": "REOPEN_AND_VERIFY",
+          "hint": "1つでも崩れている場合は、その設定をしたモジュールの手順に戻って直し、もう一度保存してください。",
+          "instruction": "Projectウィンドウで「UN30_2DScene」をダブルクリックして再度開き、Spriteの位置・Sortingの前後・Cameraの映り方が保存前と同じかを確認します。",
+          "location": "Projectウィンドウ > Assets/Scenes"
         }
       ],
       "supplementary": true,
@@ -420,7 +488,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "UN-30の総合成果が保存され、主要機能の動作を確認済みである。確認できない視覚/操作項目は本人確認記録を残す。",
+          "checklist": [
+            "保存済みSceneを開き直して表示を確認した",
+            "背景と前景の描画順が正しいことを確認した",
+            "CameraがOrthographicでSpriteがGameビューに収まっている"
+          ],
+          "description": "UN-30の総合成果である2Dシーンが保存され、Sprite配置・Sorting・Orthographic Cameraの表示を再確認済みである",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -428,10 +501,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 10,
+      "explanation": "UN-30の総まとめとして、保存済みの2Dシーンを開き直し、Import・配置・描画順・カメラの4点がそろって機能しているかを一続きで点検します。作り直すのではなく、既存の成果を再利用して確認することが目的です。1つでも欠けていれば、その項目のモジュールに戻る判断ができます。",
       "id": "UN-30-SUMMARY",
       "lesson_id": "UN-30",
-      "notes": "Summaryは通常ModuleのClear自動継承ではない。総合課題を実行し、保存・起動・操作を個別に確認してClearとする。",
+      "notes": "Summaryは通常モジュールのClearの自動継承ではありません。保存・再表示・描画を実際に確認してからClearとしてください。",
       "objective": "Lesson内の主要操作を自分で順番に実施し、成果SceneまたはBuildを再確認できる。",
       "prerequisites": [
         "UN-30-01",
@@ -446,39 +520,36 @@
       "source_judgment": "STRUCTURE＋STATE＋MANUAL（必要な個別要素はVISUAL/PROPERTYを併用）",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "新規2D Projectを開く"
+          "expected_action": "OPEN_SAVED_SUMMARY_SCENE",
+          "focus": {
+            "kind": "asset",
+            "path": "Assets/Scenes/UN30_2DScene.unity"
+          },
+          "hint": "新規に作り直す課題ではありません。保存済み成果の点検がSummaryの本体です。",
+          "instruction": "Projectウィンドウから保存済みの「UN30_2DScene」を開き、Hierarchyに背景と前景のSpriteが並んでいることを確認します。無ければEX01の保存手順からやり直します。",
+          "location": "Projectウィンドウ > Assets/Scenes"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Sprite素材をImportしSprite設定をApply"
+          "expected_action": "RECHECK_SPRITE_IMPORT",
+          "hint": "Import設定がDefaultに戻っていると、配置済み表示にも影響が出ることがあります。",
+          "instruction": "Projectウィンドウで教材画像を選択し、InspectorのTexture Typeが「Sprite (2D and UI)」のままであることを確認します。",
+          "location": "Inspector（Import Settings）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Sceneへ背景/前景Spriteを配置"
+          "expected_action": "RECHECK_SORTING",
+          "hint": "前後が逆ならOrderではなく先にLayerの割り当て違いを疑ってください。",
+          "instruction": "背景と前景のSpriteを順に選択し、Sprite RendererのSorting LayerがBackground／Foregroundに分かれ、重なり部分で背景が奥に描かれていることをSceneビューで確認します。",
+          "location": "Inspector > Sprite Renderer"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Sorting Layer/Orderを設定"
-        },
-        {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Orthographic CameraでGameビューを整える"
-        },
-        {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "SceneをAssets/Scenesへ保存"
-        },
-        {
-          "expected_action": "",
-          "hint": "通常Moduleの成果を一度に全部作り直さず、保存済みScene/Assetを順に再利用してチェックリストで確認する。",
-          "instruction": "保存Sceneを再オープンして表示を再確認する。"
+          "expected_action": "RECHECK_CAMERA_AND_SAVE",
+          "focus": {
+            "kind": "object",
+            "name": "Main Camera"
+          },
+          "hint": "Gameビューでの見え方が提出状態です。Sceneビューだけで判断しないでください。",
+          "instruction": "Main Cameraを選択してProjectionがOrthographicであることを確かめ、Gameビューで全Spriteが収まって見えることを最終確認します。問題が無ければCtrl+Sで保存して終えます。",
+          "location": "Gameビュー"
         }
       ],
       "title": "Summary｜Lesson Summary課題"

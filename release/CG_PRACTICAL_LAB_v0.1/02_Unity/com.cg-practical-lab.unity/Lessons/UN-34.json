@@ -5,7 +5,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "ConsoleのLog・Warning・Errorを区別して確認できる。（確認対象は上記手順の最終状態とする）",
+          "checklist": [
+            "白いLog・黄いWarning・赤いErrorの違いを言える",
+            "メッセージをクリックして詳細欄を見た",
+            "Clear後に再実行して表示がどう変わるか確認した"
+          ],
+          "description": "ConsoleのLog・Warning・Errorを、アイコンの色と意味で区別して確認できる",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -13,39 +18,45 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 6,
+      "explanation": "Consoleは、ゲーム実行中にUnityや自分のScriptが残した記録を読む窓です。白いLogは通常の情報、黄いWarningは動くけれど注意すべき点、赤いErrorは処理が止まる問題を示します。この区別が付くようになると、問題が起きたときに最初にどこを見るべきかが分かるようになります。",
       "id": "UN-34-01",
       "lesson_id": "UN-34",
-      "notes": "Clearはメッセージを消す操作で、エラー自体を修正するものではない。",
+      "notes": "Clearはメッセージを消す操作で、エラー自体を修正するものではありません。消した後に再実行して同じErrorが出るなら、原因はまだ残っています。",
       "objective": "ConsoleのLog・Warning・Errorを区別して確認できる。",
       "prerequisites": [],
       "retry_policy": "FAILED_ITEMS_ONLY",
       "source_judgment": "MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Window > General > Consoleを開く"
+          "expected_action": "OPEN_CONSOLE_WINDOW",
+          "hint": "Consoleが見つからない場合は、一度レイアウトを Default に戻すと下部に現れることがあります。",
+          "instruction": "上部メニューから Window > General > Console を選び、Consoleウィンドウを開いてEditorの下部など見やすい位置にドッキングします。",
+          "location": "Console"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "教材プロジェクトを実行"
+          "expected_action": "RUN_SAMPLE_PROJECT",
+          "hint": "実行前にConsoleを空にしておくと、この実行で出たメッセージだけを追えます。",
+          "instruction": "教材プロジェクトのSceneを開いた状態でPlayボタンを押し、教材プロジェクトを実行して、Consoleにメッセージが流れ始めることを確認します。",
+          "location": "Gameビュー"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "各メッセージ種別アイコンを確認"
+          "expected_action": "IDENTIFY_MESSAGE_TYPES",
+          "hint": "赤いErrorは「処理が中断した」、黄いWarningは「動くが放置すると危ない」という温度差で覚えると区別しやすくなります。",
+          "instruction": "Consoleの一覧で、白い吹き出しのLog、黄い三角のWarning、赤い八角形のErrorの3種類のアイコンを見分け、それぞれ1件ずつクリックして下部に全文が表示されることを確認します。",
+          "location": "Console"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Clearで表示を整理"
+          "expected_action": "TOGGLE_MESSAGE_FILTERS",
+          "hint": "Errorだけ残す表示にすると、修正すべきものが埋もれずに見えます。",
+          "instruction": "Console右上のメッセージ種別トグル（Log／Warning／Errorのアイコン）を押して、特定の種別だけを非表示にしたり戻したりし、絞り込み表示ができることを確かめます。",
+          "location": "Console"
         },
         {
-          "expected_action": "",
-          "hint": "Consoleを開き、3種のメッセージの意味を区別できる。",
-          "instruction": "再実行。"
+          "expected_action": "CLEAR_AND_RERUN",
+          "hint": "Clearで消えても再実行で戻ってくるメッセージは、原因がコードや設定側に残っている証拠です。",
+          "instruction": "Console左上の Clear を押して一覧を空にしてから一度停止し、もう一度Playして、同じメッセージが再び出るかどうかを確認します。",
+          "location": "Console"
         }
       ],
       "title": "Console Windowの確認"
@@ -54,7 +65,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "ScriptにDebug.Logがあり、実行時にConsoleへ出力される。（確認対象は上記手順の最終状態とする）",
+          "checklist": [
+            "Debug.Log(\"Test\")が指定イベントの中に書かれている",
+            "Scriptを保存してから実行した",
+            "ConsoleにTestという文字列が1回以上表示された"
+          ],
+          "description": "対象ScriptにDebug.Logが書かれていて、実行時にその文字列がConsoleへ出力される",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -62,10 +78,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "Debug.Logは、Scriptの実行中に「ここを通った」「この値だった」という足跡をConsoleへ残す仕組みです。画面では見えない処理の流れを文字で確かめられるため、不具合の切り分けの第一歩になります。自分で埋めたログが出る瞬間を体験すると、コードと実行結果がつながって見えてきます。",
       "id": "UN-34-02",
       "lesson_id": "UN-34",
-      "notes": "ログを大量に出し続ける処理は後で削除または制御する。",
+      "notes": "Updateの中で無条件にログを出し続けるとConsoleが埋まり動作も重くなります。確認が終わったログは削除するか、条件を付けて制御してください。",
       "objective": "ScriptにDebug.Logがあり、実行時にConsoleへ出力される。",
       "prerequisites": [
         "UN-34-01"
@@ -74,34 +91,34 @@
       "source_judgment": "STRUCTURE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "教材Scriptを開く"
+          "expected_action": "OPEN_SAMPLE_SCRIPT",
+          "hint": "Unityに戻る前にIDE側で保存するのが基本です。保存し忘れると古いコードのまま実行されます。",
+          "instruction": "Projectウィンドウで教材Scriptをダブルクリックし、外部エディタ（IDE）でそのScriptを開きます。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "指定イベント内へDebug.Log(\"Test\")を追加"
+          "expected_action": "ADD_DEBUG_LOG",
+          "hint": "波括弧の内側に入っているかを確認してください。メソッドの外に書くとコンパイルエラーになります。",
+          "instruction": "教材で指定されたイベント（Startやボタン処理など）の中に Debug.Log(\"Test\"); を1行追加し、その処理が呼ばれるタイミングで実行される位置に置きます。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "保存"
+          "expected_action": "SAVE_AND_COMPILE",
+          "hint": "保存後にUnityが一瞬コンパイル表示を出すのは正常です。赤いErrorが出たらまずその行を見ます。",
+          "instruction": "IDEで Ctrl+S を押してScriptを保存し、Unity Editorへ切り替えて、Consoleにコンパイルエラーが出ていないことを確認します。",
+          "location": "Console"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Unityへ戻る"
+          "expected_action": "PLAY_OR_TRIGGER_EVENT",
+          "hint": "Startに書いた場合はPlay直後、ボタン処理に書いた場合はそのボタンを押した瞬間に出ます。",
+          "instruction": "Playボタンを押すか指定イベントを実行し、ゲームが動き出す状態にします。",
+          "location": "Gameビュー"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Playまたはイベント実行"
-        },
-        {
-          "expected_action": "",
-          "hint": "Consoleに指定テキストが一度以上出力される。",
-          "instruction": "Console出力を確認。"
+          "expected_action": "VERIFY_LOG_OUTPUT",
+          "hint": "出ない場合は、ScriptがGameObjectに付いているか、イベント自体が呼ばれているかを疑ってください。",
+          "instruction": "Consoleを開き、追加した Test という文字列のLogが表示されていることを確認し、クリックして呼び出し元のScript名が下部に出ることも見ます。",
+          "location": "Console"
         }
       ],
       "title": "Debug.Logによる確認"
@@ -110,7 +127,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "ConsoleのErrorから該当Scriptと行を開ける。（確認対象は上記手順の最終状態とする）",
+          "checklist": [
+            "ErrorのStack TraceでScript名と行番号を読んだ",
+            "ErrorをダブルクリックしてIDEの該当行が開いた",
+            "教材の正しいコードと該当行を見比べた"
+          ],
+          "description": "ConsoleのErrorから、発生したScriptと行番号を特定してIDEで該当行を開ける",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -118,10 +140,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "赤いErrorは、ただ怖い表示ではなく「どのScriptの何行目で何が起きたか」を教えてくれる案内です。Consoleの下部に出るStack Traceを読むと、呼び出しの流れをたどって原因の行へたどり着けます。行き当たりばったりでコードを触る前に、まず発生場所を特定する習慣を付けるモジュールです。",
       "id": "UN-34-03",
       "lesson_id": "UN-34",
-      "notes": "エラーメッセージを飛ばして別箇所を変更しない。",
+      "notes": "エラーメッセージを飛ばして別箇所を変更しないでください。関係ない場所を触ると、元の原因に加えて新しい不具合が増えます。",
       "objective": "ConsoleのErrorから該当Scriptと行を開ける。",
       "prerequisites": [
         "UN-34-02"
@@ -130,29 +153,34 @@
       "source_judgment": "MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Consoleの赤いErrorをクリック"
+          "expected_action": "SELECT_ERROR_MESSAGE",
+          "hint": "Errorが複数ある場合は一番上のものから見ます。下のErrorは上の失敗の余波であることが多いです。",
+          "instruction": "教材プロジェクトをPlayし、Consoleに表示された赤いErrorを1回クリックして、下部詳細欄にメッセージ全文とStack Traceが表示される状態にします。",
+          "location": "Console"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Stack TraceのScript名/行番号を確認"
+          "expected_action": "READ_STACK_TRACE",
+          "hint": "Stack Traceは下ほど呼び出し元、上ほど実際に落ちた場所です。自分のScript名が出る行が目印になります。",
+          "instruction": "詳細欄のStack Traceを読み、Script名と行番号（例：ファイル名と行数）が書かれた行を探してメモします。",
+          "location": "Console"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "ダブルクリックでIDEを開く"
+          "expected_action": "OPEN_ERROR_LINE_IN_IDE",
+          "hint": "ダブルクリックで開かない場合は、External Toolsの外部エディタ設定を確認してください。",
+          "instruction": "ConsoleのErrorメッセージをダブルクリックし、外部エディタ（IDE）が起動して該当Scriptの該当行にカーソルが移動することを確認します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "該当行を読む"
+          "expected_action": "READ_ERROR_LINE_CONTEXT",
+          "hint": "行だけでなく前後を読むと、値がどこから来たのかが見えてきます。",
+          "instruction": "IDEで開かれた行と、その前後の数行を読み、どの変数や処理が関係していそうか原因候補を言葉にします。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "エラーの発生Scriptと行番号を特定し、原因候補を説明できる。",
-          "instruction": "教材の正しいコードと比較。"
+          "expected_action": "COMPARE_WITH_CORRECT_CODE",
+          "hint": "書き写す前に「なぜ正しい方は動くのか」を一言で説明できるか試すと理解が残ります。",
+          "instruction": "教材の正しいコードと自分の該当行を見比べ、違いがある箇所を1つ特定してから修正方針を決めます。",
+          "location": "外部エディタ（IDE）"
         }
       ],
       "title": "エラー位置の特定"
@@ -161,7 +189,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Inspector参照未設定を見つけ、必要な参照を割り当てられる。（確認対象は上記手順の最終状態とする）",
+          "checklist": [
+            "参照欄がNoneになっている箇所を見つけた",
+            "未設定のままPlayしてNull Referenceを再現した",
+            "対象Objectを参照欄へドラッグして割り当てた",
+            "再Playで対象のErrorが出ないことを確認した"
+          ],
+          "description": "Inspectorの参照欄の未設定（None）を見つけて、必要なObjectを割り当て、同じNull Referenceが出なくなる",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -169,10 +203,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 9,
+      "explanation": "Null Reference（NullReferenceException）は、Inspectorで参照を入れ忘れた空の欄を使おうとしたときに起きる、Unityで最も多いエラーの1つです。エラー文に怯えるのではなく、「どの参照がNone（未設定）か」を探す手順を身に付けます。参照を割り当て直して再発しなくなるまでが1セットです。",
       "id": "UN-34-04",
       "lesson_id": "UN-34",
-      "notes": "型と参照先Componentが一致するか確認する。",
+      "notes": "ドラッグする前に、欄が求める型と、渡すObjectに付いているComponentが一致するかを確認してください。型が違うものは欄に入りません。",
       "objective": "Inspector参照未設定を見つけ、必要な参照を割り当てられる。",
       "prerequisites": [
         "UN-34-03"
@@ -181,29 +216,28 @@
       "source_judgment": "STRUCTURE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "教材Scriptの参照欄を確認"
+          "expected_action": "CHECK_EMPTY_REFERENCE_FIELD",
+          "hint": "Noneと書かれた欄が、このモジュールの容疑者です。欄名も一緒にメモしておきます。",
+          "instruction": "Hierarchyで教材Scriptが付いたGameObjectを選び、InspectorのScript欄にある参照フィールドが None と表示されて空になっていることを確認します。",
+          "location": "Inspector"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "参照Objectが未設定の状態を確認"
+          "expected_action": "REPRODUCE_NULL_REFERENCE",
+          "hint": "先に直してしまわず、一度再現させることで「空欄＝このエラー」という対応が体に入ります。",
+          "instruction": "そのままPlayボタンを押し、ConsoleにNullReferenceExceptionの赤いErrorが出ることを確認して、未設定が原因であることを自分の目で結び付けます。",
+          "location": "Console"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Console Errorを再現"
+          "expected_action": "ASSIGN_REFERENCE_BY_DRAG",
+          "hint": "欄の右端の丸いアイコンから一覧で選ぶ方法もありますが、ドラッグの方が間違えにくいです。",
+          "instruction": "Playを停止し、Hierarchyから参照先として指定されたObjectを、InspectorのNone欄へドラッグ＆ドロップして割り当て、欄にObject名が表示される状態にします。",
+          "location": "Inspector"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Inspectorへ対象Objectをドラッグ"
-        },
-        {
-          "expected_action": "",
-          "hint": "参照が割り当てられ、対象Null Reference Errorが再発しない。",
-          "instruction": "Playして再検証。"
+          "expected_action": "RETEST_AFTER_ASSIGN",
+          "hint": "別のErrorが出た場合は、それは次の問題です。対象エラーが消えたかどうかだけをまず判定します。",
+          "instruction": "もう一度Playし、同じ操作を行ってもConsoleに対象のNull Reference Errorが再発しないことを確認します。",
+          "location": "Console"
         }
       ],
       "title": "Null Referenceの基礎確認"
@@ -212,7 +246,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "不具合を一定の手順で再現し、結果を記録できる。（確認対象は上記手順の最終状態とする）",
+          "checklist": [
+            "症状を一文で書いた",
+            "開始状態と番号付きの操作手順を記録した",
+            "同じ手順を再実行して発生有無を確認した",
+            "期待結果と実際の結果を並べて記入した"
+          ],
+          "description": "不具合を決まった手順で再現でき、期待結果と実際の結果を含む記録が残っている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -220,10 +260,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "「なんかバグった」では他人は直せませんが、「この状態で、この操作をすると、こうなる」と書けば誰でも同じ現象を再現できます。再現手順は、バグ報告とテストの共通言語です。期待結果と実際の結果を並べて書くことで、直すべき差分がはっきりします。",
       "id": "UN-34-05",
       "lesson_id": "UN-34",
-      "notes": "手順は「適当に操作」ではなく具体的な入力・状態で記述する。",
+      "notes": "手順は「適当に操作」ではなく、開始状態・入力・回数まで具体的に書いてください。再現しない手順は、記録として価値が下がります。",
       "objective": "不具合を一定の手順で再現し、結果を記録できる。",
       "prerequisites": [
         "UN-34-04"
@@ -232,29 +273,34 @@
       "source_judgment": "MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "症状を一文で記述"
+          "expected_action": "DESCRIBE_SYMPTOM_ONE_SENTENCE",
+          "hint": "例のように主語と結果まで書くと、読んだ人が画面を思い浮かべられます。",
+          "instruction": "教材の不具合について、「いつ・何が・どうなるか」を含む一文で症状をメモに記述します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "開始状態を決める"
+          "expected_action": "DEFINE_START_STATE",
+          "hint": "開始状態が毎回違うと、手順が同じでも結果が変わってしまいます。",
+          "instruction": "再現の出発点として、使うScene・プレイヤーの位置・所持状態などの開始状態を決めて記録の冒頭に書きます。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "操作を番号付きで記録"
+          "expected_action": "WRITE_NUMBERED_STEPS",
+          "hint": "キーを押す長さや回数など、結果に影響しそうな操作は省かず書きます。",
+          "instruction": "開始状態から症状が出るまでの操作を、1操作ごとに番号を振って順番に記録します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "同じ手順を再実行"
+          "expected_action": "REEXECUTE_RECORDED_STEPS",
+          "hint": "途中で手順にない操作を足すと検証になりません。失敗したら手順書側を直します。",
+          "instruction": "Unityに戻ってPlayし、記録した番号付き手順をそのままなぞって実行し、症状が同じように発生するかを確認します。",
+          "location": "Gameビュー"
         },
         {
-          "expected_action": "",
-          "hint": "再現手順と期待/実際結果が記録され、同じ操作で確認できる。",
-          "instruction": "発生有無と期待結果を記入。"
+          "expected_action": "RECORD_EXPECTED_AND_ACTUAL",
+          "hint": "期待と実際を別行にすると、修正後に同じ記録がそのまま合否判定に使えます。",
+          "instruction": "記録の末尾に、期待していた結果と実際に起きた結果、発生したかどうかを書き分けて記入します。",
+          "location": "外部エディタ（IDE）"
         }
       ],
       "title": "再現手順とテスト項目"
@@ -263,7 +309,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Profilerを開き、実行中のCPU/GPUなどの計測欄を確認できる。（確認対象は上記手順の最終状態とする）",
+          "checklist": [
+            "Profilerウィンドウを開いた",
+            "Play中に数秒分の計測データがグラフに記録された",
+            "CPU Usageモジュールで項目ごとの内訳を見た"
+          ],
+          "description": "Profilerを開いてPlay中のデータを計測し、CPU Usageなどのグラフと項目を確認できる",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -271,10 +322,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "Profilerは、ゲームが1フレームにどれだけ処理時間を使っているかを測る計測器です。重い・軽いは感覚だけでは分かりませんが、CPU Usageのグラフと数値を見れば「どこで時間を使っているか」の当たりが付きます。まずは開いて測り、グラフを読むところまでを体験します。",
       "id": "UN-34-06",
       "lesson_id": "UN-34",
-      "notes": "Profilerの数値は環境やEditor状態で変化する。単一値だけで性能を断定しない。",
+      "notes": "Profilerの数値はPC環境やEditorの状態で変わります。1回の単一の値だけで「この作品は重い」と断定しないでください。",
       "objective": "Profilerを開き、実行中のCPU/GPUなどの計測欄を確認できる。",
       "prerequisites": [
         "UN-34-05"
@@ -283,34 +335,34 @@
       "source_judgment": "MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Window > Analysis > Profilerを開く"
+          "expected_action": "OPEN_PROFILER_WINDOW",
+          "hint": "Consoleと並べて置くと、エラーと負荷を同時に見比べられます。",
+          "instruction": "上部メニューから Window > Analysis > Profiler を選び、Profilerウィンドウを開きます。",
+          "location": "Profilerウィンドウ"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Play"
+          "expected_action": "PLAY_AND_START_PROFILING",
+          "hint": "赤い録画ボタンが有効な間だけ記録されます。止まっていたらボタンを押してください。",
+          "instruction": "Playボタンを押して教材Sceneを実行し、Profilerのグラフにフレームごとの波形が左から右へ流れ始めることを確認します。",
+          "location": "Profilerウィンドウ"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "CPU UsageなどのModuleを選択"
+          "expected_action": "SELECT_CPU_USAGE_MODULE",
+          "hint": "GPUを見たい場合はGPU Usageモジュールに切り替えます。まずCPUから見るのが基本です。",
+          "instruction": "Profiler左側のモジュール一覧で CPU Usage を選び、下部に Scriptや描画などの内訳リストが表示される状態にします。",
+          "location": "Profilerウィンドウ"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "数秒計測"
+          "expected_action": "INSPECT_HEAVY_FRAME",
+          "hint": "山が高いフレームほど、その瞬間に時間がかかっています。クリックで犯人探しができます。",
+          "instruction": "数秒間そのまま実行を続け、グラフ上で処理が重いフレーム（山が高くなっている部分）をクリックして、そのフレームの内訳が下部に表示されることを確認します。",
+          "location": "Profilerウィンドウ"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "停止"
-        },
-        {
-          "expected_action": "",
-          "hint": "Profilerが実行中データを取得し、グラフを表示する。",
-          "instruction": "計測グラフを確認。"
+          "expected_action": "STOP_AND_REVIEW_GRAPH",
+          "hint": "停止後もデータは残るので、焦らず最後にまとめて読めます。",
+          "instruction": "Playを停止し、記録されたグラフ全体を見返して、計測中に処理時間の傾向がどうだったかを一言でまとめます。",
+          "location": "Profilerウィンドウ"
         }
       ],
       "title": "Profilerの基本計測"
@@ -319,7 +371,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "指定された不要Objectまたは処理を減らし、変更前後を比較できる。（確認対象は上記手順の最終状態とする）",
+          "checklist": [
+            "削減前に教材Sceneを複製保存した",
+            "指定された不要Objectを削除または非表示にした",
+            "変更前後をPlay／Profilerで比べた",
+            "何を減らしたか記録し、元Sceneを保持した"
+          ],
+          "description": "複製したScene上で不要なObjectを削減し、変更前後をProfilerなどで比較した記録がある",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -327,10 +385,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 9,
+      "explanation": "軽量化の第一歩は、速いコードを書くことではなく、そもそも不要なものを減らすことです。使われていない装飾Objectを消すだけでも、描画や更新の対象は確実に減ります。大事なのは、消す前に複製で退路を確保し、変更前後を比べて効果と影響を確認することです。",
       "id": "UN-34-07",
       "lesson_id": "UN-34",
-      "notes": "削除前にScene複製を作り、必要Objectを誤って消さない。",
+      "notes": "削除前に必ずSceneの複製を作ってください。元Sceneを直接壊すと、必要だったObjectまで消したときに取り返しがつきません。",
       "objective": "指定された不要Objectまたは処理を減らし、変更前後を比較できる。",
       "prerequisites": [
         "UN-34-06"
@@ -339,29 +398,34 @@
       "source_judgment": "PROPERTY",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "教材Sceneを複製保存"
+          "expected_action": "DUPLICATE_SCENE_FOR_OPTIMIZATION",
+          "hint": "複製したSceneを開いているか、タブとScene名で必ず確認してから作業してください。",
+          "instruction": "Projectウィンドウで教材Sceneを選び、Ctrl+Dで複製して別名で保存し、以降の削減作業は複製側で行う準備をします。",
+          "location": "Projectウィンドウ > Assets"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "不要な装飾Objectを数個削除または非表示"
+          "expected_action": "MEASURE_BEFORE_OPTIMIZATION",
+          "hint": "前後の条件をそろえるため、同じ場所・同じ操作で測るのがコツです。",
+          "instruction": "複製Sceneを実行し、Profilerで数秒計測して、削減前のグラフの様子を基準として控えます。",
+          "location": "Profilerウィンドウ"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Play/Profilerで比較"
+          "expected_action": "REMOVE_UNUSED_OBJECTS",
+          "hint": "プレイヤーやゴールなど進行に必要なObjectが混ざっていないか、名前を見てから消します。",
+          "instruction": "Hierarchyで教材が指定した不要な装飾Objectを数個選び、削除するか、Inspector左上のチェックを外して非表示にします。",
+          "location": "Hierarchy"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "変更点を記録"
+          "expected_action": "MEASURE_AFTER_OPTIMIZATION",
+          "hint": "数値がほぼ同じでも失敗ではありません。何が減って何が変わらなかったかを記録するのが目的です。",
+          "instruction": "削減後のSceneをPlayし、Profilerで同じ条件で再計測して、前後のグラフや描画数値の違いを見比べます。",
+          "location": "Profilerウィンドウ"
         },
         {
-          "expected_action": "",
-          "hint": "削減対象がSceneから除去され、変更前後の比較記録がある。",
-          "instruction": "元Sceneを保持。"
+          "expected_action": "RECORD_AND_KEEP_ORIGINAL",
+          "hint": "記録があると、後で問題が出たときに「何を変えたから起きたか」を追えます。",
+          "instruction": "減らしたObject名と前後の比較結果をメモに記録し、元のSceneファイルが手つかずで残っていることをProjectウィンドウで確認します。",
+          "location": "Projectウィンドウ > Assets"
         }
       ],
       "title": "簡単な負荷削減"
@@ -370,7 +434,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "修正後に関連機能を再確認し、既存動作を維持できる。（確認対象は上記手順の最終状態とする）",
+          "checklist": [
+            "ConsoleをClearしてからPlayした",
+            "不具合の再現手順どおりに操作して解消を確認した",
+            "移動・表示・入力など関連機能も試した",
+            "Consoleの結果を記録した"
+          ],
+          "description": "修正後に再現手順で対象エラーの解消を確認し、関連機能も動作して重大なErrorが残っていない",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -378,10 +448,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 9,
+      "explanation": "修正は、直した本人確認だけで終わらせると、直したつもりの副作用で別の機能が壊れていることに気付けません。回帰テストは「直ったか」と「他が壊れていないか」をセットで確かめる仕上げの工程です。このLessonで学んだConsole確認と再現手順を、ここで実戦投入します。",
       "id": "UN-34-08",
       "lesson_id": "UN-34",
-      "notes": "Warningは内容を確認してから扱い、すべてを機械的に無視しない。",
+      "notes": "Warningは内容を確認してから扱ってください。すべてを機械的に無視すると、本物の問題の芽を見逃します。",
       "objective": "修正後に関連機能を再確認し、既存動作を維持できる。",
       "prerequisites": [
         "UN-34-07"
@@ -390,34 +461,34 @@
       "source_judgment": "MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "修正内容を保存"
+          "expected_action": "SAVE_FIX_BEFORE_REGRESSION",
+          "hint": "保存し忘れた修正はテスト対象になりません。まず保存が先です。",
+          "instruction": "IDEとUnityの両方で修正内容を保存し、Unity側でコンパイルが終わってErrorが出ていない状態にします。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "ConsoleをClear"
+          "expected_action": "CLEAR_CONSOLE_AND_PLAY",
+          "hint": "Clearは表示のリセットです。前回の赤字に惑わされないための準備として使います。",
+          "instruction": "Consoleの Clear を押して表示を空にし、過去のエラーと今回の結果が混ざらない状態でPlayします。",
+          "location": "Console"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Play"
+          "expected_action": "RUN_REPRODUCTION_STEPS_AGAIN",
+          "hint": "手順書があるからこそ、修正前とまったく同じ条件で比べられます。",
+          "instruction": "UN-34-05で記録した再現手順をそのまま実行し、症状が出なくなった（期待結果どおりになった）ことを確認します。",
+          "location": "Gameビュー"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "不具合の再現手順を実施"
+          "expected_action": "TEST_RELATED_FEATURES",
+          "hint": "直した機能の近くほど副作用が出やすいです。隣の機能から先に触ると効率的です。",
+          "instruction": "不具合箇所だけでなく、移動・表示・入力など関連する機能も一通り操作し、修正の副作用で壊れた箇所がないか試します。",
+          "location": "Gameビュー"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "関連する移動/表示/入力も試す"
-        },
-        {
-          "expected_action": "",
-          "hint": "対象エラーが解消し、関連機能が動作し、重大Errorが残っていない。",
-          "instruction": "Console結果を記録。"
+          "expected_action": "RECORD_REGRESSION_RESULT",
+          "hint": "Warningが残る場合は、内容を読んだうえで残してよい理由も一緒に書きます。",
+          "instruction": "Consoleに重大なErrorが残っていないかを確認し、テスト結果（対象の合否・関連機能の状態）を記録して締めます。",
+          "location": "Console"
         }
       ],
       "title": "修正後の回帰テスト"
@@ -426,7 +497,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "UN-34の総合成果が保存され、主要機能の動作を確認済みである。確認できない視覚/操作項目は本人確認記録を残す。",
+          "checklist": [
+            "Consoleを開いて教材Sceneを実行しメッセージ種別を確認した",
+            "Debug.Logの出力とエラー発生時の確認先を再確認した",
+            "Profilerで実行データを見た",
+            "再現手順と回帰テストの結果を記録した"
+          ],
+          "description": "UN-34の総合成果が保存され、Console確認から回帰テストまでの主要手順を通しで確認済みである",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -434,10 +511,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 12,
+      "explanation": "Summaryでは、UN-34の道具一式――Console確認、Debug.Log、エラー位置の特定、参照修正、Profiler計測、負荷削減、回帰テスト――を保存済みの教材Sceneに対して通しで再確認します。新しいものを作るのではなく、既存の成果を順に再利用して「全部つながって使える」状態を確かめるのが目的です。",
       "id": "UN-34-SUMMARY",
       "lesson_id": "UN-34",
-      "notes": "Summaryは通常ModuleのClear自動継承ではない。総合課題を実行し、保存・起動・操作を個別に確認してClearとする。",
+      "notes": "UN-34のSummaryは通常ModuleのClear自動継承ではありません。Console確認から回帰テストまでの総合課題を実際に通しで実行し、記録を残してClearとしてください。",
       "objective": "Lesson内の主要操作を自分で順番に実施し、成果SceneまたはBuildを再確認できる。",
       "prerequisites": [
         "UN-34-01",
@@ -453,34 +531,34 @@
       "source_judgment": "STRUCTURE＋STATE＋MANUAL（必要な個別要素はVISUAL/PROPERTYを併用）",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Consoleを開き教材Sceneを実行"
+          "expected_action": "SUMMARY_CHECK_CONSOLE",
+          "hint": "ここからは作り直しではなく再利用です。保存済みSceneが開けているか先に確認します。",
+          "instruction": "保存済みの教材Sceneを開き、Consoleを表示した状態でPlayして、Log・Warning・Errorの出方を最初から一通り確認します。",
+          "location": "Console"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Debug.Logで確認ログを表示"
+          "expected_action": "SUMMARY_VERIFY_DEBUG_LOG",
+          "hint": "ログはこのLessonの動作確認の物差しです。出ないこと自体が点検結果になります。",
+          "instruction": "既存Scriptに入れたDebug.LogがConsoleへ出ることを確認し、出ない場合はScriptの保存とアタッチ状態を見直します。",
+          "location": "Console"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Error発生時はScript/行番号/参照を確認して修正"
+          "expected_action": "SUMMARY_FIX_ERRORS_BY_TRACE",
+          "hint": "行番号→該当行→参照欄の順にたどると、Summaryでも迷いません。",
+          "instruction": "Errorが出ている場合は、Stack TraceでScript名と行番号を読み、参照欄のNoneがないかInspectorまで含めて確認し、原因側を修正します。",
+          "location": "Inspector"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Profilerで実行データを見る"
+          "expected_action": "SUMMARY_CHECK_PROFILER",
+          "hint": "数値の良し悪しではなく、計測して読めることがこのLessonの到達点です。",
+          "instruction": "Profilerを開いてPlay中のCPU Usageグラフを表示し、実行データが取れていることを確認します。",
+          "location": "Profilerウィンドウ"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "必要ならScene複製で不要Objectを削減"
-        },
-        {
-          "expected_action": "",
-          "hint": "通常Moduleの成果を一度に全部作り直さず、保存済みScene/Assetを順に再利用してチェックリストで確認する。",
-          "instruction": "再現手順と回帰テスト結果を記録する。"
+          "expected_action": "SUMMARY_RECORD_REGRESSION",
+          "hint": "元Sceneと複製Sceneを取り違えないよう、Scene名を見てから記録してください。",
+          "instruction": "必要があれば複製Scene側の削減状態を確認し、最後に再現手順どおりの操作と回帰テストの結果を記録して保存します。",
+          "location": "Hierarchy"
         }
       ],
       "title": "Summary｜Lesson Summary課題"

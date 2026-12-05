@@ -5,7 +5,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "説明選択。",
+          "checklist": [
+            "ClipがAssetとして保存されると言えた",
+            "1つのオブジェクトに複数のClipを持てる例を挙げられた"
+          ],
+          "description": "Animation（仕組み）とAnimation Clip（動きデータ1本）の違いを説明できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -13,19 +17,39 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": "Animationは『動き』全体の仕組みの名前で、Animation Clipはその中で扱う『動きのデータ1本分』のことです。歩行Clip、ジャンプClipのように、Clipは時間軸上にキーを並べたデータAssetとしてProject内に保存されます。この区別が曖昧だと、後のAnimatorで『何を再生しているのか』が分からなくなります。",
       "id": "UN-23-01",
       "lesson_id": "UN-23",
-      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "notes": "ClipはSceneの中ではなくProjectのAssetとして存在します。そのため、別のSceneや別のオブジェクトでも同じClipを再利用できます。",
       "objective": "AnimationとClipを自力で説明・操作する。",
       "prerequisites": [],
       "retry_policy": "FAILED_ITEMS_ONLY",
       "source_judgment": "MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
-          "instruction": "概念比較。"
+          "expected_action": "LOCATE_CLIP_ASSET",
+          "hint": "アイコンは再生マーク風のClip専用表示です。.animという拡張子がClipの目印になります。",
+          "instruction": "Projectウィンドウ > Assets を開き、既存のAnimation Clip Asset（無ければこの後のモジュールで作る前提で、サンプルClip等）のアイコンを確認します。ClipがSceneではなくフォルダ側にファイルとして存在することを認識します。",
+          "location": "Projectウィンドウ > Assets"
+        },
+        {
+          "expected_action": "EXPLAIN_ANIMATION_VS_CLIP",
+          "hint": "正確な定義よりも、データと仕組みの区別が言えているかがポイントです。",
+          "instruction": "Hierarchyのオブジェクトを選び、AnimationとClipの関係を『プレイヤー（仕組み）と曲ファイル（Clip）』のような例えで自分の言葉にします。",
+          "location": "Hierarchy"
+        },
+        {
+          "expected_action": "IMAGINE_MULTIPLE_CLIPS",
+          "hint": "Clipは1本作って終わりではありません。切り替えの仕組みは次レッスンの主題です。",
+          "instruction": "1つのキャラクターが『待機・歩行・ジャンプ』など複数のClipを持ち、切り替えて使う場面を思い浮かべ、それがUN-24のAnimatorにつながることを確認します。",
+          "location": "Projectウィンドウ > Assets"
+        },
+        {
+          "expected_action": "FINISH_CONCEPT_ONLY",
+          "hint": "概念モジュールです。作り始めるのはUN-23-03からで、ここでは区別を言葉にできれば完了です。",
+          "instruction": "Consoleにエラーがないことを確認して終えます。このモジュールでは作成操作は行いません。",
+          "location": "Console"
         }
       ],
       "title": "AnimationとClip"
@@ -34,7 +58,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Window確認。",
+          "checklist": [
+            "Window > Animation > Animationで開けた",
+            "オブジェクト選択で表示が変わることを見た"
+          ],
+          "description": "Animationウィンドウを開き、対象オブジェクト選択時にタイムラインが表示されることを確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -42,10 +70,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": "Animationウィンドウは、Clipを作成・編集するための専用ウィンドウです。左にプロパティ一覧、右に時間軸（タイムライン）が表示され、キーを打つ・ずらす・プレビューする作業をここで行います。Window > Animation > Animation から開くのが入口です。",
       "id": "UN-23-02",
       "lesson_id": "UN-23",
-      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "notes": "Animationウィンドウは、Hierarchyで『対象オブジェクトを選んでいる』状態でなければ中身が表示されません。空っぽに見える場合はまず選択を確認してください。",
       "objective": "Animation Windowを自力で説明・操作する。",
       "prerequisites": [
         "UN-23-01"
@@ -54,9 +83,32 @@
       "source_judgment": "MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
-          "instruction": "Windowを開く。"
+          "expected_action": "OPEN_ANIMATION_WINDOW",
+          "hint": "ショートカット Ctrl+6（Windows）でも開けます。開けない場合はメニューの綴りを再確認してください。",
+          "instruction": "メニューの Window > Animation > Animation を選んでAnimationウィンドウを開き、ドックの見やすい位置（下部など）へ配置します。",
+          "location": "Animationウィンドウ"
+        },
+        {
+          "expected_action": "SELECT_ANIMCUBE",
+          "focus": {
+            "kind": "object",
+            "name": "AnimCube"
+          },
+          "hint": "対象未選択では『アニメーションさせるGameObjectを選択してください』趣旨の案内が出ます。それが正常な空状態です。",
+          "instruction": "Hierarchyで練習対象の Cube（『AnimCube』と命名）を選び、Animationウィンドウ左上にその名前が表示され、『Create』ボタンまたはClip選択欄が現れることを確認します。",
+          "location": "Animationウィンドウ"
+        },
+        {
+          "expected_action": "TOGGLE_SELECTION_DISPLAY",
+          "hint": "この連動（選択＝編集対象）を理解していないと、後のRecord操作で対象を取り違えます。",
+          "instruction": "Hierarchyで何も選ばれていない状態（空きをクリック）と、AnimCube選択状態とで、Animationウィンドウの表示が切り替わることを往復して確認します。",
+          "location": "Hierarchy"
+        },
+        {
+          "expected_action": "OBSERVE_TIMELINE_LAYOUT",
+          "hint": "次のモジュールからこの画面で実際にClipを作ります。レイアウトの把握がここでの目的です。",
+          "instruction": "タイムライン上部の秒数ルーラーと、左側のプロパティ欄の位置関係を眺め、ウィンドウを閉じずに終えます。",
+          "location": "Animationウィンドウ"
         }
       ],
       "title": "Animation Window"
@@ -65,7 +117,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Clip Asset存在。",
+          "checklist": [
+            "CreateからClipを作成した",
+            "Clip AssetがProjectに表示されている"
+          ],
+          "description": "新規Animation Clipが作成され、Project内に.anim Assetとして存在している",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -73,10 +129,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "Clip作成を行うと、同時に2つのものが自動で生まれます。動きデータである Clip Asset（.anim）と、それを再生するための Animator Controller への登録です。Animationウィンドウの『Create』から作るのが、初心者向けの最短ルートです。名前は後からでも分かるよう、動きの内容で付けます。",
       "id": "UN-23-03",
       "lesson_id": "UN-23",
-      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "notes": "Create時に保存先ダイアログが出ます。Assets直下に散らかさず、Animationsフォルダを作ってそこへ保存する習慣を付けてください。",
       "objective": "Clip作成を自力で説明・操作する。",
       "prerequisites": [
         "UN-23-02"
@@ -85,9 +142,37 @@
       "source_judgment": "STATE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
-          "instruction": "新規Clip作成。"
+          "expected_action": "CREATE_CLIP_MOVEUP",
+          "focus": {
+            "kind": "asset",
+            "path": "Assets/Animations/MoveUp.anim"
+          },
+          "hint": "名前は動きの内容が基準です。『New Animation Clip』のままでは後で判別できません。",
+          "instruction": "AnimCube を選択した状態で、Animationウィンドウの『Create』ボタンを押します。保存ダイアログが出たら、新規フォルダ『Animations』を作り、ファイル名を『MoveUp』として保存します。",
+          "location": "Animationウィンドウ"
+        },
+        {
+          "expected_action": "VERIFY_CLIP_ASSET",
+          "hint": "作成と同時にAssetができるのがClipの特徴です。Sceneを保存してもAssetは別途存在します。",
+          "instruction": "Projectウィンドウ > Assets > Animations に MoveUp というClip Assetが現れたことを確認します。",
+          "location": "Projectウィンドウ > Assets"
+        },
+        {
+          "expected_action": "CHECK_AUTO_ANIMATOR",
+          "focus": {
+            "component": "Animator",
+            "kind": "inspector",
+            "name": "AnimCube"
+          },
+          "hint": "Clip作成時にAnimatorとControllerも自動で用意されます。この自動生成がUN-24の手作業版への伏線です。",
+          "instruction": "Hierarchyで AnimCube を選び直し、Inspectorに Animator コンポーネントが自動追加され、Controllerが設定されていることを確認します。",
+          "location": "Inspector > Animator"
+        },
+        {
+          "expected_action": "VERIFY_CLIP_SELECTED",
+          "hint": "複数Clipがある場合はこの欄で切り替えます。今はMoveUpが選ばれていることが前提です。",
+          "instruction": "Animationウィンドウ上部のClip選択欄に『MoveUp』が表示され、編集対象として選ばれていることを確認して保存します。",
+          "location": "Animationウィンドウ"
         }
       ],
       "title": "Clip作成"
@@ -96,7 +181,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Record状態。",
+          "checklist": [
+            "録画ボタンでRecordを開始した",
+            "Record中の見た目の特徴を確認した"
+          ],
+          "description": "Record Modeを開始でき、記録中であることを画面の赤い表示で判別できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -104,10 +193,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": "Record Mode（録画モード）は、赤い録画ボタンを押している間だけ『InspectorやSceneでの変更がキーとして記録される』状態です。逆に言えば、Recordを押していないときの変更はClipに残りません。『動かしたのに記録されていない』の原因の9割はRecordの押し忘れです。",
       "id": "UN-23-04",
       "lesson_id": "UN-23",
-      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "notes": "Record Mode中はSceneビューの枠やタイムラインが赤く示されます。赤くないときは記録されていません。操作前に必ず色を確認してください。",
       "objective": "Record Modeを自力で説明・操作する。",
       "prerequisites": [
         "UN-23-03"
@@ -116,9 +206,32 @@
       "source_judgment": "MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
-          "instruction": "Record開始。"
+          "expected_action": "START_RECORD_MODE",
+          "focus": {
+            "kind": "object",
+            "name": "AnimCube"
+          },
+          "hint": "押した瞬間に自動でキーが打たれる場合があります。それは『現在値の記録』で正常な挙動です。",
+          "instruction": "AnimCube を選択し、Animationウィンドウ左上の赤丸（Record）ボタンを押します。タイムラインやプレビューボタン周辺が赤く変わり、Record Modeに入ったことを確認します。",
+          "location": "Animationウィンドウ"
+        },
+        {
+          "expected_action": "CHECK_RECORD_TARGET",
+          "hint": "左欄に出たプロパティだけが記録対象です。出ていない値（Scale等）はまだ対象外です。",
+          "instruction": "Record Modeのまま、再生ヘッドが 0:00 にあることを確認し、Inspector > Transform の Position が記録対象になっていることを、Animationウィンドウ左欄に Transform 行が現れることで確認します。",
+          "location": "Animationウィンドウ"
+        },
+        {
+          "expected_action": "VERIFY_RECORD_OFF_NO_KEY",
+          "hint": "『OFFでは記録されない』を実際に見ることが、押し忘れ事故への一番の予防です。",
+          "instruction": "試しに Record を一度切り、Transformを少し動かしても左欄にキーが増えないことを確認したら、Transformを元に戻し、再度Recordを開始します。",
+          "location": "Animationウィンドウ"
+        },
+        {
+          "expected_action": "READY_FOR_KEYING",
+          "hint": "次のモジュールではこのままの状態で最初のキーを打ちます。ウィンドウを閉じないでください。",
+          "instruction": "Record Modeを開始したまま次のモジュールへ進める状態にし、再生ヘッドが0:00にあることを確認して終えます。",
+          "location": "Animationウィンドウ"
         }
       ],
       "title": "Record Mode"
@@ -127,7 +240,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Key存在。",
+          "checklist": [
+            "0秒地点に開始キーが打たれている",
+            "PositionまたはRotationのキーがタイムラインに見える"
+          ],
+          "description": "TransformのPosition／RotationにKeyframeが打たれ、タイムライン上にキーが表示されている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -135,10 +252,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 9,
+      "explanation": "Keyframeは『ある時刻での値』を固定する点です。0秒で位置Y=0、1秒で位置Y=2とキーを打てば、その間は自動で補間されてCubeが上昇します。アニメーション制作の実作業は、このキーを時刻と値の組み合わせで置いていくことに尽きます。ここではPositionとRotationにキーを打ちます。",
       "id": "UN-23-05",
       "lesson_id": "UN-23",
-      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "notes": "キーはダイヤ型のマークでタイムラインに表示されます。打ったつもりでもRecord OFFや対象違いで記録されていないことがあるため、打つたびにダイヤの出現を目で確認してください。",
       "objective": "Transform Keyを自力で説明・操作する。",
       "prerequisites": [
         "UN-23-04"
@@ -147,9 +265,33 @@
       "source_judgment": "STRUCTURE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
-          "instruction": "位置/回転にKey。"
+          "expected_action": "KEY_POSITION_AT_ZERO",
+          "focus": {
+            "component": "Transform",
+            "kind": "inspector",
+            "name": "AnimCube"
+          },
+          "hint": "値の右側が赤く表示されるのが『記録対象として変更された』合図です。ダイヤが出なければRecord状態を再確認してください。",
+          "instruction": "Record Mode中・再生ヘッド0:00で、Inspector > Transform の Position を (0, 0, 0) にし、Animationウィンドウ左欄の Transform > Position 行にダイヤ（キー）が打たれることを確認します。",
+          "location": "Inspector > Transform"
+        },
+        {
+          "expected_action": "KEY_ROTATION_AT_ZERO",
+          "hint": "『変えていない値』もキーにしないと、後半のキーとの補間で意図しない回転が起きます。開始キーは全部の対象に打つのが原則です。",
+          "instruction": "次に Rotation の Z を 0 のまま一度クリックして値を確定し、Rotation行にもキーが打たれることを確認します（開始姿勢の固定です）。",
+          "location": "Animationウィンドウ"
+        },
+        {
+          "expected_action": "COUNT_KEYS_AT_ZERO",
+          "hint": "2行×1個が開始キーの最小セットです。片方だけなら打ち漏れです。",
+          "instruction": "タイムラインの 0:00 地点に、Position行とRotation行の両方にダイヤが並んでいることを目で数えて確認します。",
+          "location": "Animationウィンドウ"
+        },
+        {
+          "expected_action": "KEEP_RECORD_FOR_NEXT",
+          "hint": "ここでRecordを切ると次のモジュールの記録ができません。赤い表示が続いていることを確認して終えてください。",
+          "instruction": "Record Modeは維持したまま、Sceneは保存せずに次のモジュール（時間軸移動）へ進む準備をします。",
+          "location": "Animationウィンドウ"
         }
       ],
       "title": "Transform Key"
@@ -158,7 +300,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "複数時刻Key。",
+          "checklist": [
+            "1秒地点に終了キーが打たれている",
+            "0秒と1秒でPosition Yの値が違う"
+          ],
+          "description": "異なる時刻に異なる値のキーが打たれ、複数時刻のKeyframe構成になっている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -166,10 +312,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 9,
+      "explanation": "アニメーションは『時刻を変えて、別の値を打つ』ことで生まれます。再生ヘッドを1:00へ移動し、そこでPosition Yを2へ変えれば、0秒→1秒で上昇する動きの完成です。補間はUnityが自動で行うため、制作者の仕事は両端のキーを正しく置くことだけです。",
       "id": "UN-23-06",
       "lesson_id": "UN-23",
-      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "notes": "再生ヘッドの移動は、タイムライン上部のルーラーをクリック／ドラッグで行います。ヘッドが目的の秒に無いまま値を変えると、意図しない時刻にキーが打たれます。",
       "objective": "時間軸移動を自力で説明・操作する。",
       "prerequisites": [
         "UN-23-05"
@@ -178,9 +325,32 @@
       "source_judgment": "STRUCTURE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
-          "instruction": "時間を移動し別値。"
+          "expected_action": "MOVE_HEAD_TO_ONE_SEC",
+          "hint": "フレーム表示と秒表示が混在する場合があります。『1:00』は1秒0フレームの意味です。",
+          "instruction": "Animationウィンドウのルーラーで再生ヘッドを 1:00（1秒）へドラッグし、ヘッド位置の時刻表示が1:00になったことを確認します。",
+          "location": "Animationウィンドウ"
+        },
+        {
+          "expected_action": "KEY_POSITION_Y2",
+          "hint": "値を変えた瞬間にキーが打たれるのがRecord Modeの仕組みです。Enterで確定するまで打たれない場合があるので、ダイヤ出現まで確認してください。",
+          "instruction": "Record Modeのまま、Inspector > Transform の Position Y を 2 に変更します。1:00地点のPosition行に新しいダイヤが打たれ、SceneビューでAnimCubeが上に移動することを確認します。",
+          "location": "Inspector > Transform"
+        },
+        {
+          "expected_action": "KEY_ROTATION_Z90",
+          "hint": "回転を足すと補間の見え方が劇的に分かりやすくなります。位置だけのときと比べてください。",
+          "instruction": "続けて Rotation Z を 90 に変更し、1:00地点のRotation行にもキーを打ちます。これで『上昇しながら90度回る』動きの両端が揃います。",
+          "location": "Animationウィンドウ"
+        },
+        {
+          "expected_action": "SCRUB_PREVIEW",
+          "focus": {
+            "kind": "object",
+            "name": "AnimCube"
+          },
+          "hint": "この往復（スクラブ）が最も手軽な確認方法です。値が途中で飛ぶ場合はキーの時刻ずれを疑ってください。",
+          "instruction": "再生ヘッドを0:00と1:00の間でドラッグして往復し、SceneビューでCubeが滑らかに上昇・回転するプレビューを確認します。",
+          "location": "Sceneビュー"
         }
       ],
       "title": "時間軸移動"
@@ -189,14 +359,19 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "再生変化を確認。",
+          "checklist": [
+            "Record OFFでプレビュー再生した",
+            "PlayでGameビューでも動くことを見た"
+          ],
+          "description": "Recordを解除した状態でClipを再生し、上昇と回転の動きが再現されることを確認できている",
           "type": "VISUAL"
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "キーが揃ったら、Recordを解除して通常の再生で動きを確認します。Animationウィンドウのプレビュー再生と、PlayボタンによるGameビュー再生の2通りがあり、後者ではAnimator経由の実際の再生状態が見られます。『記録した動きが、記録なしでも再現される』ことがClipの完成条件です。",
       "id": "UN-23-07",
       "lesson_id": "UN-23",
-      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "notes": "Recordを解除し忘れてPlayすると、再生中に値を触ってキーを汚す事故が起きます。再生確認の前には必ずRecord OFFが作法です。",
       "objective": "再生確認を自力で説明・操作する。",
       "prerequisites": [
         "UN-23-06"
@@ -205,9 +380,28 @@
       "source_judgment": "VISUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
-          "instruction": "Record解除し再生。"
+          "expected_action": "STOP_RECORD_MODE",
+          "hint": "赤が消えた＝もう記録されない状態です。ここから先の操作は安全に試せます。",
+          "instruction": "AnimationウィンドウのRecordボタンを押してRecord Modeを解除し、赤い表示が消えたことを確認します。",
+          "location": "Animationウィンドウ"
+        },
+        {
+          "expected_action": "PREVIEW_PLAY",
+          "hint": "動きが想定と違う場合は、キーではなく補間の結果を見ている段階です。直すなら再度Recordしてキーを修正します。",
+          "instruction": "Animationウィンドウの再生（Preview Play）ボタンを押し、SceneビューでAnimCubeが上昇しながら回転し、1秒で止まる（またはループ設定に応じて繰り返す）ことを確認します。",
+          "location": "Animationウィンドウ"
+        },
+        {
+          "expected_action": "PLAY_IN_GAME_VIEW",
+          "hint": "Gameビューで動かない場合は、AnimatorのController設定（UN-23-03で自動生成されたもの）を確認してください。",
+          "instruction": "ツールバーのPlayボタンを押し、Gameビューでも同じ動きがAnimator経由で再生されることを確認します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "SAVE_AFTER_PLAYBACK",
+          "hint": "Clipの編集内容は原則その場でAssetへ反映されます。Scene保存はオブジェクト配置の確定のためです。",
+          "instruction": "Playを止め、Ctrl+SでSceneを保存します。Clip Assetは自動保存される対象ですが、Scene側の状態も含めて保存して終えます。",
+          "location": "ツールバー（Playボタン）"
         }
       ],
       "title": "再生確認"
@@ -216,7 +410,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Asset名/保存。",
+          "checklist": [
+            "Clip名が動きの内容を表す名前に整理されている",
+            "Animationsフォルダ内に保管されている"
+          ],
+          "description": "Clipの名前と保存場所が整理され、目的のClipを一覧から特定できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -224,19 +422,43 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "作ったClipは、名前と保存場所が整理されていて初めて『資産』になります。『New Animation Clip 1』のような名前や、Assets直下への散らかりは、Clipが増えた瞬間に探せなくなります。この演習ではリネームとフォルダ整理を行い、Clip一覧から目的の1本を即座に見つけられる状態にします。",
       "id": "UN-23-EX01",
       "lesson_id": "UN-23",
-      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "notes": "リネームはProjectウィンドウ側で行ってください。ファイル名とAsset名が連動しているため、OSのエクスプローラーで直接変えると参照が壊れる場合があります。",
       "objective": "Clip保存管理を自力で説明・操作する。",
       "prerequisites": [],
       "retry_policy": "FAILED_ITEMS_ONLY",
       "source_judgment": "STATE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
-          "instruction": "Clip/Asset名整理。"
+          "expected_action": "RENAME_AND_DUPLICATE",
+          "focus": {
+            "kind": "asset",
+            "path": "Assets/Animations/MoveUp.anim"
+          },
+          "hint": "複製はバックアップ用です。編集は原本（MoveUp）でのみ行い、複製は触らない運用にしてください。",
+          "instruction": "Projectウィンドウ > Assets > Animations を開き、MoveUp Clipを選び、F2（または右クリック > Rename）で名前が内容通りか点検します。練習として複製（Ctrl+D）を作り『MoveUp_Backup』と名付け、複製も同じ命名規則で管理できることを確認します。",
+          "location": "Projectウィンドウ > Assets"
+        },
+        {
+          "expected_action": "ORGANIZE_INTO_FOLDER",
+          "hint": "Unity内での移動は参照が自動追従します。エクスプローラーでの移動は追従しないため厳禁です。",
+          "instruction": "Assets直下にClipが散らかっている場合は、ドラッグでAnimationsフォルダへ移動し、移動後に参照が壊れていないかAnimCubeのAnimationウィンドウを開いて確認します。",
+          "location": "Projectウィンドウ > Assets"
+        },
+        {
+          "expected_action": "SEARCH_ALL_CLIPS",
+          "hint": "t:AnimationClip は型検索です。Clipが増えた将来でも、この探し方が通用します。",
+          "instruction": "Projectウィンドウの検索欄に『t:AnimationClip』と入力し、プロジェクト内の全Clipが一覧表示されること、その中からMoveUpを名前で特定できることを確認します。",
+          "location": "Projectウィンドウ > Assets"
+        },
+        {
+          "expected_action": "CLEAR_SEARCH_AND_SAVE",
+          "hint": "整理作業後の再生確認（UN-23-07の動き）も1回行うと、参照切れがないことの証明になります。",
+          "instruction": "検索をクリアし、Sceneを保存して、Consoleにエラーがないことを確認して終えます。",
+          "location": "Console"
         }
       ],
       "supplementary": true,
@@ -246,7 +468,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "8 Moduleの必須状態が再検査を通過し、Lesson固有のSummary成果（Light配置/Shader Graph/C#実行/データ構造/入力・CC制御）が存在。未解決Compile Error/Exceptionなし。Manual確認項目を本人が完了。",
+          "checklist": [
+            "新規Clipが作成されている",
+            "0秒と別時刻にキーが打たれている",
+            "Record OFFで再生が確認できた",
+            "再オープン後もエラーがない"
+          ],
+          "description": "新規Clipの作成からキー記録・再生までを通しで再現し、保存・再オープン後もClipが再生できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -254,10 +482,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 15,
+      "explanation": "UN-23の総仕上げです。新しい対象にClipを作成し、Record Modeで0秒と1秒にキーを打ち、再生までを通しで再現します。ウィンドウ操作・Clip作成・キー記録・再生確認という一連の流れを、他人の手順書なしで回せることがゴールです。",
       "id": "UN-23-SUMMARY",
       "lesson_id": "UN-23",
-      "notes": "コードの静的構造だけで動作正当性を断定しない。",
+      "notes": "通しで詰まった場合は『対象選択→Clip選択→Record ON→ヘッド位置→値変更』の順に確認してください。キーが打てない原因はほぼこの5点にあります。",
       "objective": "Animation Clipの8 Moduleを統合し、操作を通しで再現する。",
       "prerequisites": [
         "UN-23-01",
@@ -272,9 +501,42 @@
       "source_judgment": "STATE / PROPERTY / STRUCTURE + 必要なVISUAL・MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "未達を状態・参照・コード構造・実行確認に分けて戻る。",
-          "instruction": "STEP 01 操作項目を振り返る。STEP 02 専用Practiceを初期状態から一連操作。STEP 03 Scene/Asset/Inspector/Consoleを確認。STEP 04 保存・再オープンして再検査。"
+          "expected_action": "SUMMARY_PREPARE_OBJECT",
+          "focus": {
+            "kind": "object",
+            "name": "SummaryCube"
+          },
+          "hint": "Summaryは新規対象での再現です。AnimCubeの流用では『作れること』の証明になりません。",
+          "instruction": "新しい Cube を『SummaryCube』と名付けてHierarchyに置き、選択した状態でAnimationウィンドウを開きます（Window > Animation > Animation）。",
+          "location": "Animationウィンドウ"
+        },
+        {
+          "expected_action": "SUMMARY_CREATE_CLIP",
+          "focus": {
+            "kind": "asset",
+            "path": "Assets/Animations/SummaryMove.anim"
+          },
+          "hint": "作成と同時にAnimatorが自動追加されることも合わせて確認してください（UN-23-03の再現です）。",
+          "instruction": "『Create』から新規Clip『SummaryMove』をAnimationsフォルダへ保存し、Clipが編集対象に選ばれたことを確認します。",
+          "location": "Animationウィンドウ"
+        },
+        {
+          "expected_action": "SUMMARY_KEY_BOTH_ENDS",
+          "hint": "両端のキーが揃って初めて補間が成立します。片端だけでは動きません。",
+          "instruction": "Record Modeを開始し、0:00でPosition (0,0,0) のキー、ヘッドを1:00へ移してPosition Y=2 と Rotation Z=90 のキーを打ち、タイムラインに両時刻のダイヤが揃うことを確認します。",
+          "location": "Animationウィンドウ"
+        },
+        {
+          "expected_action": "SUMMARY_PLAYBACK",
+          "hint": "2通りの再生で見るのはUN-23-07の作法です。片方だけではAnimator側の不具合を見逃します。",
+          "instruction": "Recordを解除し、プレビュー再生とPlay再生の両方で上昇＋回転が再現されることを確認します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "SUMMARY_REOPEN",
+          "hint": "開き直し後の再現が、Assetとして正しく保存された証拠です。",
+          "instruction": "Ctrl+Sで保存し、Sceneを閉じて開き直してから再度Playし、同じ動きが再現されることと、Consoleにエラーがないことを確認して終えます。",
+          "location": "Console"
         }
       ],
       "title": "Summary｜Lesson Summary課題"

@@ -5,7 +5,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "用途選択。",
+          "checklist": [
+            "Raycastの用途を具体例で1つ挙げられる",
+            "当たる対象はCollider付きの物だと説明できる"
+          ],
+          "description": "Raycastの用途（命中判定・物選択・地面や壁の検出など）を1つ以上挙げ、Colliderを持つ物にだけ当たることを説明できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -13,19 +17,38 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 6,
+      "explanation": "Raycastは、目に見えない直線（Ray）を飛ばして「最初にぶつかった物」を調べる仕組みです。射撃の命中判定、クリックした物の選択、足元や壁の検出など、ゲームの検出処理の多くがこの一本の直線で成り立っています。ここでは具体的な用途を先に掴み、以降でOrigin・Direction・Hit情報へ分解していきます。",
       "id": "UN-26-01",
       "lesson_id": "UN-26",
-      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "notes": "Raycastが当たるのはColliderを持つ物だけです。見た目のMeshがあってもColliderが無ければ素通りする、という前提を最初に覚えてください。",
       "objective": "Raycast用途を自力で説明・操作する。",
       "prerequisites": [],
       "retry_policy": "FAILED_ITEMS_ONLY",
       "source_judgment": "MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
-          "instruction": "用途説明。"
+          "expected_action": "CHECK_SCENE_COLLIDERS",
+          "focus": {
+            "component": "Box Collider",
+            "kind": "inspector",
+            "name": "Wall"
+          },
+          "hint": "この壁が後のモジュールでRayの的に使います。Colliderの緑枠がSceneビューに表示されます。",
+          "instruction": "Practice Sceneを開き、Sceneビューで壁や床などCollider付きのオブジェクトが並ぶ様子を見ます。壁を1つ選び、InspectorにBox Colliderが付いていることを確認します。",
+          "location": "Sceneビュー"
+        },
+        {
+          "expected_action": "CLASSIFY_RAYCAST_USES",
+          "hint": "分類できれば、コードを書くときにRayの出発点と向きの決め方が用途から逆算できます。",
+          "instruction": "用途を3分類で整理します。撃った方向の命中を見る「射撃」、画面クリック先の物を拾う「選択」、キャラクターの足元や正面を見る「環境検出」です。どれも「直線を飛ばして最初に当たった物を調べる」に帰着することを確認します。",
+          "location": "Hierarchy"
+        },
+        {
+          "expected_action": "NOTE_RAY_LIMITS",
+          "hint": "球状に調べたい場合はPhysics.OverlapSphere等の別APIの領分です。ここでは混同しないことだけ押さえます。",
+          "instruction": "逆に、範囲内の敵をまとめて探すような「面や球での検出」はRaycast一本では担わないことも確認します。直線は線上の物しか調べられない、という限界が用途の線引きです。",
+          "location": "Hierarchy"
         }
       ],
       "title": "Raycast用途"
@@ -34,7 +57,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Vector構造。",
+          "checklist": [
+            "始点（Origin）に位置ベクトルが入っている",
+            "向き（Direction）にforward等の正規化ベクトルが入っている"
+          ],
+          "description": "Script内にRayの始点と向きがVector3で定義され、始点に発射位置、向きに前方ベクトルが入る構造になっている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -42,10 +69,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "Rayは「始点（Origin）」と「向き（Direction）」の2つで決まります。始点はカメラや銃口など発射位置のVector3、向きは正規化された方向ベクトルです。ここではカメラ前方へ飛ばす想定で、transform.positionを始点、transform.forwardを向きに使う形をコードで確定させます。",
       "id": "UN-26-02",
       "lesson_id": "UN-26",
-      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "notes": "Directionは長さ1に正規化されたベクトルを使うのが前提です。forwardは最初から正規化されているため、そのまま渡せます。",
       "objective": "Origin/Directionを自力で説明・操作する。",
       "prerequisites": [
         "UN-26-01"
@@ -54,9 +82,28 @@
       "source_judgment": "STRUCTURE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
-          "instruction": "Camera/Originを決定。"
+          "expected_action": "OPEN_RAYCAST_SCRIPT",
+          "hint": "Script名は配布物に従ってください。開けない場合はUnityのExternal Tools設定でIDEが選ばれているか確認します。",
+          "instruction": "Projectウィンドウ > AssetsでPractice用Script（例：RaycastPractice）をダブルクリックして外部エディタ（IDE）で開きます。Updateメソッドの位置を確認します。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "DEFINE_RAY_ORIGIN",
+          "hint": "カメラから飛ばしたい場合はMain CameraのTransformを付けるか、Camera.main.transform.positionを使います。今回は付属オブジェクト自身の位置を使います。",
+          "instruction": "Update内に始点を表す行として Vector3 origin = transform.position; を書きます。このScriptを付けたGameObjectの位置がそのままRayの出発点になることを読み取ります。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "DEFINE_RAY_DIRECTION",
+          "hint": "forwardの代わりに終点−始点で向きを作る場合は .normalized を付けないと長さが狂います。",
+          "instruction": "続けて Vector3 direction = transform.forward; を書きます。forwardはオブジェクトのZ軸正方向を向く長さ1のベクトルで、Sceneビューの青いZ矢印の向きと一致することを思い浮かべます。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "SAVE_AND_COMPILE_CHECK",
+          "hint": "変数名のタイプミスはコンパイルエラーとして即座に出ます。赤い行が無ければ次の呼出へ進めます。",
+          "instruction": "IDEで保存し（Ctrl+S）、Unityに戻ってConsoleにコンパイルエラーが出ていないことを確認します。エラーがあれば行番号から該当行を見直します。",
+          "location": "Console"
         }
       ],
       "title": "Origin/Direction"
@@ -65,7 +112,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "呼出構造。",
+          "checklist": [
+            "Physics.Raycastがorigin／direction／out hit付きで書かれている",
+            "戻り値boolをif条件に使っている"
+          ],
+          "description": "Physics.Raycast(origin, direction, out hit)の呼び出しが書かれ、戻り値をif文で判定する構造になっている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -73,10 +124,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "Raycastの呼び出し本体はPhysics.Raycastです。戻り値はboolで「当たったかどうか」だけを返し、当たった相手の詳細はout引数のRaycastHitに詰めて返されます。ここではorigin・direction・out hitの3要素で最も基本の形を書き、if文で囲むところまでを完成させます。",
       "id": "UN-26-03",
       "lesson_id": "UN-26",
-      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "notes": "Physics.Raycastは物理演算側のAPIなので、Colliderが無い物やTrigger設定次第では結果が変わります。まずは基本形を正確に書くことが優先です。",
       "objective": "Raycast呼出を自力で説明・操作する。",
       "prerequisites": [
         "UN-26-02"
@@ -85,9 +137,28 @@
       "source_judgment": "STRUCTURE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
-          "instruction": "Physics.Raycastを記述。"
+          "expected_action": "DECLARE_RAYCAST_HIT",
+          "hint": "RaycastHitは構造体です。outで渡すことで、メソッド側が中身を書き込んでくれます。",
+          "instruction": "UN-26-02で書いたoriginとdirectionの下に、RaycastHit hit; の宣言を書きます。hitは当たった相手の情報を後から受け取るための空の受け皿です。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "WRITE_RAYCAST_CALL",
+          "hint": "引数の順番は「始点・向き・out受け皿」です。outを書き忘れると別オーバーロードとして解釈されエラーになります。",
+          "instruction": "続けて if (Physics.Raycast(origin, direction, out hit)) { } と書きます。括弧内では当たったときの処理を後で入れられるよう、空のブロックを用意します。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "ADD_HIT_LOG_AND_SAVE",
+          "hint": "まず「当たったらログが出る」最小形で動かすのが検証の近道です。詳細処理はUN-26-04で足します。",
+          "instruction": "ブロック内に Debug.Log(\"Hit\"); を入れ、IDEで保存してUnityに戻ります。Consoleにエラーが無いことを確認します。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "PLAY_TEST_RAYCAST",
+          "hint": "出ない場合は向きが壁を向いていないか、壁のColliderが外れているかを先に疑ってください。",
+          "instruction": "ScriptがPractice Sceneの発射用GameObjectにアタッチされていることをInspectorで確認し、Playしてオブジェクトを壁に向けます。ConsoleにHitと出れば呼出は成功です。",
+          "location": "Console"
         }
       ],
       "title": "Raycast呼出"
@@ -96,7 +167,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Hit判定構造。",
+          "checklist": [
+            "hit.collider経由で相手GameObjectを取得している",
+            "hit.pointまたはhit.distanceを読み取っている"
+          ],
+          "description": "Raycastが当たったときにhit.colliderから相手を取得し、hit.pointやhit.distance等のHit情報を読み取るコードになっている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -104,10 +179,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "当たった後に必要なのは「何に・どこに・どれだけ離れて当たったか」です。RaycastHitにはcollider、point、distanceなどが入っており、hit.collider.gameObjectで相手のGameObjectまで辿れます。ここではログに相手の名前と距離を出す形で、Hit情報の読み方を身に付けます。",
       "id": "UN-26-04",
       "lesson_id": "UN-26",
-      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "notes": "hitの中身が有効なのはRaycastがtrueを返した直後だけです。falseのときにhit.point等を読んでも意味のある値は入っていません。",
       "objective": "Hit情報を自力で説明・操作する。",
       "prerequisites": [
         "UN-26-03"
@@ -116,9 +192,28 @@
       "source_judgment": "STRUCTURE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
-          "instruction": "Hit判定とCollider取得。"
+          "expected_action": "LOG_HIT_OBJECT_NAME",
+          "hint": "nameが取れるということは、相手のGameObjectまで辿れた証拠です。タグやレイヤー判定もこの相手に対して行います。",
+          "instruction": "外部エディタ（IDE）で、UN-26-03のifブロック内のDebug.Logを、hit.collider.gameObject.name を含む文に書き換えます。例：Debug.Log(hit.collider.gameObject.name); とし、当たった相手の名前が出るようにします。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "LOG_HIT_DISTANCE_POINT",
+          "hint": "pointはエフェクトを命中位置に出すとき等にそのまま使えます。distanceは射程判定の材料です。",
+          "instruction": "さらに hit.distance と hit.point を別のDebug.Logで出す行を足します。distanceは始点から命中点までの距離（float）、pointは命中点のワールド座標（Vector3）です。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "PLAY_VERIFY_HIT_INFO",
+          "hint": "数値が動きに連動して変われば、Hit情報が正しく読めています。固定値のままなら別のオブジェクトに当たっている可能性があります。",
+          "instruction": "保存してUnityに戻り、Playして壁に向け直します。Consoleに壁の名前と数値の距離が表示され、壁へ近づくとdistanceが小さくなることを確認します。",
+          "location": "Console"
+        },
+        {
+          "expected_action": "VERIFY_NO_HIT_CASE",
+          "hint": "何も出ないのが正解です。エラーが出る場合はifの外でhitを触っていないか見直してください。",
+          "instruction": "今度は壁の無い方向を向けてPlayし直し、ログが一切出ない（ifブロックに入らない）ことも確認します。false時にhitを読まない構造になっていることが要点です。",
+          "location": "Console"
         }
       ],
       "title": "Hit情報"
@@ -127,7 +222,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "距離値。",
+          "checklist": [
+            "Raycastの引数に最大距離の値が入っている",
+            "距離を短くすると遠い対象が検出されなくなることを確認した"
+          ],
+          "description": "Physics.Raycastに最大距離が指定され、その範囲内の対象だけが検出されるようになっている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -135,10 +234,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": "Physics.Raycastには最大距離を指定でき、範囲外の物は当たったことになりません。射程のある武器や、近距離だけ調べたい足元検出では、この制限が無いと遠くの壁を拾って誤判定します。ここでは第4引数に距離値を与え、壁までの距離との関係で結果が変わることを確かめます。",
       "id": "UN-26-05",
       "lesson_id": "UN-26",
-      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "notes": "距離の単位はワールドの長さ（メートル相当）です。Scene上の見た目の近さではなく、Transformの座標差で効く範囲が決まります。",
       "objective": "距離制限を自力で説明・操作する。",
       "prerequisites": [
         "UN-26-04"
@@ -147,9 +247,22 @@
       "source_judgment": "PROPERTY",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
-          "instruction": "最大距離を指定。"
+          "expected_action": "ADD_MAX_DISTANCE",
+          "hint": "引数の順番は距離が4番目です。LayerMask（UN-26-06）はその次に来るので位置を混同しないでください。",
+          "instruction": "外部エディタ（IDE）でPhysics.Raycastの呼び出しを Physics.Raycast(origin, direction, out hit, 10f) のように書き換え、第4引数に最大距離10fを与えます。変数化する場合は float maxDistance = 10f; を上に定義して渡します。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "TEST_DISTANCE_BOUNDARY",
+          "hint": "境目が曖昧な場合はhit.distanceのログと見比べると、効いている距離が数値で分かります。",
+          "instruction": "保存してPlayし、壁から離れた位置（距離10超）ではHitログが出ず、近づいて距離10以内に入ると出るようになる境目を確認します。Sceneビューで発射位置と壁の間隔も目安として見ます。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "COMPARE_SHORT_DISTANCE",
+          "hint": "短くし過ぎると通常プレイで全く当たらなくなります。用途に合った値へ戻して終えるのが作法です。",
+          "instruction": "距離を3fに書き換えて保存し直し、かなり近づかないと検出されなくなることを確認します。最後にレッスン指定の距離（特に指定が無ければ10f）へ戻して保存します。",
+          "location": "外部エディタ（IDE）"
         }
       ],
       "title": "距離制限"
@@ -158,7 +271,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Mask構造。",
+          "checklist": [
+            "対象オブジェクトにLayerが設定されている",
+            "GetMask等で作ったLayerMaskがRaycastに渡されている"
+          ],
+          "description": "RaycastにLayerMaskが指定され、指定Layerの対象だけが検出され、それ以外のLayerの物は素通りする構造になっている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -166,10 +283,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 9,
+      "explanation": "LayerMaskは「どのLayerの物にだけ当てるか」の絞り込みです。自分のキャラクターや演出用オブジェクトを除外し、敵や壁だけを検出対象にできます。ここでは対象オブジェクトへLayerを設定し、Script側でLayerMask.GetMaskを使って名前でマスクを作る形を実装します。",
       "id": "UN-26-06",
       "lesson_id": "UN-26",
-      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "notes": "LayerMaskはビットの組み合わせです。Inspectorのドロップダウンで選ぶ方式とコードでGetMaskする方式があり、今回はコード側の書き方を覚えます。",
       "objective": "LayerMaskを自力で説明・操作する。",
       "prerequisites": [
         "UN-26-05"
@@ -178,9 +296,32 @@
       "source_judgment": "STRUCTURE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
-          "instruction": "LayerMask設定。"
+          "expected_action": "SET_OBJECT_LAYER",
+          "focus": {
+            "kind": "inspector",
+            "name": "Wall"
+          },
+          "hint": "Layer名はプロジェクト全体で共有されます。Practice専用の名前を付けて既存Layerを上書きしないでください。",
+          "instruction": "Hierarchyで壁オブジェクトを選び、Inspector最上部のLayerドロップダウンを開きます。Add Layerで空きスロットに Enemy または Wall 等の名前を登録し（既に登録済みならそれを使い）、壁へそのLayerを設定します。",
+          "location": "Inspector"
+        },
+        {
+          "expected_action": "CREATE_LAYER_MASK",
+          "hint": "GetMaskは複数名をカンマで並べることもできます。今回は対象Layer1つで十分です。",
+          "instruction": "外部エディタ（IDE）で LayerMask mask = LayerMask.GetMask(\"Wall\"); のように、設定したLayer名からマスクを作る行を追加します。文字列はLayer名と一字一句一致させる必要があります。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "PASS_MASK_TO_RAYCAST",
+          "hint": "距離引数を省略してmaskだけ渡すことはできません。省略する場合は距離にMathf.Infinity等を入れて順序を保ちます。",
+          "instruction": "Physics.Raycastの呼び出しを Physics.Raycast(origin, direction, out hit, 10f, mask) と書き換え、第5引数にmaskを渡して保存します。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "PLAY_VERIFY_LAYER_FILTER",
+          "hint": "素通りした先の壁に当たる場合もあります。当たった相手の名前ログで判別してください。",
+          "instruction": "Playして確認します。Wall Layerの壁にはHitしますが、Default Layerのままの別のオブジェクトは正面に置いても素通りしてログが出ないことを確かめます。",
+          "location": "Console"
         }
       ],
       "title": "LayerMask"
@@ -189,14 +330,20 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Visual確認。",
+          "checklist": [
+            "SceneビューにRayの線が表示されている",
+            "線の向きが対象方向と一致している",
+            "線の長さが最大距離と対応している"
+          ],
+          "description": "Debug.DrawRayでRayがSceneビューに線として表示され、向きと長さが実際のRaycastと一致していることを目視で確認できている",
           "type": "VISUAL"
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": "コードの中のRayはそのままでは目に見えません。Debug.DrawRayを使うとSceneビューに線が描かれ、向きの間違いや距離の届き具合を目で診断できます。ここではRaycastと同じorigin・directionで線を引き、Play中にSceneビューで線が壁へ届く様子を確認します。",
       "id": "UN-26-07",
       "lesson_id": "UN-26",
-      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "notes": "DrawRayの線はGameビューには出ず、Sceneビュー専用のデバッグ表示です。また1フレームだけ描かれるため、Update内で毎フレーム呼ぶ形にします。",
       "objective": "Debug.DrawRayを自力で説明・操作する。",
       "prerequisites": [
         "UN-26-06"
@@ -205,9 +352,28 @@
       "source_judgment": "VISUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
-          "instruction": "Scene表示Ray。"
+          "expected_action": "ADD_DRAW_RAY",
+          "hint": "direction単体だと長さ1の線しか引けません。距離を掛けることで実際の射程が線の長さになります。",
+          "instruction": "外部エディタ（IDE）で、Raycast呼び出しの直前に Debug.DrawRay(origin, direction * 10f, Color.red); を追加します。第2引数は「向き×長さ」のベクトルで、最大距離10に合わせています。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "PLAY_SEE_DRAW_RAY",
+          "hint": "Gameビューでは線は見えません。必ずSceneビューで確認してください。Play中もSceneビューは操作できます。",
+          "instruction": "保存してPlayボタンを押し、Sceneビューに切り替えます。発射オブジェクトから赤い線が前方へ伸び、壁の方向を向いていることを確認します。",
+          "location": "Sceneビュー"
+        },
+        {
+          "expected_action": "ROTATE_AND_MATCH",
+          "hint": "線と判定が一致すれば診断完了です。ズレている場合はDrawRayとRaycastで別々のoriginを使っていないか見直してください。",
+          "instruction": "発射オブジェクトをSceneビューで回転させ、赤い線が回転に追随し、ConsoleのHitログが出る向きと線が壁に届く向きが一致することを確かめます。",
+          "location": "Sceneビュー"
+        },
+        {
+          "expected_action": "STOP_PLAY_DRAW_RAY",
+          "hint": "線を長く残したい場合は第4引数に表示秒数を渡す方法もありますが、今回は追随確認が目的なので標準形で十分です。",
+          "instruction": "Playを停止します。停止と同時に線が消える（毎フレーム描画のため）ことを確認して終えます。",
+          "location": "Sceneビュー"
         }
       ],
       "title": "Debug.DrawRay"
@@ -216,7 +382,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "実行結果。",
+          "checklist": [
+            "距離条件を変えて当たる／当たらないの両方を確認した",
+            "Layer条件を変えて素通りを確認した",
+            "結果をConsoleログで判別した"
+          ],
+          "description": "対象と非対象で検出結果が変わることを、距離またはLayerの条件変更と比較結果（ログ有無）で確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -224,19 +395,39 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 10,
+      "explanation": "検出実験では、条件を1つずつ変えて「当たる／当たらない」を比べ、Raycastの効き方が距離とLayerで決まることを自分の手で裏付けます。壁の位置、Layer、最大距離を順に変え、Consoleのログ有無とhit.distanceの値で結果を記録すると、仕様が感覚ではなく数値で理解できます。",
       "id": "UN-26-EX01",
       "lesson_id": "UN-26",
-      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "notes": "実験中は条件を同時に2つ変えないでください。何が原因で結果が変わったか分からなくなります。1条件ずつ変えてPlayし直すのが実験の作法です。",
       "objective": "検出実験を自力で説明・操作する。",
       "prerequisites": [],
       "retry_policy": "FAILED_ITEMS_ONLY",
       "source_judgment": "MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
-          "instruction": "対象/非対象を比較。"
+          "expected_action": "EXPERIMENT_BASELINE",
+          "hint": "基準を先に固定しないと、以後の変化が「良くなったのか悪くなったのか」判断できません。",
+          "instruction": "基準条件でPlayします。Wall Layerの壁が距離10以内にある状態でHitログとdistance値をメモします。これが比較の基準になります。",
+          "location": "Console"
+        },
+        {
+          "expected_action": "EXPERIMENT_DISTANCE_OFF",
+          "hint": "壁の移動はTransformのPosition数値で行うと距離が正確です。",
+          "instruction": "Playを止め、壁を遠く（距離10超）へ移動してPlayし直します。同じ向きでもログが出なくなることを確認し、距離制限が原因だと切り分けます。",
+          "location": "Sceneビュー"
+        },
+        {
+          "expected_action": "EXPERIMENT_LAYER_OFF",
+          "hint": "Layerを戻し忘れると後のSummaryで検出できなくなります。実験後は必ずWall Layerへ戻してください。",
+          "instruction": "壁を元の位置へ戻し、今度は壁のLayerをDefaultへ変えてPlayします。目の前にあっても素通りし、ログが出ない（または奥の対象に当たる）ことを確認します。",
+          "location": "Inspector"
+        },
+        {
+          "expected_action": "EXPERIMENT_RESTORE",
+          "hint": "戻した後の再確認までが実験です。条件を戻したつもりでズレている事故が一番多い箇所です。",
+          "instruction": "Layerと位置を基準へ戻し、最後にもう一度Playして基準通りにHitすることを確認して実験を終えます。",
+          "location": "Console"
         }
       ],
       "supplementary": true,
@@ -246,7 +437,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "8 Moduleの必須状態が再検査を通過し、Lesson固有のSummary成果（Light配置/Shader Graph/C#実行/データ構造/入力・CC制御）が存在。未解決Compile Error/Exceptionなし。Manual確認項目を本人が完了。",
+          "checklist": [
+            "Raycast呼出に距離とLayerMaskが含まれている",
+            "Hit時に相手名または距離を出力できる",
+            "DrawRayでSceneビューに線が表示される",
+            "当たる／遠い／Layer違いの3ケースを確認した"
+          ],
+          "description": "新規Scriptに距離・LayerMask付きRaycastとHit情報出力、DrawRay可視化が通しで実装され、3ケースの検出結果をPlayで確認でき、Consoleに未解決Errorがない",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -254,10 +451,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 15,
+      "explanation": "Summaryでは、Raycastの検出一式を新しいScriptに通しで書きます。始点と向きの定義、最大距離とLayerMask付きのPhysics.Raycast、Hit情報のログ出力、Debug.DrawRayの可視化までを一続きで実装し、壁に当たる／遠すぎて当たらない／Layer違いで素通りする、の3ケースをPlayで検証します。",
       "id": "UN-26-SUMMARY",
       "lesson_id": "UN-26",
-      "notes": "コードの静的構造だけで動作正当性を断定しない。",
+      "notes": "コードを書いただけで完了にしないでください。3ケースの実行結果をConsoleとSceneビューで確認するところまでがSummaryです。",
       "objective": "Raycastの8 Moduleを統合し、操作を通しで再現する。",
       "prerequisites": [
         "UN-26-01",
@@ -272,9 +470,34 @@
       "source_judgment": "STATE / PROPERTY / STRUCTURE + 必要なVISUAL・MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "未達を状態・参照・コード構造・実行確認に分けて戻る。",
-          "instruction": "STEP 01 操作項目を振り返る。STEP 02 専用Practiceを初期状態から一連操作。STEP 03 Scene/Asset/Inspector/Consoleを確認。STEP 04 保存・再オープンして再検査。"
+          "expected_action": "SUMMARY_CREATE_SCRIPT",
+          "hint": "新規に書くことで、既存Scriptの写しではなく自分の手で再現できたかが問われます。",
+          "instruction": "Projectウィンドウ > Assetsで新しいC# Scriptを作成し名前をRaycastSummaryとします。発射用GameObjectへアタッチし、外部エディタ（IDE）で開きます。",
+          "location": "Projectウィンドウ > Assets"
+        },
+        {
+          "expected_action": "SUMMARY_WRITE_RAYCAST",
+          "hint": "引数は始点・向き・out・距離・LayerMaskの5点セットです。1つ欠けると該当モジュールの再現漏れになります。",
+          "instruction": "Update内に origin = transform.position、direction = transform.forward を定義し、LayerMask.GetMaskで対象Layerのmaskを作り、Physics.Raycast(origin, direction, out hit, 10f, mask) をif文で書きます。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "SUMMARY_HIT_AND_DRAW",
+          "hint": "ログと線の両方が出て初めて「検出できて、見ても分かる」状態になります。",
+          "instruction": "ifブロック内にhit.collider.gameObject.nameとhit.distanceを出すDebug.Logを書き、Raycast直前にDebug.DrawRay(origin, direction * 10f, Color.red)を追加して保存します。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "SUMMARY_PLAY_THREE_CASES",
+          "hint": "ケースごとにPlayし直してください。同時に条件を変えると原因の切り分けができません。",
+          "instruction": "Playして3ケースを順に確かめます。正面の壁でHit、壁を遠ざけて無反応、壁のLayerを外して素通り、の順に確認し、終わったら壁の位置とLayerを元へ戻します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "SUMMARY_SAVE_REOPEN",
+          "hint": "保存確認まで終えてSummary完了です。",
+          "instruction": "Playを停止し、Consoleに未解決Errorが無いことを確認してCtrl+Sで保存します。Sceneを開き直してもScriptのアタッチとLayer設定が残っていることを最終確認します。",
+          "location": "Console"
         }
       ],
       "title": "Summary｜Lesson Summary課題"

@@ -5,7 +5,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "MonoBehaviour派生ScriptがComponentとしてObjectに付く。",
+          "checklist": [
+            "MonoBehaviourを継承したScriptを作成した",
+            "GameObjectへAttachできた",
+            "InspectorにComponentとして表示された"
+          ],
+          "description": "MonoBehaviour派生ScriptがComponentとしてGameObjectに付き、Inspectorに表示されている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -13,34 +18,52 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": "UnityのScriptがComponentとして働くためには、MonoBehaviourという基底クラスを継承している必要があります。MonoBehaviourを継承すると、Unityのイベント（StartやUpdateなど）を受け取れるようになり、GameObjectに貼り付けて動作させることができます。Unityの実行構造を学ぶすべての土台です。",
       "id": "UN-16-01",
       "lesson_id": "UN-16",
-      "notes": "通常C# classを全てComponentとしてAttachできるわけではない。",
+      "notes": "通常のC# class（MonoBehaviourを継承していないもの）は、すべてComponentとしてGameObjectにAttachできるわけではありません。データ用クラスはAttachできず、MonoBehaviour派生クラスだけがComponentになれます。",
       "objective": "Unity Component Scriptの基底クラスと役割を確認する。",
       "prerequisites": [],
       "retry_policy": "FAILED_ITEMS_ONLY",
       "source_judgment": "STRUCTURE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "新規C# Scriptを作成"
+          "expected_action": "CREATE_CSHARP_SCRIPT",
+          "focus": {
+            "kind": "asset",
+            "name": "LifecycleLogger"
+          },
+          "hint": "作成直後はファイル名が「NewBehaviourScript」等の仮名になっています。作成直後に名前を付け直すと、後からクラス名の不一致で困りません。",
+          "instruction": "Projectウィンドウで右クリックし Create > C# Script を選び、名前を「LifecycleLogger」にしてScriptアセットを作成します。",
+          "location": "Projectウィンドウ > Assets"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "MonoBehaviour継承行を確認"
+          "expected_action": "CHECK_MONOBEHAVIOUR_INHERITANCE",
+          "hint": "継承記号はコロン「:」です。`class LifecycleLogger : MonoBehaviour` と読めれば継承できています。クラス名とファイル名は必ず一致させてください（不一致だとAttach時にエラーになります）。",
+          "instruction": "作成したScriptを外部エディタで開き、クラス宣言が `public class LifecycleLogger : MonoBehaviour` となっていることを確認します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "GameObjectへAttach"
+          "expected_action": "CREATE_LOGGER_OBJECT",
+          "focus": {
+            "kind": "object",
+            "name": "Logger"
+          },
+          "hint": "空のGameObjectで十分です。見た目のあるオブジェクトである必要はありません。",
+          "instruction": "Hierarchyで右クリックし Create Empty を選び、名前を「Logger」にして空のGameObjectを作成します。",
+          "location": "Hierarchy"
         },
         {
-          "expected_action": "",
-          "hint": "class宣言と継承記号:を読む。",
-          "instruction": "InspectorにComponent表示を確認。"
+          "expected_action": "ATTACH_SCRIPT_COMPONENT",
+          "focus": {
+            "component": "LifecycleLogger",
+            "kind": "inspector",
+            "name": "Logger"
+          },
+          "hint": "Attachできない場合は、ファイル名とクラス名の不一致かコンパイルエラーのどちらかが原因です。Consoleを先に確認してください。",
+          "instruction": "Loggerを選択し、ProjectウィンドウからLifecycleLoggerアセットをInspectorへドラッグしてAttachします。Inspectorに「Lifecycle Logger (Script)」というComponentが表示されれば成功です。",
+          "location": "Inspector"
         }
       ],
       "title": "MonoBehaviour"
@@ -49,7 +72,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Play開始時にAwakeログが出る。",
+          "checklist": [
+            "Awake()にDebug.Logを書いた",
+            "Play開始直後にAwakeのログが出た"
+          ],
+          "description": "Playを開始したタイミングでAwakeのログがConsoleに表示されている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -57,10 +84,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 6,
+      "explanation": "Awakeは、GameObjectがSceneに読み込まれて有効になった直後に、Unityが自動で一度だけ呼ぶ初期化用のメソッドです。Startよりも先に呼ばれるため、他のScriptから参照される前の「自分自身の初期化」に使います。ログを出すことで、目に見えない呼び出しのタイミングを実際に確かめます。",
       "id": "UN-16-02",
       "lesson_id": "UN-16",
-      "notes": "複数Objectではログ件数が増える。",
+      "notes": "同じScriptを複数のGameObjectに付けていると、Awakeのログもその分だけ増えます。件数が想定より多い場合は、AttachしているObjectの数を確認してください。",
       "objective": "Awakeが初期化タイミングで呼ばれることをログで確認する。",
       "prerequisites": [
         "UN-16-01"
@@ -69,24 +97,22 @@
       "source_judgment": "STATE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "ScriptにAwake()とDebug.Logを教材コードで追加"
+          "expected_action": "ADD_AWAKE_LOG",
+          "hint": "ログにメソッド名そのもの（\"Awake\"）を含めると、後のモジュールでStart等と並べたときに順序が一目で分かります。",
+          "instruction": "外部エディタでLifecycleLoggerを開き、`void Awake() { Debug.Log(\"Awake\"); }` をクラス内に追加して保存します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "ObjectへAttach"
+          "expected_action": "PLAY_AND_RUN",
+          "hint": "Play前にConsoleのClearボタンを押しておくと、この実行分のログだけを見られます。",
+          "instruction": "Unityに戻り、ツールバーのPlayボタンを押して再生を開始します。",
+          "location": "ツールバー（Playボタン）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Play"
-        },
-        {
-          "expected_action": "",
-          "hint": "ログに関数名を入れて順序を見やすく。",
-          "instruction": "Consoleで呼出確認。"
+          "expected_action": "VERIFY_AWAKE_LOG",
+          "hint": "AwakeはPlay開始の一瞬だけ呼ばれるので、Consoleのログ一覧の上のほうに出ます。スクロールして見落とさないようにしてください。",
+          "instruction": "Consoleを開き、「Awake」というログが1件表示されていることを確認したら、Playを停止します。",
+          "location": "Console"
         }
       ],
       "title": "Awake"
@@ -95,7 +121,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Awake後にStartログが確認できる。",
+          "checklist": [
+            "Start()にDebug.Logを追加した",
+            "ConsoleでAwakeの後にStartが出る順序を確認した"
+          ],
+          "description": "Awakeのログの後にStartのログが出ることをConsoleで確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -103,10 +133,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 6,
+      "explanation": "Startは、Awakeの後、最初のUpdateの前に一度だけ呼ばれる開始処理用のメソッドです。Awakeが「自分の初期化」、Startが「他との連携を含む開始処理」という役割分担がUnityの定石で、この順序関係を実際のログで確かめることが、後のライフサイクル学習全体の基準になります。",
       "id": "UN-16-03",
       "lesson_id": "UN-16",
-      "notes": "Startは通常初回有効化後の開始処理。",
+      "notes": "Startは、GameObjectが初めて有効化された後に呼ばれる処理です。最初から無効（非アクティブ）なGameObjectでは、有効になるまでStartは呼ばれません。",
       "objective": "Startの呼出タイミングをAwakeと比較する。",
       "prerequisites": [
         "UN-16-02"
@@ -115,24 +146,22 @@
       "source_judgment": "MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "同ScriptへStart()ログを追加"
+          "expected_action": "ADD_START_LOG",
+          "hint": "Awakeと書き間違えないよう、メソッド名とログ文字列の両方をStartにそろえてください。",
+          "instruction": "外部エディタでLifecycleLoggerに `void Start() { Debug.Log(\"Start\"); }` を追加し、Awakeと並んだ状態にして保存します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Play"
+          "expected_action": "PLAY_AND_COMPARE_ORDER",
+          "hint": "Consoleのログは上が古く下が新しい順に並びます。行の上下関係がそのまま呼び出し順です。",
+          "instruction": "ConsoleをClearしてからPlayし、「Awake」の次に「Start」が表示される順序を確認します。",
+          "location": "Console"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "ConsoleでAwake/Start順を確認"
-        },
-        {
-          "expected_action": "",
-          "hint": "ログ時刻/順序で確認。",
-          "instruction": "停止して保存。"
+          "expected_action": "STOP_AND_SAVE_SCENE",
+          "hint": "再生中の変更は保存対象になりません。停止してから保存するのが確実です。",
+          "instruction": "Playを停止し、Ctrl+SでSceneを保存して次モジュールに備えます。",
+          "location": "ツールバー（Playボタン）"
         }
       ],
       "title": "Start"
@@ -141,7 +170,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "実行中にUpdate処理が繰り返される。",
+          "checklist": [
+            "Update内にカウンタまたはログを実装した",
+            "Play中に数値が増え続けることを確認した"
+          ],
+          "description": "Play実行中にUpdateの処理がフレームごとに繰り返し実行されている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -149,10 +182,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": "Updateは、再生中フレームごとに繰り返し呼ばれるメソッドで、移動や入力受付など「毎フレームの処理」の置き場所です。カウンタを置くと、1秒間に何十回も呼ばれていることが数字で実感できます。ゲームのメインループの心臓部にあたる仕組みです。",
       "id": "UN-16-04",
       "lesson_id": "UN-16",
-      "notes": "Updateへ重い処理や大量ログを置かない。",
+      "notes": "Updateに大量のDebug.Logや重い処理を置くと、Editorの動作自体が重くなります。確認のためのログはカウンタ方式にするか、短時間で停止する運用にしてください。",
       "objective": "Updateがフレームごとに呼ばれることを確認する。",
       "prerequisites": [
         "UN-16-03"
@@ -161,24 +195,28 @@
       "source_judgment": "STATE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Update内に一時的なDebug.Logまたはカウンタを教材例で設定"
+          "expected_action": "ADD_UPDATE_COUNTER",
+          "hint": "Debug.Logを直接Updateに置くとConsoleが数千行に膨れます。数字を増やすだけのカウンタなら負荷を抑えて回数を確認できます。",
+          "instruction": "外部エディタでLifecycleLoggerに `private int updateCount = 0;` というFieldを追加し、`void Update() { updateCount++; }` と書いてフレームごとに加算するようにします。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Playを短時間実行"
+          "expected_action": "LOG_COUNT_ON_STOP_TIMING",
+          "hint": "ログを出す場所をUpdateの外に置くのがポイントです。「繰り返される処理」と「一度だけ出す確認」を分けて書きます。",
+          "instruction": "確認用として、Start()の末尾ではなく、別の場所（例: キーを押したときではなく、このモジュールではUpdate内で100フレームごとに `if (updateCount % 100 == 0) Debug.Log(\"Update: \" + updateCount);` と出す形）に間引きログを入れます。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Console件数/カウンタを確認"
+          "expected_action": "PLAY_SHORT_RUN",
+          "hint": "数秒で十分です。長時間回す必要はありません。",
+          "instruction": "UnityでPlayし、数秒だけ実行します。",
+          "location": "ツールバー（Playボタン）"
         },
         {
-          "expected_action": "",
-          "hint": "ログ過多を避け、短時間で停止。",
-          "instruction": "停止。"
+          "expected_action": "VERIFY_UPDATE_COUNT",
+          "hint": "100、200、300と増えていれば、Updateがフレーム単位で繰り返されている証拠です。PC性能により1秒あたりの増え方は変わります。",
+          "instruction": "Consoleに「Update: 100」「Update: 200」のように増えていくログが出ていることを確認したらPlayを停止します。",
+          "location": "Console"
         }
       ],
       "title": "Update"
@@ -187,7 +225,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "FixedUpdateの周期処理が確認され、Updateとの用途差を説明できる。",
+          "checklist": [
+            "FixedUpdateに識別用のカウンタ/ログを書いた",
+            "Updateとの呼ばれ方の違いを観察した",
+            "違いをメモに残した"
+          ],
+          "description": "FixedUpdateが固定間隔で呼ばれることを確認し、Updateとの用途の違いを説明できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -195,10 +238,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "FixedUpdateは、フレームレートに関係なく固定の時間間隔（既定では0.02秒ごと）で呼ばれるメソッドです。物理演算はタイミングがばらつくと結果が不安定になるため、物理関係の処理はこちらに置くのがUnityの決まりごとです。Updateとの呼ばれ方の違いを実際に並べて観察します。",
       "id": "UN-16-05",
       "lesson_id": "UN-16",
-      "notes": "物理操作の詳説はUN-21範囲へ委ねる。",
+      "notes": "物理操作そのものの詳しい扱いはUN-21で学びます。ここでは「呼ばれる周期の仕組み」の違いに集中し、Updateとの役割分担だけを押さえてください。",
       "objective": "FixedUpdateの呼出とUpdateの違いを比較する。",
       "prerequisites": [
         "UN-16-04"
@@ -207,24 +251,28 @@
       "source_judgment": "MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "FixedUpdateに識別ログ/カウンタを追加"
+          "expected_action": "ADD_FIXEDUPDATE_COUNTER",
+          "hint": "Update用と別々のカウンタにすることで、両者の増え方を独立に比較できます。",
+          "instruction": "外部エディタでLifecycleLoggerに `private int fixedCount = 0;` を追加し、`void FixedUpdate() { fixedCount++; if (fixedCount % 50 == 0) Debug.Log(\"FixedUpdate: \" + fixedCount); }` と書きます。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Updateと並べてPlay"
+          "expected_action": "RUN_BOTH_COUNTERS",
+          "hint": "ConsoleをClearしてからPlayすると、両方のログの出方が比べやすくなります。",
+          "instruction": "保存してUnityでPlayし、Update側のログとFixedUpdate側のログが両方流れる状態で数秒実行します。",
+          "location": "ツールバー（Playボタン）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "出力を観察"
+          "expected_action": "COMPARE_UPDATE_AND_FIXED",
+          "hint": "FixedUpdateは既定で1秒に50回（0.02秒間隔）です。Updateは描画フレーム数に連動するため、環境によって回数が前後します。",
+          "instruction": "Consoleで両カウンタの増え方を比べ、FixedUpdateのほうが一定間隔で刻まれている様子を観察したらPlayを停止します。",
+          "location": "Console"
         },
         {
-          "expected_action": "",
-          "hint": "FixedUpdateは固定時間間隔で実行される。",
-          "instruction": "違いをメモ。"
+          "expected_action": "NOTE_DIFFERENCE",
+          "hint": "「Update＝毎フレーム（表示連動）、FixedUpdate＝固定間隔（物理向き）」と自分の言葉で書くのがコツです。",
+          "instruction": "観察した違いをメモに残します。例として「物理はFixedUpdate、入力や見た目の処理はUpdate」という用途差を一文で書いてください。",
+          "location": "外部エディタ（IDE）"
         }
       ],
       "title": "FixedUpdate"
@@ -233,7 +281,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "有効/無効操作で対応Callbackログが出る。",
+          "checklist": [
+            "OnEnable/OnDisableにログを書いた",
+            "ComponentのチェックOFFでOnDisableが出た",
+            "チェックONでOnEnableが出た"
+          ],
+          "description": "Componentの有効/無効を切り替えると、対応するOnEnable/OnDisableのログが出ている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -241,10 +294,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "OnEnableとOnDisableは、ComponentやGameObjectが有効化・無効化されるたびに呼ばれるコールバックです。イベント購読の開始/解除や、表示のたびに初期化したい処理の置き場所として使います。「Play開始時」だけでなく「途中でのON/OFF」でも呼ばれる点が、AwakeやStartとの大きな違いです。",
       "id": "UN-16-06",
       "lesson_id": "UN-16",
-      "notes": "GameObject全体とComponent単体のActive状態を区別。",
+      "notes": "GameObject全体を無効化する操作と、Component単体のチェックを外す操作は別物です。どちらでもOnDisableは呼ばれますが、影響範囲が違うため、このモジュールではComponent側のチェックで切り替えて観察します。",
       "objective": "Component/Object有効化時のCallbackを観察する。",
       "prerequisites": [
         "UN-16-05"
@@ -253,24 +307,33 @@
       "source_judgment": "STATE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "ScriptへOnEnable/OnDisableログを追加"
+          "expected_action": "ADD_ENABLE_DISABLE_LOG",
+          "hint": "OnEnableはAwakeの後にも自動で呼ばれます。Play直後にいきなりOnEnableのログが出ても、それは正常な動作です。",
+          "instruction": "外部エディタでLifecycleLoggerに `void OnEnable() { Debug.Log(\"OnEnable\"); }` と `void OnDisable() { Debug.Log(\"OnDisable\"); }` を追加して保存します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Play"
+          "expected_action": "PLAY_AND_RUN",
+          "hint": "まずPlay直後のログ列を見てください。Awake → OnEnableの順で出ているはずです。",
+          "instruction": "UnityでPlayを開始し、Consoleに初期状態のログが出ることを確認します。",
+          "location": "ツールバー（Playボタン）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "InspectorでComponentチェックをOFF/ON"
+          "expected_action": "TOGGLE_COMPONENT_ENABLED",
+          "focus": {
+            "component": "LifecycleLogger",
+            "kind": "inspector",
+            "name": "Logger"
+          },
+          "hint": "Component名の左にある小さなチェックボックスが有効/無効のスイッチです。Inspector上部（GameObject自体）のチェックとは場所が違うので間違えないでください。",
+          "instruction": "再生したままLoggerを選択し、InspectorのLifecycle Logger Component左上にあるチェックを外します。Consoleに「OnDisable」が出ることを確認したら、チェックを戻して「OnEnable」が出ることも確認します。",
+          "location": "Inspector > Lifecycle Logger"
         },
         {
-          "expected_action": "",
-          "hint": "Componentのチェック欄で状態を切替。",
-          "instruction": "Consoleの順を確認。"
+          "expected_action": "STOP_AND_CONFIRM",
+          "hint": "Playを停止したときにもOnDisableが呼ばれます。停止時のログも含めて「無効化＝OnDisable」の対応を整理しておきましょう。",
+          "instruction": "Playを停止し、停止時にもOnDisableのログが出ていることをConsoleで確認します。",
+          "location": "Console"
         }
       ],
       "title": "OnEnable・OnDisable"
@@ -279,7 +342,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "指定Callbackの発生順と繰返しの違いを記録できる。",
+          "checklist": [
+            "6つのコールバックすべてに識別ログを入れた",
+            "Play開始時の発生順を記録した",
+            "繰り返し呼ばれるものと一度だけのものを区別した"
+          ],
+          "description": "主要コールバックの発生順と、繰り返しの有無の違いを記録できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -287,10 +355,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 9,
+      "explanation": "ここまで個別に見てきたAwake、OnEnable、Start、Update、FixedUpdate、OnDisableを1つのScriptにそろえ、実行順序を1本のログの流れとして整理します。「最初に一度だけ呼ばれるもの」「有効化のたびに呼ばれるもの」「繰り返し呼ばれるもの」に分類できると、処理をどのメソッドに書くべきか判断できるようになります。",
       "id": "UN-16-07",
       "lesson_id": "UN-16",
-      "notes": "全Script/全Objectの厳密順序を単純化して断定しない。",
+      "notes": "複数のScriptや複数Objectが混ざると、Object同士の厳密な呼び出し順は状況で変わります。ここで記録するのは「1つのComponent内での基本順序」であり、全Object共通の絶対的な順序として単純化しすぎないでください。",
       "objective": "主要Lifecycle Callbackの実行順をログで整理する。",
       "prerequisites": [
         "UN-16-06"
@@ -299,29 +368,33 @@
       "source_judgment": "MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Awake/OnEnable/Start/Update/FixedUpdate/OnDisableに識別ログ"
+          "expected_action": "COMPLETE_ALL_CALLBACK_LOGS",
+          "hint": "Update/FixedUpdateはカウンタ＋間引きログのままで構いません。全量ログにすると順序表が作れなくなります。",
+          "instruction": "外部エディタでLifecycleLoggerを確認し、Awake、OnEnable、Start、Update、FixedUpdate、OnDisableの6つすべてに識別できるログ（またはカウンタ）が入っている状態にそろえます。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Play"
+          "expected_action": "CLEAR_AND_PLAY",
+          "hint": "計測の前にConsoleを空にするのが実験の基本です。前回のログが残っていると順序を読み違えます。",
+          "instruction": "ConsoleのClearボタンを押してからPlayし、開始直後のログの並びをそのまま観察します。",
+          "location": "Console"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "短時間記録"
+          "expected_action": "RECORD_STARTUP_ORDER",
+          "hint": "期待される基本順は Awake → OnEnable → Start → （Update / FixedUpdateの繰り返し）です。自分のログと一致するか照合してください。",
+          "instruction": "Play開始直後に現れたログの順番（Awake、OnEnable、Startの並び）をメモに書き写します。",
+          "location": "Console"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "停止"
-        },
-        {
-          "expected_action": "",
-          "hint": "ログをClearしてから計測。",
-          "instruction": "順序表にまとめる。"
+          "expected_action": "TOGGLE_AND_STOP_RECORD",
+          "focus": {
+            "component": "LifecycleLogger",
+            "kind": "inspector",
+            "name": "Logger"
+          },
+          "hint": "「繰り返し組（Update/FixedUpdate）」と「状態変化組（OnEnable/OnDisable）」と「初期組（Awake/Start）」の3分類でまとめると整理しやすいです。",
+          "instruction": "再生中にInspectorでComponentのチェックを一度外してOnDisableが出ることも記録に加え、最後にPlayを停止して、順序表（初期化→繰り返し→無効化）を完成させます。",
+          "location": "Inspector > Lifecycle Logger"
         }
       ],
       "title": "Unityの実行順序"
@@ -330,7 +403,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "主要Callbackの呼出をConsoleで確認し、初期化・毎Frame・固定周期・有効化/無効化の違いを説明できる。",
+          "checklist": [
+            "1つのMonoBehaviourに6種のコールバックのログが入っている",
+            "Playで初期化→繰り返しの流れを確認した",
+            "Enable切替でOnEnable/OnDisableを確認した",
+            "Consoleにエラーがない"
+          ],
+          "description": "主要コールバックの呼び出しをConsoleで確認し、初期化・毎フレーム・固定周期・有効化/無効化の違いを説明できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -338,10 +417,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 10,
+      "explanation": "Summaryでは、UN-16で作ったLifecycleLoggerをそのまま使い、Play開始から停止までの一連の流れを通しで再現します。初期化（Awake/Start）、毎フレーム（Update）、固定周期（FixedUpdate）、有効化/無効化（OnEnable/OnDisable）という4分類を自分のログで説明できれば、Unityの実行構造の基礎は完了です。",
       "id": "UN-16-SUMMARY",
       "lesson_id": "UN-16",
-      "notes": "Summaryは通常ModuleのClearを自動継承しない。統合状態・保存・再実行を独立に確認する。",
+      "notes": "Summaryは通常ModuleのClearを自動継承しません。前モジュールで作ったScriptとSceneを再利用し、統合した流れで再実行して独立に確認してください。",
       "objective": "一つのMonoBehaviourにAwake/OnEnable/Start/Update/FixedUpdate/OnDisableログを実装し、PlayとEnable切替で実行順・繰返しを記録する。",
       "prerequisites": [
         "UN-16-01",
@@ -356,9 +436,33 @@
       "source_judgment": "STRUCTURE＋STATE＋MANUAL（Lessonに応じPROPERTY/VISUALを併用）",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "通常Moduleで作成したAsset/Scene/Scriptを再利用し、チェックリストに沿って順番に統合する。",
-          "instruction": "一つのMonoBehaviourにAwake/OnEnable/Start/Update/FixedUpdate/OnDisableログを実装し、PlayとEnable切替で実行順・繰返しを記録する。"
+          "expected_action": "REVIEW_LOGGER_SCRIPT",
+          "hint": "欠けているコールバックがあれば、この時点で補ってから通し確認に入ります。",
+          "instruction": "外部エディタでLifecycleLoggerを開き、Awake、OnEnable、Start、Update、FixedUpdate、OnDisableの6つがすべて実装されていることを最終確認します。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "PLAY_FULL_SEQUENCE",
+          "hint": "開始直後の3ログ（Awake/OnEnable/Start）の順が、このLesson全体の答え合わせになります。",
+          "instruction": "ConsoleをClearしてからPlayし、開始直後にAwake → OnEnable → Startの順でログが出て、その後UpdateとFixedUpdateのカウンタが増え続けることを確認します。",
+          "location": "Console"
+        },
+        {
+          "expected_action": "TOGGLE_ENABLE_DURING_PLAY",
+          "focus": {
+            "component": "LifecycleLogger",
+            "kind": "inspector",
+            "name": "Logger"
+          },
+          "hint": "切替のたびにログが1件ずつ増えることを数えてください。増えない場合は、操作しているのがGameObject側ではなくComponent側のチェックかを確認します。",
+          "instruction": "再生中にLoggerのInspectorでComponentのチェックをOFF→ONと切り替え、OnDisableとOnEnableがその順でConsoleに出ることを確認します。",
+          "location": "Inspector > Lifecycle Logger"
+        },
+        {
+          "expected_action": "STOP_SAVE_AND_VERIFY",
+          "hint": "エラー（赤色）が混ざっていると、ライフサイクルの途中で処理が止まっている可能性があります。まずエラー解消が先です。",
+          "instruction": "Playを停止し、Consoleに赤いエラーが無いことを確認してから、Ctrl+SでSceneを保存します。",
+          "location": "ツールバー（Playボタン）"
         }
       ],
       "title": "Summary｜Unityのライフサイクルを利用して処理を実行"

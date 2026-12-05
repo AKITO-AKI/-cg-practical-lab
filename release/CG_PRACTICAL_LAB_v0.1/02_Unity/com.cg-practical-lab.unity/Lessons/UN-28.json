@@ -5,7 +5,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "役割選択。",
+          "checklist": [
+            "巨大Scriptの問題点を1つ挙げられる",
+            "役割ごとの分割例を挙げられる"
+          ],
+          "description": "責務分離の考え方（1 Script 1役割）を説明でき、状態管理・利用・表示のような役割分担の例を挙げられている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -13,19 +17,33 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": "1つのScriptに移動も体力もUI更新も全部書くと、直したい場所が探せず、少しの変更で全体が壊れます。責務分離は「1つのScriptに1つの役割」を割り当てる設計で、例えば状態を持つ係、状態を使う係、表示する係に分けます。ここでは巨大な単一Scriptと分割構成を見比べ、以降のモジュールで作る分担を決めます。",
       "id": "UN-28-01",
       "lesson_id": "UN-28",
-      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "notes": "分割し過ぎも考えものです。数行しかない役割まで別ファイルにすると参照の配線ばかり増えます。このレッスンでは2〜3役への分割を基準にしてください。",
       "objective": "責務分離を自力で説明・操作する。",
       "prerequisites": [],
       "retry_policy": "FAILED_ITEMS_ONLY",
       "source_judgment": "MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
-          "instruction": "一つの巨大Scriptと分割を比較。"
+          "expected_action": "IMAGINE_MONOLITH_SCRIPT",
+          "hint": "問題は「長い」こと自体ではなく「関係ない処理まで巻き込む」ことです。",
+          "instruction": "練習用に想定する単一Scriptの内容を思い浮かべます。移動処理、体力の増減、画面表示の更新が1ファイルに混在すると、体力だけ直したいときも全体を読む羽目になることを確認します。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "PLAN_THREE_ROLES",
+          "hint": "この3役がUN-28-03以降の実作業の設計図になります。名前は配布Scriptに合わせて読み替えてください。",
+          "instruction": "分割後の構成を決めます。状態を保持するGameState、状態を読み書きするPlayer側Script、表示へ反映する表示用Script、という3役に分ける案をメモします。",
+          "location": "Hierarchy"
+        },
+        {
+          "expected_action": "DECIDE_STATE_OWNER",
+          "hint": "持ち主を決めるのが状態管理の第一歩です。UN-28-04の状態変数はこの持ち主側に置きます。",
+          "instruction": "分担の境界を確認します。状態の「持ち主」は1つに決め、他は持ち主へ聞きに行く形にすると、同じ値を複数箇所が勝手に書き換える事故を防げます。",
+          "location": "Hierarchy"
         }
       ],
       "title": "責務分離"
@@ -34,7 +52,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "構造図確認。",
+          "checklist": [
+            "参照方式を2種類以上挙げて違いを説明できる",
+            "参照の向き（誰が誰を持つか）を図で示せる"
+          ],
+          "description": "主な参照方式（Inspector割当／GetComponent／Find系）の違いを説明でき、どのScriptがどのScriptを参照するかの関係図を描けている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -42,10 +64,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": "Script同士が連携するには、相手への「参照」が必要です。参照の取り方には、Inspectorで直接割り当てる方式、GetComponentで同じオブジェクト内を探す方式、Find系でScene内を探す方式などがあり、確実さと手軽さが異なります。ここでは参照関係を図に描き、このレッスンで使う方式を選んでから実作業へ入ります。",
       "id": "UN-28-02",
       "lesson_id": "UN-28",
-      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "notes": "Find系は名前頼みで壊れやすく、毎フレーム呼ぶと処理も重くなります。このレッスンの基本はInspector割当とGetComponentに寄せてください。",
       "objective": "参照方式を自力で説明・操作する。",
       "prerequisites": [
         "UN-28-01"
@@ -54,9 +77,22 @@
       "source_judgment": "MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
-          "instruction": "参照関係図を描く。"
+          "expected_action": "DRAW_REFERENCE_DIAGRAM",
+          "hint": "図の矢印が一方向にそろうと循環参照を避けられます。双方向に持ち合う設計は避けるのが無難です。",
+          "instruction": "紙やメモに、Player側ScriptからGameStateへ矢印を引く参照関係図を描きます。矢印の向きは「参照を持つ側→持たれる側」で統一します。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "COMPARE_REFERENCE_METHODS",
+          "hint": "今回の図では、別オブジェクトへの参照はInspector割当、同一オブジェクト内はGetComponentが適役です。",
+          "instruction": "方式を比べます。Inspector割当は対象が見えて確実、GetComponentは同一GameObject内専用で簡潔、Find系は手軽だが名前変更で壊れる、という特徴を図の矢印ごとに当てはめます。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "CHOOSE_REFERENCE_METHODS",
+          "hint": "方式を先に決めておくと、後のモジュールで書き方がぶれません。",
+          "instruction": "このレッスンの採用方式を確定します。GameStateへの参照はInspector割当（UN-28-03）、同一オブジェクト内の取得はGetComponent（UN-28-06）で進めることを決めます。",
+          "location": "外部エディタ（IDE）"
         }
       ],
       "title": "参照方式"
@@ -65,7 +101,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "参照方式。",
+          "checklist": [
+            "Inspectorに参照欄が表示されている",
+            "参照欄に対象オブジェクトが割り当てられNoneでない"
+          ],
+          "description": "[SerializeField]で公開した参照欄がInspectorに表示され、対象Scriptを持つGameObjectが割り当てられている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -73,10 +113,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "Inspectorで参照を渡す書き方が、[SerializeField] privateフィールドです。コードの外からは触れないprivateのまま、Inspectorにだけ欄を出して割り当てられます。publicフィールドでも欄は出ますが、どこからでも書き換え可能になるため、基本はSerializeField側を選びます。ここではGameState型の参照欄を作って実際に割り当てます。",
       "id": "UN-28-03",
       "lesson_id": "UN-28",
-      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "notes": "SerializeFieldを付けても、欄への割当を忘れれば参照はnullのままです。書いた直後にInspectorで割り当てるまでを1セットで実行してください。",
       "objective": "Public/SerializeFieldを自力で説明・操作する。",
       "prerequisites": [
         "UN-28-02"
@@ -85,9 +126,32 @@
       "source_judgment": "STRUCTURE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
-          "instruction": "Inspector参照を設定。"
+          "expected_action": "DECLARE_SERIALIZE_FIELD",
+          "hint": "型はGameObjectではなくScriptのクラス名で書きます。こうすると相手のメソッドや変数へ直接アクセスできます。",
+          "instruction": "外部エディタ（IDE）で利用側Script（例：Player側）を開き、クラス内に [SerializeField] private GameState gameState; と書きます。GameStateは状態側Scriptのクラス名です。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "COMPARE_PUBLIC_FIELD",
+          "hint": "見た目の欄は同じでも、書き換え可能な範囲が全く違います。この差が選ぶ理由です。",
+          "instruction": "比較として、public GameState gameState; と書いた場合も欄は出ることを知っておきます。ただしpublicは他Scriptから自由に代入できるため、今回はSerializeField＋privateの形に確定して保存します。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "ASSIGN_STATE_REFERENCE",
+          "focus": {
+            "kind": "inspector",
+            "name": "Player"
+          },
+          "hint": "欄にはGameObjectではなく、そのScriptが付いたオブジェクトを入れます。型が合わない物はドロップできません。",
+          "instruction": "Unityに戻り、利用側Scriptを持つGameObjectを選びます。InspectorにGame State欄が現れているので、GameStateを持つGameObjectをドラッグして割り当てます。",
+          "location": "Inspector"
+        },
+        {
+          "expected_action": "VERIFY_REFERENCE_ASSIGNED",
+          "hint": "NoneのままPlayするとNullエラーになります（UN-28-08）。ここで埋めておくのが最良の予防です。",
+          "instruction": "割当後、欄がNoneではなくオブジェクト名表示になっていることを確認し、Ctrl+Sで保存します。",
+          "location": "Inspector"
         }
       ],
       "title": "Public/SerializeField"
@@ -96,7 +160,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "変数型/可視性。",
+          "checklist": [
+            "状態変数が型と初期値付きで定義されている",
+            "可視性が意図通りに設定されている"
+          ],
+          "description": "状態側Scriptに状態変数（型・初期値付き）が定義され、可視性が役割に合った形（例：private＋読み取り用プロパティ）になっている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -104,10 +172,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "状態変数は、ゲームの「今の状態」を表す値です。体力、スコア、残り時間などを、状態の持ち主Scriptにまとめて定義し、型と初期値、可視性（外から読めるか・書けるか）を決めます。ここではint型のscoreとhpを例に、読み取り専用に近い形で公開する書き方まで含めて定義します。",
       "id": "UN-28-04",
       "lesson_id": "UN-28",
-      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "notes": "状態変数を全てpublicにすると、どこからでも書き換えられて追跡不能になります。書くのは持ち主、他はメソッド経由、という線引きを定義時点で決めてください。",
       "objective": "状態変数を自力で説明・操作する。",
       "prerequisites": [
         "UN-28-03"
@@ -116,9 +185,28 @@
       "source_judgment": "STRUCTURE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
-          "instruction": "状態変数を定義。"
+          "expected_action": "DEFINE_STATE_FIELDS",
+          "hint": "初期値を書かないとintは0始まりで偶然合うこともありますが、意図を明示するのが作法です。hpのように0でない開始値もあります。",
+          "instruction": "外部エディタ（IDE）でGameState Scriptを開き、クラス内に private int score = 0; と private int hp = 3; を書きます。型（int）と初期値を必ずセットで書くのが定義の基本形です。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "ADD_READONLY_PROPERTY",
+          "hint": "=> は式形式のプロパティ記法です。getだけの窓口なので、代入しようとするとコンパイルエラーで守られます。",
+          "instruction": "外から読むための窓口として public int Score => score; のような読み取り専用プロパティを足します。これで他Scriptは値を見られますが、直接書き換えはできません。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "ADD_STATE_METHOD",
+          "hint": "入口を一本化しておくと、変更時にログを足す等の横断処理を後から差し込めます。",
+          "instruction": "変更用の入口として public void AddScore(int amount) { score += amount; } のようなメソッドを用意します。変更はこのメソッド経由に一本化する設計です。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "COMPILE_CHECK_STATE",
+          "hint": "プロパティ記法のミスはコンパイルエラーとして出ます。赤い行が無ければ定義完了です。",
+          "instruction": "保存してUnityに戻り、Consoleにコンパイルエラーが無いことを確認します。状態側Scriptが対象GameObjectにアタッチされていることもInspectorで確認します。",
+          "location": "Console"
         }
       ],
       "title": "状態変数"
@@ -127,7 +215,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "概念説明。",
+          "checklist": [
+            "通知型と監視型の違いを説明できる",
+            "event／Actionの役割を例で挙げられる"
+          ],
+          "description": "イベント／通知の仕組み（変更した側が一度知らせ、受け側が反応する）を、毎フレーム監視との違いを含めて説明できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -135,10 +227,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": "イベント／通知は、「状態が変わった瞬間に、関係者へ知らせる」仕組みです。利用側が毎フレーム状態を監視する代わりに、持ち主が変更時に一度だけ知らせるため、無駄な確認が減り、表示の更新漏れも防げます。ここではC#のeventとActionを使った通知の形を概念として掴み、UN-28-07の状態更新と結び付けます。",
       "id": "UN-28-05",
       "lesson_id": "UN-28",
-      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "notes": "イベントは概念モジュールです。ここでは仕組みの理解が目的で、複雑な購読管理までは踏み込みません。購読解除を忘れると二重通知になる点だけ覚えてください。",
       "objective": "イベント/通知概念を自力で説明・操作する。",
       "prerequisites": [
         "UN-28-04"
@@ -147,9 +240,22 @@
       "source_judgment": "MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
-          "instruction": "イベント連携の用途を学ぶ。"
+          "expected_action": "UNDERSTAND_POLLING_COST",
+          "hint": "フレームは1秒に何十回も回ります。変化は稀でも確認は常時、という偏りが無駄の正体です。",
+          "instruction": "監視型の非効率を考えます。表示側がUpdateで毎フレームscoreを読み直すと、変わっていない間も確認し続けます。これが監視型の無駄です。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "READ_EVENT_PATTERN",
+          "hint": "?. は購読者が0人のときにエラーを防ぐ書き方です。Invokeが「知らせる」合図に当たります。",
+          "instruction": "通知型の形を確認します。GameState側に public event System.Action OnScoreChanged; を置き、AddScore内で OnScoreChanged?.Invoke(); と呼ぶと、変更した瞬間だけ購読者へ届きます。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "UNDERSTAND_SUBSCRIBE",
+          "hint": "+=と-=は必ず対です。解除忘れは、古い表示側へも通知が飛ぶ二重反応の原因になります。",
+          "instruction": "受け側は OnScoreChanged += UpdateDisplay; のように購読を登録し、呼ばれたら表示を更新します。逆に不要になったら -= で解除する、という対の操作まで確認します。",
+          "location": "外部エディタ（IDE）"
         }
       ],
       "title": "イベント/通知概念"
@@ -158,7 +264,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "参照構造。",
+          "checklist": [
+            "GetComponent<対象型>()の呼び出しが書かれている",
+            "取得結果がフィールドに保持されている",
+            "取得がStart／Awake等の初期化箇所で行われている"
+          ],
+          "description": "GetComponentで同一GameObject上の対象Scriptへの参照を取得し、フィールドに保持するコードになっている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -166,10 +277,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "同一GameObjectに付いた別Scriptは、GetComponentで取得するのが基本です。StartやAwakeで一度だけ取得してフィールドに保持しておけば、毎回探し直す無駄もありません。ここでは表示用Scriptから、同じオブジェクト上の対象ScriptをGetComponentで取得する形を実装します。",
       "id": "UN-28-06",
       "lesson_id": "UN-28",
-      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "notes": "GetComponentは「同じGameObject内」しか探しません。別オブジェクトのScriptは取れないので、その場合はUN-28-03のInspector割当と使い分けてください。",
       "objective": "参照取得を自力で説明・操作する。",
       "prerequisites": [
         "UN-28-05"
@@ -178,9 +290,28 @@
       "source_judgment": "STRUCTURE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
-          "instruction": "別Scriptから参照。"
+          "expected_action": "DECLARE_CACHE_FIELD",
+          "hint": "保持先を先に用意するのが順序です。取得してその場で捨てる書き方は後の手順で困ります。",
+          "instruction": "外部エディタ（IDE）で表示側Scriptを開き、クラス内に保持用フィールド private GameState gameState; を用意します（同一オブジェクト構成の場合の例です）。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "WRITE_GETCOMPONENT",
+          "hint": "AwakeはStartより前に全オブジェクト分が走るため、他ScriptのStartから参照される側の初期化に向いています。",
+          "instruction": "void Awake() { gameState = GetComponent<GameState>(); } と書き、起動時に一度だけ取得します。ジェネリックの <GameState> には欲しいScriptのクラス名を入れます。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "USE_CACHED_REFERENCE",
+          "hint": "ScoreはUN-28-04で作った読み取り専用プロパティです。読むだけならこの形で十分に連携できます。",
+          "instruction": "取得した参照を使う行として、例えば表示更新メソッド内で gameState.Score を読むコードを書き、保存します。Unityに戻ってコンパイルエラーが無いことを確認します。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "VERIFY_SAME_OBJECT",
+          "hint": "構成確認が大切です。nullになる場合は配置が別オブジェクトになっていないか真っ先に見てください。",
+          "instruction": "対象の2つのScriptが同じGameObjectに付いていることをHierarchyとInspectorで確認します。別オブジェクトに分かれている構成ではGetComponentがnullになる点も併せて意識します。",
+          "location": "Inspector"
         }
       ],
       "title": "参照取得"
@@ -189,7 +320,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "更新結果。",
+          "checklist": [
+            "変更メソッド経由で状態が更新される",
+            "更新後の値が表示等へ反映される",
+            "Consoleにエラーが出ていない"
+          ],
+          "description": "利用側から状態変更メソッドを呼ぶと状態値が変わり、表示側へ反映される一連の更新がPlayで確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -197,10 +333,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 9,
+      "explanation": "状態更新では、利用側が持ち主のメソッドを呼び、持ち主が値を変え、表示側が新しい値を反映する、という一連の流れを通します。ここではキー入力やクリックを合図にAddScoreを呼び、Text表示が変わるところまでをPlayで確認し、値の流れがScript間をどう渡るかを追います。",
       "id": "UN-28-07",
       "lesson_id": "UN-28",
-      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "notes": "更新の入口は持ち主のメソッドに一本化してください。利用側がscoreへ直接代入する書き方が混ざると、通知やログが一部だけ漏れる不整合が起きます。",
       "objective": "状態更新を自力で説明・操作する。",
       "prerequisites": [
         "UN-28-06"
@@ -209,9 +346,28 @@
       "source_judgment": "MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
-          "instruction": "値更新と反映を実装。"
+          "expected_action": "CALL_STATE_UPDATE",
+          "hint": "直接代入ではなくAddScore経由にするのが要点です。通知（UN-28-05）もこのメソッド内から飛ぶ設計です。",
+          "instruction": "外部エディタ（IDE）で利用側Scriptに、合図を受けて gameState.AddScore(10); を呼ぶ処理を書きます。合図はUpdate内の Input.GetKeyDown(KeyCode.Space) 等、配布手順の方法に合わせます。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "WRITE_DISPLAY_REFLECT",
+          "hint": "ToString()で数値を文字列化してTextへ渡します。表示側は「読んで出す」だけに徹するのが分担です。",
+          "instruction": "表示側Scriptに、scoreの値をTextへ反映する更新処理を用意します。イベント購読がある場合はOnScoreChangedへ、無い場合は更新直後に呼ばれる形で、label.text = gameState.Score.ToString(); のように書きます。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "PLAY_VERIFY_STATE_FLOW",
+          "hint": "数字が増えれば、利用側→持ち主→表示側の3段の流れが通った証拠です。",
+          "instruction": "保存してPlayボタンを押し、合図（キー入力等）を送るたびに表示の数字が10ずつ増えることをGameビューで確認します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "STOP_DIAGNOSE_FLOW",
+          "hint": "切り分けは流れの上流から順に見るのが原則です。いきなり表示側だけ直しても直りません。",
+          "instruction": "Playを停止し、Consoleにエラーが無いことを確認します。数字が変わらない場合は、AddScoreが呼ばれているか、表示更新が走っているか、の順に切り分けます。",
+          "location": "Console"
         }
       ],
       "title": "状態更新"
@@ -220,7 +376,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Null対策/ログ。",
+          "checklist": [
+            "null参照時のエラーを再現または確認した",
+            "nullチェック＋警告ログが書かれている",
+            "二重登録防止の方法を説明できる"
+          ],
+          "description": "未割当参照でNullエラーが起きることを再現でき、nullチェックと警告ログによる対策コードが書かれ、二重更新の防止策を説明できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -228,10 +389,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 9,
+      "explanation": "参照がnullのままメソッドを呼ぶとNullReferenceExceptionで処理が止まります。また、同じ更新処理が二重に登録されると値が2倍増えるような事故も起きます。ここでは参照を外してわざとエラーを再現し、nullチェックとログによる診断、そして二重登録の防ぎ方を確認します。",
       "id": "UN-28-08",
       "lesson_id": "UN-28",
-      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "notes": "nullチェックは「エラーを消す」ためではなく「原因を特定できる形で止める」ために入れます。チェック無しで握り潰すと、不具合が静かに埋もれます。",
       "objective": "Null/重複防止を自力で説明・操作する。",
       "prerequisites": [
         "UN-28-07"
@@ -240,9 +402,28 @@
       "source_judgment": "STRUCTURE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
-          "instruction": "未割当/二重更新を診断。"
+          "expected_action": "REPRODUCE_NULL_ERROR",
+          "hint": "赤いエラーの行をクリックすると発生箇所が表示されます。どの参照がnullだったかの手がかりになります。",
+          "instruction": "まず再現します。利用側Scriptの参照欄（Game State）をInspectorでNoneに戻し、Playして合図を送ります。ConsoleにNullReferenceExceptionが出て処理が止まることを確認したらPlayを止め、参照を割り当て直します。",
+          "location": "Console"
+        },
+        {
+          "expected_action": "ADD_NULL_GUARD",
+          "hint": "LogWarningは黄色表示で、Error（赤）とは区別されます。異常を知らせつつ全体を止めないための書き方です。",
+          "instruction": "外部エディタ（IDE）で更新処理の先頭に if (gameState == null) { Debug.LogWarning(\"GameStateが未割当です\"); return; } を入れます。未割当なら警告を出して安全に抜ける形にします。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "PREVENT_DOUBLE_SUBSCRIBE",
+          "hint": "Update内の購読登録は毎フレーム積み重なり、通知1回で何十回も呼ばれる典型的な二重事故です。",
+          "instruction": "二重更新の防止を確認します。イベント購読は += の前に同じ登録が無いか、登録箇所がStart等の一度だけ走る場所にあるかを見直します。Update内に += を書いている場合は即座に移します。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "PLAY_VERIFY_GUARDS",
+          "hint": "確認後は必ず正しい割当状態へ戻してください。Noneのまま保存すると次の作業者が困ります。",
+          "instruction": "保存してPlayし、正常時は警告が出ず更新が1回分だけ効くこと、もう一度参照を外した状態では警告ログで止まることを確認して、最後に参照を正しく戻します。",
+          "location": "Console"
         }
       ],
       "title": "Null/重複防止"
@@ -251,7 +432,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "8 Moduleの必須状態が再検査を通過し、Lesson固有のSummary成果（Light配置/Shader Graph/C#実行/データ構造/入力・CC制御）が存在。未解決Compile Error/Exceptionなし。Manual確認項目を本人が完了。",
+          "checklist": [
+            "参照（SerializeFieldまたはGetComponent）が成立している",
+            "状態変更メソッド経由で値が変わる",
+            "変更が表示へ反映される",
+            "nullチェック等の対策がある"
+          ],
+          "description": "複数Script間で参照・状態更新・表示反映が通しで動作し、null対策が入り、Consoleに未解決Errorがない",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -259,10 +446,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 16,
+      "explanation": "Summaryでは、状態の持ち主Scriptと利用側・表示側Scriptを新規に用意し、SerializeField割当またはGetComponent取得、状態変数と変更メソッド、更新と表示反映、null対策までを通しで実装します。バラバラに覚えた連携の部品を、値が流れる一つの仕組みとして組み上げられるかがゴールです。",
       "id": "UN-28-SUMMARY",
       "lesson_id": "UN-28",
-      "notes": "コードの静的構造だけで動作正当性を断定しない。",
+      "notes": "コードの見た目がそろっていても、Playで値が流れることを確認しなければ完了ではありません。更新→表示変化→エラーなしの3点を通しで確かめてください。",
       "objective": "Script間連携・状態管理の8 Moduleを統合し、操作を通しで再現する。",
       "prerequisites": [
         "UN-28-01",
@@ -278,9 +466,34 @@
       "source_judgment": "STATE / PROPERTY / STRUCTURE + 必要なVISUAL・MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "未達を状態・参照・コード構造・実行確認に分けて戻る。",
-          "instruction": "STEP 01 操作項目を振り返る。STEP 02 専用Practiceを初期状態から一連操作。STEP 03 Scene/Asset/Inspector/Consoleを確認。STEP 04 保存・再オープンして再検査。"
+          "expected_action": "SUMMARY_CREATE_SCRIPTS",
+          "hint": "新規作成がSummaryの前提です。既存Scriptの流用では再現力を測れません。",
+          "instruction": "Projectウィンドウ > Assetsで状態側Script（GameStateSummary相当）と利用・表示側Scriptを新規作成し、それぞれ対象GameObjectへアタッチします。配置が同一オブジェクトか別オブジェクトかで取得方式が変わる点を確認します。",
+          "location": "Projectウィンドウ > Assets"
+        },
+        {
+          "expected_action": "SUMMARY_STATE_AND_REFERENCE",
+          "hint": "定義→取得→割当の順を崩さないでください。割当漏れは最後のPlayでNullエラーとして現れます。",
+          "instruction": "状態側に private int score と読み取り用Scoreプロパティ、AddScoreメソッドを書きます。利用側には [SerializeField] 参照（別オブジェクトの場合）またはAwakeでのGetComponent（同一の場合）を書き、Inspectorで割当まで済ませます。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "SUMMARY_UPDATE_AND_GUARD",
+          "hint": "変更・反映・防御の3点がそろって実用形です。どれか1つ欠けてもSummaryとしては未完成です。",
+          "instruction": "利用側の合図処理からAddScoreを呼び、表示側がScoreを読んでTextへ反映する処理を書き、更新先頭にnullチェック＋LogWarningを入れます。保存してコンパイルエラーを解消します。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "SUMMARY_PLAY_VERIFY",
+          "hint": "増え方が想定と違う（2倍等）場合は二重登録を、変わらない場合は参照と呼出の順に切り分けてください。",
+          "instruction": "Playボタンを押し、合図を複数回送って表示の数字が想定通り増えることをGameビューで確認します。ConsoleにErrorも不要なWarningも出ていないことを見ます。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "SUMMARY_SAVE_REOPEN",
+          "hint": "参照の保持まで確認してSummary完了です。",
+          "instruction": "Playを停止し、Ctrl+Sで保存します。Sceneを開き直しても参照欄の割当が保持されていることをInspectorで最終確認します。",
+          "location": "Console"
         }
       ],
       "title": "Summary｜Lesson Summary課題"

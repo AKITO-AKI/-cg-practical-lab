@@ -5,7 +5,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "FirstScript.csがProject内に存在し、開ける。",
+          "checklist": [
+            "FirstScript.csを作成した",
+            "名前がFirstScriptになっている",
+            "Scriptを開けることを確認した"
+          ],
+          "description": "FirstScript.csがProject内に存在し、開ける",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -13,34 +18,58 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 5,
+      "explanation": "UnityのプログラムはC#という言語で書かれ、Scriptファイル（.cs）としてProject内に保存されます。まず「プログラム＝Projectに置かれる1つのAsset」という感覚を持つことが出発点です。ここでは最初のScriptであるFirstScriptを作成し、開ける状態まで持っていきます。",
       "id": "UN-12-01",
       "lesson_id": "UN-12",
-      "notes": "ファイル名とclass名は一致させる。",
+      "notes": "ファイル名とclass名は一致させるのがUnityの決まりです。作成直後に名前を付ける段階で、後からリネームする手間を避けてください。",
       "objective": "C# Scriptがテキストで記述するプログラムであることとAssetとして保存されることを確認する。",
       "prerequisites": [],
       "retry_policy": "FAILED_ITEMS_ONLY",
       "source_judgment": "STATE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "ProjectウィンドウでAssetsを開く"
+          "expected_action": "OPEN_ASSETS_FOLDER",
+          "focus": {
+            "kind": "asset",
+            "path": "Assets"
+          },
+          "hint": "Scriptも画像やSceneと同じAssetの一種です。置き場所はまずAssets直下で問題ありません。",
+          "instruction": "ProjectウィンドウでAssetsフォルダを開き、中身が一覧表示される状態にします。",
+          "location": "Projectウィンドウ > Assets"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "右クリックCreate > C# Script"
+          "expected_action": "CREATE_FIRST_SCRIPT",
+          "focus": {
+            "kind": "asset",
+            "name": "FirstScript.cs",
+            "path": "Assets/FirstScript.cs"
+          },
+          "hint": "名前入力の反転が解けてから付け直すと、class名とずれる事故が起きやすいです。反転中に一度で決めてください。",
+          "instruction": "Projectウィンドウの空きスペースを右クリックし、Create > C# Scriptを選んで新しいScriptを作成します。名前入力欄が反転表示されるので、そのまま「FirstScript」と入力して確定します。",
+          "location": "Projectウィンドウ > Assets"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "「FirstScript」と命名"
+          "expected_action": "CHECK_CS_ASSET",
+          "focus": {
+            "kind": "asset",
+            "name": "FirstScript.cs",
+            "path": "Assets/FirstScript.cs"
+          },
+          "hint": "拡張子.csが「C#のプログラムファイル」の目印です。Inspectorのプレビューでコード本文が読めます。",
+          "instruction": "作成されたFirstScript.csを選択し、ファイルのアイコンと拡張子.csを確認して、InspectorにScriptの中身（コード）がプレビュー表示されることを見ます。",
+          "location": "Inspector > Script"
         },
         {
-          "expected_action": "",
-          "hint": "拡張子.csとAssetアイコンを確認。",
-          "instruction": "Assetを選択しInspector/IDEで開く。"
+          "expected_action": "OPEN_FIRST_SCRIPT_IN_IDE",
+          "focus": {
+            "kind": "asset",
+            "name": "FirstScript.cs",
+            "path": "Assets/FirstScript.cs"
+          },
+          "hint": "ダブルクリックで開くエディターは次のモジュール群で設定します。ここでは「開ける」ことの確認までです。",
+          "instruction": "FirstScript.csをダブルクリックし、コードエディター（IDE）でファイルが開くことを確認します。開いたら中身は変更せず閉じて構いません。",
+          "location": "Projectウィンドウ > Assets"
         }
       ],
       "title": "C#とは"
@@ -49,7 +78,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Unity ObjectとC# Script/Componentの対応を説明できる。",
+          "checklist": [
+            "空のGameObjectを作成した",
+            "MonoBehaviour継承行を確認した",
+            "Componentとして追加できることを確認した"
+          ],
+          "description": "UnityのObjectと、C# Script／Componentの対応を説明できる",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -57,10 +91,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 6,
+      "explanation": "C# Scriptは、それ単体では何もしません。GameObjectにComponentとして付いて初めて、その物の動作として働きます。ファイルとしてのScriptと、GameObjectに付いたComponentという2つの姿の違いを理解するのがこのモジュールの要点です。",
       "id": "UN-12-02",
       "lesson_id": "UN-12",
-      "notes": "Unity用ScriptにはUnity API/MonoBehaviour等の規約がある。",
+      "notes": "Unity用ScriptにはUnity APIやMonoBehaviour継承などの規約があります。ただのC#ファイルではなく、Unityの作法に沿った形で書かれている点に注目してください。",
       "objective": "Unity ScriptがGameObjectの動作を記述する役割を確認する。",
       "prerequisites": [
         "UN-12-01"
@@ -69,24 +104,33 @@
       "source_judgment": "MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Hierarchyで空GameObjectを作成"
+          "expected_action": "CREATE_EMPTY_GAMEOBJECT",
+          "hint": "空のGameObjectはComponentを付けるための土台です。名前は後で整理するので、まず存在させることが目的です。",
+          "instruction": "Hierarchyの空きスペースを右クリックし、Create Emptyを選んで空のGameObjectを作成し、Hierarchyに追加されることを確認します。",
+          "location": "Hierarchy"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Scriptを開く"
+          "expected_action": "OPEN_SCRIPT_IN_IDE",
+          "focus": {
+            "kind": "asset",
+            "name": "FirstScript.cs",
+            "path": "Assets/FirstScript.cs"
+          },
+          "hint": "この1行が「UnityのComponentとして働けるScriptです」という宣言です。ファイル名とclass名が一致しているかもここで見てください。",
+          "instruction": "ProjectウィンドウでFirstScript.csをダブルクリックしてIDEで開き、コードの中ほどにある「public class FirstScript : MonoBehaviour」という継承行を見つけます。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "MonoBehaviour継承行を確認"
+          "expected_action": "READ_MONOBEHAVIOUR_STRUCTURE",
+          "hint": "Startは開始時に1回、Updateは毎フレーム呼ばれる、という役割分担がUnity Scriptの基本リズムです。",
+          "instruction": "コード内にStartやUpdateといったメソッド（処理のまとまり）の枠があることを確認し、ここに書いた内容がGameObjectの動作になる、という対応を掴みます。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "Script単体とGameObjectに付くComponentの違いを見る。",
-          "instruction": "Unityへ戻りComponentとして追加できる対象か確認。"
+          "expected_action": "VERIFY_ADDABLE_AS_COMPONENT",
+          "hint": "検索に出てこない場合はコンパイルエラーが疑われます。Consoleの赤いエラー表示を先に確認してください。",
+          "instruction": "Unityに戻り、空のGameObjectを選択した状態でInspector下部のAdd ComponentからFirstScriptを検索し、Componentとして追加できる対象であることを確認します（追加は次のモジュールで本格的に行います）。",
+          "location": "Inspector > Add Component"
         }
       ],
       "title": "UnityとC#の関係"
@@ -95,7 +139,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Unityから選択したエディターで.csを開ける。",
+          "checklist": [
+            "External Tools設定を開いた",
+            "External Script Editorを選択した",
+            "Scriptをダブルクリックして指定IDEで開いた"
+          ],
+          "description": "Unityから選択したエディターで.csファイルを開ける",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -103,10 +152,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 6,
+      "explanation": "Scriptをダブルクリックしたときに開く外部エディターは、Unity側で選べます。使い慣れたIDEを指定しておくと、入力補完やエラー表示の恩恵を受けながら編集できます。エディターは「書く場所」、Unityのコンパイルは「確認する仕組み」で、役割が別だという点も押さえます。",
       "id": "UN-12-03",
       "lesson_id": "UN-12",
-      "notes": "エディター設定とUnityのコンパイル機能は別。",
+      "notes": "エディター設定とUnityのコンパイル機能は別物です。エディターを変えても、コンパイル自体はUnityに戻ったタイミングで行われます。",
       "objective": "Unityから外部コードエディターを設定し、Scriptを開く。",
       "prerequisites": [
         "UN-12-02"
@@ -115,24 +165,33 @@
       "source_judgment": "STATE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Edit > Preferences > External Toolsを開く"
+          "expected_action": "OPEN_EXTERNAL_TOOLS",
+          "hint": "PreferencesはUnity全体の設定画面です。Project単位ではなく、自分の作業環境全体に効く設定だと意識してください。",
+          "instruction": "メニューバーのEdit > Preferences（Unity 6ではEdit > Preferences／Settings系）を開き、左側一覧からExternal Toolsを選びます。",
+          "location": "メニューバー > Edit > Preferences"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "External Script Editorを選択"
+          "expected_action": "SELECT_SCRIPT_EDITOR",
+          "hint": "一覧に出ない場合は、BrowseからIDEの実行ファイルを直接指定できます。まず一覧にあるかを確認してください。",
+          "instruction": "External Tools画面のExternal Script Editorドロップダウンを開き、使いたいIDE（例: Visual StudioやVisual Studio Code）を選択します。",
+          "location": "メニューバー > Edit > Preferences"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Scriptをダブルクリック"
+          "expected_action": "OPEN_WITH_CHOSEN_EDITOR",
+          "focus": {
+            "kind": "asset",
+            "name": "FirstScript.cs",
+            "path": "Assets/FirstScript.cs"
+          },
+          "hint": "起動に数秒かかることがあります。二重にダブルクリックすると同じファイルが二重に開く場合があるので、一度だけ押して待ってください。",
+          "instruction": "Preferencesを閉じ、ProjectウィンドウでFirstScript.csをダブルクリックし、選択したIDEが起動してファイルが表示されることを確認します。",
+          "location": "Projectウィンドウ > Assets"
         },
         {
-          "expected_action": "",
-          "hint": "IDE未導入時は使用可能なエディターを確認して設定。",
-          "instruction": "指定IDEで開くことを確認。"
+          "expected_action": "FALLBACK_EDITOR_CHECK",
+          "hint": "開けるエディターが1つあれば、このレッスンの学習は進められます。IDEの本格導入は後からでも構いません。",
+          "instruction": "IDEが未導入だった場合は、ドロップダウンで使用可能なエディター（OS標準のもの等）を選び直し、同じくダブルクリックで開けることを確認します。",
+          "location": "Projectウィンドウ > Assets"
         }
       ],
       "title": "コードエディター"
@@ -141,7 +200,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "HelloUnity.csが保存され、構文エラーなくUnityへ戻る。",
+          "checklist": [
+            "Scriptsフォルダを作成した",
+            "HelloUnity.csを作成した",
+            "基本コードを確認／入力した",
+            "保存してUnityでエラーがないことを確認した"
+          ],
+          "description": "HelloUnity.csが保存され、構文エラーなくUnityへ戻れる",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -149,10 +214,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": "ここではScripts専用フォルダを作り、2本目のScript「HelloUnity」を正しい手順で作成します。新規Scriptには最初からclassやStart／Updateの枠が入っており、この基本構造を「読める」ことが、自分で書き始める前の準備になります。",
       "id": "UN-12-04",
       "lesson_id": "UN-12",
-      "notes": "保存前にUnityへ戻ると変更が反映されない場合がある。",
+      "notes": "保存前にUnityへ戻ると変更が反映されない場合があります。IDE側で保存（Ctrl+S）してからUnityへ切り替える順番を守ってください。",
       "objective": "新規Scriptの基本構造を読み、保存できる。",
       "prerequisites": [
         "UN-12-03"
@@ -161,34 +227,48 @@
       "source_judgment": "STATE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Assets/Scripts Folderを作成"
+          "expected_action": "CREATE_SCRIPTS_FOLDER",
+          "focus": {
+            "kind": "asset",
+            "path": "Assets/Scripts"
+          },
+          "hint": "Scriptをフォルダでまとめておくと、Assetが増えたときに探す手間が大きく減ります。",
+          "instruction": "ProjectウィンドウのAssetsを右クリックし、Create > Folderでフォルダを作成して名前を「Scripts」にし、Scriptの置き場所を決めます。",
+          "location": "Projectウィンドウ > Assets"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Create C# Script"
+          "expected_action": "CREATE_HELLO_UNITY",
+          "focus": {
+            "kind": "asset",
+            "name": "HelloUnity.cs",
+            "path": "Assets/Scripts/HelloUnity.cs"
+          },
+          "hint": "作成場所がScriptsフォルダ内になっているか、確定前にフォルダ表示で確認してください。",
+          "instruction": "Scriptsフォルダを開いた状態で右クリック > Create > C# Scriptを選び、名前入力が反転しているうちに「HelloUnity」と入力して確定します。",
+          "location": "Projectウィンドウ > Assets"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "名前を「HelloUnity」"
+          "expected_action": "READ_HELLO_UNITY_STRUCTURE",
+          "focus": {
+            "kind": "asset",
+            "name": "HelloUnity.cs",
+            "path": "Assets/Scripts/HelloUnity.cs"
+          },
+          "hint": "波括弧は「ここからここまでが1つのまとまり」という印です。開きと閉じの数が合っているかが構文の第一関門です。",
+          "instruction": "HelloUnity.csをダブルクリックしてIDEで開き、「public class HelloUnity : MonoBehaviour」のclass名がファイル名と一致していること、波括弧 { } が対になっていることを目で追います。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "IDEで開く"
+          "expected_action": "WRITE_AND_SAVE_MINIMAL_CODE",
+          "hint": "入力時は全角文字が混ざるとエラーになります。記号は半角で打てているか、保存前に見直してください。",
+          "instruction": "教材の最小コード（Startメソッド内にDebug.Logを書く形など）を教材どおりに確認または入力し、IDEでCtrl+Sを押して保存します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "教材の最小コードを確認/入力"
-        },
-        {
-          "expected_action": "",
-          "hint": "波括弧の対応とclass名を確認。",
-          "instruction": "保存。"
+          "expected_action": "VERIFY_NO_COMPILE_ERROR",
+          "hint": "Unityへ戻った瞬間に自動でコンパイルが始まります。右下の進捗表示が消えてから判定してください。",
+          "instruction": "Unityのウィンドウへ切り替え、コンパイルが終わるまで待ってから、Consoleに赤いエラーが出ていないことを確認します。",
+          "location": "Console"
         }
       ],
       "title": "Scriptの作成"
@@ -197,7 +277,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "InspectorにHelloUnity Componentが表示される。",
+          "checklist": [
+            "対象のGameObjectを用意した",
+            "HelloUnity.csをアタッチした",
+            "InspectorにComponentが表示された"
+          ],
+          "description": "InspectorにHelloUnityコンポーネントが表示される",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -205,10 +290,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 6,
+      "explanation": "作ったScriptは、GameObjectへ付けて初めてComponentとして働きます。この「アタッチ」が、ファイルと実行中のゲームをつなぐ操作です。InspectorにScript名のComponent欄が現れることが、付いた証拠になります。",
       "id": "UN-12-05",
       "lesson_id": "UN-12",
-      "notes": "コンパイルErrorがあるScriptはComponent追加できない。",
+      "notes": "コンパイルエラーがあるScriptはComponentとして追加できません。アタッチできないときは、まずConsoleのエラーを解消してください。",
       "objective": "Script ComponentをGameObjectへ追加する。",
       "prerequisites": [
         "UN-12-04"
@@ -217,24 +303,46 @@
       "source_judgment": "STRUCTURE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Hierarchyで空Objectを作成"
+          "expected_action": "CREATE_ATTACH_TARGET",
+          "focus": {
+            "kind": "object",
+            "name": "HelloObject"
+          },
+          "hint": "付け先の名前を変えておくと、後でどの物に何が付いているか追いやすくなります。",
+          "instruction": "Hierarchyを右クリック > Create Emptyで空のGameObjectを作成し、名前を例えば「HelloObject」に変更して、アタッチ先を分かりやすくします。",
+          "location": "Hierarchy"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "HelloUnity.csをInspectorへドラッグ"
+          "expected_action": "DRAG_SCRIPT_TO_INSPECTOR",
+          "focus": {
+            "kind": "asset",
+            "name": "HelloUnity.cs",
+            "path": "Assets/Scripts/HelloUnity.cs"
+          },
+          "hint": "ドラッグ先は選択中オブジェクトのInspectorです。Hierarchy上のオブジェクト名へ直接ドロップする方法でも付けられます。",
+          "instruction": "作成したGameObjectをHierarchyで選択し、ProjectウィンドウのHelloUnity.csをそのInspector画面へドラッグ＆ドロップします。",
+          "location": "Inspector"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Componentとして表示されることを確認"
+          "expected_action": "VERIFY_COMPONENT_ATTACHED",
+          "focus": {
+            "component": "HelloUnity",
+            "kind": "inspector",
+            "name": "HelloObject"
+          },
+          "hint": "Component欄の見出しにScript名が出るのが「付いた」証拠です。出ない場合はドラッグが外れているのでやり直してください。",
+          "instruction": "Inspectorに「Hello Unity (Script)」のようなComponent欄が追加され、ScriptフィールドにHelloUnityが入っていることを確認します。",
+          "location": "Inspector > HelloUnity"
         },
         {
-          "expected_action": "",
-          "hint": "ドラッグ先はHierarchy ObjectまたはInspector。",
-          "instruction": "Object名を整理。"
+          "expected_action": "ORGANIZE_OBJECT_NAME",
+          "focus": {
+            "kind": "object",
+            "name": "HelloObject"
+          },
+          "hint": "この時点でSceneを保存（Ctrl+S）しておくと、次のコンパイル確認にそのまま進めます。",
+          "instruction": "HierarchyとInspectorを見比べ、対象オブジェクト名・付いているComponent名が意図どおりに整理されていることを最終確認します。",
+          "location": "Hierarchy"
         }
       ],
       "title": "Scriptのアタッチ"
@@ -243,7 +351,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "変更がUnityへ反映され、コンパイル結果を確認できる。",
+          "checklist": [
+            "IDEでコードを保存した",
+            "Unityへ戻ってコンパイル完了を待った",
+            "Consoleで結果を確認した"
+          ],
+          "description": "変更がUnityへ反映され、コンパイル結果を確認できる",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -251,10 +364,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 6,
+      "explanation": "IDEでコードを保存してUnityに戻ると、Unityは自動でコンパイル（プログラムの検査と変換）を始めます。結果はConsoleに現れ、エラーがあればPlayできません。この「編集→保存→Unityへ戻る→結果確認」の往復が、C#開発の基本サイクルになります。",
       "id": "UN-12-06",
       "lesson_id": "UN-12",
-      "notes": "コンパイル中にPlay/編集を連打しない。",
+      "notes": "コンパイル中にPlayや編集を連打しないこと。処理が終わる前に操作すると、状態が分からなくなったり余計なエラー表示につながったりします。",
       "objective": "Script変更時にUnityがコンパイルし、エラーを表示する流れを確認する。",
       "prerequisites": [
         "UN-12-05"
@@ -263,29 +377,33 @@
       "source_judgment": "STATE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "IDEで指定コードを保存"
+          "expected_action": "EDIT_AND_SAVE_IN_IDE",
+          "focus": {
+            "kind": "asset",
+            "name": "HelloUnity.cs",
+            "path": "Assets/Scripts/HelloUnity.cs"
+          },
+          "hint": "変更した箇所を覚えておくと、Unity側で「反映されたか」を判定できます。文言変更は目印として最適です。",
+          "instruction": "IDEでHelloUnityのコードに小さな変更（例: Debug.Logの文言を変える）を加え、Ctrl+Sで保存します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Unityへ戻る"
+          "expected_action": "WAIT_FOR_COMPILATION",
+          "hint": "コンパイル中はPlayボタンが反応しなかったり画面が固まって見えたりします。異常ではなく処理中です。",
+          "instruction": "Unityのウィンドウへ切り替え、画面右下にコンパイル中（読み込み中）の表示が出て、やがて消えるまで何も押さずに待ちます。",
+          "location": "ツールバー（Playボタン）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Compilation待機"
+          "expected_action": "CHECK_CONSOLE_RESULT",
+          "hint": "Consoleが開いていないと結果を見逃します。コンパイル確認はConsoleを開くところまでが1セットです。",
+          "instruction": "メニューバーのWindow > General > Consoleを開き、エラー（赤）が出ていないか、変更が受け付けられた状態かを確認します。",
+          "location": "Console"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Consoleを開く"
-        },
-        {
-          "expected_action": "",
-          "hint": "UnityのCompile待機が終わってから操作する。",
-          "instruction": "成功/失敗表示とScript状態を確認。"
+          "expected_action": "VERIFY_SCRIPT_STATE_AFTER_COMPILE",
+          "hint": "赤いエラーが1件でも残っているとPlayできません。「エラーなしでPlayできる」が成功の状態です。",
+          "instruction": "エラーが無い場合はPlayボタンを押して実行し、変更した内容が動作に反映されることを確認します。エラーがある場合は文面を読み、IDEに戻って該当箇所を直します。",
+          "location": "ツールバー（Playボタン）"
         }
       ],
       "title": "コンパイル"
@@ -294,7 +412,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "ConsoleでErrorを特定し、修正後に該当Errorが消える。",
+          "checklist": [
+            "Consoleを開いた",
+            "Error行を特定した",
+            "IDEで該当位置を開いた",
+            "修正後にErrorが消えた"
+          ],
+          "description": "ConsoleでErrorを特定し、修正後にそのErrorが消える",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -302,10 +426,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": "Consoleは、エラーの内容と場所を教えてくれる窓口です。赤いError行をクリックすると詳細が出て、ダブルクリックすればIDEの該当行まで飛べます。エラーを「怖い表示」ではなく「直し場所の案内」として読む練習をします。",
       "id": "UN-12-07",
       "lesson_id": "UN-12",
-      "notes": "ConsoleをClearするだけでは修正にならない。",
+      "notes": "ConsoleをClearするだけでは修正になりません。表示を消してもコードのエラーは残っており、次回コンパイルで再び出ます。",
       "objective": "ConsoleのError/Warning/Logを確認し、エラー行を開く。",
       "prerequisites": [
         "UN-12-06"
@@ -314,29 +439,28 @@
       "source_judgment": "MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Window > General > Console"
+          "expected_action": "OPEN_CONSOLE",
+          "hint": "赤い丸がError、黄色がWarning、白い吹き出しが通常Logです。色で深刻さを区別できます。",
+          "instruction": "メニューバーのWindow > General > Consoleを開き、上部のError／Warning／Logの切り替えアイコンと件数表示を確認します。",
+          "location": "Console"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "教材Errorを発生させるか既存Errorを確認"
+          "expected_action": "PROVOKE_OR_FIND_ERROR",
+          "hint": "わざと壊して直す経験が、実務のエラー対応そのものです。壊す前に元のコードをメモしておいてください。",
+          "instruction": "教材の指定に沿って意図的にエラーを発生させます（例: 行末のセミコロン ; を消して保存しUnityへ戻る）。既にErrorがある場合は、その最初の1件を対象にします。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "行をクリック"
+          "expected_action": "CLICK_ERROR_OPEN_IDE",
+          "hint": "行番号はIDEの左端の数字と対応します。ダブルクリックで飛べるのが一番速い到達方法です。",
+          "instruction": "ConsoleのError行をクリックして下部に詳細（ファイル名と行番号）を表示させ、次にその行をダブルクリックしてIDEの該当行が開くことを確認します。",
+          "location": "Console"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "IDEで位置を開く"
-        },
-        {
-          "expected_action": "",
-          "hint": "最初のErrorから読み、後続Errorが連鎖か確認。",
-          "instruction": "コードを戻してError解消。"
+          "expected_action": "FIX_AND_VERIFY_ERROR_GONE",
+          "hint": "最初のErrorを直すと、連鎖していた後続のErrorがまとめて消えることがあります。まず先頭の1件から直してください。",
+          "instruction": "IDEでエラーの箇所を元に戻して保存し、Unityへ戻ってコンパイルが終わった後、Consoleから該当Errorが消えていることを確認します。",
+          "location": "Console"
         }
       ],
       "title": "Consoleとエラー"
@@ -345,7 +469,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "コメントがコード実行に影響しないことを確認し、主要構造を指摘できる。",
+          "checklist": [
+            "//コメントを追加した",
+            "保存してコンパイルを確認した",
+            "class／field／methodの位置を照合した"
+          ],
+          "description": "コメントが実行に影響しないことを確認し、主な構造を指摘できる",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -353,10 +482,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 6,
+      "explanation": "コードの中には、実行される処理行と、実行されないコメントが混ざっています。//以降はコメントとして読み飛ばされるため、人への説明書きに使えます。コメントと処理を区別して上から読めるようになると、他人のScriptも教材も自力で追えるようになります。",
       "id": "UN-12-08",
       "lesson_id": "UN-12",
-      "notes": "コメントアウトで必要処理を無効化しない。",
+      "notes": "コメントアウトで必要な処理を無効化しないこと。//を付けた行は実行されなくなるため、説明のつもりで処理行に付けると動作が変わります。",
       "objective": "コメントと処理行を区別し、教材Scriptを上から読める。",
       "prerequisites": [
         "UN-12-07"
@@ -365,24 +495,33 @@
       "source_judgment": "MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Scriptに//コメントを追加"
+          "expected_action": "ADD_LINE_COMMENT",
+          "focus": {
+            "kind": "asset",
+            "name": "HelloUnity.cs",
+            "path": "Assets/Scripts/HelloUnity.cs"
+          },
+          "hint": "//の後ろは日本語でも構いません。コメントは人向けのメモであり、Unityは読み飛ばします。",
+          "instruction": "IDEでHelloUnityを開き、Startメソッドの上など分かりやすい場所に「// これはテスト用のコメントです」のような行コメントを1行追加します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "保存"
+          "expected_action": "CHECK_BLOCK_COMMENT",
+          "hint": "/* と */ の間は丸ごとコメントになります。閉じ忘れると後ろの処理まで巻き込むので注意してください。",
+          "instruction": "あわせて複数行を囲む /* */ 形式の範囲コメントが教材コードにあればその範囲を確認し、//との使い分け（1行か複数行か）を掴みます。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Unityでコンパイル確認"
+          "expected_action": "VERIFY_COMMENT_NO_EFFECT",
+          "hint": "コメントは実行結果に影響しません。「変わらない」こと自体が、このモジュールの確認結果です。",
+          "instruction": "Ctrl+Sで保存してUnityへ戻り、コンパイルが正常に終わり、Playしても動作がコメント追加前と変わらないことを確認します。",
+          "location": "Console"
         },
         {
-          "expected_action": "",
-          "hint": "//は行コメント、/* */は範囲コメント。",
-          "instruction": "class/field/methodの位置を教材注釈と照合。"
+          "expected_action": "IDENTIFY_CLASS_FIELD_METHOD",
+          "hint": "上から「入れ物（class）→データ（field）→処理（method）」の順に読むのが、Scriptの標準的な読み下し方です。",
+          "instruction": "教材の注釈と照合しながら、コードの上から class宣言・フィールド（変数置き場）・メソッド（Start／Update）の位置を指さしで確認します。",
+          "location": "外部エディタ（IDE）"
         }
       ],
       "title": "コメントとコードの読み方"
@@ -391,7 +530,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "FirstScriptがComponentとして付与され、実行時ログを確認でき、Consoleに該当コンパイルErrorがない。",
+          "checklist": [
+            "Scriptを作成しIDEで編集した",
+            "GameObjectへアタッチした",
+            "Debug.Logの出力をConsoleで確認した",
+            "コンパイルErrorがない"
+          ],
+          "description": "ScriptがComponentとして付与され、実行時ログを確認でき、該当するコンパイルErrorがConsoleにない",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -399,10 +544,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 12,
+      "explanation": "このSummaryでは、Script作成→IDE編集→GameObjectへのアタッチ→コンパイル→Debug.LogのConsole確認、というC#開発の一連の流れを通しで実行します。途中で習った個別操作を切れ目なくつなげることで、自分の手で「書いて動かす」サイクルが回せる状態にします。",
       "id": "UN-12-SUMMARY",
       "lesson_id": "UN-12",
-      "notes": "Summaryは通常ModuleのClearを自動継承しない。統合状態・保存・再実行を独立に確認する。",
+      "notes": "Summaryは通常ModuleのClearを自動継承しません。作成からログ確認まで、このモジュール内で通しで再実行してください。",
       "objective": "新規Scriptを作成し、IDEで編集、GameObjectへAttach、UnityでCompileし、Debug.Logを出してConsoleで確認する。",
       "prerequisites": [
         "UN-12-01",
@@ -418,9 +564,42 @@
       "source_judgment": "STRUCTURE＋STATE＋MANUAL（Lessonに応じPROPERTY/VISUALを併用）",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "通常Moduleで作成したAsset/Scene/Scriptを再利用し、チェックリストに沿って順番に統合する。",
-          "instruction": "新規Scriptを作成し、IDEで編集、GameObjectへAttach、UnityでCompileし、Debug.Logを出してConsoleで確認する。"
+          "expected_action": "PREPARE_FIRST_SCRIPT",
+          "focus": {
+            "kind": "asset",
+            "name": "FirstScript.cs",
+            "path": "Assets/FirstScript.cs"
+          },
+          "hint": "Summaryでは既存Assetの再利用が前提です。新規に作り直す場合も、名前はFirstScriptに統一してください。",
+          "instruction": "ProjectウィンドウのAssets/ScriptsフォルダにFirstScript.cs（既存のもの）があることを確認し、無ければCreate > C# Scriptで同名で作成します。",
+          "location": "Projectウィンドウ > Assets"
+        },
+        {
+          "expected_action": "WRITE_DEBUG_LOG",
+          "focus": {
+            "kind": "asset",
+            "name": "FirstScript.cs",
+            "path": "Assets/FirstScript.cs"
+          },
+          "hint": "ログの文言は自分で分かる言葉で構いません。Start内に書くと、Play直後に1回だけ出力されます。",
+          "instruction": "IDEでFirstScriptを開き、Startメソッド内に Debug.Log(\"Hello Unity\"); のようなログ出力の1行を書き、Ctrl+Sで保存します。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "ATTACH_AND_COMPILE",
+          "focus": {
+            "component": "FirstScript",
+            "kind": "inspector"
+          },
+          "hint": "コンパイルエラーがあるとアタッチできません。Consoleが赤い場合は先にそちらを片付けてください。",
+          "instruction": "Unityへ戻ってコンパイル完了を待ち、HierarchyのGameObjectにFirstScriptをドラッグしてアタッチし、InspectorにComponentが表示されることを確認します。",
+          "location": "Inspector > FirstScript"
+        },
+        {
+          "expected_action": "PLAY_VERIFY_LOG_AND_SAVE",
+          "hint": "Log行をクリックすると、どのScriptのどの行から出たかも表示されます。自分のコードから出たログだと確かめてください。",
+          "instruction": "Playボタンを押して実行し、Consoleに自分が書いた文言のLogが表示されること、赤いErrorが無いことを確認して、Sceneを保存します。",
+          "location": "Console"
         }
       ],
       "title": "Summary｜最初のC# Scriptを作成・実行"

@@ -5,7 +5,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "概念選択。",
+          "checklist": [
+            "固定カメラでプレイヤーが画面外へ出る様子を見た",
+            "追従時にプレイヤーが画面内に留まる様子を見た",
+            "Followの目的を自分の言葉で言えた"
+          ],
+          "description": "固定カメラと追従カメラでプレイヤーを動かした見え方を比べ、追従が必要な場面を説明できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -13,19 +18,47 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "固定カメラでは、プレイヤーが画面の端まで進むと見切れてしまいます。追従カメラはプレイヤーとの距離を保ちながら一緒に動くので、操作対象が常に画面内に収まります。このモジュールでは2つの見え方をPlayで比べ、Followが必要な理由を自分の言葉で言えるようにします。",
       "id": "UN-20-01",
       "lesson_id": "UN-20",
-      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "notes": "固定カメラのままでもエラーにはなりません。違いは『見失うかどうか』という挙動の差なので、必ずPlayして歩かせてから判断してください。",
       "objective": "Followの目的を自力で説明・操作する。",
       "prerequisites": [],
       "retry_policy": "FAILED_ITEMS_ONLY",
       "source_judgment": "MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
-          "instruction": "固定Cameraと追従を比較。"
+          "expected_action": "PLAY_WITH_FIXED_CAMERA",
+          "focus": {
+            "kind": "object",
+            "name": "Main Camera"
+          },
+          "hint": "この時点ではカメラは1ミリも動きません。『見切れる』こと自体が固定カメラの限界の証拠です。",
+          "instruction": "Practice Sceneを開き、Hierarchyで Main Camera を選び、Inspector > Transform の Position をメモします。まず追従スクリプトを付けない状態で Play し、Player を矢印キーやWASDで画面の端まで歩かせ、プレイヤーが見切れることを Gameビューで確認します。",
+          "location": "ツールバー（Playボタン）"
+        },
+        {
+          "expected_action": "IMAGINE_FOLLOW_POSITION",
+          "focus": {
+            "kind": "object",
+            "name": "Player"
+          },
+          "hint": "カメラを置く場所は『Playerが見える位置』が基準です。真後ろより斜め上からの方が地面と進行方向が見えます。",
+          "instruction": "Playを停止し、Hierarchyで Player を選んで Sceneビューで開始位置に戻します。次に Main Camera に付いている（または後続モジュールで付ける）追従の考え方として、カメラがPlayerの後ろを付いてくる場合の見え方を、SceneビューでカメラをPlayerの斜め後ろへ手動で動かしてイメージします。",
+          "location": "Sceneビュー"
+        },
+        {
+          "expected_action": "COMPARE_FIXED_AND_FOLLOW",
+          "hint": "比べるポイントは2つだけです。『操作対象を見失わないか』と『周囲の情報が見えるか』です。",
+          "instruction": "もう一度 Play し、今度は自分がカメラ係になったつもりで、Playerが画面中央付近に留まる見え方と、最初の固定カメラで見切れた見え方との違いを言葉にします。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "CHECK_CONSOLE_CLEAN",
+          "hint": "比較実験ではSceneを保存し直さないでください。開始位置のまま残すのが次のモジュールの前提です。",
+          "instruction": "Playを停止し、Consoleに赤いErrorが出ていないことを確認してモジュールを終えます。",
+          "location": "Console"
         }
       ],
       "title": "Followの目的"
@@ -34,7 +67,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Target参照一致。",
+          "checklist": [
+            "Target欄がNone（空）ではなくPlayerになっている",
+            "PlayしてもTarget未設定のエラーが出ない"
+          ],
+          "description": "追従スクリプトのTarget欄にPlayerのTransformが正しく参照設定されている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -42,10 +79,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "追従カメラは、闇雲に動くのではなく『誰を追うか』が決まって初めて動けます。その相手をコード側で指し示すのが Target 参照で、[SerializeField] private Transform target; のようなフィールドに Player の Transform を入れて使います。参照が空（None）のままPlayすると追従は一切起きず、NullReferenceExceptionの原因にもなります。",
       "id": "UN-20-02",
       "lesson_id": "UN-20",
-      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "notes": "Target欄に Player の『オブジェクトそのもの』ではなく Transform が入る点に注意してください。UnityではTransform型の欄へHierarchyのPlayerをドラッグすると自動でそのTransformが入ります。",
       "objective": "Target参照を自力で説明・操作する。",
       "prerequisites": [
         "UN-20-01"
@@ -54,9 +92,41 @@
       "source_judgment": "PROPERTY",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
-          "instruction": "PlayerをTargetとして参照設定。"
+          "expected_action": "DECLARE_TARGET_FIELD",
+          "focus": {
+            "kind": "asset",
+            "name": "CameraFollow"
+          },
+          "hint": "フィールド名は target と小文字で書きます。SerializeFieldを付けるとprivateでもInspectorに欄が表示されます。",
+          "instruction": "Projectウィンドウ > Assets で CameraFollow スクリプト（無ければ右クリック > Create > MonoBehaviour Script で『CameraFollow』という名前で作成）を開き、外部エディタで public class CameraFollow の中に [SerializeField] private Transform target; と書いて保存します。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "CHECK_TARGET_EMPTY",
+          "focus": {
+            "component": "CameraFollow",
+            "kind": "inspector",
+            "name": "Main Camera"
+          },
+          "hint": "スクリプトを付けた直後は必ずNoneです。ここを確認せずPlayするのが一番多いつまずきです。",
+          "instruction": "Unityに戻り、Hierarchyで Main Camera を選び、Inspector > CameraFollow の Target 欄が空（None）であることを確認します。",
+          "location": "Inspector > CameraFollow"
+        },
+        {
+          "expected_action": "ASSIGN_PLAYER_TO_TARGET",
+          "focus": {
+            "kind": "object",
+            "name": "Player"
+          },
+          "hint": "ドラッグが難しい場合はTarget欄右端の◎（ピッカー）を押し、一覧からPlayerを選んでも同じ結果になります。",
+          "instruction": "Hierarchyの Player を、Inspectorの Target 欄へドラッグ＆ドロップします。欄に『Player (Transform)』と表示されれば参照設定は完了です。",
+          "location": "Inspector > CameraFollow"
+        },
+        {
+          "expected_action": "PLAY_AND_CHECK_NO_ERROR",
+          "hint": "『動かない』のは想定内です。ここでの合格条件は参照が入っていることだけです。",
+          "instruction": "Ctrl+SでSceneを保存し、PlayしてPlayerを動かします。この段階ではまだ追従コードが無いためカメラは動きませんが、ConsoleにTarget関連のエラーが出ないことを確認します。",
+          "location": "Console"
         }
       ],
       "title": "Target参照"
@@ -65,7 +135,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Offset値一致。",
+          "checklist": [
+            "Offsetに(0, 5, -7)相当のずれが入っている",
+            "PlayでカメラとPlayerの距離感が意図通りになっている"
+          ],
+          "description": "Offsetの値が設定され、カメラがPlayerから決めた分だけ離れた位置に配置されている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -73,10 +147,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "Offsetは、Targetの位置からカメラをどれだけずらして置くかを表す Vector3 の値です。たとえば offset = (0, 5, -7) なら『Playerの真上5、後ろ7』の位置にカメラが来ます。Offsetを変えるだけで、見下ろし気味の画面にも、背中越しの画面にも調整できます。",
       "id": "UN-20-03",
       "lesson_id": "UN-20",
-      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "notes": "Offsetはワールド座標のずれとして扱います。Playerが回転してもカメラのずらし方向は変わらない、という前提で値を決めてください（回転に追随させる設計は別手法です）。",
       "objective": "Offsetを自力で説明・操作する。",
       "prerequisites": [
         "UN-20-02"
@@ -85,9 +160,37 @@
       "source_judgment": "PROPERTY",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
-          "instruction": "Offsetを設定。"
+          "expected_action": "DECLARE_OFFSET_FIELD",
+          "focus": {
+            "kind": "asset",
+            "name": "CameraFollow"
+          },
+          "hint": "数字の意味を1つずつ声に出してから書くと、後で調整するときに迷いません。Yが高度、-Zが後方です。",
+          "instruction": "外部エディタで CameraFollow に [SerializeField] private Vector3 offset = new Vector3(0f, 5f, -7f); を追加して保存します。X=0（左右ずれなし）、Y=5（上）、Z=-7（後ろ）という内訳です。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "VERIFY_OFFSET_IN_INSPECTOR",
+          "focus": {
+            "component": "CameraFollow",
+            "kind": "inspector",
+            "name": "Main Camera"
+          },
+          "hint": "Inspectorで直した値が優先されます。コードの初期値は『最初に付けたときの値』にすぎません。",
+          "instruction": "Unityに戻り、Main Camera を選び、Inspector > CameraFollow に Offset の X/Y/Z 欄が 0 / 5 / -7 で表示されることを確認します。違う値ならここで直接打ち替えます。",
+          "location": "Inspector > CameraFollow"
+        },
+        {
+          "expected_action": "PLAY_CHECK_OFFSET_VIEW",
+          "hint": "Playerが画面ど真ん中ならOffsetが効いていません。前方（進行方向側）に余白があるのが良い構図です。",
+          "instruction": "LateUpdate内の追従行が target.position + offset を使う形になっている前提で Play し、GameビューでPlayerが画面下寄り・前方に空間を残して映ることを確認します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "COMPARE_OFFSET_DISTANCE",
+          "hint": "比べるのは1項目だけにしてください。YとZを同時に変えると、どちらの効果か分からなくなります。",
+          "instruction": "Playを止め、OffsetのZを -10 に変えて再Playし、カメラが遠くなってPlayerが小さく映る変化を比べます。確認後は Z=-7 に戻して保存します。",
+          "location": "Inspector > CameraFollow"
         }
       ],
       "title": "Offset"
@@ -96,7 +199,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "更新関数構造。",
+          "checklist": [
+            "追従コードがLateUpdateメソッド内にある",
+            "Playで移動中のカメラのガタつきがない"
+          ],
+          "description": "追従処理がLateUpdateの中に書かれ、Updateの後にカメラ位置が更新される構造になっている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -104,10 +211,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 9,
+      "explanation": "カメラの追従を Update で書くと、プレイヤーの移動処理より先にカメラが動いてしまい、1フレームだけ古い位置を映してガタつくことがあります。LateUpdate は全オブジェクトの Update が終わった後に呼ばれるため、『動いた後のPlayer』を基準にカメラを置けます。追従カメラの標準の置き場所がLateUpdateなのはこのためです。",
       "id": "UN-20-04",
       "lesson_id": "UN-20",
-      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "notes": "Updateの中に追従を書いても動くには動きます。違いは移動中の微妙なブレなので、横移動しながらGameビューをよく見て比べてください。",
       "objective": "LateUpdateを自力で説明・操作する。",
       "prerequisites": [
         "UN-20-03"
@@ -116,9 +224,32 @@
       "source_judgment": "STRUCTURE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
-          "instruction": "LateUpdateで追従更新。"
+          "expected_action": "WRITE_LATEUPDATE_FOLLOW",
+          "focus": {
+            "kind": "asset",
+            "name": "CameraFollow"
+          },
+          "hint": "LateUpdateはUnityが自動で呼ぶ約束の名前です。Lateupdateのように小文字が混ざると呼ばれなくなります。",
+          "instruction": "外部エディタで CameraFollow を開き、void LateUpdate() { transform.position = target.position + offset; } と書きます。UpdateではなくLateUpdateという名前であることを綴りまで確認します。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "CHECK_COMPILE_ERROR",
+          "hint": "targetが未宣言などのエラーはこの段階で潰します。Playできても古いコードで動いている場合があるためです。",
+          "instruction": "保存してUnityに戻り、Consoleにコンパイルエラー（赤文字）が出ていないことを確認します。エラーがある場合は行番号を手がかりにIDEで修正します。",
+          "location": "Console"
+        },
+        {
+          "expected_action": "PLAY_CHECK_LATE_FOLLOW",
+          "hint": "真横へのダッシュが一番ブレに気づきやすい動きです。ゆっくり歩きだけで判定しないでください。",
+          "instruction": "Playし、Playerを左右に往復させながらGameビューを見ます。カメラがPlayerの動きに遅れず付き、画面端での引っかかりや1フレーム遅れのブレがないことを確認します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "COMPARE_UPDATE_VS_LATE",
+          "hint": "戻し忘れが一番危険です。最後にメソッド名がLateUpdateであることを目で確認してから終えてください。",
+          "instruction": "試しにメソッド名を一時的に Update に変えてPlayし、ブレの違いを感じたら、LateUpdateに戻して保存します。",
+          "location": "外部エディタ（IDE）"
         }
       ],
       "title": "LateUpdate"
@@ -127,7 +258,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "補間処理構造。",
+          "checklist": [
+            "SmoothDamp（または同等の補間）がLateUpdate内にある",
+            "smoothTime等の調整値がInspectorから変更できる",
+            "Playで急停止時にカメラが滑らかに寄る"
+          ],
+          "description": "SmoothDampによる補間追従が実装され、硬直追従より滑らかにカメラが動く",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -135,10 +271,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 10,
+      "explanation": "位置を毎フレームぴったり合わせる追従は、急停止や方向転換で画面がカクついて見えます。Vector3.SmoothDampを使うと、現在位置から目標位置へ速度を保ちながら滑らかに近づくため、自然な『遅れて付いてくる』動きになります。smoothTimeで遅れ具合を調整できるのが特徴です。",
       "id": "UN-20-05",
       "lesson_id": "UN-20",
-      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "notes": "SmoothDampには現在速度を保持する変数（ref velocity）が必須です。ローカル変数で毎回作り直すと滑らかさが失われるので、フィールドとして保持してください。",
       "objective": "Smooth追従を自力で説明・操作する。",
       "prerequisites": [
         "UN-20-04"
@@ -147,9 +284,37 @@
       "source_judgment": "STRUCTURE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
-          "instruction": "SmoothDamp等の補間例を確認。"
+          "expected_action": "ADD_SMOOTH_FIELDS",
+          "focus": {
+            "kind": "asset",
+            "name": "CameraFollow"
+          },
+          "hint": "velocityに初期値を入れる必要はありません。SmoothDampが書き込みながら使います。",
+          "instruction": "外部エディタで CameraFollow に [SerializeField] private float smoothTime = 0.15f; と private Vector3 velocity; を追加します。velocityはSmoothDampが速度を持ち越すための専用変数です。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "WRITE_SMOOTHDAMP",
+          "hint": "第3引数の ref velocity の ref を忘れるとコンパイルエラーになります。エラーメッセージにもその旨が出ます。",
+          "instruction": "LateUpdateの中身を、Vector3 desired = target.position + offset; transform.position = Vector3.SmoothDamp(transform.position, desired, ref velocity, smoothTime); の2行に書き換えて保存します。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "PLAY_CHECK_SMOOTH_STOP",
+          "hint": "急停止と急発進の両方で見てください。滑らかさは『止まるとき』に最も目立ちます。",
+          "instruction": "UnityでPlayし、Playerを走らせて急停止します。カメラがピタッと止まらず、少し滑ってからPlayerの後ろで止まることをGameビューで確認します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "TUNE_SMOOTH_TIME",
+          "focus": {
+            "component": "CameraFollow",
+            "kind": "inspector",
+            "name": "Main Camera"
+          },
+          "hint": "0.5は極端な確認用です。実用は0.1〜0.2程度が目安で、酔いやすい人は小さめが無難です。",
+          "instruction": "Playを止め、Inspectorで Smooth Time を 0.5 に上げて再Playし、遅れが大きくなることを確認します。最後に 0.15 に戻して保存します。",
+          "location": "Inspector > CameraFollow"
         }
       ],
       "title": "Smooth追従"
@@ -158,7 +323,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "向き制御構造。",
+          "checklist": [
+            "LateUpdate内でLookAtまたは回転追従が行われている",
+            "PlayでPlayerがカーブしても画面内に留まる"
+          ],
+          "description": "LookAt等でカメラの向きがTargetへ追従し、Playerが画面内に捉え続けられている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -166,10 +335,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "位置だけ追従しても、カメラの向きが固定ではPlayerが画面の隅に寄ってしまいます。transform.LookAt(target.position) を使うと、カメラの正面（+Z）が常にTargetへ向くため、Playerを画面内に捉え続けられます。位置の追従と向きの追従はセットで初めて『見続けるカメラ』になります。",
       "id": "UN-20-06",
       "lesson_id": "UN-20",
-      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "notes": "LookAtはカメラをTargetの中心へ向けます。Playerの足元ばかり映る場合は、注視点に少し上方向のオフセット（例：+ Vector3.up * 1.5f）を足してください。",
       "objective": "LookAt/向きを自力で説明・操作する。",
       "prerequisites": [
         "UN-20-05"
@@ -178,9 +348,36 @@
       "source_judgment": "STRUCTURE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
-          "instruction": "LookAtまたは回転追従を追加。"
+          "expected_action": "ADD_LOOKAT",
+          "focus": {
+            "kind": "asset",
+            "name": "CameraFollow"
+          },
+          "hint": "Vector3.up * 1.5f は『注視点を1.5上げる』意味です。0にすると足元注視になり画面が下がりすぎます。",
+          "instruction": "外部エディタで CameraFollow の LateUpdate の末尾に transform.LookAt(target.position + Vector3.up * 1.5f); を追加して保存します。注視点はPlayerの少し上（頭の高さ付近）です。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "PLAY_CHECK_LOOKAT_CIRCLE",
+          "hint": "直進だけではLookAtの効果は分かりません。曲がる動きで初めて向き追従が試されます。",
+          "instruction": "Playし、Playerを円を描くように歩かせます。カメラが回り込みながらPlayerを捉え続け、Playerが画面外へ消えないことをGameビューで確認します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "CHECK_FRUSTUM_DIRECTION",
+          "focus": {
+            "kind": "object",
+            "name": "Main Camera"
+          },
+          "hint": "Sceneビューでカメラの向きが見えるのが確認のコツです。Gameビューだけだと『映っている理由』が分かりません。",
+          "instruction": "Sceneビューで Main Camera を選び、カメラの錐台（Frustum）の先がPlayer方向を向いていることを、Play中に視点を引いて確認します。",
+          "location": "Sceneビュー"
+        },
+        {
+          "expected_action": "VERIFY_LOOKAT_EFFECT",
+          "hint": "外したときとの差が、この1行の仕事です。戻した後の保存を忘れないでください。",
+          "instruction": "Playを停止し、LookAt行を一時的にコメントアウトして再PlayするとPlayerが見切れることを確認したら、コメントを外して保存します。",
+          "location": "外部エディタ（IDE）"
         }
       ],
       "title": "LookAt/向き"
@@ -189,7 +386,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "破綻例を説明。",
+          "checklist": [
+            "Playerを壁に寄せてカメラの破綻を再現した",
+            "破綻の原因をOffsetと壁の位置で説明できた"
+          ],
+          "description": "壁際でカメラが壁にめり込む・見えなくなる等の破綻を実際に観察し、原因を説明できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -197,10 +398,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "追従カメラの弱点は壁際です。Playerが壁に寄ると、Offset分だけ後ろにあるカメラが壁の向こう側や壁の中に入り、画面が真っ黒になったり向こう側が見えたりします。このモジュールでは実際に破綻を起こして観察し、『なぜ壊れるか』をOffsetと壁の位置関係で説明できるようにします。",
       "id": "UN-20-07",
       "lesson_id": "UN-20",
-      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "notes": "壁の中に入ったカメラが真っ黒になるのは、壁の内側（裏面）を見ているためです。バグではなく、位置計算だけでは壁を避けられないという設計上の限界です。",
       "objective": "壁際の問題を自力で説明・操作する。",
       "prerequisites": [
         "UN-20-06"
@@ -209,9 +411,36 @@
       "source_judgment": "MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
-          "instruction": "壁/障害物で破綻箇所を観察。"
+          "expected_action": "PREPARE_WALL",
+          "focus": {
+            "kind": "object",
+            "name": "Wall"
+          },
+          "hint": "壁はPlayerの背後方向（カメラが下がる側）に必要です。正面の壁では破綻は起きません。",
+          "instruction": "Sceneビューで、Playerの移動範囲の端にある壁（Wall）を選び、Playerが壁際まで歩ける配置であることを確認します。壁が無ければ Cube を薄く伸ばして Wall という名前で置きます。",
+          "location": "Sceneビュー"
+        },
+        {
+          "expected_action": "REPRODUCE_WALL_CLIP",
+          "hint": "ゆっくり後退すると、めり込み始める距離が体感できます。その距離がほぼOffsetのZ分です。",
+          "instruction": "Playし、Playerを壁に背中が付くまで後退させます。Gameビューで画面が壁にめり込む・真っ黒になる・壁の向こうが見える等の破綻が起きる瞬間を観察します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "OBSERVE_CAMERA_IN_WALL",
+          "focus": {
+            "kind": "object",
+            "name": "Main Camera"
+          },
+          "hint": "原因は『カメラ位置＝Player＋Offset』という計算が壁の存在を知らないことです。Sceneビューで位置関係を見れば一目瞭然です。",
+          "instruction": "Playしたまま Sceneビューに切り替え、Main Camera の位置が壁の内側または向こう側に入っていることを目で確認します。",
+          "location": "Sceneビュー"
+        },
+        {
+          "expected_action": "NOTE_RAYCAST_SOLUTION",
+          "hint": "対処の実装は応用範囲です。ここでは『破綻の再現と原因説明』がClear条件です。",
+          "instruction": "Playを止め、破綻への対処案として『カメラとPlayerの間にRaycastを飛ばし、壁があれば手前に寄せる』方法があることをメモし、このモジュールでは実装せず観察で終えます。",
+          "location": "Inspector > CameraFollow"
         }
       ],
       "title": "壁際の問題"
@@ -220,23 +449,53 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Play比較と調整値。",
+          "checklist": [
+            "パターンA（標準）とパターンB（変更後）の両方をPlayした",
+            "違いを言葉で記録した",
+            "最終値をInspectorに残して保存した"
+          ],
+          "description": "OffsetとsmoothTimeを変えた2パターンをPlayで比較し、選んだ調整値を保存できている",
           "type": "VISUAL"
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 10,
+      "explanation": "同じ追従カメラでも、OffsetとsmoothTimeの組み合わせで操作感は大きく変わります。遠く・滑らかな設定は見やすい反面レスポンスが鈍く、近く・硬い設定はキビキビしますが画面酔いしやすくなります。2パターンを実際に比べて、自分の好みの値を保存するところまで行う演習です。",
       "id": "UN-20-EX01",
       "lesson_id": "UN-20",
-      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "notes": "比較は必ず『同じコースを同じように歩く』条件で行ってください。歩き方が違うと比較になりません。",
       "objective": "Follow調整比較を自力で説明・操作する。",
       "prerequisites": [],
       "retry_policy": "FAILED_ITEMS_ONLY",
       "source_judgment": "VISUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
-          "instruction": "Offset/速度を調整して保存。"
+          "expected_action": "RECORD_PATTERN_A",
+          "focus": {
+            "component": "CameraFollow",
+            "kind": "inspector",
+            "name": "Main Camera"
+          },
+          "hint": "メモは数値だけでなく『急停止で少し滑る』のような体感も1行添えてください。",
+          "instruction": "Inspector > CameraFollow で現在の Offset (0, 5, -7) と Smooth Time 0.15 を『パターンA』としてメモし、Playして直進・カーブ・急停止の見え方を確認します。",
+          "location": "Inspector > CameraFollow"
+        },
+        {
+          "expected_action": "PLAY_PATTERN_B",
+          "hint": "パターンBは『見下ろしが強い・遅れが大きい』はずです。そうならない場合は値の反映漏れを疑ってください。",
+          "instruction": "Playを止め、Offsetを (0, 8, -11)、Smooth Time を 0.35 に変えた『パターンB』で同じ動きをPlayし、遠く・ゆったりした見え方になることを確認します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "COMPARE_PATTERNS",
+          "hint": "正解はありません。『カーブで見失いにくい方』など、選んだ理由を1つ決めることが演習の目的です。",
+          "instruction": "2パターンの違い（見える範囲、遅れ、酔いにくさ）を比べて、自分が残したい方を1つ選びます。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "SAVE_CHOSEN_VALUES",
+          "hint": "保存前にPlayを止めてください。Play中の変更は停止時に元へ戻る場合があります。",
+          "instruction": "選んだ方の値をInspectorに入力し直し、Ctrl+SでSceneを保存します。Consoleにエラーがないことを確認して終えます。",
+          "location": "Console"
         }
       ],
       "supplementary": true,
@@ -246,7 +505,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "8 Moduleの必須状態が再検査を通過し、Lesson固有のSummary成果（Light配置/Shader Graph/C#実行/データ構造/入力・CC制御）が存在。未解決Compile Error/Exceptionなし。Manual確認項目を本人が完了。",
+          "checklist": [
+            "CameraFollowに全要素が揃っている",
+            "Playで追従・滑らかさ・注視が同時に確認できた",
+            "壁際の破綻を説明できた",
+            "保存後に開き直してもエラーがない"
+          ],
+          "description": "Target・Offset・LateUpdate・SmoothDamp・LookAtが揃った追従カメラが通しで動作し、保存・再オープン後も再現できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -254,10 +519,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 15,
+      "explanation": "UN-20の総仕上げです。Target参照、Offset、LateUpdate、SmoothDamp、LookAtを一つのCameraFollowスクリプトに組み上げ、壁際の破綻まで含めて通しで再現します。個別モジュールで作った部品が、1本の動作する追従カメラとしてつながることを確認する課題です。",
       "id": "UN-20-SUMMARY",
       "lesson_id": "UN-20",
-      "notes": "コードの静的構造だけで動作正当性を断定しない。",
+      "notes": "Summaryでは新しい部品は足しません。動かない場合は『参照→計算→補間→向き』の順に切り分けて確認してください。",
       "objective": "Camera Followの8 Moduleを統合し、操作を通しで再現する。",
       "prerequisites": [
         "UN-20-01",
@@ -272,9 +538,43 @@
       "source_judgment": "STATE / PROPERTY / STRUCTURE + 必要なVISUAL・MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "未達を状態・参照・コード構造・実行確認に分けて戻る。",
-          "instruction": "STEP 01 操作項目を振り返る。STEP 02 専用Practiceを初期状態から一連操作。STEP 03 Scene/Asset/Inspector/Consoleを確認。STEP 04 保存・再オープンして再検査。"
+          "expected_action": "SUMMARY_CHECK_SCRIPT_COMPLETE",
+          "focus": {
+            "kind": "asset",
+            "name": "CameraFollow"
+          },
+          "hint": "不足がある場合は該当モジュール（02〜06）に戻って補ってください。Summaryの場で新規に書き足さないのが切り分けのコツです。",
+          "instruction": "外部エディタで CameraFollow を開き、target、offset、smoothTime、velocityの4フィールドと、LateUpdate内のSmoothDamp＋LookAtが全て揃っていることを行ごとに指さし確認します。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "SUMMARY_CHECK_INSPECTOR",
+          "focus": {
+            "component": "CameraFollow",
+            "kind": "inspector",
+            "name": "Main Camera"
+          },
+          "hint": "コードが正しくてもInspectorの参照が外れていれば動きません。両方を見るのが通し確認です。",
+          "instruction": "Hierarchyで Main Camera を選び、Inspectorで Target=Player、Offset=(0, 5, -7)、Smooth Time=0.15（EXで選んだ最終値でも可）が入っていることを確認します。",
+          "location": "Inspector > CameraFollow"
+        },
+        {
+          "expected_action": "SUMMARY_PLAY_ALL",
+          "hint": "4つを別々のPlayで確認しないでください。『一続きで起きる』ことが統合の証拠です。",
+          "instruction": "Playし、直進→カーブ→急停止→壁際への後退、の順にPlayerを動かし、追従・滑らかさ・注視・壁際破綻の4現象を1回のPlayで全部再現します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "SUMMARY_SAVE_AND_CONSOLE",
+          "hint": "保存はSceneとAssetの両方が対象です。Consoleの赤が0件であることが終了条件に含まれます。",
+          "instruction": "Playを止め、Ctrl+SでSceneとスクリプトを保存し、Consoleに未解決のErrorが無いことを確認します。",
+          "location": "Console"
+        },
+        {
+          "expected_action": "SUMMARY_REOPEN_REPLAY",
+          "hint": "開き直しで参照が消える場合は、保存前にPlay中だった可能性が高いです。その場合は止めてから保存し直してください。",
+          "instruction": "Sceneを一度閉じて開き直し、再度Playして同じ追従が再現されることを確認して終えます。",
+          "location": "ツールバー（Playボタン）"
         }
       ],
       "title": "Summary｜Lesson Summary課題"

@@ -5,7 +5,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "変数名と保持値、ログ出力の対応を説明できる。",
+          "checklist": [
+            "教材例の変数宣言を読んだ",
+            "コード内で値が保持される点を確認した",
+            "Debug.Logで値を表示した"
+          ],
+          "description": "変数名と保持している値、ログ出力の対応を説明できる",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -13,34 +18,47 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 6,
+      "explanation": "変数は、値に名前を付けた入れ物です。scoreという名前の箱に100という数を入れておけば、プログラムのあちこちからその名前で値を取り出せます。ここでは教材Scriptを読みながら、「宣言した場所・入れた値・使う場所」の3点がどう対応するかを確認します。",
       "id": "UN-13-01",
       "lesson_id": "UN-13",
-      "notes": "変数はComponentのInspector表示とは同一ではない。",
+      "notes": "変数はComponentのInspector表示とは同一ではありません。コードの中で宣言しただけの変数はInspectorに自動で出るわけではなく、保持場所はあくまでコード内です。",
       "objective": "変数が値を保持する名前付き領域であることを例で確認する。",
       "prerequisites": [],
       "retry_policy": "FAILED_ITEMS_ONLY",
       "source_judgment": "MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "HelloUnity Scriptを開く"
+          "expected_action": "OPEN_SCRIPT_READ_DECLARATION",
+          "focus": {
+            "kind": "asset",
+            "name": "HelloUnity.cs"
+          },
+          "hint": "宣言行はclassの中、メソッドの外か中にあります。まず「int score」のように型＋名前の並びを探してください。",
+          "instruction": "IDEでHelloUnity Script（UN-12で作成したもの）を開き、教材例として書かれている変数宣言の行（例: int score = 100;）を見つけます。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "教材例の変数宣言を読む"
+          "expected_action": "DECOMPOSE_DECLARATION",
+          "hint": "=は数学の「等しい」ではなく「右の値を左の箱に入れる」という意味です。読み方をここで切り替えてください。",
+          "instruction": "宣言行を「型（int）・名前（score）・値（100）」の3部分に分解して読み、名前が値の入れ物のラベルになっていることを確認します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Inspectorではなくコード内で値が保持される点を確認"
+          "expected_action": "VERIFY_VALUE_HELD_IN_CODE",
+          "hint": "Inspectorに出るのはpublic等の一部の変数だけです。「見えない＝無い」ではないことをここで押さえます。",
+          "instruction": "この変数がInspectorのどこかに表示されるのではなく、実行中のプログラム内部で保持される値だという点を、Unity側のInspectorと見比べて確認します。",
+          "location": "Inspector"
         },
         {
-          "expected_action": "",
-          "hint": "宣言・値・利用箇所を色分けして読む。",
-          "instruction": "Debug.Logで表示。"
+          "expected_action": "LOG_VARIABLE_VALUE",
+          "focus": {
+            "kind": "asset",
+            "name": "HelloUnity.cs"
+          },
+          "hint": "Consoleの数値が宣言の値と一致すれば、「名前→値→出力」の対応が実証できたことになります。",
+          "instruction": "Startメソッド内に Debug.Log(score); を書き、保存→Playして、Consoleに宣言で入れた値（例: 100）がそのまま表示されることを確認します。",
+          "location": "Console"
         }
       ],
       "title": "変数とは"
@@ -49,7 +67,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Consoleに代入した値が表示される。",
+          "checklist": [
+            "int scoreを宣言した",
+            "値を代入した",
+            "Debug.Log(score)を書いた",
+            "PlayしてConsoleで値を確認した"
+          ],
+          "description": "代入した値がConsoleに表示される",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -57,10 +81,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": "変数を使う正式な手順は「型と名前を宣言し、値を代入する」ことです。ここではint scoreを宣言して値を入れ、Debug.Logで出すまでを通しで行います。保存→コンパイル→Play→Console確認という実行サイクルも、この型で体に覚えます。",
       "id": "UN-13-02",
       "lesson_id": "UN-13",
-      "notes": "同じ名前を同一スコープで重複宣言しない。",
+      "notes": "同じ名前を同一スコープで重複宣言しないこと。「int score」を同じ範囲でもう一度書くとエラーになります。値を変えたいだけなら代入だけを書いてください。",
       "objective": "型と名前を指定し、値を代入してログへ出す。",
       "prerequisites": [
         "UN-13-01"
@@ -69,39 +94,28 @@
       "source_judgment": "STRUCTURE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Script内に教材指定のint score宣言"
+          "expected_action": "DECLARE_INT_SCORE",
+          "hint": "宣言は「箱を用意する」行です。この時点ではまだ中身は決まっていません。",
+          "instruction": "IDEでScriptのStartメソッド内に、教材指定どおり「int score;」と宣言する行を書きます。行末にセミコロン ; を付けます。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "値を代入"
+          "expected_action": "ASSIGN_VALUE_TO_SCORE",
+          "hint": "代入の=は1つです。==と書くと意味が変わるので、ここでは必ず=1つにしてください。",
+          "instruction": "次の行に「score = 100;」のように値を代入する行を書きます。宣言と同時に「int score = 100;」と1行にまとめた形でも構いません。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Debug.Log(score)"
+          "expected_action": "WRITE_DEBUG_LOG_SCORE",
+          "hint": "\"score\"とクォートで囲むと文字そのものが出てしまいます。囲まずに書くのが変数の中身を出す書き方です。",
+          "instruction": "続けて「Debug.Log(score);」と書き、Ctrl+Sで保存します。カッコの中に変数名だけを入れ、文字列のように\"\"で囲まないことがポイントです。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "保存"
-        },
-        {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "UnityでCompile"
-        },
-        {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Play"
-        },
-        {
-          "expected_action": "",
-          "hint": "セミコロンと大文字小文字を確認。",
-          "instruction": "Console確認。"
+          "expected_action": "PLAY_AND_CHECK_CONSOLE",
+          "hint": "表示されない場合は、ScriptがGameObjectにアタッチされているかと、コードがStart内にあるかを先に確認してください。",
+          "instruction": "Unityへ戻ってコンパイル完了を待ち、Playボタンを押して、Consoleに代入した値（例: 100）が表示されることを確認します。",
+          "location": "Console"
         }
       ],
       "title": "変数の宣言と代入"
@@ -110,7 +124,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "整数値と演算結果がConsoleに出る。",
+          "checklist": [
+            "int a／bを宣言して値を入れた",
+            "加算・減算を行った",
+            "結果をDebug.Logで確認した",
+            "値を変えて再実行した"
+          ],
+          "description": "整数値と演算結果がConsoleに出る",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -118,10 +138,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": "intは小数を持たない整数専用の型です。スコアや残機数など、割り切れる数え方をする値に向いています。足し算・引き算の結果をログで確かめながら、整数同士の計算では答えも整数になること、特に割り算で小数部分が消えることを体感します。",
       "id": "UN-13-03",
       "lesson_id": "UN-13",
-      "notes": "整数除算では小数部分が切り捨てられる。",
+      "notes": "整数除算では小数部分が切り捨てられます。7 / 2 は3.5ではなく3になります。小数が欲しい場面では後のfloatを使います。",
       "objective": "整数型intを使い、整数演算の結果を確認する。",
       "prerequisites": [
         "UN-13-02"
@@ -130,29 +151,28 @@
       "source_judgment": "PROPERTY",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "int a/bを宣言"
+          "expected_action": "DECLARE_INT_A_B",
+          "hint": "割り算の切り捨てが見えるよう、割り切れない組み合わせ（7と2など）を選ぶのが観察のコツです。",
+          "instruction": "IDEのStartメソッド内に「int a = 7;」「int b = 2;」のように整数を入れた変数を2つ宣言します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "整数値を代入"
+          "expected_action": "ADD_AND_SUBTRACT_INTS",
+          "hint": "計算式そのものをDebug.Logに直接書くこともできますが、一度変数に入れると後の確認が楽になります。",
+          "instruction": "「int sum = a + b;」「int diff = a - b;」と加算・減算の結果を別の変数に入れる行を書きます。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "加算/減算"
+          "expected_action": "DIVIDE_INTS_AND_LOG",
+          "hint": "divの結果に注目してください。7/2なら3.5ではなく3になるはずです。それが整数除算の切り捨てです。",
+          "instruction": "割り算「int div = a / b;」も追加し、Debug.Logで sum・diff・div をそれぞれ出力するよう書いて保存します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Debug.Log結果を確認"
-        },
-        {
-          "expected_action": "",
-          "hint": "小数を扱うfloatとの違いを比較。",
-          "instruction": "値を変えて再実行。"
+          "expected_action": "RUN_VERIFY_CHANGE_VALUES",
+          "hint": "値を変えると答えも変わる、という連動が「変数で計算する」ことの実感になります。",
+          "instruction": "UnityでPlayしてConsoleの3つの結果が手計算と一致することを確認し、次にaの値を変えて再実行し、結果が連動して変わることを見ます。",
+          "location": "Console"
         }
       ],
       "title": "int"
@@ -161,7 +181,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "小数値がログへ表示され、型の違いを教材例で確認できる。",
+          "checklist": [
+            "floatとdoubleの変数を作った",
+            "小数値を代入して計算した",
+            "Debug.Logで表示した",
+            "Compile／Playで確認した"
+          ],
+          "description": "小数値がログへ表示され、型の違いを教材例で確認できる",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -169,10 +195,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": "速度や座標のように小数が必要な値には、floatやdoubleを使います。どちらも小数型ですが、扱える精度（細かさ）が異なります。Unityの標準はfloatです。両方を宣言して計算し、ログ表示の違いを見ながら使い分けの感覚を掴みます。",
       "id": "UN-13-04",
       "lesson_id": "UN-13",
-      "notes": "精度や表示桁数は型/出力形式により異なる。",
+      "notes": "精度や表示桁数は型や出力形式により異なります。Consoleの表示桁が短いからといって、内部の値まで丸まっているとは限りません。",
       "objective": "小数型の値を宣言し、計算結果を表示する。",
       "prerequisites": [
         "UN-13-03"
@@ -181,29 +208,28 @@
       "source_judgment": "STRUCTURE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "floatとdoubleの変数を作成"
+          "expected_action": "DECLARE_FLOAT_WITH_F",
+          "hint": "この f を忘れると、小数リテラルはdouble扱いになり代入でエラーになることがあります。floatにはfが必須と覚えてください。",
+          "instruction": "IDEのStartメソッド内に「float speed = 2.5f;」とfloat変数を宣言します。末尾の f がfloat用の目印であることを確認します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "小数値を代入"
+          "expected_action": "DECLARE_DOUBLE",
+          "hint": "doubleはfなしで書くのが標準です。2つの宣言行を並べると違いが一目で分かります。",
+          "instruction": "続けて「double preciseSpeed = 2.5;」のようにdouble変数も宣言し、こちらには f が付かないことを見比べます。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "計算"
+          "expected_action": "CALCULATE_AND_LOG_DECIMALS",
+          "hint": "計算式は単純なもので構いません。目的は小数として計算され、小数のまま出ることの確認です。",
+          "instruction": "それぞれに簡単な計算（例: speed * 2、preciseSpeed * 2）をさせ、結果をDebug.Logで両方出力するよう書いて保存します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Debug.Log"
-        },
-        {
-          "expected_action": "",
-          "hint": "floatリテラルには必要に応じてfを付ける。",
-          "instruction": "UnityでCompile/Play。"
+          "expected_action": "PLAY_CHECK_DECIMAL_LOG",
+          "hint": "UnityのTransformなど標準Componentの小数はほぼfloatです。今後は基本float、特に精度が要る計算だけdouble、が実務の目安です。",
+          "instruction": "Unityへ戻ってPlayし、Consoleに小数の結果が表示されること、floatとdoubleで表示される桁の細かさに違いがあることを確認します。",
+          "location": "Console"
         }
       ],
       "title": "float・double"
@@ -212,7 +238,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "true/falseと文字列がConsoleに表示される。",
+          "checklist": [
+            "bool isReady=trueを宣言した",
+            "string messageを宣言した",
+            "両方をDebug.Logで表示した",
+            "値を変更して再実行した"
+          ],
+          "description": "true／falseと文字列がConsoleに表示される",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -220,10 +252,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 6,
+      "explanation": "boolは true／false の2択だけを持つ型で、「準備できたか」「生きているか」といった状態を表します。stringは文字列の型で、メッセージや名前を扱います。この2つはゲームの状態管理と表示の両輪になる基本型です。",
       "id": "UN-13-05",
       "lesson_id": "UN-13",
-      "notes": "boolへ文字列を代入するなど型を混同しない。",
+      "notes": "boolへ文字列を代入するなど、型を混同しないこと。boolに入るのはtrueかfalseだけであり、「\"true\"」とクォートで囲んだ時点でstringになってしまいます。",
       "objective": "真偽値boolと文字列stringを宣言・出力する。",
       "prerequisites": [
         "UN-13-04"
@@ -232,19 +265,28 @@
       "source_judgment": "PROPERTY",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "bool isReady=true、string messageを教材どおり宣言"
+          "expected_action": "DECLARE_BOOL_AND_STRING",
+          "hint": "stringの値は必ずダブルクォート \" で囲みます。boolのtrue／falseにはクォートを付けません。この対比が要点です。",
+          "instruction": "IDEのStartメソッド内に、教材どおり「bool isReady = true;」と「string message = \\\"Ready\\\";」のように、bool変数とstring変数を宣言します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Debug.Logで両方表示"
+          "expected_action": "LOG_BOOL_AND_STRING",
+          "hint": "2行に分けて出すと、どちらの出力がどの変数かConsoleで区別しやすくなります。",
+          "instruction": "「Debug.Log(isReady);」「Debug.Log(message);」と2行書き、保存します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "文字列はダブルクォートで囲む。",
-          "instruction": "値を変更して再実行。"
+          "expected_action": "PLAY_CHECK_BOOL_STRING",
+          "hint": "boolはConsoleでは True／False と頭文字が大文字で表示されます。コード内のtrueとは見た目が少し違いますが同じ値です。",
+          "instruction": "UnityでPlayし、Consoleに「True」とメッセージ文字列がそれぞれ表示されることを確認します。",
+          "location": "Console"
+        },
+        {
+          "expected_action": "CHANGE_VALUES_RERUN",
+          "hint": "状態が変われば表示も変わる。この連動が、後の条件分岐（UN-14）でboolを使う土台になります。",
+          "instruction": "isReadyをfalseに、messageの中身を別の文に書き換えて保存し、再実行してConsoleの表示が両方とも書き換えた内容に変わることを確認します。",
+          "location": "Console"
         }
       ],
       "title": "bool・string"
@@ -253,7 +295,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "変換前後の型/値を確認し、指定変換が実行される。",
+          "checklist": [
+            "int値とfloat値を用意した",
+            "キャストまたはConvertの例を入力した",
+            "変換前後をDebug.Logで出した",
+            "Compile／Playで確認した"
+          ],
+          "description": "変換前後の型と値を確認し、指定した変換が実行される",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -261,10 +309,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": "型変換は、ある型の値を別の型として扱い直す操作です。intとfloatの間のように自動で変換される場合と、(int)のようなキャストで明示する場合があります。変換前後の値をログで並べると、小数が整数化でどう変わるかが見えます。",
       "id": "UN-13-06",
       "lesson_id": "UN-13",
-      "notes": "小数から整数への変換で値が変わる可能性。",
+      "notes": "小数から整数への変換では値が変わる可能性があります。3.9をintにすると3になり、小数部分は戻ってきません。",
       "objective": "数値型の変換を明示し、変換結果を比較する。",
       "prerequisites": [
         "UN-13-05"
@@ -273,24 +322,28 @@
       "source_judgment": "MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "int値とfloat値を用意"
+          "expected_action": "PREPARE_INT_AND_FLOAT",
+          "hint": "変換の効果が見えるよう、floatは小数部分のある値（3.9など）を選んでください。",
+          "instruction": "IDEのStartメソッド内に「float f = 3.9f;」と「int n = 10;」のように、変換元になるfloat値とint値を用意します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "教材のCastまたはConvert例を入力"
+          "expected_action": "WRITE_CAST_AND_IMPLICIT",
+          "hint": "(int)と前に書くのがキャストの形です。int→floatは範囲が広がる方向なので、キャストなしでも代入できます。",
+          "instruction": "「int fAsInt = (int)f;」とキャストを書いてfloat→int変換を行い、あわせて「float nAsFloat = n;」のように自動で変換される（暗黙の）例も書きます。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "変換前後をDebug.Log"
+          "expected_action": "LOG_BEFORE_AFTER_CONVERSION",
+          "hint": "3つの出力を並べると、「3.9 → 3」という変化と「10 → 10（小数表現）」の違いが一度に見えます。",
+          "instruction": "変換前のf、変換後のfAsInt、nAsFloatをそれぞれDebug.Logで出力するよう書き、保存します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "変換が暗黙か明示か教材コードを見分ける。",
-          "instruction": "Compile/Play。"
+          "expected_action": "PLAY_VERIFY_CONVERSION",
+          "hint": "キャストによるint化は切り捨てです。四捨五入したい場面とは方法が別、という区別もここで付けておいてください。",
+          "instruction": "UnityでPlayし、Consoleで変換後の値を確認します。特に3.9が3になっていること（四捨五入ではなく切り捨てであること）を確かめます。",
+          "location": "Console"
         }
       ],
       "title": "型変換"
@@ -299,7 +352,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "各演算の期待結果がログで確認できる。",
+          "checklist": [
+            "+ - * / % の各例を記述した",
+            "結果を別の変数へ代入した",
+            "Debug.Logで出力した",
+            "Playで期待値と照合した"
+          ],
+          "description": "各演算の期待結果がログで確認できる",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -307,10 +366,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": "算術演算子は + - * / % の5つです。%（剰余）は割り算の余りを返す演算子で、「偶数判定」や「一定間隔の繰り返し」によく使われます。5種類すべてを計算してログに出し、期待値と一致するか検算するのがこのモジュールの進め方です。",
       "id": "UN-13-07",
       "lesson_id": "UN-13",
-      "notes": "0で除算しない。",
+      "notes": "0で除算しないこと。int同士の0除算は実行時エラーになります。除算や剰余を書くときは、割る側が0にならない値か先に確認してください。",
       "objective": "加減乗除・剰余の結果を変数で計算する。",
       "prerequisites": [
         "UN-13-06"
@@ -319,24 +379,28 @@
       "source_judgment": "STRUCTURE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "教材Scriptに+ - * / %の各例を記述"
+          "expected_action": "PREPARE_OPERANDS",
+          "hint": "剰余が見えるよう、割り切れない組み合わせ（17と5など）を選ぶと各演算の差が出やすくなります。",
+          "instruction": "IDEのStartメソッド内に「int a = 17;」「int b = 5;」のような2つの数を用意します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "結果を別変数へ代入"
+          "expected_action": "WRITE_FIVE_OPERATIONS",
+          "hint": "%はキーボードの%記号そのままです。余りを求める記号だと読み替えてください。",
+          "instruction": "a + b、a - b、a * b、a / b、a % b の5つの計算を、それぞれ別の変数（add、sub、mul、div、mod等）へ代入する行を書きます。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Debug.Log"
+          "expected_action": "LOG_ALL_OPERATION_RESULTS",
+          "hint": "例えば (a + b) * 2 のように括弧を付けると、先に足してから掛ける順序が保証されます。",
+          "instruction": "5つの結果をDebug.Logで出力するよう書き、括弧を使って計算順序が意図どおりになるよう式を整えて保存します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "演算順序と括弧を使って式を明確に。",
-          "instruction": "Playで確認。"
+          "expected_action": "PLAY_VERIFY_ARITHMETIC",
+          "hint": "divとmodをセットで見ると「商と余り」という割り算の全体像になります。この組は頻出パターンです。",
+          "instruction": "UnityでPlayし、Consoleの5つの値が手計算（22、12、85、3、2）と一致することを確認します。特に div が3（切り捨て）、mod が2（余り）になっている点を見ます。",
+          "location": "Console"
         }
       ],
       "title": "算術演算子"
@@ -345,7 +409,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "比較/論理式のtrue/falseを期待どおり確認できる。",
+          "checklist": [
+            "数値を2つ定義した",
+            "== != > < >= <= を試した",
+            "&&／||／! の例を追加した",
+            "Debug.Logで結果を確認した"
+          ],
+          "description": "比較・論理式のtrue／falseを期待どおり確認できる",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -353,10 +423,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "比較演算子は2つの値を比べてtrue／falseを返し、論理演算子はそのtrue／false同士を組み合わせます。ゲームの判定（当たったか、条件を満たしたか）はほぼこの2種で書かれます。式を小さく分けて結果を確かめる読み方を身に付けます。",
       "id": "UN-13-08",
       "lesson_id": "UN-13",
-      "notes": "=代入と==比較を取り違えない。",
+      "notes": "=（代入）と==（比較）を取り違えないこと。if文の中で=を書くと代入になってしまい、意図しない動作やエラーの原因になります。",
       "objective": "比較と論理演算のbool結果を使って判定する。",
       "prerequisites": [
         "UN-13-07"
@@ -365,24 +436,28 @@
       "source_judgment": "MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "数値2つを定義"
+          "expected_action": "DEFINE_TWO_NUMBERS",
+          "hint": "判定が分かれるよう、大小関係がはっきりした組み合わせにしてください。同じ値だと==以外が全部falseになり観察しにくくなります。",
+          "instruction": "IDEのStartメソッド内に「int score = 80;」「int border = 60;」のように比べる数値を2つ定義します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "== != > < >= <=を試す"
+          "expected_action": "TRY_COMPARISON_OPERATORS",
+          "hint": "Debug.Log(score > border); のように式そのものをカッコに入れると、結果のTrue／Falseが直接出ます。",
+          "instruction": "score == border、score != border、score > border、score < border、score >= border、score <= border の6式をDebug.Logでそれぞれ出力するよう書きます。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "&&/||/!の例を追加"
+          "expected_action": "ADD_LOGICAL_OPERATORS",
+          "hint": "&&は「両方true」、||は「どちらかtrue」、!は「反転」です。日本語に置き換えて読むと結果を予測しやすくなります。",
+          "instruction": "論理演算の例として、(score > border) && (score <= 100) のような&&の式、||を使った式、!で反転する式をそれぞれ追加して出力します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "式を小さく分けて結果を検証。",
-          "instruction": "Debug.Log結果を確認。"
+          "expected_action": "PLAY_VERIFY_LOGICAL_RESULTS",
+          "hint": "予測→実行→照合の順が崩れると、ただ眺めるだけになります。実行前に必ず結果を予測してからPlayしてください。",
+          "instruction": "保存してUnityでPlayし、Consoleの各行のTrue／Falseが自分の予測と一致するか1行ずつ照合します。予測と違う行があれば、その式だけを分解して見直します。",
+          "location": "Console"
         }
       ],
       "title": "比較・論理演算子"
@@ -391,7 +466,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "int/float/bool/stringの用途を区別し、指定計算と判定結果がConsoleに出る。",
+          "checklist": [
+            "4種の型の変数を定義した",
+            "算術計算を行った",
+            "比較による判定を行った",
+            "結果がConsoleに表示された"
+          ],
+          "description": "int／float／bool／stringの用途を区別し、指定の計算と判定結果がConsoleに出る",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -399,10 +480,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 12,
+      "explanation": "このSummaryでは、score（整数）・速度（小数）・状態（bool）・メッセージ（string）を1つのScriptに定義し、算術計算と比較判定を行って結果をまとめてDebug.Logへ出す、小さな計算Scriptを完成させます。各モジュールで分けて学んだ型と演算子を、実務に近い形で統合します。",
       "id": "UN-13-SUMMARY",
       "lesson_id": "UN-13",
-      "notes": "Summaryは通常ModuleのClearを自動継承しない。統合状態・保存・再実行を独立に確認する。",
+      "notes": "Summaryは通常ModuleのClearを自動継承しません。Scriptの作成からConsoleでの結果確認まで、このモジュール内で通しで再実行してください。",
       "objective": "score/速度/状態を変数で定義し、算術計算と比較条件を行い、結果をDebug.Logで出力する小さな計算Scriptを作る。",
       "prerequisites": [
         "UN-13-01",
@@ -418,9 +500,28 @@
       "source_judgment": "STRUCTURE＋STATE＋MANUAL（Lessonに応じPROPERTY/VISUALを併用）",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "通常Moduleで作成したAsset/Scene/Scriptを再利用し、チェックリストに沿って順番に統合する。",
-          "instruction": "score/速度/状態を変数で定義し、算術計算と比較条件を行い、結果をDebug.Logで出力する小さな計算Scriptを作る。"
+          "expected_action": "DEFINE_FOUR_TYPE_VARIABLES",
+          "hint": "4つの型を並べること自体が復習です。floatのfとstringのクォートを落とさないよう注意してください。",
+          "instruction": "IDEで計算用Script（新規または既存のHelloUnity等）を開き、Start内に int score = 120、float speed = 3.5f、bool isClear = false、string message の4変数を宣言します。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "WRITE_CALCULATIONS",
+          "hint": "計算は score + 30 や speed * 2 のような単純なもので構いません。「何を計算したか」が読める変数名にしてください。",
+          "instruction": "scoreにボーナスを加える加算や、speedを使った掛け算など、算術演算を2つ以上書いて結果を変数へ入れます。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "JUDGE_WITH_COMPARISON",
+          "hint": "比較式の結果（true／false）をそのままbool変数へ代入できます。これが判定と状態管理の接続点です。",
+          "instruction": "score >= 100 のような比較式でisClearを判定し直す行（例: isClear = score >= 100;）を書き、計算結果から状態が決まる流れを作ります。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "LOG_ALL_AND_SAVE",
+          "hint": "出力が予測と合えば統合成功です。合わない行は、宣言・計算・判定のどの段階か切り分けて直してください。",
+          "instruction": "score・計算結果・isClear・messageをDebug.Logでまとめて出力し、保存→Playして、Consoleの値が自分の計算・判定どおりであることを確認し、Sceneを保存します。",
+          "location": "Console"
         }
       ],
       "title": "Summary｜変数を使った基本的な計算・判定"

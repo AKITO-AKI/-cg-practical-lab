@@ -5,7 +5,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "配列要素がIndex指定でログ表示される。",
+          "checklist": [
+            "int[] valuesに初期値が入っている",
+            "values[0]などIndex指定で要素をDebug.Log表示した",
+            "Consoleに想定した値が表示された"
+          ],
+          "description": "配列の要素をIndexで指定して取り出し、Consoleに表示できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -13,34 +18,39 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 6,
+      "explanation": "配列は、同じ型の値を決まった個数だけ並べて保持する仕組みです。ゲームでは「アイテムの所持数リスト」や「ステージのスコア一覧」のように、同じ種類のデータをまとめて扱う場面が頻繁に出てきます。要素には0から始まるIndex（番号）でアクセスでき、values[0]のように書けば先頭の値を取り出せます。",
       "id": "UN-15-01",
       "lesson_id": "UN-15",
-      "notes": "配列長を超えるIndexへアクセスしない。",
+      "notes": "配列の長さを超えるIndexへアクセスすると実行時エラー（IndexOutOfRangeException）になります。valuesの要素が3つなら使えるIndexは0・1・2までです。",
       "objective": "同じ型の複数値を配列へ格納し、Indexで参照する。",
       "prerequisites": [],
       "retry_policy": "FAILED_ITEMS_ONLY",
       "source_judgment": "STRUCTURE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "int[] valuesを教材例で宣言"
+          "expected_action": "DECLARE_INT_ARRAY",
+          "hint": "new int[] { } の波括弧の中に、カンマ区切りで初期値を並べます。要素の個数がそのまま配列の長さになります。",
+          "instruction": "外部エディタで練習用Script（例: ArrayTest）を開き、Start()の中に `int[] values = new int[] { 10, 20, 30 };` と書いて、int型の値を3つ持つ配列を宣言と同時に初期化します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "初期値を設定"
+          "expected_action": "LOG_ARRAY_ELEMENTS",
+          "hint": "Indexは0から始まるので、先頭は values[0]、3つ目（末尾）は values[2] です。values[3] は存在しません。",
+          "instruction": "続けて `Debug.Log(values[0]);` と `Debug.Log(values[2]);` を書き、配列の先頭と末尾の要素をIndexで指定して出力するコードにします。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "values[0]等をDebug.Log"
+          "expected_action": "PLAY_AND_RUN",
+          "hint": "コンパイルエラーがあるとPlayできません。まずConsoleに赤いエラーが出ていないか確認してからPlayしてください。",
+          "instruction": "Scriptを保存してUnityに戻り、このScriptを付けたGameObjectがある状態でPlayボタンを押します。",
+          "location": "ツールバー（Playボタン）"
         },
         {
-          "expected_action": "",
-          "hint": "Indexは0から始まる。",
-          "instruction": "Compile/Play。"
+          "expected_action": "VERIFY_ARRAY_LOG",
+          "hint": "値が逆や想定と違う場合は、Indexと初期値の対応（0番目=10、2番目=30）を見直してください。",
+          "instruction": "Consoleに「10」と「30」が表示されることを確認します。表示された値が、values[0]とvalues[2]に格納した初期値と一致していれば成功です。",
+          "location": "Console"
         }
       ],
       "title": "配列"
@@ -49,7 +59,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Listに要素が追加されCount/内容が確認できる。",
+          "checklist": [
+            "using System.Collections.Generic; を書いた",
+            "Addで要素を複数追加した",
+            "Countと各要素をログで確認した"
+          ],
+          "description": "Listに要素を追加し、Countと中身をConsoleで確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -57,10 +72,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": "List<T>は、配列と違って要素の追加・削除を自由に行えるコレクションです。ゲーム中に増減するデータ（所持アイテム、出現中の敵、タスク一覧など）はListで管理するのが定番です。ここではAddで要素を追加し、Countプロパティで現在の要素数を数える感覚を掴みます。",
       "id": "UN-15-02",
       "lesson_id": "UN-15",
-      "notes": "必要なusingと型指定を忘れない。",
+      "notes": "List<T>を使うには冒頭の `using System.Collections.Generic;` が必須です。忘れると「Listが見つからない」というコンパイルエラーになります。また List<string> のように、角括弧内の型指定（T＝要素の型）を必ず書きます。",
       "objective": "List<T>へ要素を追加し、Countと内容を確認する。",
       "prerequisites": [
         "UN-15-01"
@@ -69,29 +85,28 @@
       "source_judgment": "STRUCTURE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "using System.Collections.Genericを追加"
+          "expected_action": "ADD_GENERIC_USING",
+          "hint": "List<T>はSystem.Collections.Generic名前空間にあります。この行がないとListという名前自体が認識されません。",
+          "instruction": "外部エディタでScriptを開き、ファイル先頭のusing群に `using System.Collections.Generic;` を1行追加します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "List<string>を作成"
+          "expected_action": "CREATE_AND_ADD_LIST",
+          "hint": "List<string> の <string> が「中に入る要素の型」です。Addの引数はその型（ここでは文字列）に合わせます。",
+          "instruction": "Start()の中に `List<string> itemNames = new List<string>();` と書いて文字列用Listを作成し、続けて `itemNames.Add(\"Potion\");` のようにAddを3回書いて要素を追加します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Addを複数回"
+          "expected_action": "LOG_LIST_COUNT",
+          "hint": "Countはメソッドではなくプロパティなので、Count() ではなく Count と書きます。要素へのアクセスは配列と同じIndex指定です。",
+          "instruction": "`Debug.Log(itemNames.Count);` で要素数を出力し、さらに `Debug.Log(itemNames[0]);` で先頭要素も出力するコードを追加して保存します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Countと要素をログ"
-        },
-        {
-          "expected_action": "",
-          "hint": "List<T>のTが要素型。",
-          "instruction": "Play。"
+          "expected_action": "VERIFY_LIST_LOG",
+          "hint": "Countが想定より少ない場合は、Addの呼び出し回数と、ログを出す位置（Addより後か）を確認してください。",
+          "instruction": "Unityに戻ってPlayし、Consoleに「3」（追加した個数）と先頭要素の文字列が表示されることを確認します。",
+          "location": "Console"
         }
       ],
       "title": "List"
@@ -100,7 +115,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "全要素が一度ずつログ出力される。",
+          "checklist": [
+            "foreach文でコレクションを走査した",
+            "各要素をDebug.Logで出力した",
+            "ログの件数が要素数と一致した"
+          ],
+          "description": "foreachで全要素が漏れなく一度ずつConsoleに出力されている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -108,10 +128,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 6,
+      "explanation": "foreachは、コレクションの全要素を先頭から末尾まで1つずつ取り出して同じ処理を繰り返す構文です。Indexを自分で管理するfor文より「全件処理」の意図が読みやすく、取りこぼしや範囲外アクセスのミスも起きにくくなります。インベントリ全件の表示や、敵リスト全員への処理などで日常的に使います。",
       "id": "UN-15-03",
       "lesson_id": "UN-15",
-      "notes": "foreach中のコレクション変更は避ける。",
+      "notes": "foreachで回している最中に、そのコレクション自体へAddやRemoveをすると例外が発生します。走査中のコレクション変更は避け、変更が必要な場合は別のListに控えてから処理してください。",
       "objective": "コレクションの各要素をforeachで順に処理する。",
       "prerequisites": [
         "UN-15-02"
@@ -120,24 +141,22 @@
       "source_judgment": "MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "配列またはListを用意"
+          "expected_action": "PREPARE_COLLECTION",
+          "hint": "foreachは配列でもListでも使えます。ここではUN-15-02で作ったListをそのまま流用すると流れが掴めます。",
+          "instruction": "外部エディタで、前モジュールのList（itemNames、要素3つ）を用意したScriptを開きます。まだ無い場合は `List<string>` を作りAddを3回書いた状態にします。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "foreach変数と処理ブロックを記述"
+          "expected_action": "WRITE_FOREACH",
+          "hint": "in の後ろが走査対象のコレクション、string name が「今取り出した1件」を入れる変数です。変数名は要素の内容が分かる名前にすると読みやすくなります。",
+          "instruction": "`foreach (string name in itemNames) { Debug.Log(name); }` と書き、要素を1つずつ受け取る変数nameをそのままログ出力する処理にします。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "各要素をDebug.Log"
-        },
-        {
-          "expected_action": "",
-          "hint": "要素数とログ件数を比較。",
-          "instruction": "Playで出力順確認。"
+          "expected_action": "VERIFY_FOREACH_ORDER",
+          "hint": "要素数とログ件数を比べてください。一致していれば「全要素を一度ずつ処理できた」ことの証拠になります。",
+          "instruction": "保存してUnityでPlayし、Consoleに要素が追加した順番どおりに3件表示されることを確認します。",
+          "location": "Console"
         }
       ],
       "title": "foreach"
@@ -146,7 +165,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "class定義がエラーなくコンパイルされる。",
+          "checklist": [
+            "classを定義しFieldを持たせた",
+            "メソッドを1つ以上書いた",
+            "Consoleにコンパイルエラーが出ていない"
+          ],
+          "description": "データと処理を持つclassを定義し、エラーなくコンパイルできている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -154,10 +178,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "classは、関連するデータ（Field）と処理（メソッド）を1つにまとめる「設計図」の仕組みです。アイテムなら名前と価格をデータとして持ち、説明文を返す処理をメソッドとして持たせる、といった具合に、現実のモノの単位でコードを整理できます。この後のInstance生成やデータ管理の土台になります。",
       "id": "UN-15-04",
       "lesson_id": "UN-15",
-      "notes": "Unity Component用classと通常データclassを区別。",
+      "notes": "MonoBehaviourを継承したUnityのComponent用classと、ただのデータ保持用classは別物です。データ用classはMonoBehaviourを継承せず、GameObjectにAttachすることもできません。",
       "objective": "データと処理をまとめるclassを定義する。",
       "prerequisites": [
         "UN-15-03"
@@ -166,24 +191,28 @@
       "source_judgment": "STRUCTURE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Script内または別ファイルに教材Dataクラスを定義"
+          "expected_action": "DEFINE_DATA_CLASS",
+          "hint": "データ用クラスには `: MonoBehaviour` を付けません。付けた瞬間にComponent用クラスになってしまいます。",
+          "instruction": "外部エディタでScriptファイルを開き、MonoBehaviourクラスの外側（ファイル末尾など）に `public class ItemData { }` と書いて、データ用クラスItemDataの器を用意します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Fieldとメソッドを記述"
+          "expected_action": "ADD_CLASS_FIELDS",
+          "hint": "Fieldはクラスの直下に書く変数です。メソッドの中に書いた変数（ローカル変数）とは役割が違います。",
+          "instruction": "ItemDataの中に `public string itemName;` と `public int price;` の2つのFieldを書き、アイテムの名前と価格を保持できるようにします。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "保存"
+          "expected_action": "ADD_CLASS_METHOD",
+          "hint": "メソッド内からは、同じクラスのFieldをそのまま名前で参照できます。これが「データと処理をまとめる」ことの実感ポイントです。",
+          "instruction": "続けて `public string Describe() { return itemName + \": \" + price; }` のようなメソッドを書き、保持しているFieldを使って文字列を返す処理を持たせます。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "class名とファイル名/命名規則を確認。",
-          "instruction": "Compile。"
+          "expected_action": "VERIFY_COMPILE",
+          "hint": "クラス名はPascalCase（先頭大文字）がC#の命名規則です。ItemDataのように書けているかも合わせて確認してください。",
+          "instruction": "保存してUnityに戻り、Consoleに赤いコンパイルエラーが出ていないことを確認します。エラーがなければclass定義は完了です。",
+          "location": "Console"
         }
       ],
       "title": "Class"
@@ -192,7 +221,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "生成したInstanceの値/処理結果が表示される。",
+          "checklist": [
+            "new ItemData() でInstanceを生成した",
+            "Fieldへ値を代入した",
+            "メソッドの結果またはFieldの値をログ表示した"
+          ],
+          "description": "newで生成したInstanceに値を設定し、その値や処理結果が表示できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -200,10 +234,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": "classは設計図にすぎず、実際に使うにはnewで実体（Instance）を生成する必要があります。InstanceごとにFieldの値を別々に持てるので、同じItemDataクラスから「ポーション（価格50）」と「エリクサー（価格300）」のような別データをいくつも作れます。",
       "id": "UN-15-05",
       "lesson_id": "UN-15",
-      "notes": "未生成/nullの参照を利用しない。",
+      "notes": "newで生成する前の変数は中身が空（null）です。nullのままFieldやメソッドにアクセスするとNullReferenceExceptionになるので、必ず生成してから使います。",
       "objective": "classからInstanceを生成し、値を設定して利用する。",
       "prerequisites": [
         "UN-15-04"
@@ -212,24 +247,28 @@
       "source_judgment": "STRUCTURE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Data型変数をnewで生成"
+          "expected_action": "CREATE_INSTANCE",
+          "hint": "new ItemData() が「設計図から実体を作る」操作です。生成した参照を変数に保持しないと、後から使えなくなります。",
+          "instruction": "外部エディタでMonoBehaviour側のStart()に `ItemData potion = new ItemData();` と書き、ItemData型の変数potionへ新しいInstanceを生成して代入します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Fieldへ値を設定"
+          "expected_action": "SET_INSTANCE_FIELDS",
+          "hint": "「変数名.フィールド名」で、そのInstance専用のデータにアクセスします。クラス名ではなく変数名から書く点に注意してください。",
+          "instruction": "`potion.itemName = \"Potion\";` と `potion.price = 50;` と書いて、ドット記法でInstanceのFieldへ値を設定します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "メソッドを呼ぶ"
+          "expected_action": "CALL_INSTANCE_METHOD",
+          "hint": "メソッド呼び出しもドット記法です。Describe()はpotionに設定した名前と価格を使って文字列を作ります。",
+          "instruction": "`Debug.Log(potion.Describe());` と書いてメソッドを呼び出し、戻り値をログ出力するコードにして保存します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "newで生成した参照を変数に保持する。",
-          "instruction": "Debug.Logで結果を確認。"
+          "expected_action": "VERIFY_INSTANCE_LOG",
+          "hint": "NullReferenceExceptionが出た場合は、newでの生成より前にpotionを使っていないか、実行順を確認してください。",
+          "instruction": "UnityでPlayし、Consoleに「Potion: 50」のように、設定した値が反映された結果が表示されることを確認します。",
+          "location": "Console"
         }
       ],
       "title": "Instance"
@@ -238,7 +277,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Field/Propertyの定義とアクセス結果を確認できる。",
+          "checklist": [
+            "FieldとPropertyをclassに定義した",
+            "Instance経由で両方に値を読み書きした",
+            "ログで両方の値を確認した"
+          ],
+          "description": "FieldとPropertyの両方を定義し、それぞれへの読み書き結果を確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -246,10 +290,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "Fieldは値をそのまま出し入れする変数、Propertyはget/setを通して読み書きを仲介する仕組みです。Propertyを使えば「値を読むだけ許可する」「設定時に範囲チェックを入れる」といった制御ができます。両者の書き方と使い分けを知ると、他の人が書いたC#コードも読み解けるようになります。",
       "id": "UN-15-06",
       "lesson_id": "UN-15",
-      "notes": "Unity Serialize対応は通常Propertyと同じではない。",
+      "notes": "UnityのInspectorに表示されるのは基本的にField（またはSerializeField付きField）であり、通常のPropertyはそのままではInspectorに表示されません。Serializeの仕組みとPropertyは別物として理解してください。",
       "objective": "FieldとPropertyの基本的な読み書きを比較する。",
       "prerequisites": [
         "UN-15-05"
@@ -258,24 +303,28 @@
       "source_judgment": "MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "教材classへFieldとPropertyを定義"
+          "expected_action": "DEFINE_FIELD_AND_PROPERTY",
+          "hint": "{ get; set; } がPropertyの印です。この形は「自動プロパティ」と呼ばれ、裏側の保存領域をコンパイラが用意してくれます。",
+          "instruction": "外部エディタでItemDataクラスに、Fieldとして `public int price;` を残しつつ、Propertyとして `public string ItemName { get; set; }` を追加します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Instanceから値を設定/取得"
+          "expected_action": "WRITE_FIELD_AND_PROPERTY",
+          "hint": "使う側から見るとFieldもPropertyも同じドット記法で書けます。違いは定義側の書き方と、仲介処理を挟めるかどうかです。",
+          "instruction": "MonoBehaviour側で `ItemData data = new ItemData();` と生成し、`data.price = 120;`（Fieldへの代入）と `data.ItemName = \"Elixir\";`（Propertyのset）を書きます。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "ログで確認"
+          "expected_action": "READ_FIELD_AND_PROPERTY",
+          "hint": "読み取り時はPropertyのget、代入時はsetが呼ばれます。処理を挟みたい場合は { get { ... } set { ... } } とブロックを展開して書けます。",
+          "instruction": "`Debug.Log(data.price);` と `Debug.Log(data.ItemName);` で両方を読み出し（Propertyはgetが動く）てログ出力し、保存します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "Propertyのget/set構文を読み分ける。",
-          "instruction": "Inspector表示との違いを説明。"
+          "expected_action": "COMPARE_INSPECTOR_DISPLAY",
+          "hint": "public FieldはInspectorに出ますが、自動プロパティは出ません。この差が「Serialize対応はPropertyと同じではない」という注意の意味です。",
+          "instruction": "UnityでPlayしてConsoleに「120」と「Elixir」が表示されることを確認し、さらにScriptを付けたGameObjectのInspectorを見て、PropertyのItemNameは表示されずField側だけが対象になる違いを目で確かめます。",
+          "location": "Inspector"
         }
       ],
       "title": "Field・Property"
@@ -284,7 +333,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "アクセス範囲の違いをコードで確認し、適切な修飾子を使う。",
+          "checklist": [
+            "private Fieldへ外部から直接アクセスするとエラーになることを確認した",
+            "Property経由でprivate値の読み書きができた",
+            "コンパイルエラーがない状態でPlayできた"
+          ],
+          "description": "public/privateによるアクセス可否の違いをコードで確認し、private値はProperty経由で扱えている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -292,10 +346,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "public/privateなどのアクセス修飾子は、クラスの外からFieldやメソッドに触れる範囲を決める仕組みです。基本はprivateで隠し、必要なものだけPropertyなどで公開するのが安全な設計の第一歩です。Unityではpublic FieldがInspectorに表示される点も、修飾子の選択に影響します。",
       "id": "UN-15-07",
       "lesson_id": "UN-15",
-      "notes": "public化はInspector表示や安全性を自動保証しない。",
+      "notes": "Fieldをpublicにしても、それだけでInspector表示や安全性が保証されるわけではありません（Inspector表示はSerialize対象かどうかで決まります）。まずprivateを基本にし、公開が必要な理由があるものだけ範囲を広げます。",
       "objective": "アクセス修飾子で外部からのアクセス範囲を変える。",
       "prerequisites": [
         "UN-15-06"
@@ -304,19 +359,28 @@
       "source_judgment": "STRUCTURE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Fieldをprivate/publicで切替"
+          "expected_action": "DEFINE_PRIVATE_WITH_PROPERTY",
+          "hint": "setの中の value は「代入されてきた値」を表すキーワードです。private Fieldの窓口としてPropertyを置くのが定番パターンです。",
+          "instruction": "外部エディタでItemDataクラスに `private int score;` と書き、読み書き用に `public int Score { get { return score; } set { score = value; } }` というPropertyを用意します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Compile結果とアクセス可否を教材例で確認"
+          "expected_action": "CONFIRM_PRIVATE_ACCESS_ERROR",
+          "hint": "このエラーは失敗ではなく、privateが正しく働いている証拠です。エラーメッセージに score が inaccessible（アクセス不可）と出ます。",
+          "instruction": "MonoBehaviour側で試しに `data.score = 10;` と直接代入する行を書いて保存し、UnityのConsoleに「アクセスできない」という主旨のコンパイルエラーが出ることを確認します。",
+          "location": "Console"
         },
         {
-          "expected_action": "",
-          "hint": "まずprivateを基本に必要な公開範囲を考える。",
-          "instruction": "private値を必要に応じProperty経由で扱う。"
+          "expected_action": "ACCESS_VIA_PROPERTY",
+          "hint": "Property名はScore（先頭大文字）、Field名はscore（先頭小文字）と書き分けるのがC#の慣習です。",
+          "instruction": "直接代入の行を消し、`data.Score = 10;` と `Debug.Log(data.Score);` に書き換えて、Property経由での読み書きに切り替えます。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "VERIFY_PROPERTY_ACCESS",
+          "hint": "エラーが残る場合は、消したはずの直接代入行や、Score/scoreの綴り違いが残っていないか探してください。",
+          "instruction": "保存してPlayし、Consoleに「10」が表示され、コンパイルエラーが消えていることを確認します。",
+          "location": "Console"
         }
       ],
       "title": "public・private"
@@ -325,7 +389,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "enum値を使った分岐が実行できる。",
+          "checklist": [
+            "enum Modeを定義した",
+            "変数へenum値を代入した",
+            "switchの各caseに応じたログが表示された"
+          ],
+          "description": "enumで定義した値を使ってswitch分岐が実行され、状態に応じたログが出ている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -333,10 +402,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "enum（列挙型）は、「待機・移動・攻撃」のように意味のある選択肢の集合を名前付きで定義する仕組みです。文字列や数値で状態を管理するより、タイプミスが起きず、switch文と組み合わせて状態ごとの処理を分岐させる書き方が定番です。キャラクターの状態管理の基礎になります。",
       "id": "UN-15-08",
       "lesson_id": "UN-15",
-      "notes": "文字列比較で状態管理するよりenumを検討。",
+      "notes": "状態を \"move\" のような文字列比較で管理すると、綴りミスに気づけないまま動作不良になります。選択肢が決まっている状態管理では、まずenumの利用を検討してください。",
       "objective": "enumで意味のある選択肢を定義しswitchで扱う。",
       "prerequisites": [
         "UN-15-07"
@@ -345,29 +415,28 @@
       "source_judgment": "STRUCTURE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "enum Modeを定義"
+          "expected_action": "DEFINE_ENUM",
+          "hint": "enumの各要素は文字列ではなく識別子として書きます。クォートで囲まない点が文字列との違いです。",
+          "instruction": "外部エディタでファイル内のクラス外に `public enum Mode { Idle, Move, Attack }` と書き、3つの状態を持つ列挙型Modeを定義します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "変数へ値を設定"
+          "expected_action": "ASSIGN_ENUM_VALUE",
+          "hint": "値の指定は Mode.Move のように「型名.要素名」で書きます。ドットを忘れると変数と誤認されてエラーになります。",
+          "instruction": "MonoBehaviour側のStart()で `Mode currentMode = Mode.Move;` と書き、Mode型の変数へ列挙値を代入します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "switchで各値を分岐"
+          "expected_action": "WRITE_ENUM_SWITCH",
+          "hint": "各caseの最後には break; が必要です。書き忘れるとコンパイルエラーになるので、caseを書いたらすぐbreakもセットで書きましょう。",
+          "instruction": "`switch (currentMode) { case Mode.Idle: Debug.Log(\"待機中\"); break; case Mode.Move: Debug.Log(\"移動中\"); break; case Mode.Attack: Debug.Log(\"攻撃中\"); break; }` のように、各値ごとのcaseとログを書きます。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Debug.Log"
-        },
-        {
-          "expected_action": "",
-          "hint": "enum値は識別子として記述する。",
-          "instruction": "Compile/Play。"
+          "expected_action": "VERIFY_ENUM_BRANCH",
+          "hint": "値1つで出力が切り替わるのがenum＋switchの利点です。文字列比較だった場合との書きやすさの差を意識してください。",
+          "instruction": "保存してPlayし、Consoleに「移動中」と表示されることを確認します。余裕があれば代入する値をMode.Attackに変えて再Playし、分岐が切り替わることも確かめます。",
+          "location": "Console"
         }
       ],
       "title": "Enum"
@@ -376,7 +445,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "値型と参照型の結果差を実行ログで説明できる。",
+          "checklist": [
+            "intのコピー後に片方だけ変更し、両方の値をログした",
+            "class Instanceの参照を別変数へ代入し、片方から変更した",
+            "両変数のログが同じ値になることを確認した"
+          ],
+          "description": "値型は片方を変更しても他方に影響せず、参照型は両方が同じ変更を見ることをログで説明できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -384,10 +458,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "intのような値型は代入すると値そのものがコピーされ、classのような参照型は代入しても同じInstanceへの参照が共有されます。この違いを知らないと「片方を変えたらもう片方も変わっていた」という不可解なバグに悩まされます。実際に両方を試して、結果の差を目で確認するのが一番の近道です。",
       "id": "UN-15-09",
       "lesson_id": "UN-15",
-      "notes": "浅いコピー/複雑な参照の話へ拡張せず基本例に限定。",
+      "notes": "ここでは値型コピーと参照共有の基本例だけに限定します。浅いコピーやディープコピーといった発展話題には踏み込まず、まず「代入で何が起きるか」の基本を押さえてください。",
       "objective": "値型コピーと参照型参照の基本差を教材例で観察する。",
       "prerequisites": [
         "UN-15-08"
@@ -396,29 +471,28 @@
       "source_judgment": "MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "intを別変数へコピーして値変更"
+          "expected_action": "COPY_VALUE_TYPE",
+          "hint": "intは値型なので、b = a の時点で値「5」がコピーされます。この後bを変えてもaは無関係のはず、という予測を立ててから実行しましょう。",
+          "instruction": "外部エディタのStart()に `int a = 5; int b = a; b = 99;` と書き、`Debug.Log(\"a=\" + a);` と `Debug.Log(\"b=\" + b);` で両方を出力するコードにします。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "class Instance参照を別変数へ代入"
+          "expected_action": "ASSIGN_REFERENCE_TYPE",
+          "hint": "second = first は新しいInstanceを作らず、firstと同じ実体を指す参照を渡しています。newが無い点が値型との決定的な違いです。",
+          "instruction": "続けて `ItemData first = new ItemData(); first.price = 100; ItemData second = first; second.price = 999;` と書き、参照の代入と片方からの変更を行うコードを追加します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "片方から変更"
+          "expected_action": "LOG_REFERENCE_RESULTS",
+          "hint": "実行前に結果を予測してください。first.priceは100のままか、999に変わっているか——ここがこのモジュールの山場です。",
+          "instruction": "`Debug.Log(\"first=\" + first.price);` と `Debug.Log(\"second=\" + second.price);` を追加して保存し、UnityでPlayします。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "ログ比較"
-        },
-        {
-          "expected_action": "",
-          "hint": "コピーと同一Instance参照の違いを見る。",
-          "instruction": "差を記録。"
+          "expected_action": "COMPARE_TYPE_RESULTS",
+          "hint": "参照型で両方変わるのはバグではなく仕様です。「変数は実体そのものではなく、実体への参照を保持している」と捉えると後の学習が楽になります。",
+          "instruction": "Consoleで結果を比べます。a=5 / b=99（値型は独立）と、first=999 / second=999（参照型は同じ実体を共有）になっていることを確認し、差を一言メモに残します。",
+          "location": "Console"
         }
       ],
       "title": "参照型と値型の基礎"
@@ -427,7 +501,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "コレクションを走査し、class InstanceのField/Propertyを扱い、enum状態に応じた出力を確認できる。",
+          "checklist": [
+            "List<ItemData>に複数のInstanceを格納した",
+            "foreachで全Instanceを走査して出力した",
+            "enumの状態に応じた分岐出力が確認できた"
+          ],
+          "description": "Listで管理したデータをforeachで走査し、InstanceのField/Propertyを扱い、enumの状態に応じた出力が確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -435,10 +514,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 12,
+      "explanation": "このSummaryでは、配列・List・foreach・class/Instance・Field/Property・アクセス修飾子・enum・参照型と値型という、このLessonの要素を1本のデータ管理Scriptに統合します。個別に動いた部品を組み合わせ、「データを集めて、状態に応じて処理する」という実務に近い形で一通り書き切ることが目的です。",
       "id": "UN-15-SUMMARY",
       "lesson_id": "UN-15",
-      "notes": "Summaryは通常ModuleのClearを自動継承しない。統合状態・保存・再実行を独立に確認する。",
+      "notes": "Summaryは通常ModuleのClearを自動継承しません。前モジュールで作ったScriptを再利用しつつ、統合した状態で保存・再実行できるかを独立に確認してください。",
       "objective": "複数データをListで管理し、foreachで処理。Data class/Instanceに値を保持し、enumで状態を選ぶ簡単なデータ管理Scriptを作る。",
       "prerequisites": [
         "UN-15-01",
@@ -455,9 +535,34 @@
       "source_judgment": "STRUCTURE＋STATE＋MANUAL（Lessonに応じPROPERTY/VISUALを併用）",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "通常Moduleで作成したAsset/Scene/Scriptを再利用し、チェックリストに沿って順番に統合する。",
-          "instruction": "複数データをListで管理し、foreachで処理。Data class/Instanceに値を保持し、enumで状態を選ぶ簡単なデータ管理Scriptを作る。"
+          "expected_action": "REVIEW_DATA_CLASS",
+          "hint": "統合の前に部品の棚卸しをします。UN-15-04〜08で作った要素が1つのクラスに集まっている状態が理想です。",
+          "instruction": "外部エディタで前モジュールまでのScriptを開き、ItemDataクラスに itemName（Field）、Price（Property経由で扱うprivate Field）、そして状態を表すMode型のFieldが揃っているか確認します。不足があれば補います。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "BUILD_ITEM_LIST",
+          "hint": "生成→値設定→Addの順を3件分繰り返します。1件でもnewを忘れるとnullが混ざり、後の走査でエラーになります。",
+          "instruction": "Start()で `List<ItemData> items = new List<ItemData>();` を作成し、new ItemData() で生成したInstanceを3件、それぞれ名前・価格・Modeを設定してから items.Add(...) で格納します。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "ITERATE_WITH_ENUM_BRANCH",
+          "hint": "走査（foreach）と状態分岐（switch）を組み合わせるのが統合の核です。caseごとにbreak; を忘れないでください。",
+          "instruction": "`foreach (ItemData item in items) { switch (item.mode) { case Mode.Idle: ... } }` のように、foreachの中でenumによる分岐を行い、状態ごとに異なる形式のログ（例: 待機中は名前のみ、攻撃中は名前と価格）を出力するコードを書きます。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "VERIFY_INTEGRATED_OUTPUT",
+          "hint": "件数が3件そろっているか、各ログの文面が代入したModeと対応しているかを1件ずつ照合してください。",
+          "instruction": "保存してPlayし、Consoleに3件分のログが状態に応じた内容で表示され、エラーが出ていないことを確認します。",
+          "location": "Console"
+        },
+        {
+          "expected_action": "SAVE_AND_REPLAY",
+          "hint": "再実行で同じ結果になることは、コードが偶然ではなく仕組みとして動いている証拠です。保存し忘れると次回開いたときに統合前の状態へ戻ります。",
+          "instruction": "最後にSceneを保存（Ctrl+S）し、Playを停止してからもう一度Playして、同じ結果が再現することを確認します。",
+          "location": "ツールバー（Playボタン）"
         }
       ],
       "title": "Summary｜データを管理する簡単なクラスを作成"

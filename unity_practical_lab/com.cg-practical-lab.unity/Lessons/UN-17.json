@@ -5,7 +5,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "対象Component参照が取得され、Nullでないことを確認できる。",
+          "checklist": [
+            "対象GameObjectに取得したいComponentが付いている",
+            "GetComponent<T>()で取得した",
+            "取得結果がnullでないことをログで確認した"
+          ],
+          "description": "GetComponentで対象Componentの参照が取得でき、nullでないことを確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -13,34 +18,47 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": "GetComponent<T>()は、同じGameObjectに付いているComponentをScriptから取得する基本APIです。移動処理がRigidbodyを操作したり、演出ScriptがAudioSourceを鳴らしたりと、Component同士の連携はほぼすべてこの取得から始まります。取得できたかどうかをログで確かめる習慣も含めて身につけます。",
       "id": "UN-17-01",
       "lesson_id": "UN-17",
-      "notes": "存在しないComponent取得時のnullを考慮。",
+      "notes": "存在しないComponentを取得するとnullが返ります。取得直後にそのまま使うとNullReferenceExceptionになるため、まずnullでないかを確認する書き方が安全です。",
       "objective": "同一GameObjectから指定Componentを取得する。",
       "prerequisites": [],
       "retry_policy": "FAILED_ITEMS_ONLY",
       "source_judgment": "STRUCTURE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "対象Objectに教材Componentを追加"
+          "expected_action": "ADD_TARGET_COMPONENT",
+          "focus": {
+            "kind": "object",
+            "name": "Target"
+          },
+          "hint": "Cubeには標準でBox ColliderやMesh Rendererが付いていますが、ここでは自分で追加したComponentで取得を試すほうが「追加→取得」の流れが明確になります。",
+          "instruction": "Hierarchyで3D Object > Cubeを作成し、名前を「Target」にします。Targetを選択し、InspectorのAdd ComponentからRigidbodyを追加しておきます。",
+          "location": "Hierarchy"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "ScriptでGetComponent<T>()を呼ぶ"
+          "expected_action": "WRITE_GETCOMPONENT",
+          "hint": "< >の中にはComponentの型名（ここではRigidbody）を書きます。取得する型と、実際に対象へ追加したComponentの型を必ず一致させてください。",
+          "instruction": "外部エディタで制御用Script（例: ComponentControl）を開き、Start()に `Rigidbody rb = GetComponent<Rigidbody>();` と書き、同一GameObjectのRigidbodyを取得します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "取得有無をDebug.Log"
+          "expected_action": "LOG_NULL_CHECK",
+          "hint": "rb != null の比較で「取れたかどうか」を判定しています。この確認行が、後の参照利用すべての安全確認の型になります。",
+          "instruction": "続けて `Debug.Log(rb != null ? \"取得成功\" : \"null\");` と書き、取得結果がnullかどうかをログで判別できるようにして保存します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "取得する型と実際のComponentを一致させる。",
-          "instruction": "Playで確認。"
+          "expected_action": "ATTACH_AND_VERIFY",
+          "focus": {
+            "kind": "object",
+            "name": "Target"
+          },
+          "hint": "「null」と出た場合は、Rigidbodyを付けたObjectと、Scriptを付けたObjectが別々になっていないかを確認してください。GetComponentは「同じGameObject」からしか探しません。",
+          "instruction": "ComponentControlをTargetにAttachしてPlayし、Consoleに「取得成功」と表示されることを確認します。",
+          "location": "Console"
         }
       ],
       "title": "GetComponent"
@@ -49,7 +67,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "参照変数経由でComponentの値を読み書きできる。",
+          "checklist": [
+            "取得したComponentを型付き変数に保持した",
+            "変数経由でプロパティを読み取った",
+            "変数経由で値を変更し反映を確認した"
+          ],
+          "description": "Component参照を変数に保持し、その変数経由で値の読み取りと変更ができている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -57,10 +80,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": "GetComponentで取得した参照は、変数に保持しておくことで何度も使い回せます。毎回GetComponentを呼ぶ書き方より高速で、コードも読みやすくなります。ここではRigidbodyのプロパティを変数経由で読み書きし、「参照を持つ＝そのComponentを操作できる」ことを実感します。",
       "id": "UN-17-02",
       "lesson_id": "UN-17",
-      "notes": "参照先が別GameObjectではないか確認。",
+      "notes": "変数が指しているのは、Scriptを付けたGameObject自身のComponentです。別GameObjectのComponentを操作したい場合は、その参照を別途用意する必要があります。",
       "objective": "Component参照を変数に保持し、メンバーへアクセスする。",
       "prerequisites": [
         "UN-17-01"
@@ -69,24 +93,28 @@
       "source_judgment": "STRUCTURE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "取得したComponentを変数へ保存"
+          "expected_action": "STORE_COMPONENT_FIELD",
+          "hint": "FieldにしておくとStart以外のメソッド（Updateなど）からも同じ参照を使えます。ローカル変数だとそのメソッド内でしか使えません。",
+          "instruction": "外部エディタのComponentControlに、クラス直下へ `private Rigidbody rb;` と書き、Start()で `rb = GetComponent<Rigidbody>();` と代入して参照をFieldに保持する形に書き換えます。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "教材プロパティを読み取る/変更"
+          "expected_action": "READ_COMPONENT_PROPERTY",
+          "hint": "massはRigidbodyの質量プロパティです。読み取りは代入なしで値として使うだけなので、対象の状態は変わりません。",
+          "instruction": "Start()に `Debug.Log(\"mass = \" + rb.mass);` を追加し、変数経由でRigidbodyのmass（質量）の現在値を読み取って出力します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Debug.Log"
+          "expected_action": "WRITE_COMPONENT_PROPERTY",
+          "hint": "書き換えの前後で同じプロパティをログに出すと、「参照経由で実際に操作できている」ことが証拠として残ります。",
+          "instruction": "続けて `rb.mass = 5f;` と書いて質量を変更し、その直後に再度 `Debug.Log(\"mass = \" + rb.mass);` を書いて変更後の値も出力するようにして保存します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "型宣言・取得・使用の順に追う。",
-          "instruction": "Playで反映確認。"
+          "expected_action": "VERIFY_PROPERTY_CHANGE",
+          "hint": "InspectorでもPlay中にTargetのRigidbodyを見るとMassが5になっているはずです。コードとInspectorの両方で同じ値が見えるのが参照操作の特徴です。",
+          "instruction": "PlayしてConsoleを確認し、massが「1」（既定値）から「5」に変わる2行のログが出ていることを確認します。",
+          "location": "Console"
         }
       ],
       "title": "Component参照"
@@ -95,7 +123,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Inspector参照欄に対象が割り当てられ、Scriptが参照を使う。",
+          "checklist": [
+            "参照用FieldをScriptに定義した",
+            "Inspectorの参照欄へ対象をドラッグで割り当てた",
+            "Playで参照を使った処理が動いた"
+          ],
+          "description": "Inspectorの参照欄に対象GameObject/Componentが割り当てられ、Scriptがその参照を使って動作している",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -103,10 +136,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "GetComponentは「同じGameObject」しか探せませんが、Inspectorの参照欄を使えば、別のGameObjectやComponentをScriptへ直接渡せます。プレイヤーが敵を参照する、ボタンがドアを開ける、といったObject同士の連携はこの方法が主流です。ドラッグ1つでつながる代わりに、割り当て忘れが典型的なエラー原因になります。",
       "id": "UN-17-03",
       "lesson_id": "UN-17",
-      "notes": "未割当参照はNullエラーの原因。",
+      "notes": "参照欄が空（None）のままPlayするとNullReferenceExceptionが発生します。参照を使うScriptでは、Play前に参照欄が埋まっているかを必ず目視確認してください。",
       "objective": "SerializeField等の参照欄へObject/Componentを割り当てる。",
       "prerequisites": [
         "UN-17-02"
@@ -115,29 +149,47 @@
       "source_judgment": "PROPERTY",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Scriptに教材参照Fieldを追加"
+          "expected_action": "DEFINE_REFERENCE_FIELD",
+          "hint": "Fieldの型をTransformにすると、割り当てたGameObjectの位置・回転・拡大を操作できます。型は「渡したいComponent」に合わせるのが原則です。",
+          "instruction": "外部エディタのComponentControlに `public Transform targetObject;` と書いて、Inspectorに参照欄を出すためのFieldを追加し、保存してコンパイルを通します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Compile"
+          "expected_action": "CREATE_REFERENCE_TARGET",
+          "focus": {
+            "kind": "object",
+            "name": "Target"
+          },
+          "hint": "制御する側（Scriptを持つObject）と、される側（Target）を別Objectにするのが、このモジュールの肝です。",
+          "instruction": "Hierarchyに参照先となるGameObject「Target」があることを確認します。制御用Scriptは別の空Object（例: Controller）へAttachし、そちらを選択します。",
+          "location": "Hierarchy"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "対象GameObjectを選択"
+          "expected_action": "ASSIGN_INSPECTOR_REFERENCE",
+          "focus": {
+            "component": "ComponentControl",
+            "kind": "inspector",
+            "name": "Controller"
+          },
+          "hint": "参照欄の右端にある丸いアイコン（ピッカー）から一覧選択でも割り当てられます。ドラッグできない場合はそちらを使ってください。",
+          "instruction": "ControllerのInspectorに表示された「Target Object」欄へ、HierarchyのTargetをドラッグ＆ドロップして割り当てます。欄に「Target (Transform)」と表示されれば割り当て成功です。",
+          "location": "Inspector > Component Control"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Inspector欄へ参照対象をドラッグ"
+          "expected_action": "USE_REFERENCE_IN_CODE",
+          "hint": "参照先の型がTransformなので、positionへ直接Vector3を代入できます。参照がNoneのまま実行すると、ここでエラーになります。",
+          "instruction": "Start()に `targetObject.position = new Vector3(0f, 2f, 0f);` と書き、参照先の位置を変更する処理を追加して保存します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "参照欄の型とドラッグするObjectを合わせる。",
-          "instruction": "Playで利用確認。"
+          "expected_action": "VERIFY_REFERENCE_USE",
+          "focus": {
+            "kind": "object",
+            "name": "Target"
+          },
+          "hint": "Targetが動かなかった場合は、参照欄の割当先と、実際にHierarchyで動くのを期待しているObjectが同一かを確認してください。",
+          "instruction": "Playし、SceneビューでTargetがY=2の位置へ移動していることを確認します。",
+          "location": "Sceneビュー"
         }
       ],
       "title": "Inspectorからの参照設定"
@@ -146,7 +198,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "private FieldがInspectorに表示され、割当値が利用される。",
+          "checklist": [
+            "private Fieldに[SerializeField]を付けた",
+            "InspectorにそのFieldの欄が表示された",
+            "割り当てた値がPlay時の処理に使われた"
+          ],
+          "description": "[SerializeField]を付けたprivate FieldがInspectorに表示され、割り当てた値がScriptで利用されている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -154,10 +211,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": "[SerializeField]は、private Fieldを「コードからは隠したまま、Inspectorからだけ値を設定できる」ようにする属性です。UN-15で学んだ「基本はprivate」の原則と、Inspectorでの調整のしやすさを両立できるため、実務のUnity Scriptでは最もよく使われる書き方です。",
       "id": "UN-17-04",
       "lesson_id": "UN-17",
-      "notes": "SerializeFieldはアクセス修飾子をpublicに変えない。",
+      "notes": "[SerializeField]はFieldのアクセス修飾子をpublicに変えるものではありません。コード上のprivateはそのまま保たれ、Inspector表示だけが追加されます。",
       "objective": "private FieldをSerializeFieldでInspectorに表示する。",
       "prerequisites": [
         "UN-17-03"
@@ -166,29 +224,37 @@
       "source_judgment": "PROPERTY",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "private参照Fieldへ[SerializeField]を追加"
+          "expected_action": "ADD_SERIALIZEFIELD",
+          "hint": "属性は角括弧 [ ] で囲み、Field宣言の直前（同じ行の前でも上の行でも可）に書きます。括弧の付け忘れが頻出ミスです。",
+          "instruction": "外部エディタのComponentControlで、前モジュールの `public Transform targetObject;` を `[SerializeField] private Transform targetObject;` に書き換えます。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "保存/Compile"
+          "expected_action": "VERIFY_PRIVATE_FIELD_IN_INSPECTOR",
+          "focus": {
+            "component": "ComponentControl",
+            "kind": "inspector",
+            "name": "Controller"
+          },
+          "hint": "privateなのに欄が出る——これがSerializeFieldの効果です。publicのときと見た目は同じ欄が表示されます。",
+          "instruction": "保存してUnityに戻り、Controllerを選択してInspectorを見ます。privateに変えたにもかかわらず「Target Object」欄が引き続き表示されていることを確認します。",
+          "location": "Inspector > Component Control"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Inspectorで欄が表示される"
+          "expected_action": "REASSIGN_REFERENCE",
+          "focus": {
+            "kind": "object",
+            "name": "Target"
+          },
+          "hint": "Fieldの定義を変えると割当が外れる場合があります。再割当してからPlayするのが確実です。",
+          "instruction": "欄が空（None）になっていたら、HierarchyのTargetを再度ドラッグして割り当て直します。",
+          "location": "Inspector > Component Control"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "対象を割当"
-        },
-        {
-          "expected_action": "",
-          "hint": "属性の角括弧とField位置を確認。",
-          "instruction": "Play確認。"
+          "expected_action": "VERIFY_SERIALIZED_VALUE_USED",
+          "hint": "Playしても動かない場合は、参照欄がNoneのままになっていないかを真っ先に疑ってください。SerializeFieldの参照はScene側に保存される値です。",
+          "instruction": "Playし、TargetがY=2へ移動する処理がprivate Field経由でも同じく動くことをSceneビューで確認します。",
+          "location": "Sceneビュー"
         }
       ],
       "title": "SerializeField"
@@ -197,7 +263,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Play中に複製Objectが生成される。",
+          "checklist": [
+            "生成元のPrefabを用意した",
+            "ScriptにPrefab参照を設定した",
+            "Play中にHierarchyへCloneが生成された"
+          ],
+          "description": "Play中にPrefabの複製（Clone）がHierarchyに生成されている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -205,10 +276,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "Instantiateは、Prefabなどの元データを実行時に複製してSceneへ出現させるAPIです。弾・敵・アイテムのように「実行中に増える物」はすべてこの仕組みで生まれます。元データとしてPrefabを使うことで、見た目とComponent構成をセットで量産できるのが利点です。",
       "id": "UN-17-05",
       "lesson_id": "UN-17",
-      "notes": "生成を毎Frame行うと大量Objectが増える。",
+      "notes": "InstantiateをUpdateの中に条件なしで書くと、毎フレーム生成されてObjectが爆発的に増えます。生成はStartや、キー入力・タイマーなどの明確なタイミングで行ってください。",
       "objective": "Prefabまたは指定Objectを実行時に複製生成する。",
       "prerequisites": [
         "UN-17-04"
@@ -217,29 +289,47 @@
       "source_judgment": "STATE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "ProjectにPrefabを用意"
+          "expected_action": "CREATE_ITEM_PREFAB",
+          "focus": {
+            "kind": "asset",
+            "name": "ItemCube"
+          },
+          "hint": "Prefab化した元のCubeはSceneから削除して構いません。Prefabアセット自体が元データとして残ります。",
+          "instruction": "HierarchyでCubeを作成し名前を「ItemCube」にして、ProjectウィンドウのAssetsへドラッグしてPrefab化します。Project側に青いCubeアイコンのItemCubeができれば成功です。",
+          "location": "Projectウィンドウ > Assets"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "ScriptのInstantiate例へ参照を設定"
+          "expected_action": "DEFINE_PREFAB_FIELD",
+          "hint": "参照の型をGameObjectにすると、Prefabアセットをそのまま欄に登録できます。",
+          "instruction": "外部エディタのComponentControlに `[SerializeField] private GameObject itemPrefab;` を追加し、保存してコンパイルを通します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Play"
+          "expected_action": "ASSIGN_PREFAB_REFERENCE",
+          "focus": {
+            "component": "ComponentControl",
+            "kind": "inspector",
+            "name": "Controller"
+          },
+          "hint": "割り当てるのはHierarchyのObjectではなく、Project側のPrefabアセットです。元データはProject側にある、という区別がInstantiateの前提です。",
+          "instruction": "ControllerのInspectorに表示された「Item Prefab」欄へ、ProjectウィンドウのItemCube Prefabをドラッグして割り当てます。",
+          "location": "Inspector > Component Control"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "HierarchyにClone生成を確認"
+          "expected_action": "WRITE_INSTANTIATE",
+          "hint": "Instantiateの戻り値は生成された複製への参照です。不要なら受け取らなくても生成自体は行われます。",
+          "instruction": "Start()に `Instantiate(itemPrefab, new Vector3(2f, 1f, 0f), Quaternion.identity);` と書き、指定位置・回転なしで複製を1つ生成するコードにして保存します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "生成元Asset/参照欄が設定済みか確認。",
-          "instruction": "停止。"
+          "expected_action": "VERIFY_CLONE_CREATED",
+          "focus": {
+            "kind": "object",
+            "name": "ItemCube(Clone)"
+          },
+          "hint": "(Clone)という名前が「実行時に複製された個体」の印です。再生を止めると消えます（実行時生成物はSceneに保存されません）。",
+          "instruction": "Playし、Hierarchyに「ItemCube(Clone)」が現れ、Sceneビューの指定位置にCubeが表示されることを確認したら停止します。",
+          "location": "Hierarchy"
         }
       ],
       "title": "Instantiate"
@@ -248,7 +338,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Play中に指定対象が破棄される。",
+          "checklist": [
+            "破棄対象を教材用Cloneに限定した",
+            "Destroyで対象を破棄する処理を書いた",
+            "Play中にHierarchyから対象が消えた"
+          ],
+          "description": "Play中に指定した対象がDestroyで破棄され、Hierarchyから消えている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -256,10 +351,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": "Destroyは、実行時にGameObjectやComponentを破棄するAPIです。敵を倒す、拾ったアイテムを消す、寿命の切れた弾を消すといった「実行中に減る物」の処理に使います。生成（Instantiate）と対になる操作で、両方そろって初めて実行時のObject管理が完結します。",
       "id": "UN-17-06",
       "lesson_id": "UN-17",
-      "notes": "親Objectや重要Scene Objectを誤指定しない。",
+      "notes": "Destroyの対象指定を誤ると、親Objectや重要なScene Objectまで消してしまいます。破棄対象は教材用のCloneなど、消えても問題ない物に必ず限定してください。",
       "objective": "指定Object/Componentを削除する処理を確認する。",
       "prerequisites": [
         "UN-17-05"
@@ -268,29 +364,26 @@
       "source_judgment": "STATE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "教材用Cloneを用意"
+          "expected_action": "STORE_CLONE_REFERENCE",
+          "hint": "生成と同時に参照を掴むのがDestroy連携の型です。戻り値を捨てると、後から「どれを消すか」を指定できなくなります。",
+          "instruction": "外部エディタで前モジュールのInstantiateを `GameObject clone = Instantiate(itemPrefab, new Vector3(2f, 1f, 0f), Quaternion.identity);` と書き換え、生成した複製への参照を変数cloneに受けます。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "ScriptでDestroy対象を指定"
+          "expected_action": "WRITE_DELAYED_DESTROY",
+          "hint": "第2引数の秒数は「遅延」です。Destroy(obj) とだけ書くと、そのフレームの終わりに即座に破棄されます。",
+          "instruction": "続けて `Destroy(clone, 3f);` と書き、生成から3秒後に複製を破棄する処理を追加して保存します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Play"
-        },
-        {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Hierarchyから対象が消えることを確認"
-        },
-        {
-          "expected_action": "",
-          "hint": "Destroy対象を教材用Objectに限定する。",
-          "instruction": "停止。"
+          "expected_action": "VERIFY_CLONE_DESTROYED",
+          "focus": {
+            "kind": "object",
+            "name": "ItemCube(Clone)"
+          },
+          "hint": "SceneビューでもCubeが消える瞬間が見えます。Hierarchyと画面の両方で消えたことを確認するのが確実です。",
+          "instruction": "Playし、ItemCube(Clone)が出現したあと、約3秒でHierarchyから消えることを確認したら停止します。",
+          "location": "Hierarchy"
         }
       ],
       "title": "Destroy"
@@ -299,7 +392,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "SetActiveで対象Objectが表示/非表示または処理停止する。",
+          "checklist": [
+            "対象ObjectをScript参照で用意した",
+            "SetActive(false/true)を呼ぶ処理を書いた",
+            "Play中に対象の表示/非表示が切り替わった"
+          ],
+          "description": "SetActiveによって対象Objectが表示/非表示に切り替わり、処理も止まる/再開している",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -307,10 +405,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": "SetActiveは、GameObjectを破棄せずに有効/無効を切り替えるAPIです。無効にすると見た目が消え、そのObjectのUpdateなどの処理も止まります。「また使う物は消さずに隠す」という使い分けが、Destroyとの大きな違いです。UI表示切替や敵の一時退場などで多用します。",
       "id": "UN-17-07",
       "lesson_id": "UN-17",
-      "notes": "自分自身を無効化すると以後の処理が止まることがある。",
+      "notes": "自分自身（Scriptが付いているGameObject）をSetActive(false)にすると、そのScript自身の処理も止まり、元に戻す処理自体が実行できなくなります。切り替える対象と操作する側は分けてください。",
       "objective": "GameObjectのActive状態を切り替える。",
       "prerequisites": [
         "UN-17-06"
@@ -319,24 +418,26 @@
       "source_judgment": "STATE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "対象Objectを用意"
+          "expected_action": "DEFINE_TOGGLE_TARGET_FIELD",
+          "hint": "切り替え対象はフィールド参照で外から渡す形にすると、対象をInspectorで差し替えられます。",
+          "instruction": "外部エディタのComponentControlに `[SerializeField] private GameObject toggleTarget;` を追加し、Inspectorで対象Object（例: 前モジュールのItemCubeの元Object）を割り当てます。",
+          "location": "Inspector > Component Control"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "ScriptからSetActive(false/true)を呼ぶ教材処理を設定"
+          "expected_action": "WRITE_SETACTIVE_TOGGLE",
+          "hint": "activeSelfは「そのObject自身の有効状態」を表します。今の状態を読んで反転させる書き方にすると、ON/OFF両方向を1行で扱えます。",
+          "instruction": "Update()に `if (Input.GetKeyDown(KeyCode.Space)) { toggleTarget.SetActive(!toggleTarget.activeSelf); }` と書き、Spaceキーで表示/非表示を反転させる処理にして保存します。",
+          "location": "外部エディタ（IDE）"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Play"
-        },
-        {
-          "expected_action": "",
-          "hint": "GameObject.activeSelfを確認。",
-          "instruction": "Hierarchy表示/画面を確認。"
+          "expected_action": "VERIFY_SETACTIVE_TOGGLE",
+          "focus": {
+            "kind": "object",
+            "name": "ItemCube"
+          },
+          "hint": "非表示のときHierarchyのObject名が灰色になります。「消えた（Destroy）」のではなく「無効化された」状態であることが見分けられます。",
+          "instruction": "PlayしてSpaceキーを押し、対象がSceneビューから消え、Hierarchyで名前が灰色（無効状態）になることを確認します。もう一度Spaceを押して再表示されることも確かめます。",
+          "location": "Sceneビュー"
         }
       ],
       "title": "SetActive"
@@ -345,7 +446,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Component取得・参照設定・生成・破棄・Active切替が実行され、Hierarchy/Inspectorで確認できる。",
+          "checklist": [
+            "GetComponentとInspector参照の両方で参照が取れている",
+            "InstantiateでCloneが生成される",
+            "DestroyまたはSetActiveで対象を制御できる",
+            "Consoleに重大なエラーがない"
+          ],
+          "description": "Component取得・参照設定・生成・破棄・Active切替がすべて実行され、Hierarchy/Inspectorで確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -353,10 +460,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 12,
+      "explanation": "Summaryでは、GetComponentによる取得、Inspector参照とSerializeFieldによる受け渡し、Instantiateによる生成、DestroyとSetActiveによる制御という、このLessonの操作を1本の制御Scriptに統合します。「取得→保持→生成→制御」の一連の流れがつながると、ScriptからSceneを自在に操る感覚が完成します。",
       "id": "UN-17-SUMMARY",
       "lesson_id": "UN-17",
-      "notes": "Summaryは通常ModuleのClearを自動継承しない。統合状態・保存・再実行を独立に確認する。",
+      "notes": "Summaryは通常ModuleのClearを自動継承しません。前モジュールで作成したScript・Prefab・Sceneを再利用し、統合した状態で再実行して独立に確認してください。",
       "objective": "Inspector参照で対象Componentを受け取り、GetComponentで取得比較。PrefabをInstantiateし、条件に応じDestroyまたはSetActiveで制御する。",
       "prerequisites": [
         "UN-17-01",
@@ -371,9 +479,39 @@
       "source_judgment": "STRUCTURE＋STATE＋MANUAL（Lessonに応じPROPERTY/VISUALを併用）",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "通常Moduleで作成したAsset/Scene/Scriptを再利用し、チェックリストに沿って順番に統合する。",
-          "instruction": "Inspector参照で対象Componentを受け取り、GetComponentで取得比較。PrefabをInstantiateし、条件に応じDestroyまたはSetActiveで制御する。"
+          "expected_action": "REVIEW_CONTROL_SCRIPT",
+          "hint": "統合確認は「部品が全部そろっているか」の棚卸しから始めます。1つでも欠けていると通し確認の途中で止まります。",
+          "instruction": "外部エディタでComponentControlを開き、GetComponentでの取得、[SerializeField]の参照Field（targetObject / itemPrefab / toggleTarget）がすべて揃っていることを確認します。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "VERIFY_ALL_REFERENCES",
+          "focus": {
+            "component": "ComponentControl",
+            "kind": "inspector",
+            "name": "Controller"
+          },
+          "hint": "None（未割当）が1つでもあると、その機能の確認時にNullReferenceExceptionで止まります。Play前の全欄チェックが統合確認の要です。",
+          "instruction": "Controllerを選択し、Inspectorの参照欄がすべて埋まっている（Noneが無い）ことを目視で確認します。",
+          "location": "Inspector > Component Control"
+        },
+        {
+          "expected_action": "PLAY_INTEGRATION_RUN",
+          "hint": "機能を1つずつ順番に試してください。同時に全部試すと、どれが失敗したのか切り分けられません。",
+          "instruction": "Playし、開始直後にTargetがY=2へ移動する（参照利用）こと、ItemCube(Clone)が生成される（Instantiate）ことを順に確認します。",
+          "location": "ツールバー（Playボタン）"
+        },
+        {
+          "expected_action": "VERIFY_DESTROY_AND_TOGGLE",
+          "hint": "Destroyで「完全に消える」、SetActiveで「灰色になって残る」——2つの消え方の違いをHierarchyで見比べるのが統合確認の山場です。",
+          "instruction": "そのまま再生を続け、Cloneが約3秒でHierarchyから消える（Destroy）こと、Spaceキーで対象が灰色表示に切り替わる（SetActive）ことを確認します。",
+          "location": "Hierarchy"
+        },
+        {
+          "expected_action": "STOP_SAVE_AND_VERIFY",
+          "hint": "赤いエラーが残っている状態では保存しても不完全です。エラーを解消してから保存し直してください。",
+          "instruction": "Playを停止し、Consoleに赤いエラーが無いことを確認してからCtrl+SでSceneを保存します。",
+          "location": "Console"
         }
       ],
       "title": "Summary｜Scriptからオブジェクトを取得・生成・削除"

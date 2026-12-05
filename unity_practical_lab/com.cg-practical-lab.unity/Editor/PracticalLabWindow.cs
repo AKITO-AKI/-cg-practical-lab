@@ -4,9 +4,11 @@
 // 構成（Blender 編の N パネルと同じ流れ）:
 //   ヘッダー: 全体進捗%、現在の Lesson / Module 名、Lesson 進捗
 //   左カラム: Lesson 一覧（切替自由）+ Module 一覧（状態・ロック表示）
-//   右カラム: Module ガイド
-//     目標 → 解説 → 操作手順（1つずつ表示）→ ヒント → Clear条件
-//     → 確認結果 → ボタン群（確認する / 手動で完了にする /
+//   右カラム: Module ガイド（Blender 編ガイドと同順）
+//     目標 → 解説 → 達成条件（条件ごとに状態マーカー）
+//     → やること（全手順を番号付き一覧・現在手順を強調、
+//        場所タグ・操作先表示ボタン・現在手順のヒント）
+//     → 確認結果 → 注意事項 → ボタン群（確認する / 手動で完了にする /
 //        やり直す / 次のModule）
 //   練習環境: PL_Practice 配下の Lesson 専用エリアの作成・リセット
 //
@@ -14,9 +16,11 @@
 // 全て Clear するまで選択できない。補足演習（supplementary）は
 // いつでも選択でき、他の Module のロックには影響しない。
 
+using System;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace CG.PracticalLab.Editor
 {
@@ -350,11 +354,11 @@ namespace CG.PracticalLab.Editor
 
             DrawSection("目標", module.Objective);
             DrawSection("解説", module.Explanation);
-            DrawSteps(module);
             DrawConditions(module);
+            DrawSteps(module);
             DrawResult(module);
-            DrawActionButtons(module);
             DrawSection("注意事項", module.Notes);
+            DrawActionButtons(module);
             if (!string.IsNullOrEmpty(module.SourceJudgment))
             {
                 EditorGUILayout.LabelField(
@@ -377,10 +381,25 @@ namespace CG.PracticalLab.Editor
             EditorGUILayout.LabelField(body, EditorStyles.wordWrappedLabel);
         }
 
+        private GUIStyle _boldWrapStyle;
+
+        private GUIStyle BoldWrapStyle
+        {
+            get
+            {
+                if (_boldWrapStyle == null)
+                {
+                    _boldWrapStyle = new GUIStyle(EditorStyles.wordWrappedLabel);
+                    _boldWrapStyle.fontStyle = FontStyle.Bold;
+                }
+                return _boldWrapStyle;
+            }
+        }
+
         private void DrawSteps(ModuleData module)
         {
             EditorGUILayout.Space();
-            EditorGUILayout.LabelField("操作手順", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("やること（手順）", EditorStyles.boldLabel);
             if (module.Steps.Count == 0)
             {
                 EditorGUILayout.LabelField(
@@ -396,11 +415,24 @@ namespace CG.PracticalLab.Editor
             {
                 _stepIndex = module.Steps.Count - 1;
             }
+            // 全手順を番号付きで一覧表示する（現在の手順は ▶＋太字、
+            // 終えた手順は ✓、まだの手順は ・）。
+            for (int i = 0; i < module.Steps.Count; i++)
+            {
+                StepData listed = module.Steps[i];
+                string mark = i < _stepIndex ? "✓" : (i == _stepIndex ? "▶" : "・");
+                string line = mark + " 手順 " + (i + 1) + ": " + listed.Instruction;
+                EditorGUILayout.LabelField(
+                    line,
+                    i == _stepIndex ? BoldWrapStyle : EditorStyles.wordWrappedLabel);
+            }
             StepData step = module.Steps[_stepIndex];
-            EditorGUILayout.LabelField(
-                "手順 " + (_stepIndex + 1) + " / " + module.Steps.Count,
-                EditorStyles.miniLabel);
-            EditorGUILayout.LabelField(step.Instruction, EditorStyles.wordWrappedLabel);
+            if (!string.IsNullOrEmpty(step.Location))
+            {
+                EditorGUILayout.LabelField(
+                    "【場所：" + step.Location + "】", EditorStyles.wordWrappedLabel);
+            }
+            UnityEngine.Object focusTarget = ResolveFocusTarget(step.Focus);
             EditorGUILayout.BeginHorizontal();
             using (new EditorGUI.DisabledScope(_stepIndex <= 0))
             {
@@ -418,33 +450,132 @@ namespace CG.PracticalLab.Editor
                     _hintRevealed = false;
                 }
             }
+            if (focusTarget != null)
+            {
+                if (GUILayout.Button("操作先を表示", GUILayout.Width(110)))
+                {
+                    ShowFocusTarget(focusTarget);
+                }
+            }
             EditorGUILayout.EndHorizontal();
             if (!string.IsNullOrEmpty(step.Hint))
             {
-                if (!_hintRevealed)
-                {
-                    if (GUILayout.Button("ヒントを表示", GUILayout.Width(110)))
-                    {
-                        _hintRevealed = true;
-                    }
-                }
-                else
-                {
-                    EditorGUILayout.LabelField(
-                        "ヒント: " + step.Hint, EditorStyles.wordWrappedLabel);
-                }
+                EditorGUILayout.LabelField(
+                    "ヒント: " + step.Hint, EditorStyles.wordWrappedLabel);
             }
         }
 
-        private static void DrawConditions(ModuleData module)
+        /// <summary>
+        /// 手順の focus 定義から、選択・表示できる対象を解決する。
+        /// 解決できない場合は null（ボタン自体を出さない）。例外は握りつぶす。
+        /// </summary>
+        private static UnityEngine.Object ResolveFocusTarget(FocusData focus)
+        {
+            if (focus == null)
+            {
+                return null;
+            }
+            try
+            {
+                string kind = (focus.Kind ?? "").ToLowerInvariant();
+                if (kind == "object")
+                {
+                    if (string.IsNullOrEmpty(focus.Name))
+                    {
+                        return null;
+                    }
+                    Scene scene = SceneManager.GetActiveScene();
+                    if (!scene.IsValid())
+                    {
+                        return null;
+                    }
+                    return SceneQuery.FindGameObject(scene, focus.Name, null);
+                }
+                if (kind == "inspector")
+                {
+                    Scene scene = SceneManager.GetActiveScene();
+                    if (!scene.IsValid())
+                    {
+                        return null;
+                    }
+                    if (!string.IsNullOrEmpty(focus.Name))
+                    {
+                        return SceneQuery.FindGameObject(scene, focus.Name, null);
+                    }
+                    if (!string.IsNullOrEmpty(focus.Component))
+                    {
+                        Type type = ValidatorEngine.ResolveComponentType(focus.Component);
+                        if (type == null)
+                        {
+                            return null;
+                        }
+                        Component component = SceneQuery.FindComponent(scene, type, null);
+                        return component != null ? (UnityEngine.Object)component.gameObject : null;
+                    }
+                    return null;
+                }
+                if (kind == "asset")
+                {
+                    if (!string.IsNullOrEmpty(focus.Path))
+                    {
+                        return AssetDatabase.LoadMainAssetAtPath(focus.Path);
+                    }
+                    if (!string.IsNullOrEmpty(focus.Name))
+                    {
+                        string[] guids = AssetDatabase.FindAssets(focus.Name);
+                        if (guids != null && guids.Length > 0)
+                        {
+                            string path = AssetDatabase.GUIDToAssetPath(guids[0]);
+                            if (!string.IsNullOrEmpty(path))
+                            {
+                                return AssetDatabase.LoadMainAssetAtPath(path);
+                            }
+                        }
+                    }
+                    return null;
+                }
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+            return null;
+        }
+
+        /// <summary>対象を選択し、Scene 内の対象なら Scene ビューで寄せる。</summary>
+        private static void ShowFocusTarget(UnityEngine.Object target)
+        {
+            if (target == null)
+            {
+                return;
+            }
+            try
+            {
+                Selection.activeObject = target;
+                EditorGUIUtility.PingObject(target);
+                if (target is GameObject && SceneView.lastActiveSceneView != null)
+                {
+                    SceneView.lastActiveSceneView.FrameSelected();
+                }
+            }
+            catch (Exception)
+            {
+                // 表示補助で Editor を落とさない
+            }
+        }
+
+        private void DrawConditions(ModuleData module)
         {
             EditorGUILayout.Space();
-            EditorGUILayout.LabelField("Clear条件", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("達成条件", EditorStyles.boldLabel);
             if (module.ClearConditions.Count == 0)
             {
                 EditorGUILayout.LabelField("（条件データがありません）");
                 return;
             }
+            ModuleResult result = (_lastResult != null && _lastResultModuleId == module.Id)
+                ? _lastResult
+                : null;
             for (int i = 0; i < module.ClearConditions.Count; i++)
             {
                 ConditionData condition = module.ClearConditions[i];
@@ -452,7 +583,7 @@ namespace CG.PracticalLab.Editor
                     ? condition.Type
                     : condition.Description;
                 EditorGUILayout.LabelField(
-                    "・[" + condition.Type + "] " + text,
+                    ConditionMark(result, condition) + " [" + condition.Type + "] " + text,
                     EditorStyles.wordWrappedLabel);
                 for (int j = 0; j < condition.Checklist.Count; j++)
                 {
@@ -461,6 +592,43 @@ namespace CG.PracticalLab.Editor
                         EditorStyles.wordWrappedLabel);
                 }
             }
+            if (result == null)
+            {
+                EditorGUILayout.LabelField(
+                    "下の「確認する」を押すと、各条件に状態（合格／未達成／要確認）が付きます。",
+                    EditorStyles.miniLabel);
+            }
+        }
+
+        /// <summary>
+        /// 条件ごとの状態マーカー。未確認（まだ確認していない）/
+        /// 合格 / 未達成 / 要確認（MANUAL・VISUAL など自動判定できない条件は
+        /// 本人の目で確認するまで要確認のまま）。
+        /// </summary>
+        private static string ConditionMark(ModuleResult result, ConditionData condition)
+        {
+            if (result == null)
+            {
+                return "［未確認］";
+            }
+            for (int i = 0; i < result.Items.Count; i++)
+            {
+                ConditionResult item = result.Items[i];
+                if (item.Condition != condition)
+                {
+                    continue;
+                }
+                switch (item.Status)
+                {
+                    case ConditionStatus.Pass:
+                        return "［合格］";
+                    case ConditionStatus.Fail:
+                        return "［未達成］";
+                    default:
+                        return "［要確認］";
+                }
+            }
+            return "［未確認］";
         }
 
         private void DrawResult(ModuleData module)

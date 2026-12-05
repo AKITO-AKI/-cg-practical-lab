@@ -5,7 +5,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "使用中Pipelineの設定箇所とAssetを特定できる。",
+          "checklist": [
+            "Graphics設定でSRP Assetの割当を確認した",
+            "Quality設定でも割当を確認した",
+            "関連AssetをProjectで選択した",
+            "Pipeline名と設定箇所を記録した"
+          ],
+          "description": "使用中のPipelineの設定箇所とAssetを特定できる",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -13,34 +19,39 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 6,
+      "explanation": "Render Pipelineは、Sceneの情報をどういう手順で画面に描くかを決める仕組みです。Projectごとに使うPipelineが決まっており、その設定は専用のAssetとして割り当てられています。「今のProjectが何で描いているか」を特定できることが、Materialの不具合を切り分ける第一歩になります。",
       "id": "UN-11-01",
       "lesson_id": "UN-11",
-      "notes": "Pipeline切替は見た目やMaterial互換性へ影響する。",
+      "notes": "Pipelineの切替は見た目やMaterialの互換性へ影響します。このモジュールでは確認だけを行い、割当は変更しません。",
       "objective": "Projectが使用するRender Pipeline Assetと描画方式の位置づけを確認する。",
       "prerequisites": [],
       "retry_policy": "FAILED_ITEMS_ONLY",
       "source_judgment": "PROPERTY",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Project Settings > Graphics/Qualityを開く"
+          "expected_action": "CHECK_GRAPHICS_SRP_ASSET",
+          "hint": "欄がNone（空）なら、その場合は標準のBuilt-inで描画されている、という確認結果になります。",
+          "instruction": "メニューバーのEdit > Project Settingsを開き、左側一覧からGraphicsを選び、Scriptable Render Pipeline Settings欄に割り当てられているAsset名を確認します。",
+          "location": "Project Settings > Graphics"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Scriptable Render Pipeline Assetの割当を確認"
+          "expected_action": "CHECK_QUALITY_SRP_ASSET",
+          "hint": "Qualityは画質レベルごとに割当を持てます。Graphicsだけ見て「使っているPipeline」と決めつけないでください。",
+          "instruction": "Project Settingsの左側一覧からQualityに切り替え、Rendering欄のRender Pipeline Asset割当を確認し、Graphics側の割当と一致しているか、Quality側が優先されていないかを見比べます。",
+          "location": "Project Settings > Quality"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Project内の関連Assetを選択"
+          "expected_action": "SELECT_PIPELINE_ASSET",
+          "hint": "Assetが見つからない場合は検索欄の種類フィルタをAllに戻してから探してください。",
+          "instruction": "Projectウィンドウの検索欄に、確認したAsset名を入力して該当Assetをクリックし、InspectorにそのPipeline Assetの中身が表示されることを確認します。",
+          "location": "Projectウィンドウ > Assets"
         },
         {
-          "expected_action": "",
-          "hint": "GraphicsとQualityの両方に割当がある場合を確認。",
-          "instruction": "名称と設定箇所を記録。"
+          "expected_action": "RECORD_PIPELINE_INFO",
+          "hint": "この記録が次のBuilt-in／URP／HDRPの各モジュールでの照合の基準になります。",
+          "instruction": "使用中のPipeline名、割当があった設定箇所（Graphics／Quality）、Asset名の3点をメモに記録します。",
+          "location": "Projectウィンドウ > Assets"
         }
       ],
       "title": "Render Pipelineとは"
@@ -49,7 +60,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Built-in構成の確認結果と対象Shader/Materialが記録される。",
+          "checklist": [
+            "Graphics設定でSRP Asset割当の有無を確認した",
+            "Built-in用MaterialのShaderをInspectorで確認した",
+            "Gameビューの表示を記録した"
+          ],
+          "description": "Built-in構成の確認結果と、対象のShader／Materialが記録されている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -57,10 +73,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 6,
+      "explanation": "Built-in Render Pipelineは、SRP Assetを割り当てないときに使われるUnity標準の描画方式です。歴史が長く、Standard Shaderなど従来のMaterialがそのまま使えます。自分で切り替えなくても、割当が空なら自動的にBuilt-inになっている点が特徴です。",
       "id": "UN-11-02",
       "lesson_id": "UN-11",
-      "notes": "本LessonではProject全体のPipeline変更を強制しない。",
+      "notes": "このレッスンではProject全体のPipeline変更を強制しません。Built-inの確認は、現在の割当状況と既存Materialの読み取りだけで行います。",
       "objective": "Built-in環境の特徴と既存Materialの描画を確認する。",
       "prerequisites": [
         "UN-11-01"
@@ -69,24 +86,28 @@
       "source_judgment": "MANUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "教材Project/指定Sceneを開く"
+          "expected_action": "OPEN_SAMPLE_PROJECT",
+          "hint": "Pipelineの確認はProject単位です。開くProjectを取り違えると全く違う結果になるので、タイトルバーでProject名を確認してください。",
+          "instruction": "教材Project（または指定Scene）を開き、Sceneが読み込まれてGameビューに場面が表示される状態にします。",
+          "location": "Sceneビュー"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Graphics設定でSRP Asset割当状況を確認"
+          "expected_action": "VERIFY_NO_SRP_ASSET",
+          "hint": "Quality側にも割当があるとそちらが使われる場合があります。QualityのRendering欄も併せて空か確認してください。",
+          "instruction": "Edit > Project Settings > Graphicsを開き、Scriptable Render Pipeline Settings欄がNone（未割当）であることを確認します。これがBuilt-inで描画されている状態の目印です。",
+          "location": "Project Settings > Graphics"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Built-in用Material/ShaderのInspectorを確認"
+          "expected_action": "CHECK_BUILTIN_MATERIAL_SHADER",
+          "hint": "Shader欄はMaterialの「設計図」の名前です。ここがStandardなら、Built-in向けに作られたMaterialです。",
+          "instruction": "ProjectウィンドウでScene内のオブジェクトが使っているMaterial Assetを選択し、Inspector最上部のShader欄が「Standard」などBuilt-in向けのShader名になっていることを確認します。",
+          "location": "Inspector > Material"
         },
         {
-          "expected_action": "",
-          "hint": "割当Assetが空かどうかだけでなくQuality側も確認。",
-          "instruction": "Game表示を記録。"
+          "expected_action": "RECORD_GAME_VIEW_BUILTIN",
+          "hint": "この表示が、後のモジュールで描画異常（ピンク表示等）と見比べるための正常例になります。",
+          "instruction": "Gameビューの表示をスクリーンショットかメモで記録し、色や陰影が正常に描画されていることを残します。",
+          "location": "Gameビュー"
         }
       ],
       "title": "Built-in"
@@ -95,7 +116,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "URP AssetとRenderer設定の関係をProject上で確認できる。",
+          "checklist": [
+            "URP AssetをProjectで見つけた",
+            "URP AssetのInspectorを確認した",
+            "Graphics／Qualityでの割当を確認した",
+            "Renderer Assetへの参照を辿った"
+          ],
+          "description": "URP AssetとRenderer設定の関係をProject上で確認できる",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -103,10 +130,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": "URP（Universal Render Pipeline）は、PCからモバイルまで幅広い機種向けに作られたSRPです。設定の中心はURP Assetで、その中に描画を担当するRenderer Assetへの参照が入っています。Asset同士の参照関係を辿れるようになると、描画設定の変更場所で迷わなくなります。",
       "id": "UN-11-03",
       "lesson_id": "UN-11",
-      "notes": "URP導入/変換はバックアップProjectで行う。",
+      "notes": "URPの導入や変換はバックアップを取ったProjectで行ってください。このモジュールでは既存Assetの所在確認のみを行います。",
       "objective": "URP AssetとRenderer設定の所在を確認する。",
       "prerequisites": [
         "UN-11-02"
@@ -115,24 +143,28 @@
       "source_judgment": "STRUCTURE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "ProjectでUniversal Render Pipeline Assetを検索"
+          "expected_action": "SEARCH_URP_ASSET",
+          "hint": "検索で出ない場合は種類フィルタが絞られていることがあります。フィルタをAllにして再検索してください。",
+          "instruction": "Projectウィンドウの検索欄に「UniversalRenderPipelineAsset」や教材で指定された名前を入力し、URP Asset（Universal Render Pipeline Asset）を検索してクリックします。",
+          "location": "Projectウィンドウ > Assets"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "選択してInspector確認"
+          "expected_action": "INSPECT_URP_ASSET",
+          "hint": "URP Asset自体は設定の入れ物です。実際の描画担当はRenderer側、という二層構造を意識してください。",
+          "instruction": "選択したURP AssetのInspectorを開き、RenderingやQualityなどの設定グループが並んでいることと、Renderer List（Rendererへの参照欄）があることを確認します。",
+          "location": "Inspector > Universal Render Pipeline Asset"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Project SettingsのGraphics/Qualityで割当を確認"
+          "expected_action": "VERIFY_URP_ASSIGNMENT",
+          "hint": "Project内にURP Assetが「ある」ことと、実際に「使われている」ことは別です。割当欄で使われているかまで見てください。",
+          "instruction": "Edit > Project Settings > GraphicsとQualityを開き、先ほど見つけたURP AssetがScriptable Render Pipeline Assetとして割り当てられているかを確認します。",
+          "location": "Project Settings > Graphics"
         },
         {
-          "expected_action": "",
-          "hint": "Asset名とInspectorの参照を見比べる。",
-          "instruction": "Renderer Asset参照を辿る。"
+          "expected_action": "FOLLOW_RENDERER_REFERENCE",
+          "hint": "参照欄の名前をクリックすると該当AssetがProjectウィンドウでハイライトされます。これが参照を辿る基本操作です。",
+          "instruction": "URP AssetのInspectorでRenderer Listに表示されているRenderer Asset名をクリックし、そのRenderer AssetのInspectorへ辿り着けることを確認します。",
+          "location": "Inspector > Universal Render Pipeline Asset"
         }
       ],
       "title": "URP"
@@ -141,7 +173,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "HDRP Assetの存在/割当と主要設定箇所を識別できる。",
+          "checklist": [
+            "HD Render Pipeline Assetを検索した",
+            "HDRP AssetのInspectorを開いた",
+            "Project Settingsの割当欄を確認した",
+            "教材資料の設定項目と照合した"
+          ],
+          "description": "HDRP Assetの有無・割当と、主な設定箇所を識別できる",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -149,10 +187,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 6,
+      "explanation": "HDRP（High Definition Render Pipeline）は、高性能PCや据置機向けに高品質な描画を行うSRPです。URPとは別系統のAssetと設定体系を持ちます。ここでは導入はせず、「HDRPのAssetはこういう見た目で、現在使われているかどうかは割当で判断する」という識別力を付けます。",
       "id": "UN-11-04",
       "lesson_id": "UN-11",
-      "notes": "HDRPは対応環境要件があり、全Projectへ無条件導入しない。",
+      "notes": "HDRPは対応する環境要件があり、全てのProjectへ無条件に導入するものではありません。このモジュールは識別と確認だけです。",
       "objective": "HDRP Assetと品質/描画設定の基本を確認する。",
       "prerequisites": [
         "UN-11-03"
@@ -161,24 +200,28 @@
       "source_judgment": "STRUCTURE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Project内でHD Render Pipeline Assetを検索"
+          "expected_action": "SEARCH_HDRP_ASSET",
+          "hint": "存在しない、という結果も立派な確認結果です。その場合は「このProjectにはHDRP Assetは無い」と記録してください。",
+          "instruction": "Projectウィンドウの検索欄に「HDRP」や「RenderPipelineAsset」と入力し、HD Render Pipeline AssetがProject内に存在するかどうかを検索します。",
+          "location": "Projectウィンドウ > Assets"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Inspectorを開く"
+          "expected_action": "INSPECT_HDRP_ASSET",
+          "hint": "HDRPは設定項目が多く階層も深いのが特徴です。全部を覚える必要はなく、系統の違いが分かることが目的です。",
+          "instruction": "HDRP Assetが見つかった場合はクリックしてInspectorを開き、RenderingやLightingなどの設定グループの構成がURP Assetとは異なることを確認します。見つからなかった場合はこの手順をスキップします。",
+          "location": "Inspector > HD Render Pipeline Asset"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Project Settingsの割当欄を確認"
+          "expected_action": "VERIFY_HDRP_ASSIGNMENT",
+          "hint": "このProjectの本命はURPのはずです。HDRP Assetがあっても割当がURPなら、描画はURPで行われています。",
+          "instruction": "Edit > Project Settings > GraphicsとQualityを開き、HDRP Assetが現在割り当てられているかを確認し、「存在する」と「使われている」を区別して記録します。",
+          "location": "Project Settings > Graphics"
         },
         {
-          "expected_action": "",
-          "hint": "Assetの種類と現在Projectで使われているかを区別。",
-          "instruction": "教材資料の設定項目を照合。"
+          "expected_action": "MATCH_HDRP_DOC_ITEMS",
+          "hint": "資料の画面とUnity 6.3の画面で配置がずれている場合は、項目名そのものを手がかりに探してください。",
+          "instruction": "教材資料に載っているHDRPの主要設定項目（例: 描画品質に関わる項目）と、今開いた画面の項目名を照合し、対応が付くことを確認します。",
+          "location": "Project Settings > Graphics"
         }
       ],
       "title": "HDRP"
@@ -187,14 +230,20 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "MaterialのShaderとPipelineを照合し、描画異常の有無を説明できる。",
+          "checklist": [
+            "MaterialのShader名を確認した",
+            "Pipeline Assetの種類を確認した",
+            "Gameビューでピンク表示や警告の有無を確認した"
+          ],
+          "description": "MaterialのShaderとPipelineを照合し、描画異常の有無を説明できる",
           "type": "VISUAL"
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": "Materialは、割り当てられたShaderの仕様で描かれます。PipelineとShaderの系統が合っていないと、正しく描けずにピンク色（マゼンタ）で表示されます。MaterialのShader名と使用中Pipelineを照合する手順を覚えると、描画異常の原因を自分で切り分けられます。",
       "id": "UN-11-05",
       "lesson_id": "UN-11",
-      "notes": "ピンク表示はShader不適合など複数原因があり得る。",
+      "notes": "ピンク表示はShader不適合以外にも、Shader自体のエラーや欠落など複数の原因があり得ます。ピンク＝即Pipeline違いと決めつけず、Shader名と割当の両方を確認してください。",
       "objective": "MaterialのShaderが現在Pipelineと適合するかを確認する。",
       "prerequisites": [
         "UN-11-04"
@@ -203,24 +252,28 @@
       "source_judgment": "VISUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "SceneのMaterialを選択"
+          "expected_action": "SELECT_SCENE_MATERIAL",
+          "hint": "オブジェクト側から見る場合はMesh RendererのMaterials欄に割り当てられたMaterialが対象です。",
+          "instruction": "Scene内のオブジェクトをHierarchyで選択するか、ProjectウィンドウでそのMaterial Assetをクリックし、InspectorにMaterialが表示される状態にします。",
+          "location": "Hierarchy"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "InspectorでShader名を確認"
+          "expected_action": "READ_MATERIAL_SHADER_NAME",
+          "hint": "Shader名の頭に「Universal Render Pipeline」と付いていればURP向け、「Standard」ならBuilt-in向けです。",
+          "instruction": "Inspector最上部のShaderドロップダウンに表示されているShader名（例: Universal Render Pipeline/Lit）を読み取り、どのPipeline系統のShaderかを確認します。",
+          "location": "Inspector > Material"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Pipeline Assetの種類を確認"
+          "expected_action": "MATCH_SHADER_TO_PIPELINE",
+          "hint": "記録と照合するのがこの手順の本体です。記憶頼みだと、異常が出たときに原因の当たりが付けられません。",
+          "instruction": "UN-11-01で記録した使用中Pipelineと今のShader名の系統を照合し、一致しているか、不一致ならどの組み合わせになっているかをメモします。",
+          "location": "Projectウィンドウ > Assets"
         },
         {
-          "expected_action": "",
-          "hint": "Material Inspectorと画面表示を併せて見る。",
-          "instruction": "ピンク表示/警告の有無をGameビューで確認。"
+          "expected_action": "CHECK_PINK_DISPLAY",
+          "hint": "ピンク表示は異常の合図です。正常な色で出ていれば、ShaderとPipelineが適合している証拠になります。",
+          "instruction": "Gameビューで対象オブジェクトが正常な色で描かれているか、ピンク色の異常表示や警告が出ていないかを確認し、照合結果と一致しているかを見ます。",
+          "location": "Gameビュー"
         }
       ],
       "title": "PipelineとMaterialの関係"
@@ -229,7 +282,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Graph Assetが保存され、Shader Graph編集画面を開ける。",
+          "checklist": [
+            "Package ManagerでShader Graphの導入状態を確認した",
+            "Shader Graph Assetを作成／開いた",
+            "Graph Inspectorと保存先を確認した",
+            "対応するMaterialを作成した"
+          ],
+          "description": "Graph Assetが保存され、Shader Graphの編集画面を開ける",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -237,10 +296,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "Shader Graphは、Nodeをつないで視覚的にShaderを作る道具です。作ったGraphはAssetとして保存され、そこから作ったMaterialをオブジェクトに付けて初めて画面に現れます。Graph AssetとMaterialの関係を先に掴んでおくと、次のモジュールのNode接続で迷いません。",
       "id": "UN-11-06",
       "lesson_id": "UN-11",
-      "notes": "Shader Graphは対応PipelineとPackage構成が必要。",
+      "notes": "Shader Graphは対応するPipelineとPackage構成が必要です。URPプロジェクトでは標準で使えますが、環境によってはPackageの確認が先に必要です。",
       "objective": "Shader Graphを開き、Graph AssetとMaterialの関係を確認する。",
       "prerequisites": [
         "UN-11-05"
@@ -249,24 +309,28 @@
       "source_judgment": "STATE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Package ManagerでShader Graphの導入状態を確認"
+          "expected_action": "CHECK_SHADER_GRAPH_PACKAGE",
+          "hint": "URPを入れたProjectではShader Graphも一緒に入っているのが通常です。一覧にあれば導入済みです。",
+          "instruction": "メニューバーのWindow > Package Managerを開き、左上の対象をIn Projectに切り替えて、一覧にShader Graphがあるか（導入済みか）を確認します。",
+          "location": "Window > Package Manager"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "ProjectでGraph Assetを作成/開く"
+          "expected_action": "CREATE_SHADER_GRAPH_ASSET",
+          "hint": "作成メニューにShader Graphが無い場合は、Pipeline対応かPackage導入に問題があります。前の手順に戻って確認してください。",
+          "instruction": "ProjectウィンドウでAssets内のフォルダを右クリックし、Create > Shader Graph > URP > Lit Shader Graph（教材指定の種類）を選んでGraph Assetを作成し、名前を付けて保存します。",
+          "location": "Projectウィンドウ > Assets"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Graph Inspectorと保存先を確認"
+          "expected_action": "OPEN_SHADER_GRAPH_EDITOR",
+          "hint": "ダブルクリックで開くのがGraph編集の入口です。Inspectorで開いただけではノード編集はできません。",
+          "instruction": "作成したGraph AssetをダブルクリックしてShader Graphウィンドウを開き、ノードを置く作業エリアと、左側のBlackboardやGraph Inspectorが表示されることを確認します。あわせてAssetの保存先フォルダも確認します。",
+          "location": "Shader Graphウィンドウ"
         },
         {
-          "expected_action": "",
-          "hint": "Createメニューに項目がない場合Package/対応Pipelineを確認。",
-          "instruction": "対応Materialを作成。"
+          "expected_action": "CREATE_MATERIAL_FROM_GRAPH",
+          "hint": "Graphだけでは画面に映りません。Graph→Material→オブジェクト、という受け渡しの流れがここでつながります。",
+          "instruction": "ProjectウィンドウでGraph Assetを右クリックし、Create > Materialを選んで、このShaderを使うMaterialを作成し、名前を付けて保存します。",
+          "location": "Projectウィンドウ > Assets"
         }
       ],
       "title": "Shader Graph"
@@ -275,14 +339,22 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Node接続が保存され、Material上で指定色が描画される。",
+          "checklist": [
+            "Color Nodeを追加した",
+            "Base Colorへ接続した",
+            "Save Assetで保存した",
+            "MaterialへGraphを割り当てた",
+            "対象Meshで色の表示を確認した"
+          ],
+          "description": "Node接続が保存され、Material上で指定した色が描画される",
           "type": "VISUAL"
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 9,
+      "explanation": "ここでは最初のShaderを実際に作ります。色を出すColor Nodeを1つ置き、出力側のBase Colorへ線をつなぐだけの最小構成です。この「Nodeの出力をマスター出力へつなぐと描画に反映される」という基本形が、複雑なShaderでも変わらない原則になります。",
       "id": "UN-11-07",
       "lesson_id": "UN-11",
-      "notes": "未接続Nodeは描画結果に反映されない。",
+      "notes": "未接続のNodeは描画結果に反映されません。置いただけで満足せず、必ず出力へ線がつながっていることを確認してください。",
       "objective": "基本Nodeを接続し、色を出力するShaderを作る。",
       "prerequisites": [
         "UN-11-06"
@@ -291,34 +363,40 @@
       "source_judgment": "VISUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Shader Graphを開く"
+          "expected_action": "OPEN_GRAPH_FOR_EDITING",
+          "hint": "出力ブロックが見当たらない場合は、作業エリアを右クリックドラッグで移動して探してください。初期位置から外れていることがあります。",
+          "instruction": "UN-11-06で作ったShader Graph AssetをダブルクリックしてShader Graphウィンドウを開き、右側にマスター出力（Fragment側のブロック）が表示されていることを確認します。",
+          "location": "Shader Graphウィンドウ"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Color Nodeを追加"
+          "expected_action": "ADD_COLOR_NODE",
+          "hint": "検索欄にColorと打つと候補が絞られます。似た名前のNodeが多いので、Colorそのものを選んでください。",
+          "instruction": "作業エリアの何もない場所で右クリック（またはSpaceキー）してCreate Nodeを開き、「Color」と検索してColor Nodeを追加します。",
+          "location": "Shader Graphウィンドウ"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "出力NodeのBase Colorへ接続"
+          "expected_action": "SET_COLOR_NODE_VALUE",
+          "hint": "確認しやすいよう、最初は原色に近い色を選ぶと、適用結果との対応が一目で分かります。",
+          "instruction": "Color Nodeの色欄をクリックして、目立つ色（例: 赤）を設定します。Nodeのプレビュー色が選んだ色に変わることを確認します。",
+          "location": "Shader Graphウィンドウ"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "Save Asset"
+          "expected_action": "CONNECT_TO_BASE_COLOR",
+          "hint": "つなぐ先はBase Colorです。別のポート（例: Alpha）につなぐと色は変わらないので、ポート名を声に出して確認してください。",
+          "instruction": "Color Node右側の出力ポートからドラッグして線を引き、マスター出力のBase Color入力ポートへ接続します。線がポートに吸着してつながることを確認します。",
+          "location": "Shader Graphウィンドウ"
         },
         {
-          "expected_action": "",
-          "hint": "",
-          "instruction": "MaterialへGraphを割当"
+          "expected_action": "SAVE_AND_APPLY_MATERIAL",
+          "hint": "Save Assetを押すまで変更はMaterialに反映されません。割り当てはHierarchyのオブジェクトへMaterial Assetをドラッグするのが確実です。",
+          "instruction": "Shader Graphウィンドウ左上のSave Assetボタンを押し、続いてProjectウィンドウでUN-11-06のMaterialを選択し、そのMaterialをScene内のCube等のMeshへドラッグして割り当てます。",
+          "location": "Projectウィンドウ > Assets"
         },
         {
-          "expected_action": "",
-          "hint": "接続線が正しい入力ポートへ届いているか確認。",
-          "instruction": "対象Meshで表示確認。"
+          "expected_action": "VERIFY_COLORED_MESH",
+          "hint": "色が変わらない場合は、接続先ポートとSave Assetの押し忘れを疑ってください。この2点が大半の原因です。",
+          "instruction": "Gameビュー（またはSceneビュー）で対象MeshがColor Nodeで設定した色に変わっていることを確認します。",
+          "location": "Gameビュー"
         }
       ],
       "title": "NodeによるShader構成"
@@ -327,7 +405,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Pipeline/Asset/Materialの関係を説明でき、Shader Graph MaterialがScene上で意図した色を表示する。",
+          "checklist": [
+            "使用中Pipelineを再特定した",
+            "MaterialのShader適合を確認した",
+            "Shader Graphの色がScene上で表示された"
+          ],
+          "description": "Pipeline・Asset・Materialの関係を説明でき、Shader GraphのMaterialがScene上で意図した色を表示する",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -335,10 +418,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 12,
+      "explanation": "このSummaryでは、ProjectのPipeline特定、Materialとの適合確認、Shader Graphでの色Shader作成と適用を一続きの流れで再実行します。設定資料を見る側から、自分で作ったShaderが画面に出る側までを通すことで、Pipeline・Asset・Materialの関係が一本につながります。",
       "id": "UN-11-SUMMARY",
       "lesson_id": "UN-11",
-      "notes": "Summaryは通常ModuleのClearを自動継承しない。統合状態・保存・再実行を独立に確認する。",
+      "notes": "Summaryは通常ModuleのClearを自動継承しません。Pipelineの再確認からShaderの表示確認まで、このモジュール内で独立に行ってください。",
       "objective": "ProjectのPipelineを特定し、適合Materialを確認。Shader GraphでColor Nodeから出力へ接続した簡易Shaderを作成・適用する。",
       "prerequisites": [
         "UN-11-01",
@@ -353,9 +437,28 @@
       "source_judgment": "STRUCTURE＋STATE＋MANUAL（Lessonに応じPROPERTY/VISUALを併用）",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "通常Moduleで作成したAsset/Scene/Scriptを再利用し、チェックリストに沿って順番に統合する。",
-          "instruction": "ProjectのPipelineを特定し、適合Materialを確認。Shader GraphでColor Nodeから出力へ接続した簡易Shaderを作成・適用する。"
+          "expected_action": "RE_IDENTIFY_PIPELINE",
+          "hint": "Summaryでも出発点はPipelineの特定です。ここがずれると後段の適合判断が全て崩れます。",
+          "instruction": "Edit > Project Settings > GraphicsとQualityを開き、使用中のRender Pipeline Assetを再確認して、Pipeline名を声に出して（メモして）特定します。",
+          "location": "Project Settings > Graphics"
+        },
+        {
+          "expected_action": "RECHECK_MATERIAL_FIT",
+          "hint": "Shader欄にGraphで付けた名前が出ていれば、Graph→Materialの受け渡しが成立しています。",
+          "instruction": "Scene内でShader Graph製Materialを使っているオブジェクトを選択し、Inspector > MaterialのShader名が自分のGraph名になっていることと、Pipelineと適合していることを照合します。",
+          "location": "Inspector > Material"
+        },
+        {
+          "expected_action": "REVERIFY_GRAPH_TO_SCREEN",
+          "hint": "色を変えて追随すれば、Graph・保存・Material・描画の全経路が生きている証拠です。終わったら好みの色に戻して保存してください。",
+          "instruction": "Shader GraphウィンドウでColor Nodeの色を別の色に変えてSave Assetし、Gameビューのオブジェクトの色が追随して変わることを確認して、Node編集が描画へ届く流れを再現します。",
+          "location": "Shader Graphウィンドウ"
+        },
+        {
+          "expected_action": "SAVE_SUMMARY_SCENE",
+          "hint": "3点を自分の言葉でつなげて書ければ、Summaryの説明条件も満たせます。",
+          "instruction": "Pipeline名・Asset名・Material名の3点の関係をメモに書き出し、Sceneを保存して統合確認を終えます。",
+          "location": "メニューバー > File > Save"
         }
       ],
       "title": "Summary｜使用中のPipelineを確認し、基本的なShaderを構成"

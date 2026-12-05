@@ -38,11 +38,34 @@ namespace CG.PracticalLab.Editor
         public readonly List<CatalogLessonEntry> Lessons = new List<CatalogLessonEntry>();
     }
 
+    /// <summary>
+    /// 手順の「操作先」定義。ガイドの「操作先を表示」ボタンが対象を
+    /// 選択・表示するために使う。無い手順では null。
+    /// Kind:
+    ///   "object"    … Scene 内の GameObject（Name は名前パターン）
+    ///   "inspector" … Component を持つ GameObject（Component は型名、
+    ///                 Name は対象 GameObject の名前パターン。省略時は
+    ///                 Component を持つ最初の GameObject）
+    ///   "asset"     … Project 内の Asset（Path が Assets/... パス、
+    ///                 無ければ Name で検索して Ping する）
+    /// </summary>
+    public sealed class FocusData
+    {
+        public string Kind = "";
+        public string Name = "";
+        public string Component = "";
+        public string Path = "";
+    }
+
     public sealed class StepData
     {
         public string Instruction = "";
         public string ExpectedAction = "";
         public string Hint = "";
+        /// <summary>操作場所（例: 「Hierarchy」「Inspector > Light」）。無ければ空。</summary>
+        public string Location = "";
+        /// <summary>操作先定義。無ければ null。</summary>
+        public FocusData Focus;
     }
 
     public sealed class ConditionData
@@ -269,6 +292,17 @@ namespace CG.PracticalLab.Editor
                 step.Instruction = JsonMap.GetString(stepDict, "instruction", "");
                 step.ExpectedAction = JsonMap.GetString(stepDict, "expected_action", "");
                 step.Hint = JsonMap.GetString(stepDict, "hint", "");
+                step.Location = JsonMap.GetString(stepDict, "location", "");
+                var focusDict = JsonMap.GetDict(stepDict, "focus");
+                if (focusDict != null)
+                {
+                    var focus = new FocusData();
+                    focus.Kind = JsonMap.GetString(focusDict, "kind", "");
+                    focus.Name = JsonMap.GetString(focusDict, "name", "");
+                    focus.Component = JsonMap.GetString(focusDict, "component", "");
+                    focus.Path = JsonMap.GetString(focusDict, "path", "");
+                    step.Focus = focus;
+                }
                 module.Steps.Add(step);
             }
             foreach (object item in JsonMap.GetList(dict, "clear_conditions"))
