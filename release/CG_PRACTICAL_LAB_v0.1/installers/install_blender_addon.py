@@ -12,12 +12,24 @@
 
 成功すると標準出力に CPL_INSTALL_OK、失敗すると CPL_INSTALL_ERROR を
 表示します（呼び出し側スクリプトがこの目印で判定します）。
+
+注意: このスクリプトが標準出力に出す行は、Windows コンソール等での
+文字化けを避けるため、すべて ASCII（英語）にしています。人間向けの
+日本語の説明は、呼び出し側（windows_setup.ps1 / macos_setup.command）が
+担当します。例外メッセージに日本語や日本語パスが含まれる場合があるため、
+出力直前に ASCII へ安全化しています。
 """
 
 import os
 import sys
 
 MODULE_NAME = "blender_practical_lab"
+
+
+def _say(message):
+    """Print one line, forced to plain ASCII so no console can garble it."""
+    safe = message.encode("ascii", "backslashreplace").decode("ascii")
+    print(safe)
 
 
 def _zip_path_from_args():
@@ -30,15 +42,16 @@ def _zip_path_from_args():
 
 
 def main():
-    import bpy  # Blender の中でのみ import できる
+    import bpy  # Importable only inside Blender.
 
     zip_path = _zip_path_from_args()
     if not zip_path or not os.path.isfile(zip_path):
-        print("CPL_INSTALL_ERROR: ZIP が見つかりません: %r" % zip_path)
+        _say("CPL_INSTALL_ERROR: addon zip not found: '%s'" % zip_path)
         return 1
 
-    # 1) インストール（Blender 4.x は preferences.addon_install、
-    #    古い系統では wm.addon_install。両方に備える）
+    # 1) Install. bpy.ops.preferences.addon_install is the current API
+    #    (Blender 4.x / 5.x, legacy add-ons); wm.addon_install is the
+    #    pre-2.80 fallback. Try both. Do NOT use the extensions system.
     installed = False
     errors = []
     for ops_owner in ("preferences", "wm"):
@@ -47,13 +60,13 @@ def main():
             ops.addon_install(filepath=zip_path, overwrite=True)
             installed = True
             break
-        except Exception as exc:  # noqa: BLE001 - 両系統を試すため広く受ける
+        except Exception as exc:  # noqa: BLE001 - try both API owners
             errors.append("%s.addon_install: %s" % (ops_owner, exc))
     if not installed:
-        print("CPL_INSTALL_ERROR: インストールに失敗しました: %s" % "; ".join(errors))
+        _say("CPL_INSTALL_ERROR: addon_install failed: %s" % "; ".join(errors))
         return 1
 
-    # 2) 有効化
+    # 2) Enable the add-on.
     enabled = False
     errors = []
     for ops_owner in ("preferences", "wm"):
@@ -65,23 +78,23 @@ def main():
         except Exception as exc:  # noqa: BLE001
             errors.append("%s.addon_enable: %s" % (ops_owner, exc))
     if not enabled:
-        print("CPL_INSTALL_ERROR: 有効化に失敗しました: %s" % "; ".join(errors))
+        _say("CPL_INSTALL_ERROR: addon_enable failed: %s" % "; ".join(errors))
         return 1
 
-    # 3) 設定を保存して、次回起動時も有効なままにする
+    # 3) Save preferences so the add-on stays enabled on next launch.
     try:
         bpy.ops.wm.save_userpref()
     except Exception as exc:  # noqa: BLE001
-        print("CPL_INSTALL_ERROR: 設定の保存に失敗しました: %s" % exc)
+        _say("CPL_INSTALL_ERROR: save_userpref failed: %s" % exc)
         return 1
 
-    # 念のため、本当に有効化されているか確認する
+    # Double-check the add-on is really registered as enabled.
     addon = bpy.context.preferences.addons.get(MODULE_NAME)
     if addon is None:
-        print("CPL_INSTALL_ERROR: 有効化の確認ができませんでした")
+        _say("CPL_INSTALL_ERROR: add-on not present in preferences after enable")
         return 1
 
-    print("CPL_INSTALL_OK: %s をインストールして有効化しました" % MODULE_NAME)
+    _say("CPL_INSTALL_OK: %s installed and enabled" % MODULE_NAME)
     return 0
 
 

@@ -13,6 +13,8 @@
 #  ・統合アプリ     … ドキュメントフォルダへコピーして最後に開く
 #
 #  入っていないソフトは自動でスキップされます。
+#  配布用 ZIP が無い場所（GitHub のリポジトリ ZIP など）で実行した
+#  場合は、リポジトリ内のソースフォルダから自動で代替します。
 #  何度実行しても大丈夫です（コピーは上書き更新されます）。
 #  このスクリプトが消すのは、自分がコピーした先の中身だけです。
 #  実行結果は、このファイルと同じ場所の install_log.txt にも
@@ -38,6 +40,15 @@ param(
 
 Set-StrictMode -Version 2.0
 $ErrorActionPreference = 'Continue'
+
+# コンソールの出力エンコーディングを UTF-8 にして、日本語の表示と
+# Blender からの出力の取り込みが文字化けしないようにする
+try {
+    [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+    $OutputEncoding = [Console]::OutputEncoding
+} catch {
+    # 設定できなくても処理は続ける
+}
 
 # ------------------------------------------------------------
 # 基本パス（すべてこのスクリプトの場所から組み立てる）
@@ -169,6 +180,71 @@ function Find-Blender {
     return $null
 }
 
+# リポジトリ直下のフォルダ（GitHub からリポジトリごと入手した場合の
+# 配置）を返す。レイアウト: <repo>\release\CG_PRACTICAL_LAB_v0.1\
+# installers\ がこのスクリプトの場所なので、2つ上がリポジトリ直下。
+# リリース ZIP（Drive 配布）から実行した場合は存在しないフォルダに
+# なるだけで、呼び出し側は Test-Path で確認してから使う。
+function Get-RepoRoot {
+    return (Split-Path -Parent (Split-Path -Parent $script:ReleaseDir))
+}
+
+# アドオンのソースフォルダ（__init__.py を含む blender_practical_lab
+# フォルダ）を探す。見つからなければ $null。
+function Find-BlenderAddonSource {
+    $candidates = @(
+        (Join-Path $script:ReleaseDir '01_Blender\blender_practical_lab'),
+        (Join-Path (Get-RepoRoot) 'blender_practical_lab')
+    )
+    foreach ($c in $candidates) {
+        if (Test-Path -LiteralPath (Join-Path $c '__init__.py') -PathType Leaf) {
+            return $c
+        }
+    }
+    return $null
+}
+
+# ソースフォルダから一時 ZIP を作る。ZIP の直下に blender_practical_lab
+# フォルダ自体が入る形にする（Blender の「ディスクからインストール」と
+# 同じ構造）。成功したら ZIP のパス、失敗したら $null を返す。
+function New-BlenderAddonZip {
+    param([Parameter(Mandatory = $true)][string]$SourceDir)
+    $tmpRoot = Join-Path ([System.IO.Path]::GetTempPath()) ('cgpl_blender_' + [System.Guid]::NewGuid().ToString('N'))
+    try {
+        $stage = Join-Path $tmpRoot 'stage'
+        $stagedAddon = Join-Path $stage 'blender_practical_lab'
+        New-Item -ItemType Directory -Path $stage -Force | Out-Null
+        Copy-Item -LiteralPath $SourceDir -Destination $stagedAddon -Recurse -Force -ErrorAction Stop
+        # Python のキャッシュは ZIP に入れない
+        Get-ChildItem -LiteralPath $stagedAddon -Recurse -Directory -Filter '__pycache__' -ErrorAction SilentlyContinue |
+            ForEach-Object { Remove-Item -LiteralPath $_.FullName -Recurse -Force -ErrorAction SilentlyContinue }
+        $zip = Join-Path $tmpRoot 'blender_practical_lab.zip'
+        Compress-Archive -LiteralPath $stagedAddon -DestinationPath $zip -ErrorAction Stop
+        return $zip
+    } catch {
+        Write-Log ('一時 ZIP の作成に失敗しました: ' + $_.Exception.Message) 'Red'
+        return $null
+    }
+}
+
+# インストールに使うアドオン ZIP を決める。
+# 戻り値: ZIP のパス（配布 ZIP が無い場合はソースから自動生成する）。
+# どちらも無ければ $null。
+function Resolve-BlenderAddonZip {
+    $zipPath = Join-Path $script:ReleaseDir '01_Blender\blender_practical_lab.zip'
+    if (Test-Path -LiteralPath $zipPath -PathType Leaf) {
+        return $zipPath
+    }
+    # 配布 ZIP が無い（GitHub のリポジトリ ZIP から実行した場合など）。
+    # ソースフォルダがあれば、そこから一時 ZIP を作って代替する。
+    $src = Find-BlenderAddonSource
+    if ($null -eq $src) { return $null }
+    Write-Log '配布用 ZIP（01_Blender\blender_practical_lab.zip）が見つかり'
+    Write-Log 'ませんでした。代わりに、ソースフォルダから一時 ZIP を作成します:'
+    Write-Log ('  ' + $src)
+    return (New-BlenderAddonZip -SourceDir $src)
+}
+
 function Step-Blender {
     Write-StepHeader '1/4  Blender のセットアップ'
     $blenderBin = Find-Blender
@@ -181,7 +257,16 @@ function Step-Blender {
         return
     }
     Write-Log ('Blender が見つかりました: ' + $blenderBin)
-    $zipPath = Join-Path $script:ReleaseDir '01_Blender\blender_practical_lab.zip'
+    $zipPath = Resolve-BlenderAddonZip
+    if ($null -eq $zipPath) {
+        Write-Log 'アドオンの ZIP もソースフォルダも見つかりませんでした。' 'Red'
+        Write-Log 'GitHub のリポジトリ ZIP には配布用 ZIP が含まれていません。'
+        Write-Log 'お手数ですが、Google Drive で配布しているリリース ZIP'
+        Write-Log '（CG_PRACTICAL_LAB_v0.1_リリース一式.zip）一式を使って、'
+        Write-Log 'もう一度このセットアップを実行してください。'
+        $script:ResultBlender = '失敗（アドオンが見つかりません）'
+        return
+    }
     $pyPath  = Join-Path $script:ScriptDir 'install_blender_addon.py'
     Write-Log 'アドオンをインストールしています（Blender は画面に出ません）…'
     $output = ''
@@ -193,18 +278,29 @@ function Step-Blender {
     } catch {
         Write-Log ('Blender の実行でエラーが発生しました: ' + $_.Exception.Message) 'Red'
     }
+    $markerLines = @()
     foreach ($line in ($output -split "`r?`n")) {
-        if ($line -match 'CPL_INSTALL_(OK|ERROR)') { Write-Log $line.Trim() }
+        if ($line -match 'CPL_INSTALL_(OK|ERROR)') { $markerLines += $line.Trim() }
     }
     if ($output -match 'CPL_INSTALL_OK') {
+        foreach ($m in $markerLines) { Write-Log $m }
         Write-Log '完了しました。Blender を開いて、3D Viewport で N キーを押し、' 'Green'
         Write-Log 'サイドバーの「PRACTICAL LAB」タブを開いてください。'
         $script:ResultBlender = '完了'
     } else {
         Write-Log '自動インストールがうまくいきませんでした。' 'Red'
+        Write-Log 'Blender からのメッセージ:'
+        foreach ($m in $markerLines) { Write-Log ('  ' + $m) }
         Write-Log 'お手数ですが 00_はじめに.md の「手動で入れる場合（Blender）」'
-        Write-Log 'の3ステップをお試しください。'
+        Write-Log 'をお試しください。'
         $script:ResultBlender = '失敗（手動手順をご覧ください）'
+    }
+    # ソースから作った一時 ZIP は片付ける（配布 ZIP には触らない）
+    $distZip = Join-Path $script:ReleaseDir '01_Blender\blender_practical_lab.zip'
+    if ($zipPath -ne $distZip) {
+        try {
+            Remove-Item -LiteralPath (Split-Path -Parent $zipPath) -Recurse -Force -ErrorAction SilentlyContinue
+        } catch { }
     }
 }
 
@@ -324,6 +420,23 @@ function Step-Unity {
     $packagesDir = Join-Path $project 'Packages'
     $dest = Join-Path $packagesDir 'com.cg-practical-lab.unity'
     $src  = Join-Path $script:ReleaseDir '02_Unity\com.cg-practical-lab.unity'
+    if (-not (Test-Path -LiteralPath (Join-Path $src 'package.json') -PathType Leaf)) {
+        # リリース側にパッケージが無い場合は、リポジトリ側の正本を使う
+        $repoSrc = Join-Path (Join-Path (Get-RepoRoot) 'unity_practical_lab') 'com.cg-practical-lab.unity'
+        if (Test-Path -LiteralPath (Join-Path $repoSrc 'package.json') -PathType Leaf) {
+            Write-Log 'リリース側のパッケージが見つからなかったため、'
+            Write-Log 'リポジトリ側のパッケージを使います:'
+            Write-Log ('  ' + $repoSrc)
+            $src = $repoSrc
+        } else {
+            Write-Log 'Unity パッケージが見つかりませんでした。' 'Red'
+            Write-Log 'Google Drive で配布しているリリース ZIP 一式を使うか、'
+            Write-Log 'リポジトリの unity_practical_lab フォルダがある場所で'
+            Write-Log '実行し直してください。'
+            $script:ResultUnity = '失敗（パッケージが見つかりません）'
+            return
+        }
+    }
     try {
         if (-not (Test-Path -LiteralPath $packagesDir -PathType Container)) {
             New-Item -ItemType Directory -Path $packagesDir -Force | Out-Null

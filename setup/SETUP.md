@@ -34,7 +34,7 @@ PC 内のローカル JSON に保存されます。
 
 | ソフト | バージョン | 備考 |
 |---|---|---|
-| Blender | **4.5 LTS** | Blender 編の対象バージョン |
+| Blender | **4.5 LTS** | Blender 編の対象バージョン（開発想定）。作者の実機は **5.3** で、導入を確認中（導入経路は 4.x / 5.x 共通の `bpy.ops.preferences.addon_install` を使用。拡張機能システムには移行しない） |
 | Unity | **6.3 LTS** | Unity 編の対象バージョン（確定：2026-12-05 本人決定） |
 | After Effects | **2024 / 2025** | ExtendScript / ScriptUI の範囲で実装 |
 | Web ブラウザ | 現在の主要ブラウザ | 統合アプリ（hub_app）用。file:// で動作 |

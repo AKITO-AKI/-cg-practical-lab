@@ -6,6 +6,26 @@
 基本の導入確認は `setup/SETUP.md` の「初回スモークチェック」を
 先に済ませてください。
 
+## 作者の実機環境（2026-12-05 実測）
+
+作者の Windows 実機でインストーラーを実際に実行した記録です。
+
+| 項目 | 内容 |
+|---|---|
+| OS | Windows |
+| Blender | **5.3**（`C:\Program Files\Blender Foundation\Blender 5.3\blender.exe` を検出）※開発想定は 4.5 LTS。導入は 4.x / 5.x 共通の `bpy.ops.preferences.addon_install` 経由 |
+| After Effects | **2027** — パネルのコピー手順は **成功を確認済み**（`Support Files\Scripts\ScriptUI Panels` へ配置完了） |
+| Unity | フォルダ選択ダイアログ経由のコピーは成功 |
+| 統合アプリ | ドキュメントフォルダへのコピーと起動は成功 |
+
+- [ ] **Blender 手順の再確認（修正後）**: 初回実行では、GitHub の
+      リポジトリ ZIP から実行したため配布用 ZIP が存在せず
+      `CPL_INSTALL_ERROR: ZIP が見つかりません` で失敗した。
+      インストーラーを自己修復化（ソースフォルダから一時 ZIP を
+      自動生成）＋エラー表示の ASCII 化で修正済み。
+      同じ配置で再実行し、Blender 5.3 でアドオンの導入と
+      有効化まで完了することを確認する
+
 ## インストーラー（最初に実施）
 
 - [ ] **【最優先】macOS 実機（作者の iMac）で
@@ -26,15 +46,24 @@
         表示されてスキップされ、他が完了すること
   - [ ] Blender 検出: `%ProgramFiles%\Blender Foundation\Blender *`
         から blender.exe が見つかり、アドオン導入まで進むこと
-  - [ ] AE コピー: `Adobe After Effects *\Support Files\Scripts\
+        （検出は 2026-12-05 に Blender 5.3 で確認済み。導入は
+        配布 ZIP 不在で失敗 → 自己修復化で修正済み、再確認待ち。
+        詳細は冒頭の「作者の実機環境」参照）
+  - [x] AE コピー: `Adobe After Effects *\Support Files\Scripts\
         ScriptUI Panels` へ jsx と Lessons がコピーされること
-  - [ ] Unity フォルダ選択ダイアログが表示され、選んだプロジェクトの
+        （2026-12-05、After Effects 2027 で確認済み）
+  - [x] Unity フォルダ選択ダイアログが表示され、選んだプロジェクトの
         `Packages` へコピーされること（キャンセル時はスキップ表示）
-  - [ ] 日本語表示が文字化けしないこと（.bat は ASCII のみ、
+        （2026-12-05 にコピー完了まで確認済み）
+  - [x] 日本語表示が文字化けしないこと（.bat は ASCII のみ、
         .ps1 は UTF-8 BOM 付きで保存されている）
-  - [ ] `installers\install_log.txt` に実行ログが残ること
+        （2026-12-05 確認済み。ただし Blender 本体の Python 出力に
+        含まれていた日本語エラーメッセージだけが文字化けしたため、
+        install_blender_addon.py の出力を ASCII 化して修正済み）
+  - [x] `installers\install_log.txt` に実行ログが残ること
+        （2026-12-05 確認済み）
 
-## Blender（Blender 4.5 LTS 実機）
+## Blender（実機。開発想定 4.5 LTS／作者の実機は 5.3）
 
 - [ ] ZIP からのインストールと有効化で、コンソールにエラーが
       出ない
