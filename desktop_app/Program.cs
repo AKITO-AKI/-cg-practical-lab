@@ -22,6 +22,9 @@ namespace CgPracticalLab
                 }
             }
 
+            // DPI 対応はマニフェストではなくコードで設定する
+            // （カスタム app.manifest 廃止に伴う移行。README 参照）。
+            Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             Application.Run(new MainForm());

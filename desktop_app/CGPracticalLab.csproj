@@ -9,7 +9,13 @@
     <ImplicitUsings>disable</ImplicitUsings>
     <AssemblyName>CGPracticalLab</AssemblyName>
     <RootNamespace>CgPracticalLab</RootNamespace>
-    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!--
+      カスタム app.manifest は使わない（2026-12-05 廃止）。
+      手書きマニフェストに Microsoft.Windows.Common-Controls 6.0.0.0 への
+      <dependency> が無く、実機で「サイド バイ サイド構成が正しくない」
+      エラーで起動できなかったため。SDK 既定マニフェストに任せる。
+      asInvoker は既定値、DPI は Program.cs の SetHighDpiMode で設定する。
+    -->
     <Version>0.1.0</Version>
     <FileVersion>0.1.0.0</FileVersion>
     <Product>CG PRACTICAL LAB</Product>

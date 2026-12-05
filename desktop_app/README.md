@@ -30,17 +30,44 @@ dotnet publish -c Release -r win-x64 --self-contained true ^
 
 > 作成環境（Linux）での実績: .NET SDK 8.0.404 で
 > ビルド 0 エラー / 0 ワーニング、publish で単一 exe
-> （71,773,726 バイト ≒ 68.5 MiB、PE32+ x86-64 GUI）を確認。
+> （71,772,361 バイト ≒ 68.5 MiB、PE32+ x86-64 GUI）を確認。
 > WinForms の実機起動確認は Windows 実機で行います
 > （`setup/REAL_MACHINE_CHECKLIST.md` 参照）。
+
+## マニフェストについて（2026-12-05 変更）
+
+初版は手書きのカスタム `app.manifest` を使っていましたが、
+作者の Windows 実機で「このアプリケーションのサイド バイ サイド
+構成が正しくないため、アプリケーションを開始できませんでした」
+というエラーで起動できませんでした。手書きマニフェストには
+WinForms アプリが通常持つ `Microsoft.Windows.Common-Controls`
+6.0.0.0 への `<dependency>` が無く、アクティベーション
+コンテキストが壊れていたことが原因と考えられます。
+
+対応:
+
+- csproj の `<ApplicationManifest>` 指定を削除し、**SDK 既定の
+  マニフェスト**を使うようにしました（assemblyIdentity は
+  既定の `MyApplication.app`、requestedExecutionLevel は
+  既定で asInvoker なので、カスタムで得るものはありませんでした）。
+  なお SDK 8.0.404 既定マニフェスト自体は最小構成で、
+  Common-Controls への依存は含みません（標準の .NET 8 WinForms
+  アプリはすべてこのマニフェストで出荷されています）。
+- DPI 対応はマニフェストから `Program.cs` の
+  `Application.SetHighDpiMode(HighDpiMode.PerMonitorV2)` に移行。
+- 旧ファイルは `app.manifest.unused` として残しています
+  （参考用。有効化しないでください）。
+- 検証: 修正後 exe の埋め込みマニフェストを抽出確認済み。
+  旧カスタムの assemblyIdentity `CGPracticalLab.app` は含まれず、
+  SDK 既定マニフェストに置き換わっています。
 
 ## 構成
 
 ```
 desktop_app/
 ├── CGPracticalLab.csproj     本体プロジェクト（net8.0-windows / WinForms）
-├── app.manifest              asInvoker（通常は一般権限で起動）
-├── Program.cs                入口。--ae-copy モードの振り分けもここ
+├── app.manifest.unused       旧カスタムマニフェスト（不使用・参考用）
+├── Program.cs                入口。DPI 設定と --ae-copy モードの振り分けもここ
 ├── Core/
 │   ├── Curriculum.cs         カリキュラムのモデルと索引
 │   ├── Progress.cs           progress.json の読み込み・統合・集計
