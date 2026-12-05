@@ -1,356 +1,613 @@
 {
-  "lesson_id": "BL-12",
-  "modules": [
+ "lesson_id": "BL-12",
+ "modules": [
+  {
+   "allow_manual_completion": true,
+   "clear_conditions": [
     {
-      "allow_manual_completion": true,
-      "clear_conditions": [
-        {
-          "description": "対象ObjectがSculpt Modeでアクティブになっている。",
-          "operator": "==",
-          "property": "confirmation",
-          "target": "self",
-          "type": "MANUAL",
-          "value": true
-        }
-      ],
-      "explanation": "",
-      "id": "BL-12-01",
-      "lesson_id": "BL-12",
-      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
-      "objective": "Sculpt Modeへ切り替え、ブラシでMeshを編集できる。",
-      "prerequisites": [],
-      "retry_policy": "FAILED_ITEMS_ONLY",
-      "source_judgment": "STATE：context.mode/active object",
-      "steps": [
-        {
-          "expected_action": "",
-          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
-          "instruction": "練習用Sphereを複製し、ModeメニューからSculpt Modeへ切り替える。"
-        }
-      ],
-      "title": "Sculpt Mode"
-    },
-    {
-      "allow_manual_completion": true,
-      "clear_conditions": [
-        {
-          "description": "ブラシ設定が指定値になり、Meshの頂点位置が初期状態から変化している。",
-          "operator": "==",
-          "property": "confirmation",
-          "target": "self",
-          "type": "MANUAL",
-          "value": true
-        }
-      ],
-      "explanation": "",
-      "id": "BL-12-02",
-      "lesson_id": "BL-12",
-      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
-      "objective": "ブラシ半径・強度・ストロークの関係を理解する。",
-      "prerequisites": [
-        "BL-12-01"
-      ],
-      "retry_policy": "FAILED_ITEMS_ONLY",
-      "source_judgment": "STATE＋DATA：brush settings/mesh delta",
-      "steps": [
-        {
-          "expected_action": "",
-          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
-          "instruction": "Drawブラシを使い、RadiusとStrengthを変更して練習Meshに短いストロークを行う。"
-        }
-      ],
-      "title": "ブラシ操作の基本"
-    },
-    {
-      "allow_manual_completion": true,
-      "clear_conditions": [
-        {
-          "description": "使用ブラシの設定を確認し、対象領域の形状が変化している。",
-          "operator": "==",
-          "property": "confirmation",
-          "target": "self",
-          "type": "MANUAL",
-          "value": true
-        }
-      ],
-      "explanation": "",
-      "id": "BL-12-03",
-      "lesson_id": "BL-12",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
-      "objective": "表面にボリュームを追加する代表的なブラシを使い分ける。",
-      "prerequisites": [
-        "BL-12-02"
-      ],
-      "retry_policy": "FAILED_ITEMS_ONLY",
-      "source_judgment": "STATE＋DATA＋MANUAL",
-      "steps": [
-        {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "DrawとClay Stripsをそれぞれ指定領域で使用し、結果を切り替えて確認する。"
-        }
-      ],
-      "title": "Draw・Clay系ブラシ"
-    },
-    {
-      "allow_manual_completion": true,
-      "clear_conditions": [
-        {
-          "description": "Smooth/Grab後のMeshに変化があり、対象領域の移動・平滑化を本人確認する。",
-          "operator": "==",
-          "property": "confirmation",
-          "target": "self",
-          "type": "MANUAL",
-          "value": true
-        }
-      ],
-      "explanation": "",
-      "id": "BL-12-04",
-      "lesson_id": "BL-12",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
-      "objective": "表面を滑らかにする操作と、大きな形状を移動する操作を区別する。",
-      "prerequisites": [
-        "BL-12-03"
-      ],
-      "retry_policy": "FAILED_ITEMS_ONLY",
-      "source_judgment": "DATA＋MANUAL",
-      "steps": [
-        {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "Smoothで局所的な凹凸を緩和し、Grabで大きな形状を移動する。"
-        }
-      ],
-      "title": "Smooth・Grab"
-    },
-    {
-      "allow_manual_completion": true,
-      "clear_conditions": [
-        {
-          "description": "対象領域に変位があり、2ブラシの結果差を確認済みにする。",
-          "operator": "==",
-          "property": "confirmation",
-          "target": "self",
-          "type": "MANUAL",
-          "value": true
-        }
-      ],
-      "explanation": "",
-      "id": "BL-12-05",
-      "lesson_id": "BL-12",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
-      "objective": "溝を作る操作と膨らみを作る操作を試す。",
-      "prerequisites": [
-        "BL-12-04"
-      ],
-      "retry_policy": "FAILED_ITEMS_ONLY",
-      "source_judgment": "DATA＋MANUAL",
-      "steps": [
-        {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "Creaseで線状の溝を作り、Inflateで指定箇所を膨らませる。"
-        }
-      ],
-      "title": "Crease・Inflate"
-    },
-    {
-      "allow_manual_completion": true,
-      "clear_conditions": [
-        {
-          "description": "設定値が指定値になり、2つの設定で変位量が異なる。",
-          "operator": "==",
-          "property": "confirmation",
-          "target": "self",
-          "type": "MANUAL",
-          "value": true
-        }
-      ],
-      "explanation": "",
-      "id": "BL-12-06",
-      "lesson_id": "BL-12",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
-      "objective": "Radius・Strength・Stroke Method等を調整できる。",
-      "prerequisites": [
-        "BL-12-05"
-      ],
-      "retry_policy": "FAILED_ITEMS_ONLY",
-      "source_judgment": "STATE＋DATA",
-      "steps": [
-        {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "ブラシ半径・強度・ストローク設定を変更し、同じ場所へ異なる条件で描画する。"
-        }
-      ],
-      "title": "ブラシ設定・ストローク"
-    },
-    {
-      "allow_manual_completion": true,
-      "clear_conditions": [
-        {
-          "description": "X Mirrorが有効で、左右対応領域に変位が発生する。",
-          "operator": "==",
-          "property": "confirmation",
-          "target": "self",
-          "type": "MANUAL",
-          "value": true
-        }
-      ],
-      "explanation": "",
-      "id": "BL-12-07",
-      "lesson_id": "BL-12",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
-      "objective": "左右対称のブラシ操作を有効にできる。",
-      "prerequisites": [
-        "BL-12-06"
-      ],
-      "retry_policy": "FAILED_ITEMS_ONLY",
-      "source_judgment": "STATE＋DATA",
-      "steps": [
-        {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "Sculpt Tool SettingsのSymmetryでX MirrorをONにし、中心線から片側へストロークする。"
-        }
-      ],
-      "title": "X Symmetry"
-    },
-    {
-      "allow_manual_completion": true,
-      "clear_conditions": [
-        {
-          "description": "Mask/Face Setデータが存在し、Mask領域の編集影響が制限されることを確認する。",
-          "operator": "==",
-          "property": "confirmation",
-          "target": "self",
-          "type": "MANUAL",
-          "value": true
-        }
-      ],
-      "explanation": "",
-      "id": "BL-12-08",
-      "lesson_id": "BL-12",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
-      "objective": "編集したくない領域をMaskで保護し、Face Setsで領域を分けられる。",
-      "prerequisites": [
-        "BL-12-07"
-      ],
-      "retry_policy": "FAILED_ITEMS_ONLY",
-      "source_judgment": "DATA＋MANUAL",
-      "steps": [
-        {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "Maskを描画・反転・解除し、Face Setを作成または表示切り替えする。"
-        }
-      ],
-      "title": "Mask・Face Sets"
-    },
-    {
-      "allow_manual_completion": true,
-      "clear_conditions": [
-        {
-          "description": "Remesh後にMeshが存在し、頂点数が変化し、指定Voxel Sizeが反映されている。",
-          "operator": "==",
-          "property": "confirmation",
-          "target": "self",
-          "type": "MANUAL",
-          "value": true
-        }
-      ],
-      "explanation": "",
-      "id": "BL-12-09",
-      "lesson_id": "BL-12",
-      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
-      "objective": "Voxel Remeshで形状を再構成し、均一なトポロジーを作れる。",
-      "prerequisites": [
-        "BL-12-08"
-      ],
-      "retry_policy": "FAILED_ITEMS_ONLY",
-      "source_judgment": "DATA：mesh stats/remesh settings",
-      "steps": [
-        {
-          "expected_action": "",
-          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
-          "instruction": "練習MeshのコピーでVoxel Sizeを設定し、Remeshを実行する。"
-        }
-      ],
-      "title": "Voxel Remesh"
-    },
-    {
-      "allow_manual_completion": true,
-      "clear_conditions": [
-        {
-          "description": "Dyntopo設定を確認し、Mesh密度の変化を確認する。適用対象は練習コピーのみ。",
-          "operator": "==",
-          "property": "confirmation",
-          "target": "self",
-          "type": "MANUAL",
-          "value": true
-        }
-      ],
-      "explanation": "",
-      "id": "BL-12-10",
-      "lesson_id": "BL-12",
-      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
-      "objective": "Dynamic Topologyがストロークに応じて局所的にトポロジーを変える仕組みだと理解する。",
-      "prerequisites": [
-        "BL-12-09"
-      ],
-      "retry_policy": "FAILED_ITEMS_ONLY",
-      "source_judgment": "STATE＋DATA＋MANUAL",
-      "steps": [
-        {
-          "expected_action": "",
-          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
-          "instruction": "必ず複製した練習Mesh上でDyntopoを有効化し、短いストロークを行った後に無効化する。"
-        }
-      ],
-      "title": "Dyntopoの概要と安全な試用"
-    },
-    {
-      "allow_manual_completion": true,
-      "clear_conditions": [
-        {
-          "description": "対象形状に操作結果が反映され、選択範囲・形状/トポロジーが課題の期待状態と一致する。",
-          "operator": "==",
-          "property": "confirmation",
-          "target": "self",
-          "type": "MANUAL",
-          "value": true
-        }
-      ],
-      "explanation": "",
-      "id": "BL-12-SUMMARY",
-      "lesson_id": "BL-12",
-      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
-      "objective": "",
-      "prerequisites": [
-        "BL-12-01",
-        "BL-12-02",
-        "BL-12-03",
-        "BL-12-04",
-        "BL-12-05",
-        "BL-12-06",
-        "BL-12-07",
-        "BL-12-08",
-        "BL-12-09",
-        "BL-12-10"
-      ],
-      "retry_policy": "FAILED_ITEMS_ONLY",
-      "source_judgment": "PROPERTY / VISUAL",
-      "steps": [
-        {
-          "expected_action": "",
-          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
-          "instruction": "練習複製を作りModeと選択範囲を確認して「Sculptと通常モデリングの違い」を実行。複数視点で形状を検査し、Undoを使って条件を比較する。"
-        }
-      ],
-      "title": "Summary｜基本ブラシを使って簡単な形状を制作"
+     "description": "Sculpt Modeに切り替わり、ブラシでメッシュ表面を変形できる状態になっている",
+     "operator": "==",
+     "property": "confirmation",
+     "target": "self",
+     "type": "MANUAL",
+     "value": true,
+     "checklist": [
+      "Sculpt Modeに入った",
+      "ブラシで表面を動かした"
+     ]
     }
-  ],
-  "objective": "",
-  "prerequisites": [],
-  "title": "Sculpting"
+   ],
+   "explanation": "スカルプト（Sculpt）は、粘土をこねるようにブラシでメッシュの表面を直接変形させる編集方法です。通常のモデリングが「頂点を選んで動かす」のに対し、スカルプトは「なでて形を作る」感覚で有機的な形に向いています。専用のSculpt Modeに切り替えて使います。",
+   "id": "BL-12-01",
+   "lesson_id": "BL-12",
+   "notes": "スカルプトは頂点数の多いメッシュでないと滑らかに変形しません。初期の立方体のままでは、ブラシを当てても角が動くだけです。",
+   "objective": "Sculpt Modeへ切り替え、ブラシでMeshを編集できる。",
+   "prerequisites": [],
+   "retry_policy": "FAILED_ITEMS_ONLY",
+   "source_judgment": "STATE：context.mode/active object",
+   "steps": [
+    {
+     "expected_action": "PREP_DENSE_MESH",
+     "hint": "スカルプトの下地は「細かい網目」です。適用まで済ませてからスカルプトに入ってください。",
+     "instruction": "3Dビューポートで Shift+A > メッシュ > UV球 を追加し、プロパティエディターでモディファイアーを追加 > サブディビジョンサーフェス（レベル3）を付けてから「適用」します。網目の細かい球になることを確認します。",
+     "location": "プロパティエディター > モディファイアープロパティ",
+     "focus": {
+      "kind": "properties",
+      "context": "MODIFIER"
+     }
+    },
+    {
+     "expected_action": "ENTER_SCULPT",
+     "hint": "モード切り替えは左上のドロップダウンです。Ctrl+Tab のパイメニューからも入れます。",
+     "instruction": "画面左上のモード切り替えで「スカルプトモード」を選びます。ツールバーがブラシの一覧に変わり、カーソルがブラシの円になることを確認します。",
+     "location": "3Dビューポート > ヘッダー"
+    },
+    {
+     "expected_action": "FIRST_STROKE",
+     "hint": "盛る・へこむの反転は Ctrl です。スカルプト全体に共通する基本操作です。",
+     "instruction": "Drawブラシのまま、球の表面を左ボタンドラッグでなでます。なでた場所が盛り上がることを確認します。Ctrlを押しながらなでると、逆にへこみます。",
+     "location": "3Dビューポート",
+     "focus": {
+      "kind": "object",
+      "name": "Sphere"
+     }
+    },
+    {
+     "expected_action": "EXIT_SCULPT",
+     "hint": "スカルプトの取り消しも Ctrl+Z です。気軽に試して戻せます。",
+     "instruction": "モードを Object Mode に戻し、Ctrl+Z で変形を取り消して球に戻します。「入る→試す→戻す」の往復を確認して終えます。",
+     "location": "3Dビューポート > ヘッダー"
+    }
+   ],
+   "title": "Sculpt Mode",
+   "estimated_minutes": 8
+  },
+  {
+   "allow_manual_completion": true,
+   "clear_conditions": [
+    {
+     "description": "ブラシの半径と強さをそれぞれ変えて、変形の大きさと深さが変わることを確認できている",
+     "operator": "==",
+     "property": "confirmation",
+     "target": "self",
+     "type": "MANUAL",
+     "value": true,
+     "checklist": [
+      "半径を変えてなでた",
+      "強さを変えてなでた",
+      "効きの違いを確認した"
+     ]
+    }
+   ],
+   "explanation": "ブラシの効きは、半径（Radius＝ブラシの大きさ）と強さ（Strength＝1回でどれだけ変形するか）で決まります。大きく弱く＝全体の形作り、小さく強く＝細部の彫り込み、という使い分けがスカルプトの基本です。",
+   "id": "BL-12-02",
+   "lesson_id": "BL-12",
+   "notes": "半径の変更は Fキー＋マウス移動、強さは Shift+F です。この2つはスカルプトで最もよく使うショートカットです。",
+   "objective": "ブラシ半径・強度・ストロークの関係を理解する。",
+   "prerequisites": [
+    "BL-12-01"
+   ],
+   "retry_policy": "FAILED_ITEMS_ONLY",
+   "source_judgment": "STATE＋DATA：brush settings/mesh delta",
+   "steps": [
+    {
+     "expected_action": "CHANGE_RADIUS",
+     "hint": "円の大きさがそのまま「一度に触れる範囲」です。",
+     "instruction": "Sculpt Modeで Fキーを押しながらマウスを左右に動かし、ブラシの円を大きくしてから表面をなでます。広い範囲が一度に盛り上がることを確認します。再度 F で円を小さくし、狭い範囲だけが動くことも確認します。",
+     "location": "3Dビューポート",
+     "focus": {
+      "kind": "object",
+      "name": "Sphere"
+     }
+    },
+    {
+     "expected_action": "CHANGE_STRENGTH",
+     "hint": "強さは「1ストロークの深さ」です。形作りは弱めで何度もなでる方が失敗しません。",
+     "instruction": "Shift+F で強さを 1.0 近くまで上げて短くなでると深く変形し、0.2 ほどに下げると浅く変形することを比べます。画面上部のツール設定に数値が表示されることを確認します。",
+     "location": "3Dビューポート > ツール設定"
+    },
+    {
+     "expected_action": "COMBINE_SETTINGS",
+     "hint": "この組み合わせの感覚が、後の全ブラシ作業の土台になります。",
+     "instruction": "半径を大きく・強さを弱くして全体をなで、次に半径を小さく・強さを中くらいにして1か所を彫ります。「大きく弱く＝全体、小さく強く＝細部」の関係を確認して終えます。",
+     "location": "3Dビューポート"
+    }
+   ],
+   "title": "ブラシ操作の基本",
+   "estimated_minutes": 8
+  },
+  {
+   "allow_manual_completion": true,
+   "clear_conditions": [
+    {
+     "description": "DrawブラシとClay系ブラシの両方で盛り上げを行い、盛り上がり方の違いを確認できている",
+     "operator": "==",
+     "property": "confirmation",
+     "target": "self",
+     "type": "MANUAL",
+     "value": true,
+     "checklist": [
+      "Drawで盛った",
+      "Clayで盛った",
+      "形の違いを見比べた"
+     ]
+    }
+   ],
+   "explanation": "ボリュームを足す代表ブラシが Draw（盛り上げ）と Clay 系（粘土を貼るような盛り上げ）です。Drawは丸く盛り上がり、Clayは平らな面を保ちながら厚みを足します。作りたい形の性質に合わせて選ぶのが使い分けの要点です。",
+   "id": "BL-12-03",
+   "lesson_id": "BL-12",
+   "notes": "Clay系は「平面を作りながら盛る」のが特徴で、岩や筋肉の面を作るのに向いています。",
+   "objective": "表面にボリュームを追加する代表的なブラシを使い分ける。",
+   "prerequisites": [
+    "BL-12-02"
+   ],
+   "retry_policy": "FAILED_ITEMS_ONLY",
+   "source_judgment": "STATE＋DATA＋MANUAL",
+   "steps": [
+    {
+     "expected_action": "USE_DRAW",
+     "hint": "Drawは一番基本のブラシです。Ctrlでへこませることもできます。",
+     "instruction": "Sculpt Modeのツールバーで Draw ブラシを選び、球の表面を数回なでます。なでた跡が丸くこんもり盛り上がることを確認します。",
+     "location": "3Dビューポート > ツールバー",
+     "focus": {
+      "kind": "object",
+      "name": "Sphere"
+     }
+    },
+    {
+     "expected_action": "USE_CLAY",
+     "hint": "同じ「盛る」でも、頂点の形が違います。横から見ると違いが分かります。",
+     "instruction": "ツールバーで Clay ブラシに切り替え、別の場所をなでます。盛り上がりの頂点が平らになる（面ができる）ことを、Drawの跡と見比べて確認します。",
+     "location": "3Dビューポート > ツールバー"
+    },
+    {
+     "expected_action": "COMPARE_BRUSHES",
+     "hint": "ブラシ選びは「欲しい断面の形」で決めます。",
+     "instruction": "視点を回して2つの跡を見比べます。「丸く盛る＝Draw、平らに盛る＝Clay」という使い分けを確認し、Ctrl+Z で跡を消して終えます。",
+     "location": "3Dビューポート"
+    }
+   ],
+   "title": "Draw・Clay系ブラシ",
+   "estimated_minutes": 9
+  },
+  {
+   "allow_manual_completion": true,
+   "clear_conditions": [
+    {
+     "description": "Smoothで表面がならされ、Grabで大きな形が引っ張られて動くことを、それぞれ確認できている",
+     "operator": "==",
+     "property": "confirmation",
+     "target": "self",
+     "type": "MANUAL",
+     "value": true,
+     "checklist": [
+      "Smoothでならした",
+      "Grabで引っ張った",
+      "役割の違いを確認した"
+     ]
+    }
+   ],
+   "explanation": "Smooth（滑らか）は表面の凹凸をならすブラシ、Grab（つかむ）は表面を引っ張って大きな形を動かすブラシです。前者は仕上げと整え、後者は全体の形作りに使います。「表面をならす」と「形そのものを動かす」の区別が重要です。",
+   "id": "BL-12-04",
+   "lesson_id": "BL-12",
+   "notes": "Grabは半径の大きさで効きが大きく変わります。大きな形を動かすときは半径を大きくしてください。",
+   "objective": "表面を滑らかにする操作と、大きな形状を移動する操作を区別する。",
+   "prerequisites": [
+    "BL-12-03"
+   ],
+   "retry_policy": "FAILED_ITEMS_ONLY",
+   "source_judgment": "DATA＋MANUAL",
+   "steps": [
+    {
+     "expected_action": "MAKE_ROUGH",
+     "hint": "わざと荒らすことで、Smoothの効果が見えるようになります。",
+     "instruction": "3Dビューポートで、Sculpt Modeの Draw ブラシを使い、球の表面にでこぼこした跡を付けます。次の手順の実験材料です。",
+     "location": "3Dビューポート",
+     "focus": {
+      "kind": "object",
+      "name": "Sphere"
+     }
+    },
+    {
+     "expected_action": "USE_SMOOTH",
+     "hint": "Shift＋なでる＝Smooth は、作業中に最もよく使う小技です。",
+     "instruction": "ツールバーで Smooth ブラシに切り替え、でこぼこをなでます。凹凸がならされて滑らかになることを確認します。どのブラシからでも Shift を押しながらなでると一時的にSmoothになることも試します。",
+     "location": "3Dビューポート > ツールバー"
+    },
+    {
+     "expected_action": "USE_GRAB",
+     "hint": "Grabは「粘土を引っ張る」動きです。離した場所で形が確定します。",
+     "instruction": "ツールバーで Grab ブラシを選び、半径を大きくして球の一部をつかみ、外側へドラッグします。表面ではなく形そのものが引っ張られて伸びることを確認して終えます。",
+     "location": "3Dビューポート > ツールバー"
+    }
+   ],
+   "title": "Smooth・Grab",
+   "estimated_minutes": 9
+  },
+  {
+   "allow_manual_completion": true,
+   "clear_conditions": [
+    {
+     "description": "Creaseで溝が彫られ、Inflateで表面が膨らむことを、それぞれ確認できている",
+     "operator": "==",
+     "property": "confirmation",
+     "target": "self",
+     "type": "MANUAL",
+     "value": true,
+     "checklist": [
+      "Creaseで溝を彫った",
+      "Inflateで膨らませた"
+     ]
+    }
+   ],
+   "explanation": "Crease（折り目）は溝を彫って輪郭をはっきりさせるブラシ、Inflate（膨張）は表面を風船のように膨らませるブラシです。溝と膨らみの対比が、有機物らしいメリハリを作ります。",
+   "id": "BL-12-05",
+   "lesson_id": "BL-12",
+   "notes": "Creaseは強すぎると表面が割れたように見えます。弱めに何度も通すのがきれいに仕上げるコツです。",
+   "objective": "溝を作る操作と膨らみを作る操作を試す。",
+   "prerequisites": [
+    "BL-12-04"
+   ],
+   "retry_policy": "FAILED_ITEMS_ONLY",
+   "source_judgment": "DATA＋MANUAL",
+   "steps": [
+    {
+     "expected_action": "USE_CREASE",
+     "hint": "溝は「線を引く」意識でなでるとまっすぐ入ります。",
+     "instruction": "Sculpt Modeのツールバーで Crease ブラシ（つまむ＋彫る複合ブラシ）を選び、球の表面に1本の線を引くようになでます。細い溝が刻まれることを確認します。",
+     "location": "3Dビューポート > ツールバー",
+     "focus": {
+      "kind": "object",
+      "name": "Sphere"
+     }
+    },
+    {
+     "expected_action": "USE_INFLATE",
+     "hint": "Inflateは「空気を入れる」ような膨らみ方をします。頬や筋肉の張りに向いています。",
+     "instruction": "ツールバーで Inflate ブラシに切り替え、溝の隣の場所をなでます。表面が面の向きに膨らんで盛り上がることを、Drawの盛り上がりとの違いも含めて確認します。",
+     "location": "3Dビューポート > ツールバー"
+    },
+    {
+     "expected_action": "CONTRAST_CHECK",
+     "hint": "有機物の形は、この対比の積み重ねでできています。",
+     "instruction": "溝と膨らみが隣り合う様子を眺め、「へこみと張りの対比で形が読める」ことを確認します。Ctrl+Z で跡を消して終えます。",
+     "location": "3Dビューポート"
+    }
+   ],
+   "title": "Crease・Inflate",
+   "estimated_minutes": 9
+  },
+  {
+   "allow_manual_completion": true,
+   "clear_conditions": [
+    {
+     "description": "ストロークの間隔や滑らかさの設定を変更し、なでた跡の出方が変わることを確認できている",
+     "operator": "==",
+     "property": "confirmation",
+     "target": "self",
+     "type": "MANUAL",
+     "value": true,
+     "checklist": [
+      "間隔を変えてなでた",
+      "滑らかさをONにしてなでた"
+     ]
+    }
+   ],
+   "explanation": "ブラシの挙動は、半径・強さのほかに、ストローク（筆運び）の設定でも変わります。間隔（Spacing）を変えると跡の連続性が変わり、滑らかさ（Stabilize Stroke）をONにすると線が震えなくなります。設定場所は画面上部のツール設定です。",
+   "id": "BL-12-06",
+   "lesson_id": "BL-12",
+   "notes": "設定はブラシごとに保存されます。ブラシを切り替えると、そのブラシ用の設定に戻ります。",
+   "objective": "Radius・Strength・Stroke Method等を調整できる。",
+   "prerequisites": [
+    "BL-12-05"
+   ],
+   "retry_policy": "FAILED_ITEMS_ONLY",
+   "source_judgment": "STATE＋DATA",
+   "steps": [
+    {
+     "expected_action": "CHANGE_SPACING",
+     "hint": "間隔は「ブラシの刻みの細かさ」です。小さいほど滑らかですが、処理は重くなります。",
+     "instruction": "Sculpt Modeで画面上部のツール設定を開き、「ストローク」欄の間隔（Spacing）を大きく（例：50%）してからなでます。跡が点々と切れて付くことを確認し、間隔を小さく（10%）に戻すとなめらかに続くことを比べます。",
+     "location": "3Dビューポート > ツール設定"
+    },
+    {
+     "expected_action": "STABILIZE_STROKE",
+     "hint": "長い溝や輪郭線を引くときに効く設定です。",
+     "instruction": "ツール設定の「ストロークを安定化」にチェックを入れ、ゆっくりなでます。カーソルに遅れて線が追従し、手ぶれのない線が引けることを確認します。",
+     "location": "3Dビューポート > ツール設定"
+    },
+    {
+     "expected_action": "FALLOFF_CHECK",
+     "hint": "減衰はブラシの「縁のぼけ具合」です。硬い縁と柔らかい縁を使い分けます。",
+     "instruction": "ツール設定の「フォールオフ（減衰）」カーブのプリセットを切り替え、同じ強さでも跡の縁の柔らかさが変わることを確認して終えます。",
+     "location": "3Dビューポート > ツール設定"
+    }
+   ],
+   "title": "ブラシ設定・ストローク",
+   "estimated_minutes": 9
+  },
+  {
+   "allow_manual_completion": true,
+   "clear_conditions": [
+    {
+     "description": "X対称が有効になっていて、片側へのストロークが反対側にも同時に現れることを確認できている",
+     "operator": "==",
+     "property": "confirmation",
+     "target": "self",
+     "type": "MANUAL",
+     "value": true,
+     "checklist": [
+      "対称をONにした",
+      "片側だけなでて両側が変わった"
+     ]
+    }
+   ],
+   "explanation": "スカルプトにも左右対称の設定（X Symmetry）があります。ONにすると、片側へのストロークが反対側にも同時に適用されます。顔や体のような対称形では作業が半分になり、左右のずれも防げます。",
+   "id": "BL-12-07",
+   "lesson_id": "BL-12",
+   "notes": "対称の基準はオブジェクトのローカル軸です。オブジェクト自体を回転させていると、見た目の左右と対称軸がずれることがあります。",
+   "objective": "左右対称のブラシ操作を有効にできる。",
+   "prerequisites": [
+    "BL-12-06"
+   ],
+   "retry_policy": "FAILED_ITEMS_ONLY",
+   "source_judgment": "STATE＋DATA",
+   "steps": [
+    {
+     "expected_action": "ENABLE_SYMMETRY",
+     "hint": "対称設定はヘッダーの「対称」アイコンからも開けます。",
+     "instruction": "Sculpt Modeで画面上部のツール設定（またはヘッダー右側）の対称設定を開き、X軸の対称をONにします。対称軸を示す表示が有効になることを確認します。",
+     "location": "3Dビューポート > ツール設定"
+    },
+    {
+     "expected_action": "TEST_SYMMETRY",
+     "hint": "カーソルの円が反対側にも表示されるのが、対称が効いている証拠です。",
+     "instruction": "Drawブラシで球の片側だけをなでます。反対側の同じ位置にも同じ盛り上がりが同時に現れることを確認します。",
+     "location": "3Dビューポート",
+     "focus": {
+      "kind": "object",
+      "name": "Sphere"
+     }
+    },
+    {
+     "expected_action": "DISABLE_AND_COMPARE",
+     "hint": "非対称な部分（傷や表情の崩し）を作るときだけOFFにする、が実践的な使い分けです。",
+     "instruction": "対称をOFFにして片側をなでると、片側だけが変わることを比べます。再びONに戻して終えます。",
+     "location": "3Dビューポート > ツール設定"
+    }
+   ],
+   "title": "X Symmetry",
+   "estimated_minutes": 7
+  },
+  {
+   "allow_manual_completion": true,
+   "clear_conditions": [
+    {
+     "description": "マスクで保護した領域がブラシの影響を受けないことと、フェイスセットで領域が色分けされることを確認できている",
+     "operator": "==",
+     "property": "confirmation",
+     "target": "self",
+     "type": "MANUAL",
+     "value": true,
+     "checklist": [
+      "マスクを塗った",
+      "保護部分が変形しないことを確かめた",
+      "フェイスセットを作った"
+     ]
+    }
+   ],
+   "explanation": "マスク（Mask）は「触りたくない場所を保護する膜」、フェイスセット（Face Sets）は「領域に色分けの区切りを付ける仕組み」です。どちらも、大きな形の一部だけを安全に編集するための道具です。",
+   "id": "BL-12-08",
+   "lesson_id": "BL-12",
+   "notes": "マスクされた部分はブラシの影響を受けません。「残したい形を守ってから、周りを攻める」のがスカルプトの安全な進め方です。",
+   "objective": "編集したくない領域をMaskで保護し、Face Setsで領域を分けられる。",
+   "prerequisites": [
+    "BL-12-07"
+   ],
+   "retry_policy": "FAILED_ITEMS_ONLY",
+   "source_judgment": "DATA＋MANUAL",
+   "steps": [
+    {
+     "expected_action": "PAINT_MASK",
+     "hint": "マスクは濃いほど強く保護されます。Altを押しながらなでるとマスクを消せます。",
+     "instruction": "Sculpt Modeのツールバーで Mask ブラシを選び、球の半分ほどをなでます。なでた部分が暗く表示され、マスクされたことが分かります。",
+     "location": "3Dビューポート > ツールバー",
+     "focus": {
+      "kind": "object",
+      "name": "Sphere"
+     }
+    },
+    {
+     "expected_action": "TEST_MASK",
+     "hint": "境界で変形がぴたりと止まるのが、マスクの効果です。",
+     "instruction": "Drawブラシに切り替え、マスク部分と素の部分をまたいでなでます。素の部分だけが盛り上がり、マスク部分が変わらないことを確認します。",
+     "location": "3Dビューポート"
+    },
+    {
+     "expected_action": "MAKE_FACE_SET",
+     "hint": "フェイスセットは「領域の名前付け」です。後で部分ごとに表示や編集を切り替える土台になります。",
+     "instruction": "ツールバーの「フェイスセットを描画」ブラシで別の領域をなでます。その領域が色付きで区切られることを確認します。マスクは スカルプト > マスク > すべて消去 で外して終えます。",
+     "location": "3Dビューポート > ツールバー"
+    }
+   ],
+   "title": "Mask・Face Sets",
+   "estimated_minutes": 10
+  },
+  {
+   "allow_manual_completion": true,
+   "clear_conditions": [
+    {
+     "description": "ボクセルリメッシュを実行して、網目が均一な大きさに作り直されることを確認できている",
+     "operator": "==",
+     "property": "confirmation",
+     "target": "self",
+     "type": "MANUAL",
+     "value": true,
+     "checklist": [
+      "リメッシュを実行した",
+      "網目が均一になった",
+      "ボクセルサイズの効果を見た"
+     ]
+    }
+   ],
+   "explanation": "ボクセルリメッシュ（Voxel Remesh）は、メッシュ全体を均一な大きさの網目で作り直す機能です。スカルプトで伸びたり潰れたりした網目をリセットできるので、形を大きく変える作業の土台直しに使います。解像度（ボクセルサイズ）で細かさが決まります。",
+   "id": "BL-12-09",
+   "lesson_id": "BL-12",
+   "notes": "リメッシュすると網目は均一になりますが、シャープな角や細部のディテールは丸まります。形の確定前だけに使うのが原則です。",
+   "objective": "Voxel Remeshで形状を再構成し、均一なトポロジーを作れる。",
+   "prerequisites": [
+    "BL-12-08"
+   ],
+   "retry_policy": "FAILED_ITEMS_ONLY",
+   "source_judgment": "DATA：mesh stats/remesh settings",
+   "steps": [
+    {
+     "expected_action": "MAKE_UNEVEN",
+     "hint": "網目の乱れが、リメッシュの必要性の証拠です。",
+     "instruction": "3Dビューポート（Sculpt Mode）で Grab や Draw を使い、球の一部を大きく引き伸ばします。ワイヤーフレーム表示にすると、伸びた部分の網目が粗く引き伸ばされていることを確認します。",
+     "location": "3Dビューポート",
+     "focus": {
+      "kind": "object",
+      "name": "Sphere"
+     }
+    },
+    {
+     "expected_action": "VOXEL_REMESH",
+     "hint": "ボクセルサイズが小さいほど細かく、大きいほど粗くなります。",
+     "instruction": "Object Modeに戻り、プロパティエディターのオブジェクトデータプロパティで「リメッシュ」欄を開き、ボクセルサイズを確認して「ボクセルリメッシュ」ボタンを押します（Sculpt Modeでは Ctrl+R でも実行できます）。",
+     "location": "プロパティエディター > オブジェクトデータプロパティ",
+     "focus": {
+      "kind": "properties",
+      "context": "DATA"
+     }
+    },
+    {
+     "expected_action": "CHECK_UNIFORM",
+     "hint": "均一な網目は、次にスカルプトで触るときの「素直さ」を取り戻します。",
+     "instruction": "ワイヤーフレームで全体を見ます。伸びていた部分も含め、網目が均一な大きさにそろったことを確認して終えます。",
+     "location": "3Dビューポート"
+    }
+   ],
+   "title": "Voxel Remesh",
+   "estimated_minutes": 10
+  },
+  {
+   "allow_manual_completion": true,
+   "clear_conditions": [
+    {
+     "description": "Dyntopoを有効にした複製オブジェクトで、なでた場所だけ網目が細かくなることを確認できている",
+     "operator": "==",
+     "property": "confirmation",
+     "target": "self",
+     "type": "MANUAL",
+     "value": true,
+     "checklist": [
+      "複製で試した",
+      "局所的に細かくなることを見た",
+      "元のデータには触っていない"
+     ]
+    }
+   ],
+   "explanation": "Dyntopo（Dynamic Topology）は、なでた場所だけ自動で網目を細かくする仕組みです。全体を細かくせずに済む反面、網目が三角形中心になり、UVや元のトポロジーが壊れます。「便利だが破壊的」という性質を理解したうえで、試作用に限って使うのが安全です。",
+   "id": "BL-12-10",
+   "lesson_id": "BL-12",
+   "notes": "DyntopoをONにした瞬間に既存の細部やUVが失われることがあります。本番データでは使わず、複製で試すのが鉄則です。",
+   "objective": "Dynamic Topologyがストロークに応じて局所的にトポロジーを変える仕組みだと理解する。",
+   "prerequisites": [
+    "BL-12-09"
+   ],
+   "retry_policy": "FAILED_ITEMS_ONLY",
+   "source_judgment": "STATE＋DATA＋MANUAL",
+   "steps": [
+    {
+     "expected_action": "DUPLICATE_FOR_TEST",
+     "hint": "破壊的な機能の試用は、必ず複製から。これが安全な試用の作法です。",
+     "instruction": "Object Modeで球を選び、Shift+D で複製して横にずらします。以後の実験は複製側だけで行うことを決めます。",
+     "location": "3Dビューポート"
+    },
+    {
+     "expected_action": "ENABLE_DYNTOPO",
+     "hint": "警告は「元に戻せない変更」の予告です。読んでから進んでください。",
+     "instruction": "複製側を選んで Sculpt Modeに入り、画面上部の「Dyntopo」チェックをONにします。警告が出たら内容（トポロジーが変わること）を読んでから有効化します。",
+     "location": "3Dビューポート > ツール設定"
+    },
+    {
+     "expected_action": "TEST_DYNTOPO",
+     "hint": "「全体ではなく局所が細かくなる」のがDyntopoの正体です。",
+     "instruction": "Drawブラシで一か所をなで、ワイヤーフレームで確認します。なでた場所だけ三角形の細かい網目に変わっていることを確認します。複製を削除し、元の球だけを残して終えます。",
+     "location": "3Dビューポート"
+    }
+   ],
+   "title": "Dyntopoの概要と安全な試用",
+   "estimated_minutes": 9
+  },
+  {
+   "allow_manual_completion": true,
+   "clear_conditions": [
+    {
+     "description": "球から、複数の基本ブラシを使い分けて簡単な有機的な形が作られていて、全体がなめらかに整えられている",
+     "operator": "==",
+     "property": "confirmation",
+     "target": "self",
+     "type": "MANUAL",
+     "value": true,
+     "checklist": [
+      "3種類以上のブラシを使った",
+      "Smoothで整えた",
+      "形の意図を説明できる"
+     ]
+    }
+   ],
+   "explanation": "BL-12の総仕上げです。基本ブラシ（Draw・Smooth・Grab・Crease・Inflate）を使い分け、球から簡単な有機形（きのこや岩のような形）を彫り出します。対称やマスクも必要に応じて使ってください。",
+   "id": "BL-12-SUMMARY",
+   "lesson_id": "BL-12",
+   "notes": "完成形の正解はありません。「どのブラシで何をしたか」を説明できることが、このモジュールの達成です。",
+   "objective": "",
+   "prerequisites": [
+    "BL-12-01",
+    "BL-12-02",
+    "BL-12-03",
+    "BL-12-04",
+    "BL-12-05",
+    "BL-12-06",
+    "BL-12-07",
+    "BL-12-08",
+    "BL-12-09",
+    "BL-12-10"
+   ],
+   "retry_policy": "FAILED_ITEMS_ONLY",
+   "source_judgment": "PROPERTY / VISUAL",
+   "steps": [
+    {
+     "expected_action": "SUMMARY_BASE",
+     "hint": "最初はGrabで大形だけ。細部はまだ触らないでください。",
+     "instruction": "3Dビューポートで細かい網目の球（サブディビジョン適用済み）を用意し、Grabブラシで大まかな形（例：きのこの傘と軸、岩の塊）に引き出します。",
+     "location": "3Dビューポート"
+    },
+    {
+     "expected_action": "SUMMARY_VOLUME",
+     "hint": "「足す・膨らます・彫る」の3役がそろうと形が立ち上がります。",
+     "instruction": "DrawとInflateで必要な場所にボリュームを足し、Creaseで境目に溝を入れて形を読みやすくします。",
+     "location": "3Dビューポート > ツールバー"
+    },
+    {
+     "expected_action": "SUMMARY_SMOOTH",
+     "hint": "仕上げのSmoothは弱めに。形まで消さないよう注意してください。",
+     "instruction": "Smoothブラシ（またはShift＋なでる）で全体をならし、荒れた表面を整えます。残したい溝はマスクで保護してからならすと安全です。",
+     "location": "3Dビューポート"
+    },
+    {
+     "expected_action": "SUMMARY_SAVE",
+     "hint": "保存までが課題です。",
+     "instruction": "視点を回して全体を確認し、意図した形になっていることを確かめます。Ctrl+S で保存して終えます。",
+     "location": "3Dビューポート"
+    }
+   ],
+   "title": "Summary｜基本ブラシを使って簡単な形状を制作",
+   "estimated_minutes": 18
+  }
+ ],
+ "objective": "",
+ "prerequisites": [],
+ "title": "Sculpting"
 }

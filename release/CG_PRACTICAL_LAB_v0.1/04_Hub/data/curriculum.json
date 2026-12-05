@@ -1,6 +1,6 @@
 {
  "course_id": "cg_practical_lab",
- "generated_at": "2026-12-05T05:47:28.611070+00:00",
+ "generated_at": "2026-12-05T06:11:26.591355+00:00",
  "totals": {
   "lessons": 99,
   "numbered": 789,
@@ -1295,8 +1295,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 8,
        "source_judgment": "DATA：object type/name"
       },
       {
@@ -1307,8 +1307,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 8,
        "source_judgment": "DATA：dimensions/scale"
       },
       {
@@ -1319,8 +1319,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 10,
        "source_judgment": "DATA：object count/types/transforms"
       },
       {
@@ -1331,8 +1331,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 12,
        "source_judgment": "DATA＋MANUAL"
       },
       {
@@ -1343,8 +1343,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 12,
        "source_judgment": "DATA：object count/transforms"
       },
       {
@@ -1355,8 +1355,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 11,
        "source_judgment": "DATA：object count/transforms"
       },
       {
@@ -1367,8 +1367,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 10,
        "source_judgment": "DATA＋MANUAL"
       },
       {
@@ -1379,8 +1379,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 9,
        "source_judgment": "DATA：names/collections"
       },
       {
@@ -1391,8 +1391,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 18,
        "source_judgment": "PROPERTY / VISUAL"
       }
      ]
@@ -1411,8 +1411,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "MANUAL＋STATE"
       },
       {
@@ -1423,8 +1423,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 9,
        "source_judgment": "STATE＋DATA＋MANUAL"
       },
       {
@@ -1435,8 +1435,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 10,
        "source_judgment": "DATA：object type/dimensions"
       },
       {
@@ -1447,8 +1447,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 10,
        "source_judgment": "DATA：object transforms＋MANUAL"
       },
       {
@@ -1459,8 +1459,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 10,
        "source_judgment": "DATA：objects/transforms"
       },
       {
@@ -1471,8 +1471,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 12,
        "source_judgment": "DATA：object names/counts/transforms"
       },
       {
@@ -1483,8 +1483,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 10,
        "source_judgment": "DATA：modifier properties/mesh"
       },
       {
@@ -1495,8 +1495,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 9,
        "source_judgment": "DATA：object/collection structure"
       },
       {
@@ -1507,8 +1507,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 8,
        "source_judgment": "STATE＋MANUAL"
       },
       {
@@ -1519,8 +1519,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 20,
        "source_judgment": "STRUCTURE"
       }
      ]
@@ -1539,8 +1539,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 8,
        "source_judgment": "STATE：context.mode/active object"
       },
       {
@@ -1551,8 +1551,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "STATE＋DATA：brush settings/mesh delta"
       },
       {
@@ -1563,8 +1563,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 9,
        "source_judgment": "STATE＋DATA＋MANUAL"
       },
       {
@@ -1575,8 +1575,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 9,
        "source_judgment": "DATA＋MANUAL"
       },
       {
@@ -1587,8 +1587,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 9,
        "source_judgment": "DATA＋MANUAL"
       },
       {
@@ -1599,8 +1599,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 9,
        "source_judgment": "STATE＋DATA"
       },
       {
@@ -1611,8 +1611,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 7,
        "source_judgment": "STATE＋DATA"
       },
       {
@@ -1623,8 +1623,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 10,
        "source_judgment": "DATA＋MANUAL"
       },
       {
@@ -1635,8 +1635,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 10,
        "source_judgment": "DATA：mesh stats/remesh settings"
       },
       {
@@ -1647,8 +1647,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 9,
        "source_judgment": "STATE＋DATA＋MANUAL"
       },
       {
@@ -1659,8 +1659,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 18,
        "source_judgment": "PROPERTY / VISUAL"
       }
      ]
@@ -1679,8 +1679,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "DATA＋MANUAL"
       },
       {
@@ -1691,8 +1691,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 9,
        "source_judgment": "DATA：uv coordinates"
       },
       {
@@ -1703,8 +1703,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "DATA：mesh.uv_layers"
       },
       {
@@ -1715,8 +1715,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "DATA：edge seam flags＋MANUAL"
       },
       {
@@ -1727,8 +1727,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "DATA：edge seam flags"
       },
       {
@@ -1739,8 +1739,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 9,
        "source_judgment": "DATA：uv coordinates/island count"
       },
       {
@@ -1751,8 +1751,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "DATA＋MANUAL"
       },
       {
@@ -1763,8 +1763,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 9,
        "source_judgment": "DATA：uv coordinates"
       },
       {
@@ -1775,8 +1775,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 9,
        "source_judgment": "STATE＋MANUAL"
       },
       {
@@ -1787,8 +1787,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 16,
        "source_judgment": "PROPERTY / VISUAL"
       }
      ]
@@ -1807,8 +1807,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "DATA：uv coordinates/islands"
       },
       {
@@ -1819,8 +1819,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "DATA＋MANUAL"
       },
       {
@@ -1831,8 +1831,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "DATA＋MANUAL"
       },
       {
@@ -1843,8 +1843,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 9,
        "source_judgment": "DATA＋STATE"
       },
       {
@@ -1855,8 +1855,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 9,
        "source_judgment": "DATA：UV coordinates"
       },
       {
@@ -1867,8 +1867,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "DATA＋MANUAL"
       },
       {
@@ -1879,8 +1879,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "DATA：UV bounds/overlap"
       },
       {
@@ -1891,8 +1891,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "DATA＋MANUAL"
       },
       {
@@ -1903,8 +1903,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 10,
        "source_judgment": "DATA＋MANUAL"
       },
       {
@@ -1915,8 +1915,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 16,
        "source_judgment": "PROPERTY / VISUAL"
       }
      ]
@@ -1935,8 +1935,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 7,
        "source_judgment": "DATA：material slots"
       },
       {
@@ -1947,8 +1947,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "DATA：material assignment"
       },
       {
@@ -1959,8 +1959,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 9,
        "source_judgment": "DATA：node tree links"
       },
       {
@@ -1971,8 +1971,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "DATA：node type/link"
       },
       {
@@ -1983,8 +1983,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 7,
        "source_judgment": "DATA：node socket value"
       },
       {
@@ -1995,8 +1995,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "DATA＋MANUAL"
       },
       {
@@ -2007,8 +2007,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "DATA＋MANUAL"
       },
       {
@@ -2019,8 +2019,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 10,
        "source_judgment": "DATA：material slots/polygon material_index"
       },
       {
@@ -2031,8 +2031,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "STATE＋DATA＋FILE"
       },
       {
@@ -2043,8 +2043,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 16,
        "source_judgment": "STATE / PROPERTY"
       }
      ]
@@ -2063,8 +2063,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "DATA：node/image"
       },
       {
@@ -2075,8 +2075,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 10,
        "source_judgment": "DATA：node links"
       },
       {
@@ -2087,8 +2087,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 9,
        "source_judgment": "DATA：node presence"
       },
       {
@@ -2099,8 +2099,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 9,
        "source_judgment": "DATA：node links/uv map"
       },
       {
@@ -2111,8 +2111,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 9,
        "source_judgment": "DATA：node links/socket values"
       },
       {
@@ -2123,8 +2123,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 9,
        "source_judgment": "DATA＋MANUAL"
       },
       {
@@ -2135,8 +2135,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 10,
        "source_judgment": "DATA：node links/image settings"
       },
       {
@@ -2147,8 +2147,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "DATA＋FILE"
       },
       {
@@ -2159,8 +2159,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 9,
        "source_judgment": "DATA＋MANUAL"
       },
       {
@@ -2171,8 +2171,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 18,
        "source_judgment": "STATE / PROPERTY"
       }
      ]
@@ -2191,8 +2191,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "DATA＋MANUAL"
       },
       {
@@ -2203,8 +2203,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "DATA：light properties"
       },
       {
@@ -2215,8 +2215,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "DATA：light properties"
       },
       {
@@ -2227,8 +2227,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 9,
        "source_judgment": "DATA：light properties"
       },
       {
@@ -2239,8 +2239,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 9,
        "source_judgment": "DATA＋MANUAL"
       },
       {
@@ -2251,8 +2251,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "DATA＋MANUAL"
       },
       {
@@ -2263,8 +2263,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 9,
        "source_judgment": "DATA＋MANUAL"
       },
       {
@@ -2275,8 +2275,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "DATA：world node values"
       },
       {
@@ -2287,8 +2287,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 13,
        "source_judgment": "DATA＋MANUAL"
       },
       {
@@ -2299,8 +2299,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "STATE＋MANUAL"
       },
       {
@@ -2311,8 +2311,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 18,
        "source_judgment": "PROPERTY / VISUAL"
       }
      ]
@@ -2331,8 +2331,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 7,
        "source_judgment": "DATA＋STATE"
       },
       {
@@ -2343,8 +2343,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 9,
        "source_judgment": "DATA＋MANUAL"
       },
       {
@@ -2355,8 +2355,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "DATA"
       },
       {
@@ -2367,8 +2367,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "DATA"
       },
       {
@@ -2379,8 +2379,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 7,
        "source_judgment": "DATA"
       },
       {
@@ -2391,8 +2391,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 10,
        "source_judgment": "DATA＋MANUAL"
       },
       {
@@ -2403,8 +2403,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "DATA＋MANUAL"
       },
       {
@@ -2415,8 +2415,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 9,
        "source_judgment": "DATA：scene render settings"
       },
       {
@@ -2427,8 +2427,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "DATA＋FILE"
       },
       {
@@ -2439,8 +2439,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 9,
        "source_judgment": "FILE＋MANUAL"
       },
       {
@@ -2451,8 +2451,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 20,
        "source_judgment": "PROPERTY / VISUAL"
       }
      ]
@@ -2471,8 +2471,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "DATA：scene.node_tree"
       },
       {
@@ -2483,8 +2483,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "DATA：node types/links"
       },
       {
@@ -2495,8 +2495,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "DATA＋STATE"
       },
       {
@@ -2507,8 +2507,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 9,
        "source_judgment": "DATA：node properties/links"
       },
       {
@@ -2519,8 +2519,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "DATA＋MANUAL"
       },
       {
@@ -2531,8 +2531,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 9,
        "source_judgment": "DATA：node properties/links"
       },
       {
@@ -2543,8 +2543,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 9,
        "source_judgment": "DATA＋MANUAL"
       },
       {
@@ -2555,8 +2555,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "FILE＋MANUAL"
       },
       {
@@ -2567,8 +2567,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 16,
        "source_judgment": "PROPERTY / VISUAL"
       }
      ]
