@@ -5,7 +5,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "違いをガイドのチェック項目で識別し、確認を完了する。",
+          "checklist": [
+            "ワイヤーフレームで網目を見た",
+            "細分化後の網目も確認した"
+          ],
+          "description": "ワイヤーフレーム表示で立方体の網目を観察し、細分化しても格子が規則正しいまま増えることを確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -13,19 +17,47 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": "トポロジーとは、メッシュの「頂点・辺・面のつながり方」のことです。同じ見た目の形でも、つながり方が整っているかどうかで、変形のしやすさや細分化の結果が大きく変わります。ワイヤーフレーム表示にすると、つながり方（網目）が直接見えます。",
       "id": "BL-09-01",
       "lesson_id": "BL-09",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "トポロジーは「形そのもの」ではなく「形の作られ方」です。この区別が、このLesson全体の主題です。",
       "objective": "メッシュを構成する頂点・辺・面のつながり方を理解する。",
       "prerequisites": [],
       "retry_policy": "FAILED_ITEMS_ONLY",
       "source_judgment": "手動確認＋mesh statistics",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "正常メッシュと問題のある練習メッシュをWireframeで比較する。"
+          "expected_action": "SHADING_WIREFRAME",
+          "hint": "ワイヤーフレームは、トポロジーを観察するための基本表示です。",
+          "instruction": "3Dビューポートのヘッダー右側のシェーディングボタンのうち「ワイヤーフレーム」を選びます。Cubeが線だけの表示になり、面の網目が見えることを確認します。",
+          "location": "3Dビューポート > ヘッダー"
+        },
+        {
+          "expected_action": "OBSERVE_CLEAN_GRID",
+          "focus": {
+            "kind": "object",
+            "name": "Cube"
+          },
+          "hint": "立方体は「最も整ったトポロジー」の見本です。基準として目に焼き付けてください。",
+          "instruction": "Edit Modeに入り、Cubeの網目を見ます。頂点8・辺12・面6の、規則正しい格子であることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "OBSERVE_SUBDIV_GRID",
+          "focus": {
+            "context": "MODIFIER",
+            "kind": "properties"
+          },
+          "hint": "整った格子は、細分化しても規則正しさを保ちます。これが「良いトポロジー」の性質です。",
+          "instruction": "オブジェクトモードに戻り、モディファイアーを追加 > サブディビジョンサーフェス（レベル2）を一時的に付け、ワイヤーフレームで網目が細かく、しかし規則正しく増えることを確認します。",
+          "location": "プロパティエディター > モディファイアープロパティ"
+        },
+        {
+          "expected_action": "RESTORE_SOLID",
+          "hint": "観察のための一時的な変更は、元に戻して終えるのが作法です。",
+          "instruction": "モディファイアーを削除し、シェーディングを「ソリッド」に戻して終えます。",
+          "location": "3Dビューポート > ヘッダー"
         }
       ],
       "title": "トポロジーとは"
@@ -34,7 +66,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "サンプルメッシュ内の面種類を正しく識別し、指定数を報告する。",
+          "checklist": [
+            "Quadの頂点数を数えた",
+            "円錐の底面でN-gonを見た",
+            "三角化でTriangleを作った"
+          ],
+          "description": "四角形・三角形・N-gonの3種類の面を、実際のメッシュ上で見分けることができている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -42,10 +79,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 9,
+      "explanation": "面は、頂点の数によって四角形（Quad）・三角形（Triangle）・五角形以上（N-gon）に分類されます。四角形は細分化や変形に強く、モデリングの基本単位です。三角形とN-gonは、場所によっては問題の原因になります。",
       "id": "BL-09-02",
       "lesson_id": "BL-09",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "「三角形は絶対ダメ」ではありません。平らな場所や端部では実害がないことも多く、場所と用途で判断するのが正しい理解です。",
       "objective": "面の頂点数による構造の違いを理解する。",
       "prerequisites": [
         "BL-09-01"
@@ -54,9 +92,36 @@
       "source_judgment": "自動検査：polygon vertex counts＋手動確認",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "Face選択・統計情報を使い、Quad・Triangle・N-gonを見分ける。"
+          "expected_action": "COUNT_QUAD",
+          "focus": {
+            "kind": "object",
+            "name": "Cube"
+          },
+          "hint": "立方体の面はすべてQuadです。基本形の面構成を体で覚えてください。",
+          "instruction": "CubeのEdit Mode・面選択モードで面を1つクリックし、その面の頂点が4つ（四角形＝Quad）であることを数えて確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "SEE_NGON",
+          "focus": {
+            "kind": "object",
+            "name": "Cone"
+          },
+          "hint": "円錐や円柱の蓋は、初期状態ではN-gonです。「蓋はN-gonになりやすい」と覚えてください。",
+          "instruction": "オブジェクトモードで Shift+A > メッシュ > 円錐（Cone）を追加し、Edit Modeで底面を選択します。底面が多角形（N-gon）であることを、頂点の多さから確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "MAKE_TRIANGLES",
+          "hint": "三角化は「QuadをTriangleに変える」操作です。元に戻すときはCtrl+Zです。",
+          "instruction": "円錐を削除し、CubeのEdit Modeに戻ります。上面の面を1つ選択し、Ctrl+T（面を三角化）を押します。四角形が対角線で2つの三角形に割れることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "RESTORE_QUAD",
+          "hint": "達成条件は3種類の面を目で見分けたことです。形は戻して構いません。",
+          "instruction": "Ctrl+Zで元に戻し、TabでObject Modeに戻って終えます。",
+          "location": "3Dビューポート"
         }
       ],
       "title": "Quad・Triangle・N-gon"
@@ -65,7 +130,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "指定ループが連続し、選択状態で確認できる。",
+          "checklist": [
+            "縦の輪が一周した",
+            "横の輪が一周した"
+          ],
+          "description": "ループカットで作った辺の輪が、縦横両方向ともAlt+クリックで一周選択できることを確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -73,10 +142,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "エッジフロー（Edge Flow）は、辺の流れの方向のことです。変形させたい方向に沿って辺の輪（ループ）が通っていると、形は素直に曲がります。流れが途切れたりねじれたりしている場所は、変形時の事故ポイントです。",
       "id": "BL-09-03",
       "lesson_id": "BL-09",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "エッジフローの確認は「Alt+クリックでループが一周するか」が実用的なチェック方法です。",
       "objective": "エッジの流れが形状・変形に与える影響を理解する。",
       "prerequisites": [
         "BL-09-02"
@@ -85,9 +155,32 @@
       "source_judgment": "自動検査：edge connectivity",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "エッジループを選択し、連続性をたどって確認する。"
+          "expected_action": "PREP_LOOPS",
+          "focus": {
+            "kind": "object",
+            "name": "Cube"
+          },
+          "hint": "流れを観察するための下地です。等間隔に入れてください。",
+          "instruction": "CubeのEdit Modeで、側面に Ctrl+R でループカットを縦方向に2本入れます。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "TRACE_LOOP",
+          "hint": "一周した＝流れが途切れていない、ということです。",
+          "instruction": "辺選択モード（キー2）で、入れたループの辺を Alt+クリックします。輪が一周つながって選択されることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "TRACE_LOOP_CROSS",
+          "hint": "縦横両方の流れが通っているのが、格子状の良いトポロジーです。",
+          "instruction": "横方向の辺も Alt+クリックし、直交する方向の輪も一周することを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "OBSERVE_FLOW",
+          "hint": "この規則正しさが、変形と細分化の素直さの源です。",
+          "instruction": "視点を回し、辺の並びが「布の織り目」のように規則正しいことを眺めて終えます。",
+          "location": "3Dビューポート"
         }
       ],
       "title": "Edge Flow"
@@ -96,7 +189,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "指定された接続数の頂点を特定する。",
+          "checklist": [
+            "3本の辺が集まる頂点を数えた",
+            "5本の辺が集まる頂点を数えた"
+          ],
+          "description": "立方体の角で3本ポールを、細分化後のメッシュで5本ポールを、それぞれ辺の本数を数えて確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -104,10 +201,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "ポール（Pole）は、辺が5本以上（または3本）集まる頂点のことです。格子の流れが方向転換する場所に生まれ、細分化したときに小さな歪みの中心になることがあります。ポール自体は悪ではありませんが、「どこにあるか」を把握することが大切です。",
       "id": "BL-09-04",
       "lesson_id": "BL-09",
-      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
+      "notes": "4本の辺が集まる通常の頂点はポールとは呼びません。「4本以外」がポールの目安です。",
       "objective": "通常の4方向接続以外の頂点構造を識別する。",
       "prerequisites": [
         "BL-09-03"
@@ -116,9 +214,36 @@
       "source_judgment": "自動検査：vertex valence＋手動確認",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
-          "instruction": "練習メッシュの頂点接続数を確認し、Poleの位置を見つける。"
+          "expected_action": "COUNT_CUBE_CORNER",
+          "focus": {
+            "kind": "object",
+            "name": "Cube"
+          },
+          "hint": "立方体の角は3本ポールです。最も身近なポールの例です。",
+          "instruction": "CubeのEdit Mode・頂点選択モードで、角の頂点を1つクリックします。その頂点から辺が3本出ていることを数えて確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "APPLY_SUBDIV_FOR_POLE",
+          "focus": {
+            "context": "MODIFIER",
+            "kind": "properties"
+          },
+          "hint": "この手順はBL-08-09の適用の復習です。適用すると実データの網目が見られます。",
+          "instruction": "Ctrl+Zは使わずに、オブジェクトモードへ戻り、サブディビジョンサーフェス（レベル1）を適用（モディファイアーではなくCtrl+Aではなく、モディファイアーを追加した後ドロップダウンから「適用」）して細分化済みの球状メッシュにします。",
+          "location": "プロパティエディター > モディファイアープロパティ"
+        },
+        {
+          "expected_action": "COUNT_FIVE_POLE",
+          "hint": "細分化すると、角の3本ポールは5本ポールへ姿を変えます。歪みの中心になりやすい点です。",
+          "instruction": "Edit Modeに入り、元の角にあたる位置の頂点を探してクリックします。その頂点から辺が5本出ている（5本ポール）ことを数えて確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "UNDO_TO_CUBE",
+          "hint": "サイドバーやアウトライナーで、元のCubeだけの状態に戻ったことを確認してください。",
+          "instruction": "Ctrl+Zを数回押して、適用前の素のCubeに戻して終えます。",
+          "location": "3Dビューポート"
         }
       ],
       "title": "Poleと頂点接続数"
@@ -127,7 +252,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "比較画像と照合して指定領域を選択する。厳密な美観採点は行わない。",
+          "checklist": [
+            "密集側と粗い側を作って見比べた",
+            "変形の解像度の違いを確認した"
+          ],
+          "description": "意図的に密度の偏りを作り、細かい側と粗い側で変形の細かさが違うことを確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -135,10 +264,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "面密度は、場所ごとの面の細かさです。よく曲がる場所は細かく、平らな場所は粗く、という配分が理想ですが、現実には「不要に細かい場所」「必要なのに粗い場所」が生まれます。密度の分布を意識することが、軽くて扱いやすいモデルへの第一歩です。",
       "id": "BL-09-05",
       "lesson_id": "BL-09",
-      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
+      "notes": "密度の判断はワイヤーフレーム表示で行うのが基本です。ソリッド表示では密度は見えません。",
       "objective": "面が極端に密集・疎になる箇所を認識する。",
       "prerequisites": [
         "BL-09-04"
@@ -147,9 +277,32 @@
       "source_judgment": "手動確認＋簡易統計",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
-          "instruction": "同じ形状の異なるメッシュ密度を比較し、適切な密度の領域を確認する。"
+          "expected_action": "MAKE_DENSE_AREA",
+          "focus": {
+            "kind": "object",
+            "name": "Cube"
+          },
+          "hint": "意図的に「偏った密度」を作る実験です。",
+          "instruction": "CubeのEdit Modeで、片側の面だけを対象に Ctrl+R でループカットを3本、狭い間隔で入れます。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "COMPARE_DENSITY",
+          "hint": "密集側は線が詰まり、粗い側は大きな四角が残ります。この差が面密度です。",
+          "instruction": "ワイヤーフレーム表示（ヘッダーのシェーディングボタン）に切り替え、面が密集した側と粗いままの側を見比べます。",
+          "location": "3Dビューポート > ヘッダー"
+        },
+        {
+          "expected_action": "DEFORM_DENSITY",
+          "hint": "密度＝変形の解像度、という関係を体感してください。",
+          "instruction": "この状態で上面の頂点を G → Z で少し持ち上げ、密集側は細かく、粗い側は大雑把に変形することを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "RESTORE_DENSITY",
+          "hint": "形は元に戻して構いません。密度と変形の関係を見られたことが収穫です。",
+          "instruction": "Ctrl+Zで変形とループカットを戻し、シェーディングをソリッドに戻して終えます。",
+          "location": "3Dビューポート"
         }
       ],
       "title": "面密度と均一性"
@@ -158,7 +311,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "関節周辺に指定数の連続ループがあり、変形テストができる。",
+          "checklist": [
+            "関節部に3本のループを寄せた",
+            "上半分を傾けて曲がりを確認した"
+          ],
+          "description": "関節に見立てた位置へループを寄せた円柱を曲げ、関節部分で変形が集中する様子を確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -166,10 +323,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 10,
+      "explanation": "キャラクターの肘や膝のような「曲がる場所」では、関節を横切る辺の輪（ループ）が変形の要になります。関節付近にループが寄っていると、曲げたときの体積が保たれ、潰れにくくなります。簡単な円柱でその原理を確かめます。",
       "id": "BL-09-06",
       "lesson_id": "BL-09",
-      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
+      "notes": "ループの寄せ方（関節の前後に補助ループを置く）は、実務では「関節ループ」と呼ばれる基本設計です。",
       "objective": "関節など変形する箇所にエッジループが必要な理由を理解する。",
       "prerequisites": [
         "BL-09-05"
@@ -178,9 +336,38 @@
       "source_judgment": "自動検査：loop connectivity＋手動確認",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
-          "instruction": "関節練習Meshでループ位置と間隔を確認し、指定ループを追加する。"
+          "expected_action": "PREP_LIMB",
+          "focus": {
+            "kind": "object",
+            "name": "Cylinder"
+          },
+          "hint": "腕や脚に見立てた円柱です。縦長にすると関節実験が分かりやすくなります。",
+          "instruction": "オブジェクトモードで Shift+A > メッシュ > 円柱（Cylinder）を追加し、S → Z → 2 で縦に伸ばします。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "JOINT_LOOPS",
+          "hint": "中央の3本が「関節部分」です。間隔を狭く寄せるのがポイントです。",
+          "instruction": "Edit Modeで、中央の高さに Ctrl+R でループカットを3本、近い間隔で入れます。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "SELECT_UPPER",
+          "hint": "関節より上をまとめて動かすための選択です。",
+          "instruction": "頂点選択モードで、中央より上の頂点をすべて選択します（ボックス選択 B で上半分を囲む）。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "BEND_JOINT",
+          "hint": "関節にループが寄っているおかげで、曲がりが中央に集中し、形が潰れにくいことを見てください。",
+          "instruction": "サイドバー > 表示 > 3Dカーソル の位置を関節の高さ（円柱の中央付近）に合わせ、ピボットポイントを「3Dカーソル」に切り替えてから、R → X → 30 で上半分を傾けます。関節部分の面の伸び縮みを確認します。",
+          "location": "3Dビューポート > ヘッダー"
+        },
+        {
+          "expected_action": "CLEANUP_LIMB",
+          "hint": "練習用オブジェクトは片付けます。",
+          "instruction": "Ctrl+Zで傾きを戻し、円柱を削除して終えます。",
+          "location": "3Dビューポート"
         }
       ],
       "title": "変形を考慮したTopology"
@@ -189,7 +376,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Normal表示状態を確認し、指定面の向きを確認する。",
+          "checklist": [
+            "オーバーレイで法線表示を切り替えた",
+            "線がすべて外向きであることを見た"
+          ],
+          "description": "法線表示をONにして、立方体の全ての面から外向きに線が伸びていることを確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -197,10 +388,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "法線（Normal）は、面の「表向き」を示す方向です。すべての面には表と裏があり、光の当たり方や表示は法線で決まります。法線の表示をONにすると、各面から外向きに線が伸びるのが見えます。",
       "id": "BL-09-07",
       "lesson_id": "BL-09",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "法線が内向き（裏返った面）だと、陰影が不自然になり、他のツールでも問題が起きます。BL-09-08で直し方を扱います。",
       "objective": "法線が面の向きや陰影に関係することを理解する。",
       "prerequisites": [
         "BL-09-06"
@@ -209,9 +401,36 @@
       "source_judgment": "手動確認＋法線データ確認",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "Normal表示を有効にし、面の向きを観察する。"
+          "expected_action": "SHOW_FACE_NORMALS",
+          "hint": "法線の線の長さは、隣のスライダーで調整できます。見えにくければ少し伸ばしてください。",
+          "instruction": "CubeをEdit Modeで開き、ヘッダーの「ビューポートオーバーレイ」設定を開きます。「ジオメトリ」欄にある法線の表示ボタン（面法線のアイコン）をONにします。",
+          "location": "3Dビューポート > ヘッダー"
+        },
+        {
+          "expected_action": "OBSERVE_NORMALS_OUT",
+          "focus": {
+            "kind": "object",
+            "name": "Cube"
+          },
+          "hint": "全ての線が外を向いているのが正常な状態です。",
+          "instruction": "各面の中心から、外向きに線が伸びていることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "SEE_DATA_NORMALS",
+          "focus": {
+            "context": "DATA",
+            "kind": "properties"
+          },
+          "hint": "表示の切り替えはオーバーレイ、データとしての設定はデータプロパティ、という役割分担です。",
+          "instruction": "プロパティエディター > オブジェクトデータプロパティ の「ジオメトリデータ」周辺にも法線関連の項目があることを確認します（変更はしません）。",
+          "location": "プロパティエディター > オブジェクトデータプロパティ"
+        },
+        {
+          "expected_action": "HIDE_NORMALS",
+          "hint": "表示設定は戻して終えるのが作法です。",
+          "instruction": "オーバーレイの法線表示をOFFに戻し、Object Modeに戻って終えます。",
+          "location": "3Dビューポート > ヘッダー"
         }
       ],
       "title": "法線の基本"
@@ -220,7 +439,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "対象面の向きが外側にそろい、反転面がなくなる。",
+          "checklist": [
+            "面を反転して赤い表示を確認した",
+            "Shift+Nで全体を正常に戻した"
+          ],
+          "description": "裏返した面が面の方向表示で赤くなることを確認し、外側に再計算ですべて青に戻せている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -228,10 +451,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 9,
+      "explanation": "面の向きが裏返ると、表示や演算に異常が出ます。「面の方向（Face Orientation）」オーバーレイでは、表向きの面が青、裏返った面が赤で表示され、一目で異常が分かります。直し方は「反転（Flip）」と「外側に再計算（Recalculate Outside）」です。",
       "id": "BL-09-08",
       "lesson_id": "BL-09",
-      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
+      "notes": "赤い面が1枚だけなら反転、広範囲なら再計算、という使い分けが実務の目安です。",
       "objective": "裏返った面を見つけて修正できる。",
       "prerequisites": [
         "BL-09-07"
@@ -240,9 +464,32 @@
       "source_judgment": "自動検査：normal orientation＋non-manifold check",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
-          "instruction": "Face Orientation表示で反転面を確認し、Recalculate OutsideまたはFlipを実行する。"
+          "expected_action": "FLIP_ONE_FACE",
+          "focus": {
+            "kind": "object",
+            "name": "Cube"
+          },
+          "hint": "わざと壊してから直すのが、このModuleの実験方法です。",
+          "instruction": "CubeのEdit Modeで、面を1つ選択し、メニューの メッシュ > 法線 > 反転（Flip）を選びます。その面だけを意図的に裏返します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "FACE_ORIENTATION_CHECK",
+          "hint": "青＝正常、赤＝裏返り、という色分けが診断の鍵です。",
+          "instruction": "ヘッダーの「ビューポートオーバーレイ」設定で「面の方向（Face Orientation）」にチェックを入れます。裏返した面だけが赤く表示されることを確認します。",
+          "location": "3Dビューポート > ヘッダー"
+        },
+        {
+          "expected_action": "RECALCULATE_OUTSIDE",
+          "hint": "Shift+Nは「正しい向きに自動でそろえる」コマンドです。迷ったらまずこれ、が実務の作法です。",
+          "instruction": "Aで全選択し、Shift+N（法線 > 外側に再計算）を押します。すべての面が青に戻ることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "ORIENTATION_OFF",
+          "hint": "診断表示は必要なときだけONにします。",
+          "instruction": "オーバーレイの面の方向をOFFに戻し、Object Modeに戻って終えます。",
+          "location": "3Dビューポート > ヘッダー"
         }
       ],
       "title": "面の向き・反転"
@@ -251,7 +498,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "指定問題が解消し、検査対象のnon-manifold/duplicateが許容範囲になる。",
+          "checklist": [
+            "距離で統合で削除数の報告を確認した",
+            "ノンマニフォールド検査で異常なしを確認した"
+          ],
+          "description": "重複頂点を作って距離で統合で掃除でき、特性で全選択による異常検査の方法を確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -259,10 +510,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 10,
+      "explanation": "メッシュの異常（重複頂点、つながっていない辺など）は、見た目では分からなくても後の工程で問題になります。「特性で全選択（Select All by Trait）」で異常箇所を探し、「距離で統合（Merge by Distance）」で重複を掃除するのが、基本の検査と修正の流れです。",
       "id": "BL-09-09",
       "lesson_id": "BL-09",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "「ノンマニフォールド」とは、立体として成立していない辺（3枚以上の面が集まる辺など）のことです。検査用語として名前だけ覚えてください。",
       "objective": "重複頂点・穴・非多様体エッジなどの基本的な問題を検出する。",
       "prerequisites": [
         "BL-09-08"
@@ -271,9 +523,32 @@
       "source_judgment": "自動検査：mesh integrity",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "Select All by Traitなどを使い、練習Meshの問題を特定・修正する。"
+          "expected_action": "MAKE_DUPLICATE_VERTEX",
+          "focus": {
+            "kind": "object",
+            "name": "Cube"
+          },
+          "hint": "見た目は変わりませんが、内部では頂点が9つになっています。これが重複の怖さです。",
+          "instruction": "CubeのEdit Mode・頂点選択モードで、頂点を1つ選択し、Shift+Dで複製してそのまま（動かさずに）左クリックで確定します。同じ位置に頂点が重なった「重複頂点」をわざと作ります。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "MERGE_BY_DISTANCE",
+          "hint": "報告の数字が「見つかった重複の数」です。0なら重複なし、という診断にも使えます。",
+          "instruction": "Aで全選択し、メニューの メッシュ > クリーンアップ > 距離で統合（Merge by Distance）を選びます。画面下部に「〜個の頂点を削除しました」という趣旨の報告が出て、重複が掃除されることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "SELECT_NON_MANIFOLD",
+          "hint": "「何も選ばれなかった＝異常が見つからなかった」という読み方を覚えてください。",
+          "instruction": "今度は、メニューの 選択 > 特性で全選択（Select All by Trait） > ノンマニフォールド を選びます。正常な立方体では何も選択されない（異常なし）ことを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "FINISH_CHECK",
+          "hint": "検査→修正→再検査の流れが、このModuleの型です。",
+          "instruction": "Alt+Aで選択を解除し、Object Modeに戻って終えます。",
+          "location": "3Dビューポート"
         }
       ],
       "title": "Topology検査・基本修正"
@@ -282,7 +557,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "checklist": [
+            "面の方向で赤い面を見つけて再計算で直した",
+            "距離で統合で重複を掃除した",
+            "最終検査で異常なしを確認した"
+          ],
+          "description": "重複頂点と裏返った面の2つの問題を、診断表示で見つけてから両方とも修正できていて、最終検査で異常が検出されない状態になっている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -290,10 +570,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 14,
+      "explanation": "BL-09の総仕上げです。わざと問題を仕込んだメッシュを用意し、検査（面の方向・特性で全選択）と修正（再計算・距離で統合）を一続きで行います。「作る」だけでなく「診断して直す」までがモデリングの実力です。",
       "id": "BL-09-SUMMARY",
       "lesson_id": "BL-09",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "最終状態は「問題のない立方体」です。確認は各診断表示で行ってください。",
       "objective": "",
       "prerequisites": [
         "BL-09-01",
@@ -310,9 +591,44 @@
       "source_judgment": "STRUCTURE",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "機能/パネルを特定し、小さな検証データで「トポロジーの確認」を実施。設定値・対象・結果を記録して再実行する。"
+          "expected_action": "SUMMARY_MAKE_DUP",
+          "focus": {
+            "kind": "object",
+            "name": "Cube"
+          },
+          "hint": "問題その1：重複頂点です。",
+          "instruction": "新規シーンのCubeをEdit Modeで開きます。頂点を1つ Shift+D で複製し、その場で確定して重複頂点を作ります。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "SUMMARY_MAKE_FLIP",
+          "hint": "問題その2：裏返った面です。",
+          "instruction": "面選択モードで側面の面を1つ選択し、メッシュ > 法線 > 反転 で裏返します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "SUMMARY_DIAGNOSE_ORIENTATION",
+          "hint": "診断が先、修正は後。この順番が大事です。",
+          "instruction": "オーバーレイで「面の方向」をONにし、赤い面が1つあることを確認します。",
+          "location": "3Dビューポート > ヘッダー"
+        },
+        {
+          "expected_action": "SUMMARY_FIX_ORIENTATION",
+          "hint": "面の方向表示はまだONのまま、目で結果を確かめてください。",
+          "instruction": "Aで全選択し、Shift+N で外側に再計算します。すべての面が青に戻ることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "SUMMARY_FIX_DUPLICATES",
+          "hint": "報告の数が1であれば、仕込んだ重複が掃除された証拠です。",
+          "instruction": "メッシュ > クリーンアップ > 距離で統合 を実行し、重複頂点が削除された報告を確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "SUMMARY_FINAL_CHECK",
+          "hint": "診断ゼロで締めるのが、このLessonのゴールです。",
+          "instruction": "面の方向をOFFに戻し、選択 > 特性で全選択 > ノンマニフォールド で異常がないことを最終確認して、Object Modeに戻って終えます。",
+          "location": "3Dビューポート"
         }
       ],
       "title": "Summary｜メッシュ構造を確認し、問題のある部分を修正"
