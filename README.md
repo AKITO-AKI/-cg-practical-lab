@@ -17,8 +17,9 @@
 | `unity_practical_lab/` | Unity Editor拡張（C# / UPMパッケージ `com.cg-practical-lab.unity`。バージョンは下記「現状」参照） |
 | `aftereffects_practical_lab/` | After Effects ScriptUIパネル（ExtendScript / AE 2024・2025想定、`panel/CG_Practical_Lab.jsx`） |
 | `hub_app/` | 統合アプリ（ゼロビルドのローカルWebアプリ。ダッシュボード・カリキュラム閲覧・3領域の進捗統合。`index.html` をブラウザで開くだけで動作） |
+| `desktop_app/` | Windows デスクトップアプリ（.NET 8 WinForms、単一ファイル `CGPracticalLab.exe`。セットアップ・進捗ダッシュボード・カリキュラム閲覧を統合し、リリースの表側になる。スクリプト版インストーラーは予備に降格） |
 | `setup/` | セットアップガイド（`SETUP.md`）と実機検証チェックリスト（`REAL_MACHINE_CHECKLIST.md`） |
-| `release/CG_PRACTICAL_LAB_v0.1/` | 配布用リリースパッケージ。入口は `00_はじめに.md`。ダブルクリックで導入できるインストーラー（`installers/macos_setup.command` / Windows は `windows_setup.bat`＋本体 `windows_setup.ps1`）、Blender アドオン ZIP、Unity パッケージ（.tgz＋フォルダ版）、AE パネル、統合アプリを同梱 |
+| `release/CG_PRACTICAL_LAB_v0.1/` | 配布用リリースパッケージ。入口は `00_はじめに.md`。Windows 用デスクトップアプリ（`05_DesktopApp/CGPracticalLab.exe`、正規ルート）、ダブルクリックで導入できるインストーラー（`installers/macos_setup.command` / Windows は `windows_setup.bat`＋本体 `windows_setup.ps1`、予備）、Blender アドオン ZIP、Unity パッケージ（.tgz＋フォルダ版）、AE パネル、統合アプリを同梱 |
 | `tools/` | カリキュラム変換・統合データ生成ツール |
 | `docs/` | ロードマップ等のドキュメント |
 
@@ -44,9 +45,17 @@
   手動手順はフォールバック。インストーラーは Linux サンドボックスで
   ドライラン検証済み（スタブ Blender + 偽アプリ配置で4ステップ
   完了・再実行の冪等性・未導入時の graceful スキップを確認）
+- **Windows デスクトップアプリを作成**（`desktop_app/`）:
+  セットアップ＋進捗ダッシュボード＋カリキュラム閲覧を
+  単一ファイル `CGPracticalLab.exe`（自己完結型、約68.5 MiB）に
+  統合し、リリースの `05_DesktopApp/` に同梱。Windows の正規ルートは
+  このアプリになり、スクリプト版インストーラーは予備に降格。
+  ビルドは 0 エラー / 0 ワーニング、Core ロジックの検証ハーネス
+  40 件全 PASS。WinForms の実機起動は未検証（下記チェックリスト）
 - 残るのは **実機検証**（`setup/REAL_MACHINE_CHECKLIST.md`。
   作成環境に各ホスト本体が無いため未実施。インストーラーの
-  macOS 実機実行が最優先項目）→ デモプレイ →
+  macOS 実機実行とデスクトップアプリの Windows 実機初回起動が
+  最優先項目）→ デモプレイ →
   フィードバック → ブラッシュアップ
 - Unity の対象バージョンは **Unity 6.3 LTS で確定**
   （2026-12-05 本人決定。コードは 6.3 / 2022.3 両対応の API のみ

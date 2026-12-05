@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>CGPracticalLab</AssemblyName>
+    <RootNamespace>CgPracticalLab</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>0.1.0</Version>
+    <FileVersion>0.1.0.0</FileVersion>
+    <Product>CG PRACTICAL LAB</Product>
+    <Description>CG PRACTICAL LAB デスクトップアプリ（セットアップ・進捗ダッシュボード・カリキュラム閲覧）</Description>
+    <!-- 単一ファイル配布をきれいにするため、デバッグ情報は埋め込まない -->
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- テストハーネス（別プロジェクト）は本体のコンパイル対象から外す -->
+    <Compile Remove="Tests\**\*.cs" />
+    <None Remove="Tests\**\*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- カリキュラム閲覧データは hub_app の生成物をそのまま埋め込む（正本はそちら） -->
+    <EmbeddedResource Include="..\hub_app\data\curriculum.json">
+      <LogicalName>CgPracticalLab.curriculum.json</LogicalName>
+    </EmbeddedResource>
+    <!-- Blender アドオン導入用スクリプトはインストーラー版と同一物を埋め込む -->
+    <EmbeddedResource Include="..\release\CG_PRACTICAL_LAB_v0.1\installers\install_blender_addon.py">
+      <LogicalName>CgPracticalLab.install_blender_addon.py</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+</Project>

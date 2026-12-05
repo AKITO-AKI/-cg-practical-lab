@@ -1,0 +1,1 @@
+{"modules":{"AE-00-01":{"attempts":1,"cleared_at":"2026-01-02T00:00:00","manual":true,"status":"CLEARED"},"AE-00-02":{"attempts":2,"cleared_at":null,"manual":false,"status":"IN_PROGRESS"},"XX-99-99":{"attempts":9,"cleared_at":"2026-01-02T00:00:00","manual":false,"status":"CLEARED"}}}
