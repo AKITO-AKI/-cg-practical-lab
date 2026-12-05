@@ -14,7 +14,12 @@ import bpy
 from bpy.props import StringProperty
 from bpy.types import Operator
 
-from ..core import loader, progress as progress_mod, session as session_mod
+from ..core import (
+    focus as focus_mod,
+    loader,
+    progress as progress_mod,
+    session as session_mod,
+)
 from ..validators import engine, manual_check
 
 
@@ -124,6 +129,8 @@ class PL_OT_Check(Operator):
         lesson_id = lesson_data.get("lesson_id")
         module_id = module.get("id")
         result = engine.evaluate_module(module)
+        # 達成条件リストの行ごとマーカー表示のため、条件別の結果を保持する
+        session_mod.set_condition_results(session, module_id, result)
         progress_data = progress_mod.load_progress()
         status = result["status"]
 
@@ -288,6 +295,122 @@ class PL_OT_NextModule(Operator):
         return {"FINISHED"}
 
 
+class PL_OT_FocusTarget(Operator):
+    """「操作先を表示」: 現在の手順の対象へ学習者の注意を誘導する。
+
+    対象の決定は core/focus.py（データ駆動）。対象が決まらない手順では
+    poll が False になり、ボタン自体が表示されない。
+    - object: 対象オブジェクトを選択・アクティブ化し、視点を寄せる
+    - properties: プロパティエディターの該当タブへ切り替える
+      （プロパティエディターが画面に無い場合は切り替えず、その旨を
+      伝えるだけにする。バナーとパネルの【場所】表示が代替になる）
+    いずれも例外で落とさない。
+    """
+
+    bl_idname = "practical_lab.focus_target"
+    bl_label = "操作先を表示"
+    bl_options = {"REGISTER"}
+
+    @classmethod
+    def _focus_spec(cls, context):
+        module = session_mod.current_module(context)
+        if not module:
+            return None
+        session = session_mod.get_session(context)
+        step = focus_mod.current_step(module, session.step_index)
+        return focus_mod.resolve_focus(step)
+
+    @classmethod
+    def poll(cls, context):
+        try:
+            return cls._focus_spec(context) is not None
+        except Exception:
+            return False
+
+    def execute(self, context):
+        spec = self._focus_spec(context)
+        if spec is None:
+            return {"CANCELLED"}
+        if spec["kind"] == "object":
+            return self._focus_object(context, spec["name"])
+        return self._focus_properties(context, spec["context"])
+
+    def _focus_object(self, context, name):
+        target = bpy.data.objects.get(name)
+        if target is None:
+            # 「Cube.001」のような連番名へのフォールバック
+            for obj in bpy.data.objects:
+                if obj.name.startswith(name + "."):
+                    target = obj
+                    break
+        if target is None:
+            self.report(
+                {"WARNING"},
+                f"対象オブジェクト「{name}」が見つかりません。"
+                "先に手順どおり作成してください。",
+            )
+            return {"CANCELLED"}
+        try:
+            bpy.ops.object.select_all(action="DESELECT")
+        except Exception:
+            pass
+        try:
+            target.select_set(True)
+            context.view_layer.objects.active = target
+        except Exception:
+            pass
+        try:
+            bpy.ops.view3d.view_selected(use_all_regions=False)
+        except Exception:
+            pass
+        self.report({"INFO"}, f"「{target.name}」を選択し、視点を寄せました。")
+        _tag_redraw(context)
+        return {"FINISHED"}
+
+    def _focus_properties(self, context, tab):
+        switched = 0
+        screen = getattr(context, "screen", None)
+        areas = getattr(screen, "areas", []) if screen else []
+        for area in areas:
+            if getattr(area, "type", "") != "PROPERTIES":
+                continue
+            for space in getattr(area, "spaces", []):
+                if getattr(space, "type", "") == "PROPERTIES":
+                    try:
+                        space.context = tab
+                        switched += 1
+                    except Exception:
+                        pass
+        if switched:
+            self.report(
+                {"INFO"}, "プロパティエディターのタブを切り替えました。"
+            )
+        else:
+            self.report(
+                {"INFO"},
+                "プロパティエディターが画面に無いため切り替えませんでした。"
+                "【場所】の表示を参考に開いてください。",
+            )
+        _tag_redraw(context)
+        return {"FINISHED"}
+
+
+class PL_OT_ToggleBanner(Operator):
+    """ビューポートバナー（現在の手順・場所の常時表示）の ON/OFF。"""
+
+    bl_idname = "practical_lab.toggle_banner"
+    bl_label = "バナー表示を切り替え"
+    bl_options = {"REGISTER"}
+
+    def execute(self, context):
+        session = session_mod.get_session(context)
+        session.banner_enabled = not bool(
+            getattr(session, "banner_enabled", True)
+        )
+        _tag_redraw(context)
+        return {"FINISHED"}
+
+
 classes = (
     PL_OT_SelectLesson,
     PL_OT_SelectModule,
@@ -298,6 +421,8 @@ classes = (
     PL_OT_ManualComplete,
     PL_OT_Retry,
     PL_OT_NextModule,
+    PL_OT_FocusTarget,
+    PL_OT_ToggleBanner,
 )
 
 

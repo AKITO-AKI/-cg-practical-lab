@@ -51,6 +51,8 @@ _load_subpackage("blender_practical_lab.operators", "operators")
 
 loader = importlib.import_module("blender_practical_lab.core.loader")
 progress = importlib.import_module("blender_practical_lab.core.progress")
+session_mod = importlib.import_module("blender_practical_lab.core.session")
+focus_mod = importlib.import_module("blender_practical_lab.core.focus")
 engine = importlib.import_module("blender_practical_lab.validators.engine")
 manual_check = importlib.import_module(
     "blender_practical_lab.validators.manual_check"
@@ -429,6 +431,186 @@ def test_full_catalog():
     bpy_stub.reset()
 
 
+# ---------------------------------------------------------------------------
+# ガイド再設計: 条件別結果のセッション保持とマーカー判定
+# ---------------------------------------------------------------------------
+
+def _fake_session():
+    import types as _types
+
+    return _types.SimpleNamespace(
+        last_result_module_id="",
+        last_condition_results="",
+    )
+
+
+def test_condition_markers():
+    module = {
+        "id": "T-10",
+        "clear_conditions": [
+            {"type": "STATE", "description": "自動条件"},
+            {"type": "MANUAL", "description": "本人確認条件"},
+            {"type": "VISUAL", "description": "視覚確認条件"},
+        ],
+    }
+    s = _fake_session()
+    # 未チェック: 自動条件は未確認、MANUAL/VISUAL は要確認
+    check("未チェックの自動条件は UNCHECKED",
+          session_mod.condition_display_state(
+              s, module, progress.IN_PROGRESS, 0, module["clear_conditions"][0]
+          ) == session_mod.CONDITION_UNCHECKED)
+    check("未チェックの MANUAL 条件は MANUAL（要確認）",
+          session_mod.condition_display_state(
+              s, module, progress.IN_PROGRESS, 1, module["clear_conditions"][1]
+          ) == session_mod.CONDITION_MANUAL)
+    check("未チェックの VISUAL 条件は MANUAL（要確認）",
+          session_mod.condition_display_state(
+              s, module, progress.IN_PROGRESS, 2, module["clear_conditions"][2]
+          ) == session_mod.CONDITION_MANUAL)
+
+    # チェック結果の保存と読み出し
+    result = {"items": [{"status": "PASS"}, {"status": "MANUAL_PENDING"},
+                        {"status": "FAIL"}]}
+    session_mod.set_condition_results(s, "T-10", result)
+    check("条件別結果が保存・復元できる",
+          session_mod.get_condition_results(s)
+          == ["PASS", "MANUAL_PENDING", "FAIL"])
+    check("保存済み PASS は PASS マーカー",
+          session_mod.condition_display_state(
+              s, module, progress.IN_PROGRESS, 0, module["clear_conditions"][0]
+          ) == session_mod.CONDITION_PASS)
+    check("保存済み MANUAL_PENDING は MANUAL マーカー",
+          session_mod.condition_display_state(
+              s, module, progress.IN_PROGRESS, 1, module["clear_conditions"][1]
+          ) == session_mod.CONDITION_MANUAL)
+    check("保存済み FAIL は FAIL マーカー",
+          session_mod.condition_display_state(
+              s, module, progress.IN_PROGRESS, 2, module["clear_conditions"][2]
+          ) == session_mod.CONDITION_FAIL)
+
+    # 別 Module の結果は流用しない（タイプ由来の表示へ戻る）
+    check("別Moduleの結果は流用しない",
+          session_mod.condition_display_state(
+              s, {"id": "T-99", "clear_conditions": module["clear_conditions"]},
+              progress.IN_PROGRESS, 0, module["clear_conditions"][0],
+          ) == session_mod.CONDITION_UNCHECKED)
+
+    # Clear 済み Module は全条件が合格表示
+    check("Clear済みは保存結果より優先して全て PASS",
+          session_mod.condition_display_state(
+              s, module, progress.CLEARED, 2, module["clear_conditions"][2]
+          ) == session_mod.CONDITION_PASS)
+
+    # 壊れた JSON は空として扱う
+    s.last_condition_results = "{broken"
+    check("壊れた保存値は空リストとして扱う",
+          session_mod.get_condition_results(s) == [])
+    session_mod.clear_condition_results(s)
+    check("クリア後は結果が空になる",
+          session_mod.get_condition_results(s) == []
+          and s.last_result_module_id == "")
+
+
+# ---------------------------------------------------------------------------
+# Batch 01 拡充データ（BL-02〜09）の品質ガード
+# ---------------------------------------------------------------------------
+
+_BOILERPLATE = (
+    "対象→目的→入力/設定→結果の順で分解し",
+    "対象と参照先の双方を選択/表示して",
+    "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+    "循環参照や誤親子化を避け、変更前の構造を記録しておく。",
+)
+
+
+def test_batch01_enrichment():
+    import json as _json
+
+    for n in range(2, 10):
+        lid = f"BL-{n:02d}"
+        data = loader.load_lesson(lid)
+        raw = _json.dumps(data, ensure_ascii=False)
+        check(f"{lid} に定型文（ボイラープレート）が残っていない",
+              not any(b in raw for b in _BOILERPLATE))
+        problems = []
+        for module in loader.get_modules(data):
+            mid = module.get("id")
+            if not (module.get("explanation") or "").strip():
+                problems.append(f"{mid}: explanation が空")
+            if not module.get("estimated_minutes"):
+                problems.append(f"{mid}: estimated_minutes がない")
+            steps = module.get("steps", [])
+            if len(steps) < 3:
+                problems.append(f"{mid}: steps が {len(steps)} 件")
+            for step in steps:
+                if not (step.get("instruction") or "").strip():
+                    problems.append(f"{mid}: instruction が空の手順")
+                if not (step.get("hint") or "").strip():
+                    problems.append(f"{mid}: hint が空の手順")
+                if not (step.get("expected_action") or "").strip():
+                    problems.append(f"{mid}: expected_action が空の手順")
+                if not focus_mod.step_location(step):
+                    problems.append(f"{mid}: location が空の手順")
+                if "focus" in step and focus_mod.resolve_focus(step) is None:
+                    problems.append(f"{mid}: focus 定義が解決できない")
+            for cond in module.get("clear_conditions", []):
+                if not (cond.get("description") or "").strip():
+                    problems.append(f"{mid}: 条件の description が空")
+        check(f"{lid} の全 Module が拡充済み（解説・手順・ヒント・目安時間）",
+              not problems, "; ".join(problems[:5]))
+
+
+# ---------------------------------------------------------------------------
+# 操作補助マーカー: 場所タグとハイライト対象の解決
+# ---------------------------------------------------------------------------
+
+def test_focus_logic():
+    check("location が取得できる",
+          focus_mod.step_location({"location": " 3Dビューポート "})
+          == "3Dビューポート")
+    check("location 未定義は空文字列",
+          focus_mod.step_location({}) == "")
+    check("object focus が解決できる",
+          focus_mod.resolve_focus(
+              {"focus": {"kind": "object", "name": "Cube"}})
+          == {"kind": "object", "name": "Cube"})
+    check("object focus は名前が無ければ None",
+          focus_mod.resolve_focus({"focus": {"kind": "object"}}) is None)
+    check("properties focus が解決できる（小文字も正規化）",
+          focus_mod.resolve_focus(
+              {"focus": {"kind": "properties", "context": "modifier"}})
+          == {"kind": "properties", "context": "MODIFIER"})
+    check("未知の properties context は None",
+          focus_mod.resolve_focus(
+              {"focus": {"kind": "properties", "context": "NOPE"}}) is None)
+    check("focus 未定義は None",
+          focus_mod.resolve_focus({"instruction": "x"}) is None)
+    check("未知の kind は None",
+          focus_mod.resolve_focus({"focus": {"kind": "area"}}) is None)
+    check("壊れた focus（文字列）は None",
+          focus_mod.resolve_focus({"focus": "Cube"}) is None)
+
+    module = {
+        "id": "T-20",
+        "steps": [
+            {"instruction": "一歩目", "location": "3Dビューポート"},
+            {"instruction": "二歩目"},
+        ],
+    }
+    lines = focus_mod.banner_lines(module, 0)
+    check("バナー行が組み立てられる",
+          lines is not None
+          and lines["header"] == "T-20 手順 1 / 2"
+          and lines["location"] == "3Dビューポート")
+    lines = focus_mod.banner_lines(module, 99)
+    check("バナーの手順位置は範囲内に丸められる",
+          lines is not None and lines["step_index"] == 1)
+    check("手順の無い Module はバナーなし",
+          focus_mod.banner_lines({"id": "T-21", "steps": []}, 0) is None)
+    check("現在の手順が取得できる",
+          focus_mod.current_step(module, 1)["instruction"] == "二歩目")
+
+
 def main():
     test_m1_regression()
     test_structure()
@@ -436,6 +618,9 @@ def main():
     test_bl01_data()
     test_scene_factory()
     test_full_catalog()
+    test_condition_markers()
+    test_focus_logic()
+    test_batch01_enrichment()
     failed = [r for r in RESULTS if not r[1]]
     print()
     print(f"合計 {len(RESULTS)} 件 / PASS {len(RESULTS) - len(failed)} / FAIL {len(failed)}")

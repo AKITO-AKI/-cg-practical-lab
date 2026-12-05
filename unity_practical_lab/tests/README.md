@@ -1,12 +1,40 @@
 # Unity 編の検証記録
 
+## 実機コンパイルエラーと修正（2026-12-05）
+
+- 利用者の Unity 6.3 実機で初回コンパイル時に CS0266 が2件発生した
+  （ProgressStore.cs 125行・151行）。
+  - 原因: `JsonMap.GetDict` の戻り値型が `IDictionary<string, object>`
+    だったのに対し、`ProgressStore.LessonEntry` / `ModuleEntry` は
+    `Dictionary<string, object>` を返す宣言で GetDict の結果を直接
+    return していた（暗黙変換不可）。
+  - 修正: MiniJson のパーサが生成する辞書は常に
+    `Dictionary<string, object>` であるため、GetDict の戻り値型を
+    `Dictionary<string, object>` に絞り込み、実装を `as` キャスト＋
+    null フォールバックに変更した（LessonData.cs）。
+    IDictionary 変数への代入は暗黙のアップキャストで従来どおり可能。
+  - 監査: Editor フォルダ全6ファイルの GetDict / GetList / GetString /
+    GetBool / TryGetNumber / MiniJson.Parse の全呼び出し箇所を走査し、
+    同種の型不一致が他に無いことを確認した。
+  - 検証: .NET SDK 8.0.404 で UnityEngine / UnityEditor の使用 API 分の
+    スタブを用意し、Editor フォルダ全6ファイルをスタブ相手にコンパイル
+    → **0 エラー / 0 警告**（生成 DLL に ProgressStore / LessonData /
+    MiniJson / ValidatorEngine / LessonLoader / PracticalLabWindow /
+    PracticeSceneUtility の各型が含まれることも確認）。
+    スタブは検証用ハーネス側のみのもので、パッケージ側コードは
+    弱めていない。
+  - 反映先: 本体パッケージ、リリース同梱コピー
+    （release/.../02_Unity/ のフォルダ版と .tgz 両方）、
+    リリース zip を再構築済み。
+
 ## 検証環境の制約（正直な範囲）
 
-- 作成環境に Unity 本体は無く、**実機でのコンパイル・動作確認は未実施**。
-- C# コンパイラ（dotnet / mono / csc）も環境に無く、apt パッケージにも
-  存在しなかったため、スタブアセンブリに対する構文コンパイルも
-  実施できていない。
-- 代替として、以下の機械的チェックと手動整合性確認を実施した。
+- 作成環境に Unity 本体は無い（実機コンパイルは 2026-12-05 に利用者環境で
+  初回実施され、上記 CS0266 の検出・修正に至った。動作確認は引き続き
+  デモプレイ工程で実施）。
+- 当初は C# コンパイラも環境に無かったが、後に .NET SDK 8.0.404 を
+  導入し、上記のとおりスタブ相手のコンパイル検証を実施済み。
+- 以下の機械的チェックと手動整合性確認も併せて実施した。
 
 ## 機械的チェック（実施済み）
 
@@ -43,6 +71,8 @@
 ## 未検証（実機で確認が必要）
 
 - Unity Editor 上でのコンパイルエラー有無
+  （CS0266 は修正済み・スタブコンパイルで 0 エラー確認済み。
+  実機での再コンパイル確認は未実施）
 - ウィンドウの描画・レイアウト（特に日本語ラベルの折り返し）
 - AssetDatabase による `Packages/com.cg-practical-lab.unity/Lessons/...`
   パスの解決（ローカルパッケージ配置時）

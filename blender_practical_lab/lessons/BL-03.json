@@ -5,7 +5,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "指定されたSceneとObjectの存在を確認する。",
+          "checklist": [
+            "表示モードを切り替えて戻せた",
+            "オブジェクトとメッシュが別データだと説明できる"
+          ],
+          "description": "アウトライナーの「Blenderファイル」表示で、オブジェクトとメッシュのデータブロック一覧を確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -13,19 +17,39 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": ".blendファイルの中身は、オブジェクトやメッシュなどの「データブロック」の集まりです。アウトライナーで見る階層（シーン）とは別に、ファイル内部のデータ一覧を見る方法があります。この構造を理解すると、「画面から消えたのにデータが残っている」といった混乱の原因が分かるようになります。",
       "id": "BL-03-01",
       "lesson_id": "BL-03",
-      "notes": "循環参照や誤親子化を避け、変更前の構造を記録しておく。",
+      "notes": "データブロック名の左に「0」と表示されるものは、どこからも使われていない（ユーザー数0の）データです。保存し直すと自動で消えるものもあります。",
       "objective": ".blend内にScene・Object・Materialなどのデータが保存されることを理解する。",
       "prerequisites": [],
       "retry_policy": "FAILED_ITEMS_ONLY",
       "source_judgment": "自動検査：bpy.data",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象と参照先の双方を選択/表示して、誤った要素を接続していないか確認する。",
-          "instruction": "データブロック一覧やOutlinerを確認し、既定Sceneの構成を確認する。"
+          "expected_action": "OUTLINER_BLENDER_FILE",
+          "hint": "切り替えると、ファイル内部のデータが種類ごとのフォルダで表示されます。元に戻すときは同じ場所で「ビューレイヤー」を選びます。",
+          "instruction": "アウトライナー左上の「表示モード」プルダウン（初期状態では「ビューレイヤー」）をクリックし、「Blenderファイル」に切り替えます。",
+          "location": "アウトライナー"
+        },
+        {
+          "expected_action": "LIST_OBJECTS_DATA",
+          "hint": "3Dビューポートで見えているものと同じ顔ぶれが、データとしても並んでいます。",
+          "instruction": "一覧の中の「オブジェクト」フォルダを開き、Cube・Camera・Lightの3つがデータとして存在することを確認します。",
+          "location": "アウトライナー"
+        },
+        {
+          "expected_action": "LIST_MESH_DATA",
+          "hint": "オブジェクトの「Cube」とメッシュの「Cube」は別データです。同名なのは、最初に作られたとき同じ名前が付いただけです。",
+          "instruction": "「メッシュ」フォルダを開きます。「Cube」という名前のメッシュデータが1つあることを確認します。",
+          "location": "アウトライナー"
+        },
+        {
+          "expected_action": "OUTLINER_RESTORE",
+          "hint": "表示モードはエディターごとの設定なので、他の画面には影響しません。",
+          "instruction": "表示モードを「ビューレイヤー」に戻します。いつものアウトライナー表示に戻ることを確認します。",
+          "location": "アウトライナー"
         }
       ],
       "title": ".blendファイルとデータブロック"
@@ -34,7 +58,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "保存先とファイル名が指定どおり。",
+          "checklist": [
+            "Ctrl+Sで最初の保存ができた",
+            "Save As後に作業ファイルが切り替わったことを確認した"
+          ],
+          "description": "「BL03_practice.blend」に保存した後、Save Asで「BL03_practice_work.blend」を作り、タイトル表示がwork側に切り替わっている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -42,10 +70,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "Save（上書き保存）は今のファイルをそのまま更新し、Save As（名前を付けて保存）は別名の新しいファイルを作って、以降の作業対象をそちらへ切り替えます。2つの違いを理解していないと、「古いファイルに保存したつもりで新しい方を編集していた」という事故が起きます。",
       "id": "BL-03-02",
       "lesson_id": "BL-03",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "タイトルバー（画面最上部）のファイル名表示が、現在の作業ファイルを確認する一番確実な方法です。",
       "objective": "上書き保存と保存先変更を区別する。",
       "prerequisites": [
         "BL-03-01"
@@ -54,9 +83,38 @@
       "source_judgment": "ファイル確認",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "練習ファイルをCtrl+Sで保存し、Save Asで別名保存する。"
+          "expected_action": "MAKE_A_CHANGE",
+          "focus": {
+            "kind": "object",
+            "name": "Cube"
+          },
+          "hint": "移動は数値入力で行うと正確です。取り消したい場合はCtrl+Zで戻せます。",
+          "instruction": "Cubeを選択し、Gキー→Xキー→「1」と入力してEnterで確定し、Cubeを少し動かします（変更を作るための操作です）。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "SAVE_WITH_NAME",
+          "hint": "すでに名前がある場合はダイアログなしで上書きされます。保存先はドキュメントフォルダなど、自分で決めた場所にそろえてください。",
+          "instruction": "Ctrl+Sを押します。初回は保存ダイアログ（ファイルブラウザー）が開くので、ファイル名を「BL03_practice.blend」にして「ブレンドファイルを保存」ボタンを押します。",
+          "location": "ファイルブラウザー（保存ダイアログ）"
+        },
+        {
+          "expected_action": "CHECK_FILENAME",
+          "hint": "アスタリスク（*）が付いていなければ、保存済みの合図です。",
+          "instruction": "トップバーの左側（またはウィンドウのタイトル）を見て、ファイル名が「BL03_practice.blend」になっていることを確認します。",
+          "location": "トップバー"
+        },
+        {
+          "expected_action": "SAVE_AS_WORK",
+          "hint": "この瞬間から、元のBL03_practice.blendは「さっき保存した状態」で固定され、以後の変更はwork側にだけ入ります。",
+          "instruction": "ファイル > 名前を付けて保存（Shift+Ctrl+S）を開き、ファイル名を「BL03_practice_work.blend」に変えて保存します。",
+          "location": "ファイルブラウザー（保存ダイアログ）"
+        },
+        {
+          "expected_action": "CHECK_SWITCHED_FILE",
+          "hint": "Save Asの本質は「コピーを作る」ではなく「作業対象のファイルを切り替える」ことです。",
+          "instruction": "タイトル表示が「BL03_practice_work.blend」に切り替わっていることを確認します。",
+          "location": "トップバー"
         }
       ],
       "title": "SaveとSave As"
@@ -65,7 +123,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "指定された2つのファイルが存在する。",
+          "checklist": [
+            "v01とv02を別ファイルとして保存した",
+            "両方を開いて状態の違いを確認した"
+          ],
+          "description": "v01とv02の2つのファイルが存在し、開き直すとそれぞれ保存時点の状態（拡大前／拡大後）が再現される",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -73,10 +135,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "作りかけの状態を「v01」「v02」のように版数付きで残す保存方法です。後から「やっぱり前の形がよかった」と思ったときに、過去の状態へ正確に戻れます。上書き保存だけだと、過去の状態は永久に失われます。",
       "id": "BL-03-03",
       "lesson_id": "BL-03",
-      "notes": "作業前のファイルを残し、既存データへの上書きやパスの取り違えを避ける。",
+      "notes": "ファイル名の末尾に版数を付けるのがポイントです。日付や「最終版」という言葉は、後でどれが新しいか分からなくなるので避けてください。",
       "objective": "作業の節目で異なるファイル名を使い、復元可能にする。",
       "prerequisites": [
         "BL-03-02"
@@ -85,9 +148,38 @@
       "source_judgment": "ファイル確認",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "アプリ版、保存先、形式、上書き/別名の順に確認する。",
-          "instruction": "ファイル名にv01・v02を付けて別々に保存する。"
+          "expected_action": "SAVE_V01",
+          "hint": "これが版管理の1つ目です。この時点の状態が固定されました。",
+          "instruction": "ファイル > 名前を付けて保存（Shift+Ctrl+S）を開き、ファイル名を「BL03_asset_v01.blend」にして保存します。",
+          "location": "ファイルブラウザー（保存ダイアログ）"
+        },
+        {
+          "expected_action": "CHANGE_FOR_V02",
+          "focus": {
+            "kind": "object",
+            "name": "Cube"
+          },
+          "hint": "Sの後に「1.5」と数字を入力してEnterを押すと正確に拡大できます。",
+          "instruction": "Cubeを選択し、Sキーで1.5倍に拡大して確定します（v02に向けた変更です）。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "SAVE_V02",
+          "hint": "保存ダイアログでは、前回の名前が入力された状態で開きます。末尾の数字だけ書き換えるのが速いです。",
+          "instruction": "もう一度 Shift+Ctrl+S を開き、ファイル名の末尾を「v02」に変えた「BL03_asset_v02.blend」として保存します。",
+          "location": "ファイルブラウザー（保存ダイアログ）"
+        },
+        {
+          "expected_action": "REOPEN_V01",
+          "hint": "編集中の変更を保存するか聞かれたら「保存しない」を選んでください。v01の姿を確認するのが目的です。",
+          "instruction": "ファイル > 開く（Ctrl+O）で「BL03_asset_v01.blend」を開き直します。Cubeが拡大前の大きさに戻っていることを確認します。",
+          "location": "ファイルブラウザー（開くダイアログ）"
+        },
+        {
+          "expected_action": "REOPEN_V02",
+          "hint": "開き直しは履歴メニュー（ファイル > 最近使用したファイル）からでもできます。",
+          "instruction": "Ctrl+Oで今度は「BL03_asset_v02.blend」を開き、拡大されたCubeに戻ることを確認して終えます。",
+          "location": "ファイルブラウザー（開くダイアログ）"
         }
       ],
       "title": "バージョン付き保存"
@@ -96,7 +188,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "設定画面と復元入口を確認済みにする。設定変更は任意。",
+          "checklist": [
+            "プリファレンスで自動保存の設定を確認した",
+            "復元メニューの場所を確認した"
+          ],
+          "description": "自動保存タイマーが2分に設定され、復元メニューの場所と2つの復元方法を確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -104,10 +200,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "Blenderには、作業中のファイルを定期的に自動保存する機能と、クラッシュ後に前回の状態を復元する機能があります。ただし自動保存は初期設定では心もとない間隔なので、自分で設定を確認しておくことが大切です。",
       "id": "BL-03-04",
       "lesson_id": "BL-03",
-      "notes": "作業前のファイルを残し、既存データへの上書きやパスの取り違えを避ける。",
+      "notes": "自動保存ファイルは一時フォルダに作られます。復元できるのは「最後の自動保存時点」までで、それ以降の作業は戻りません。",
       "objective": "自動保存・復元機能の場所と目的を理解する。",
       "prerequisites": [
         "BL-03-03"
@@ -116,9 +213,28 @@
       "source_judgment": "手動確認",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "アプリ版、保存先、形式、上書き/別名の順に確認する。",
-          "instruction": "PreferencesのSave & Loadを確認し、Save VersionsとAuto Save関連の項目を確認する。"
+          "expected_action": "OPEN_PREF_SAVE_LOAD",
+          "hint": "プリファレンスは別ウィンドウで開きます。設定は自動で保存され、Blender全体に効きます。",
+          "instruction": "トップバーの 編集 > プリファレンス を開き、左のリストから「保存と読み込み（Save & Load）」を選びます。",
+          "location": "トップバー > 編集 > プリファレンス"
+        },
+        {
+          "expected_action": "SET_AUTOSAVE_TIMER",
+          "hint": "制作中は2〜5分が目安です。短すぎると保存のたびに一瞬止まることがあります。",
+          "instruction": "「ファイルの保存」欄の「自動保存（Auto Save）」にチェックが入っていることと、その下のタイマー（分）を確認します。タイマーを2分に設定します。",
+          "location": "プリファレンス > 保存と読み込み"
+        },
+        {
+          "expected_action": "CHECK_SAVE_VERSIONS",
+          "hint": "Save Versionsで残った旧版は、同じ場所に「.blend1」という名前で置かれます。",
+          "instruction": "同じ画面の「バージョンを保存（Save Versions）」が1以上になっていることを確認します。これは上書き保存のたびに旧版を残す仕組みです。",
+          "location": "プリファレンス > 保存と読み込み"
+        },
+        {
+          "expected_action": "CHECK_RECOVER_MENU",
+          "hint": "「前回のセッション」は終了時の状態、「自動保存」はタイマー保存された状態を呼び戻します。間違えて押しても、今のファイルは別に開かれるだけなので慌てなくて大丈夫です。",
+          "instruction": "プリファレンスを閉じ、トップバーの ファイル > 復元（Recover） にマウスを合わせます。「前回のセッション」と「自動保存」の2項目があることを確認します（実行はしません）。",
+          "location": "トップバー"
         }
       ],
       "title": "Auto SaveとRecovery"
@@ -127,7 +243,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "読み込んだオブジェクトが現在Sceneに存在する。",
+          "checklist": [
+            "アペンドでObjectフォルダから取り込んだ",
+            "取り込んだオブジェクトを動かして編集できた"
+          ],
+          "description": "別の.blendファイルからオブジェクトを取り込めていて、アウトライナーに取り込んだオブジェクト（Cube.001など）が追加されている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -135,10 +255,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 9,
+      "explanation": "別の.blendファイルの中身を取り込む操作がAppend（アペンド）です。過去に作った自分のモデルや、配布された練習素材を、今のファイルで再利用できます。ここではBL-00で保存した自分のファイルから、オブジェクトを取り込んで練習します。",
       "id": "BL-03-05",
       "lesson_id": "BL-03",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "Appendで取り込むときは、ファイルの中を「フォルダを潜る」ように辿ります。目的の種類（Objectなど）のフォルダを間違えると、思ったものが取り込めません。",
       "objective": "別ファイルや画像などの外部データを読み込む方法を知る。",
       "prerequisites": [
         "BL-03-04"
@@ -147,9 +268,38 @@
       "source_judgment": "自動検査：object/data names",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "配布された練習用.blendから指定オブジェクトを読み込む。"
+          "expected_action": "NEW_FILE",
+          "hint": "初期のCube・Camera・Lightだけの状態から始めるのが、このModuleの前提です。",
+          "instruction": "新しいシーンで始めます。トップバーの ファイル > 新規 > 全般 を選び、保存を聞かれたら「保存しない」で進みます。",
+          "location": "トップバー"
+        },
+        {
+          "expected_action": "APPEND_OPEN_FILE",
+          "hint": "ダブルクリックでファイルの「中」に入れるのがポイントです。「開く」とは動きが違います。",
+          "instruction": "ファイル > アペンド を開きます。ファイルブラウザーが開くので、BL-00で保存した「BL00_practice.blend」の場所へ移動してファイルをダブルクリックし、中に入ります。",
+          "location": "ファイルブラウザー（アペンド）"
+        },
+        {
+          "expected_action": "APPEND_OBJECT",
+          "hint": "取り込みたいデータの種類ごとにフォルダが分かれています。オブジェクトを取り込むならObjectフォルダです。",
+          "instruction": "中に表示されるフォルダ一覧から「Object」を開き、「Cube」を選んで右上の「アペンド」ボタンを押します。",
+          "location": "ファイルブラウザー（アペンド）"
+        },
+        {
+          "expected_action": "CHECK_APPENDED",
+          "hint": "元からあるCubeと名前が重なったため、自動で「.001」が付きました。取り込んだ側はコピーなので、自由に編集できます。",
+          "instruction": "3Dビューポートとアウトライナーを確認します。取り込んだCubeが追加され、名前が「Cube.001」のようになっていることを確認します。",
+          "location": "アウトライナー"
+        },
+        {
+          "expected_action": "EDIT_APPENDED",
+          "focus": {
+            "kind": "object",
+            "name": "Cube.001"
+          },
+          "hint": "Appendは「コピーを取り込む」操作です。元のファイルには影響しません。",
+          "instruction": "取り込んだCube.001をクリックして選択し、Gキーで少し動かしてみます。通常のオブジェクトとして編集できることを確認します。",
+          "location": "3Dビューポート"
         }
       ],
       "title": "外部アセットの読み込み"
@@ -158,7 +308,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "両方の方式で取り込んだ対象がSceneに存在する。詳細な参照状態は手動確認を併用。",
+          "checklist": [
+            "リンクには鎖アイコンが付き、Edit Modeに入れなかった",
+            "Append側はEdit Modeに入れた"
+          ],
+          "description": "同じ元ファイルからAppend（編集できる）とLink（編集できない）の両方を取り込み、違いを操作で確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -166,10 +320,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 10,
+      "explanation": "Link（リンク）は、Appendと違い、実体をコピーせず「元のファイルへの参照」だけを取り込む方法です。元ファイルを直すとリンク先すべてに反映される反面、リンクした側では直接形を変えられません。使い分けの感覚を、同じファイルから両方を取り込んで比べます。",
       "id": "BL-03-06",
       "lesson_id": "BL-03",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "リンクしたオブジェクトは、選択してもEdit Modeに入れません（警告が出ます）。これは仕様です。編集したい場合はAppendを使ってください。",
       "objective": "データを独立コピーするAppendと、元データ参照を保つLinkの違いを理解する。",
       "prerequisites": [
         "BL-03-05"
@@ -178,9 +333,32 @@
       "source_judgment": "自動検査＋手動確認",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "同じ配布アセットからAppendとLinkをそれぞれ実行する。"
+          "expected_action": "LINK_OBJECT",
+          "hint": "同じダイアログでも、リンクにチェックを入れるとボタンの名前と意味が変わります。",
+          "instruction": "ファイル > アペンド を開き、前Moduleと同じ「BL00_practice.blend」の中の Object > Cube を選びますが、押す前に右上の設定で「リンク（Link）」にチェックを入れてから「リンク」ボタンを押します。",
+          "location": "ファイルブラウザー（アペンド）"
+        },
+        {
+          "expected_action": "CHECK_LINKED",
+          "hint": "アウトライナーでライブラリ（元ファイル名）の階層の下に表示されるのも、リンクの特徴です。",
+          "instruction": "アウトライナーを確認します。リンクで取り込んだオブジェクトが追加され、名前の横にリンク（鎖）のアイコンが付いていることを確認します。",
+          "location": "アウトライナー"
+        },
+        {
+          "expected_action": "TRY_EDIT_LINKED",
+          "hint": "警告は画面下部やポップアップで出ます。これが「直接編集できない」ことの確認です。",
+          "instruction": "リンクしたオブジェクトを選択して Tab キーを押します。Edit Modeに入れず、警告が表示されることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "EDIT_APPENDED_AGAIN",
+          "focus": {
+            "kind": "object",
+            "name": "Cube.001"
+          },
+          "hint": "コピー（Append）は編集可、参照（Link）は編集不可。この対比がこのModuleの要点です。",
+          "instruction": "Appendで取り込んだ側（Cube.001）を選択して Tab キーを押し、Edit Modeに入れることを確認します。もう一度 Tab で戻ります。",
+          "location": "3Dビューポート"
         }
       ],
       "title": "AppendとLink"
@@ -189,7 +367,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "対象画像がPacked状態である。",
+          "checklist": [
+            "参照画像がビューポートに表示された",
+            "パック実行後の報告を確認して保存した"
+          ],
+          "description": "参照画像を取り込み、外部データのリソースをパックしてから保存できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -197,10 +379,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 10,
+      "explanation": "画像などの外部ファイルは、通常.blendの中には含まれず「参照」だけが記録されます。そのため、画像を移動・削除するとリンク切れになります。Pack（パック）は外部データを.blendファイルの中に埋め込み、ファイルを単体で持ち運べるようにする機能です。",
       "id": "BL-03-07",
       "lesson_id": "BL-03",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "Packするとファイルサイズが大きくなります。配布やバックアップのときだけ使う、という使い分けが現実的です。",
       "objective": "外部参照データを.blend内にまとめる目的を理解する。",
       "prerequisites": [
         "BL-03-06"
@@ -209,9 +392,34 @@
       "source_judgment": "自動検査：Image.packed_file",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "練習用画像を読み込み、External DataのPack Resourcesを実行する。"
+          "expected_action": "ADD_REFERENCE_IMAGE",
+          "hint": "画像が何も無い場合は、先にスクリーンショットを撮って保存したものでも構いません。形式はPNGやJPGが無難です。",
+          "instruction": "オブジェクトモードで Shift+A > 画像（Image） > 参照（Reference） を選び、パソコン内にある任意の画像ファイル（写真やスクリーンショットなど）を開きます。3Dビューポートに画像が板として表示されることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "FIND_PACK_MENU",
+          "hint": "外部データメニューには、パスの再指定やリンク切れの報告など、外部ファイル管理の機能が集まっています。",
+          "instruction": "追加された画像オブジェクトを選択した状態で、トップバーの ファイル > 外部データ（External Data） の中を見ます。「リソースをパック（Pack Resources）」という項目があることを確認します。",
+          "location": "トップバー"
+        },
+        {
+          "expected_action": "PACK_RESOURCES",
+          "hint": "報告が出ない場合は、画像が正しく読み込まれていない可能性があります。手順1からやり直してください。",
+          "instruction": "ファイル > 外部データ > リソースをパック を実行します。画面下部に「〜個のファイルをパックしました」という趣旨の報告が出ることを確認します。",
+          "location": "トップバー"
+        },
+        {
+          "expected_action": "SAVE_PACKED",
+          "hint": "パック操作だけでは保存されません。必ず保存まで行うのがセットです。",
+          "instruction": "Ctrl+Sで上書き保存します。これで画像データが.blendの中に埋め込まれた状態で保存されました。",
+          "location": "トップバー"
+        },
+        {
+          "expected_action": "CHECK_UNPACK_EXISTS",
+          "hint": "解除すると「このファイルに書き出すか」などを聞かれます。今回は存在の確認だけで十分です。",
+          "instruction": "確認として、ファイル > 外部データ > 「全てのパックを解除（Unpack）」は実行せず、メニュー内にその項目があることだけ見て閉じます。",
+          "location": "トップバー"
         }
       ],
       "title": "外部データのPack"
@@ -220,7 +428,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "checklist": [
+            "版数付きで2回保存した",
+            "アペンドでオブジェクトを取り込んだ"
+          ],
+          "description": "BL03_final_v01.blend と BL03_final_v02.blend の2ファイルが作られ、v02には取り込んだCubeの変更が含まれている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -228,10 +440,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 15,
+      "explanation": "BL-03の総仕上げです。新規プロジェクトの開始、版数付き保存、別ファイルからの取り込み、パックまでを一続きで行い、ファイル管理の一連の流れを体に入れます。実作業では、この流れが「作品を失わない」ための保険になります。",
       "id": "BL-03-SUMMARY",
       "lesson_id": "BL-03",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "ファイル名は指定どおりに付けてください。後から見返すときの手がかりになります。",
       "objective": "",
       "prerequisites": [
         "BL-03-01",
@@ -246,9 +459,38 @@
       "source_judgment": "STATE / PROPERTY",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "機能/パネルを特定し、小さな検証データで「プロジェクトの整理」を実施。設定値・対象・結果を記録して再実行する。"
+          "expected_action": "SUMMARY_NEW",
+          "hint": "まっさらな状態から始めるのが通し課題の前提です。",
+          "instruction": "ファイル > 新規 > 全般 で新規シーンを開始します（保存を聞かれたら「保存しない」）。",
+          "location": "トップバー"
+        },
+        {
+          "expected_action": "SUMMARY_SAVE_V01",
+          "hint": "この名前が、この後の作業すべての土台になります。",
+          "instruction": "ファイル > 名前を付けて保存 で「BL03_final_v01.blend」として保存します。",
+          "location": "ファイルブラウザー（保存ダイアログ）"
+        },
+        {
+          "expected_action": "SUMMARY_APPEND",
+          "hint": "リンクにチェックを入れないこと。今回はコピー（Append）です。",
+          "instruction": "ファイル > アペンド で「BL00_practice.blend」から Object > Cube を取り込みます。",
+          "location": "ファイルブラウザー（アペンド）"
+        },
+        {
+          "expected_action": "SUMMARY_SAVE_V02",
+          "focus": {
+            "kind": "object",
+            "name": "Cube"
+          },
+          "hint": "変更→版数アップ保存、の流れが版管理の基本形です。",
+          "instruction": "Cubeを選択して少し大きく（Sで1.3倍）し、Shift+Ctrl+S で「BL03_final_v02.blend」として保存します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "SUMMARY_CHECK_TITLE",
+          "hint": "タイトル確認までがファイル管理の作法です。",
+          "instruction": "タイトル表示が「BL03_final_v02.blend」になっていることを確認して終えます。",
+          "location": "トップバー"
         }
       ],
       "title": "Summary｜プロジェクトの作成・保存・外部データ管理"

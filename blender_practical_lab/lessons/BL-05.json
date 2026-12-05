@@ -5,7 +5,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Locationが初期値から変化している。",
+          "checklist": [
+            "Gで移動して確定できた",
+            "右クリックで取り消しできた",
+            "数値を手入力で0に戻した"
+          ],
+          "description": "GキーでCubeを動かし、サイドバーの位置の数値が連動して変わることを確認できていて、最後は位置が（0, 0, 0）に戻っている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -13,19 +18,49 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 6,
+      "explanation": "移動（Move）は最も基本の変形操作で、Gキー（Grabの略）で開始します。マウスの動きにオブジェクトが追従し、左クリックで確定、右クリックまたはEscで取り消します。移動中は画面下部に現在の移動量が表示され、サイドバーの位置の数値と連動します。",
       "id": "BL-05-01",
       "lesson_id": "BL-05",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "移動の確定前なら、右クリックで「元の位置に戻して取り消し」になります。確定後に戻したいときはCtrl+Zです。",
       "objective": "Gキーでオブジェクトを移動できる。",
       "prerequisites": [],
       "retry_policy": "FAILED_ITEMS_ONLY",
       "source_judgment": "自動検査：object.location",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "Cubeを画面上で移動し、確定する。"
+          "expected_action": "CHECK_ZERO",
+          "focus": {
+            "kind": "object",
+            "name": "Cube"
+          },
+          "hint": "開始位置を確認してから動かすと、結果の数値が意味を持ちます。",
+          "instruction": "Cubeを選択し、サイドバー（Nキー）> アイテム > 位置 の数値がすべて0であることを確認します。",
+          "location": "3Dビューポート > サイドバー（Nパネル）"
+        },
+        {
+          "expected_action": "GRAB_FREE",
+          "hint": "移動中は他の操作はできません。慌てず、置きたい場所でクリックしてください。",
+          "instruction": "G キーを押し、マウスを右上へ動かします。Cubeがマウスに付いてくることを確認し、左クリックで確定します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "CHECK_LOCATION_CHANGED",
+          "hint": "画面の動きと数値は常に連動しています。数値を見る癖が正確な作業につながります。",
+          "instruction": "サイドバーの位置の数値が、先ほどと違う値に変わっていることを確認します。",
+          "location": "3Dビューポート > サイドバー（Nパネル）"
+        },
+        {
+          "expected_action": "GRAB_CANCEL",
+          "hint": "右クリック取り消しはBlenderの多くの操作で共通の作法です。",
+          "instruction": "G キーを押して少し動かし、今度は右クリックで取り消します。Cubeが動かす前の位置に戻ることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "RESET_LOCATION",
+          "hint": "数値欄はクリックして入力できます。Tabキーで次の欄へ移動できます。",
+          "instruction": "サイドバーの位置の数値をすべて0に手入力して、Cubeを原点に戻して終えます。",
+          "location": "3Dビューポート > サイドバー（Nパネル）"
         }
       ],
       "title": "Move（移動）"
@@ -34,7 +69,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Rotationが初期値から変化している。",
+          "checklist": [
+            "フリー回転で確定と取り消しを行った",
+            "上面図ではZ軸中心に回ることを確認した"
+          ],
+          "description": "RキーでCubeを回転でき、回転の数値が変わることを確認できていて、最後はCtrl+Zで回転が0に戻っている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -42,10 +81,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 6,
+      "explanation": "回転（Rotate）はRキーで開始します。視点に対して手前・奥の軸を中心に回るため、どの方向から見ているかで結果が変わって感じられます。回転量はサイドバーの回転の数値（度）で正確に把握できます。",
       "id": "BL-05-02",
       "lesson_id": "BL-05",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "回転の数値はサイドバーでは「°（度）」で表示されます。ラジアン表示に切り替わることはありません（初期設定）。",
       "objective": "Rキーでオブジェクトを回転できる。",
       "prerequisites": [
         "BL-05-01"
@@ -54,9 +94,32 @@
       "source_judgment": "自動検査：object.rotation_euler/quaternion",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "Cubeを任意角度回転し、確定する。"
+          "expected_action": "ROTATE_FREE",
+          "focus": {
+            "kind": "object",
+            "name": "Cube"
+          },
+          "hint": "回転中心はオブジェクトの原点です。大きく傾くまで回してみてください。",
+          "instruction": "Cubeを選択し、R キーを押してマウスを動かします。Cubeが視点の手前軸を中心にぐるぐる回ることを確認し、左クリックで確定します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "CHECK_ROTATION_VALUE",
+          "hint": "どの軸がどれだけ回ったかは、数値が教えてくれます。",
+          "instruction": "サイドバーの回転の数値が変わっていることを確認します。",
+          "location": "3Dビューポート > サイドバー（Nパネル）"
+        },
+        {
+          "expected_action": "UNDO_ROTATE",
+          "hint": "実験→取り消し、の繰り返しがBlenderの上達の近道です。",
+          "instruction": "Ctrl+Zで回転を取り消し、回転の数値がすべて0に戻ることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "ROTATE_FROM_TOP",
+          "hint": "「どの軸で回るかは視点で決まる」感覚が、軸制約（BL-05-04）への布石です。",
+          "instruction": "視点を上面図（テンキー7）に切り替えてから R キーを押し、マウスを動かします。今度はZ軸を中心に平面的に回ることを確認し、右クリックで取り消します。",
+          "location": "3Dビューポート"
         }
       ],
       "title": "Rotate（回転）"
@@ -65,7 +128,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Scaleが指定許容範囲内になる。",
+          "checklist": [
+            "拡大と縮小を行った",
+            "数値を手入力で1.0に戻した"
+          ],
+          "description": "Sキーで拡大と縮小の両方ができ、スケールの数値の意味を確認できていて、最後はスケールが（1.0, 1.0, 1.0）に戻っている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -73,10 +140,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 6,
+      "explanation": "拡大縮小（Scale）はSキーで開始します。原点（オブジェクトの中心）から均等に膨らんだり縮んだりし、倍率はサイドバーのスケールの数値（1.0が元の大きさ）で表されます。拡大し続けてから縮小で戻す往復を通して、倍率の感覚を掴みます。",
       "id": "BL-05-03",
       "lesson_id": "BL-05",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "スケールの数値がマイナスになると、形が裏返ります（反転）。通常の作業ではマイナスにしないよう注意してください。",
       "objective": "Sキーでオブジェクトの大きさを変更できる。",
       "prerequisites": [
         "BL-05-02"
@@ -85,9 +153,32 @@
       "source_judgment": "自動検査：object.scale",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "Cubeを拡大し、続けて縮小する。"
+          "expected_action": "SCALE_UP",
+          "focus": {
+            "kind": "object",
+            "name": "Cube"
+          },
+          "hint": "マウスを中心に近づけると縮小します。中心からの距離がそのまま倍率です。",
+          "instruction": "Cubeを選択し、S キーを押してマウスを中心から遠ざけます。Cubeが大きくなることを確認し、左クリックで確定します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "CHECK_SCALE_VALUE",
+          "hint": "3軸が同じ値＝均等な拡大縮小です。これが基本形です。",
+          "instruction": "サイドバーのスケールの数値が1.0より大きくなっていることを確認します（X・Y・Zが同じ値のはずです）。",
+          "location": "3Dビューポート > サイドバー（Nパネル）"
+        },
+        {
+          "expected_action": "SCALE_DOWN",
+          "hint": "小さくし過ぎると見失います。0.5倍程度で止めるのが目安です。",
+          "instruction": "S キーを押し、今度はマウスを中心へ近づけてCubeを小さくし、左クリックで確定します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "RESET_SCALE",
+          "hint": "「1.0に戻す」がスケールのリセット作法です。",
+          "instruction": "サイドバーのスケールの数値をすべて1.0に手入力し、元の大きさに戻して終えます。",
+          "location": "3Dビューポート > サイドバー（Nパネル）"
         }
       ],
       "title": "Scale（拡大縮小）"
@@ -96,7 +187,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "指定軸以外の値が変化せず、指定軸の値のみ目標に到達する。",
+          "checklist": [
+            "G→X、R→Z、S→Yの3パターンを行った",
+            "数値で効果を検証した"
+          ],
+          "description": "移動・回転・拡大縮小のそれぞれで軸制約を使え、制約した軸以外が変わらないことを数値で確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -104,10 +199,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "軸制約は、移動・回転・拡大縮小を特定の軸方向だけに限定する機能です。G/R/Sの直後にX・Y・Zキーを押すだけで有効になり、「斜めにずれる」事故がなくなります。正確な配置作業の要になる操作です。",
       "id": "BL-05-04",
       "lesson_id": "BL-05",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "制約中にもう一度同じ軸キーを押すと、制約が解除されてフリーに戻ります（初期設定では、2回目は座標系の切り替えになる場合があります。画面下部の表示で確認してください）。",
       "objective": "X・Y・Zを指定して1軸方向の変形ができる。",
       "prerequisites": [
         "BL-05-03"
@@ -116,9 +212,38 @@
       "source_judgment": "自動検査：transform delta",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "G X、R Z、S Yなど指定された軸を使って操作する。"
+          "expected_action": "MOVE_CONSTRAIN_X",
+          "focus": {
+            "kind": "object",
+            "name": "Cube"
+          },
+          "hint": "制約中は軸の線が画面に表示され、移動量が下部に数値表示されます。",
+          "instruction": "Cubeを選択し、G キーの後に X キーを押します。CubeがX軸（赤い線）方向にだけ動くようになることを確認し、マウスで動かして左クリックで確定します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "VERIFY_ONLY_X",
+          "hint": "これが軸制約の効果の証明です。ずれたらCtrl+Zでやり直してください。",
+          "instruction": "サイドバーの位置を見て、Xだけが変わり、Y・Zが0のままであることを確認します。",
+          "location": "3Dビューポート > サイドバー（Nパネル）"
+        },
+        {
+          "expected_action": "ROTATE_CONSTRAIN_Z",
+          "hint": "回転の軸制約では、その軸が「回転の棒」になります。Zならコマの回転です。",
+          "instruction": "Ctrl+Zで位置を0に戻します。今度は R の後に Z を押し、45と数字を入力してEnterを押します。Z軸を中心に45度回転することを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "SCALE_CONSTRAIN_Y",
+          "hint": "軸制約の拡大縮小は、形を「引き伸ばす」表現に使います。",
+          "instruction": "Ctrl+Zで回転を戻し、S の後に Y を押して2と入力しEnterを押します。Y方向にだけ2倍に伸びることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "RESET_ALL_TRANSFORM",
+          "hint": "位置(0,0,0)・回転(0,0,0)・スケール(1,1,1)が初期値です。",
+          "instruction": "Ctrl+Zで戻し、位置・回転・スケールがすべて初期値になっていることをサイドバーで確認して終えます。",
+          "location": "3Dビューポート > サイドバー（Nパネル）"
         }
       ],
       "title": "軸制約"
@@ -127,7 +252,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "各Transform値が目標値の許容差内にある。",
+          "checklist": [
+            "3操作を数字どおりに実行した",
+            "数値で結果を検証した"
+          ],
+          "description": "数値入力で位置（X=2）・回転（Z=45°）・スケール（2倍）の3操作を正確に実行でき、最後はすべて初期値に戻っている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -135,10 +264,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": "マウスの代わりに数字を打ち込んで変形を確定する方法です。「G→X→2→Enter」のように、操作・軸・数値を順に入力します。正確な寸法が求められる作業では、この数値入力が標準のやり方になります。",
       "id": "BL-05-05",
       "lesson_id": "BL-05",
-      "notes": "無関係な箇所を同時変更せず、エラーを残したまま成功判定しない。",
+      "notes": "入力中は画面下部に打った数字が表示されます。間違えたらBackspaceで消せます。Enterで確定するまではやり直しが効きます。",
       "objective": "ショートカット中に数値を入力して正確な変形ができる。",
       "prerequisites": [
         "BL-05-04"
@@ -147,9 +277,32 @@
       "source_judgment": "自動検査：transform values",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "参照欄、実行順序、入力条件、Console/ログを分けて確認する。",
-          "instruction": "G X 2 Enterなど、指定数値で移動・回転・拡大縮小する。"
+          "expected_action": "NUMERIC_MOVE_X2",
+          "focus": {
+            "kind": "object",
+            "name": "Cube"
+          },
+          "hint": "キーは順番に押すだけです。同時押しは不要です。",
+          "instruction": "Cubeを選択し、G → X → 2 → Enter の順に押します。CubeがX方向へちょうど2移動し、サイドバーの位置Xが2.0になることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "NUMERIC_ROTATE_Z45",
+          "hint": "マイナスの角度（例：-45）も入力できます。回転方向が逆になります。",
+          "instruction": "R → Z → 45 → Enter の順に押します。CubeがZ軸中心に45度回転し、サイドバーの回転Zが45°になることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "NUMERIC_SCALE_2",
+          "hint": "軸キーを押さなければ全軸均等です。これが最もよく使う数値拡大です。",
+          "instruction": "S → 2 → Enter の順に押します。Cubeが均等に2倍になり、スケールの数値がすべて2.0になることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "NUMERIC_RESET",
+          "hint": "変形の後始末までが、このModuleの作法です。",
+          "instruction": "サイドバーの位置・回転・スケールをすべて初期値（0,0,0／0,0,0／1,1,1）に手入力で戻して終えます。",
+          "location": "3Dビューポート > サイドバー（Nパネル）"
         }
       ],
       "title": "数値入力による変形"
@@ -158,7 +311,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "2つの操作結果がガイドの期待値と一致する。",
+          "checklist": [
+            "Xキー2回押しでLocalに切り替えた",
+            "2つの移動方向の違いを目で確認した"
+          ],
+          "description": "45度傾けたCubeで、GlobalのX移動とLocalのX移動の方向の違いを実際に操作して確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -166,10 +323,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 9,
+      "explanation": "座標系には、シーン全体の軸に沿うGlobal（グローバル）と、オブジェクト自身の傾きに沿うLocal（ローカル）があります。オブジェクトが回転しているとき、2つの座標系では「X方向」の指す向きが違います。この違いを実感することが、思いどおりに動かすための鍵です。",
       "id": "BL-05-06",
       "lesson_id": "BL-05",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "座標系の選択は、ヘッダーの「トランスフォーム座標系」プルダウンでも切り替えられます。普段はGlobalが初期値です。",
       "objective": "ワールド軸とオブジェクト自身の軸の違いを理解する。",
       "prerequisites": [
         "BL-05-05"
@@ -178,9 +336,32 @@
       "source_judgment": "自動検査：transform values＋手動確認",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "回転済みの練習オブジェクトにGlobal/Local方向の移動を行う。"
+          "expected_action": "ROTATE_45_PREP",
+          "focus": {
+            "kind": "object",
+            "name": "Cube"
+          },
+          "hint": "傾いたオブジェクトを用意するのが、このModuleの準備です。",
+          "instruction": "Cubeを選択し、R → Z → 45 → Enter でZ軸に45度回転させます。正方形がひし形に見える向きになります。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "MOVE_GLOBAL_X",
+          "hint": "これがGlobalのXです。オブジェクトの傾きとは無関係に、世界の右方向へ動きます。",
+          "instruction": "G → X と押します。CubeはシーンのX軸（赤い線）方向へまっすぐ動きます。マウスで少し動かして確認し、右クリックで取り消します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "MOVE_LOCAL_X",
+          "hint": "軸キーを2回押すと、その場で座標系が切り替わるのがポイントです。表示の変化を見逃さないでください。",
+          "instruction": "G → X → X と、Xを2回押します。画面下部の表示が「Local」に変わり、今度はCube自身の傾いたX方向へ動くようになります。マウスで動かして違いを確認し、右クリックで取り消します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "RESET_FOR_NEXT",
+          "hint": "次のModuleに進む前に、傾きのない状態へ戻しておきます。",
+          "instruction": "サイドバーで回転Zを0に戻し、位置も（0, 0, 0）に戻して終えます。",
+          "location": "3Dビューポート > サイドバー（Nパネル）"
         }
       ],
       "title": "GlobalとLocal"
@@ -189,7 +370,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "2つの基準で結果が異なることを確認する。",
+          "checklist": [
+            "2つのCubeで両方の回転を比べた",
+            "設定を中間点へ戻した"
+          ],
+          "description": "中間点と個別の原点の2つのピボットで回転結果の違いを確認でき、最後は中間点に戻っている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -197,10 +382,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 9,
+      "explanation": "複数オブジェクトをまとめて回転・拡大するとき、「どの点を中心にするか」を決めるのがピボットポイントです。Median Point（中間点）は全体の中心、Individual Origins（個別の原点）は各オブジェクト自身の中心が基準になります。結果の違いは劇的です。",
       "id": "BL-05-07",
       "lesson_id": "BL-05",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "ピボットポイントの設定はヘッダーに残り続けます。意図せず変わっていると後の操作が乱れるため、作業前に確認する場所を覚えてください。",
       "objective": "複数オブジェクトの回転・拡大縮小の基準点を変更できる。",
       "prerequisites": [
         "BL-05-06"
@@ -209,9 +395,28 @@
       "source_judgment": "手動確認＋位置検査",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "Median PointとIndividual Originsを切り替えて回転する。"
+          "expected_action": "PREP_TWO_CUBES",
+          "hint": "2つのオブジェクトと、その中間の空間が必要です。両方選択が前提です。",
+          "instruction": "準備として、Cube.001（BL-04で追加した立方体）が無ければ Shift+A > メッシュ > 立方体 で追加し、G → X → 3 で右へ離して置きます。CubeとCube.001の2つを Shift+クリックで両方選択します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "ROTATE_MEDIAN",
+          "hint": "2つが「1つの塊」として回るのがMedian Pointの動きです。",
+          "instruction": "ヘッダー中央付近の「ピボットポイント」プルダウンが「中間点（Median Point）」になっていることを確認し、R キーで回転してみます。2つのCubeがペアとして中間点を中心に回ることを確認し、右クリックで取り消します。",
+          "location": "3Dビューポート > ヘッダー"
+        },
+        {
+          "expected_action": "ROTATE_INDIVIDUAL",
+          "hint": "同じ回転操作でも、中心の設定ひとつで結果がまったく変わります。",
+          "instruction": "ピボットポイントを「個別の原点（Individual Origins）」に切り替え、再び R キーで回転します。今度は各Cubeが自分の中心でその場で回ることを確認し、右クリックで取り消します。",
+          "location": "3Dビューポート > ヘッダー"
+        },
+        {
+          "expected_action": "RESTORE_PIVOT",
+          "hint": "初期値は中間点です。戻し忘れが後の事故のもとになります。",
+          "instruction": "ピボットポイントを「中間点」に戻し、選択を解除して終えます。",
+          "location": "3Dビューポート > ヘッダー"
         }
       ],
       "title": "Pivot Point"
@@ -220,7 +425,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "Origin位置が指定条件に移り、メッシュ形状が保たれる。",
+          "checklist": [
+            "原点を設定の2コマンドを使った",
+            "原点がCubeの中心に戻っている"
+          ],
+          "description": "原点だけを3Dカーソル位置へ移動させ、回転中心が変わることを確認した後、原点をジオメトリ中心へ戻せている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -228,10 +437,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 9,
+      "explanation": "原点（Origin）はオブジェクトの「基準点」で、位置の数値はこの点の座標です。形（メッシュ）と原点は別々に動かせます。「オブジェクト > 原点を設定」メニューには、原点と形の関係を整えるコマンドが揃っています。",
       "id": "BL-05-08",
       "lesson_id": "BL-05",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "原点の位置は回転や拡大縮小の中心に直結します。キャラの足元やドアの蝶番の位置に原点を置く、といった使い方が実作業の定番です。",
       "objective": "オブジェクトの原点とメッシュ位置の関係を理解する。",
       "prerequisites": [
         "BL-05-07"
@@ -240,9 +450,38 @@
       "source_judgment": "自動検査：matrix_world＋mesh coordinates",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "Origin to Geometry、Geometry to Origin、Origin to 3D Cursorを実行する。"
+          "expected_action": "MOVE_WITH_ORIGIN",
+          "focus": {
+            "kind": "object",
+            "name": "Cube"
+          },
+          "hint": "通常の移動では、形と原点は常に一緒に動きます。",
+          "instruction": "Cubeを選択し、G → X → 3 → Enter で右へ移動します。このとき原点（オレンジの点）もCubeと一緒に動くことを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "ORIGIN_TO_CURSOR",
+          "hint": "位置の数値が（0,0,0）に変わるのに、Cubeの見た目が動かないのがポイントです。",
+          "instruction": "オブジェクトモードのまま、メニューの オブジェクト > 原点を設定 > 原点を3Dカーソルへ を選びます。3Dカーソルは原点（0,0,0）にあるため、Cubeの形はそのままに、原点だけが世界の原点へ移動することを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "ROTATE_AROUND_FAR_ORIGIN",
+          "hint": "原点が回転の中心であることを体感する実験です。",
+          "instruction": "R キーを押して回転してみます。Cubeが遠くの原点を中心に大きく弧を描いて回ることを確認し、右クリックで取り消します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "ORIGIN_TO_GEOMETRY",
+          "hint": "「ジオメトリ」とは形そのもののことです。中心に戻す定番コマンドです。",
+          "instruction": "オブジェクト > 原点を設定 > 原点をジオメトリへ を選びます。原点がCubeの中心へ戻ることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "FINAL_RESET",
+          "hint": "位置の数値入力（サイドバー）で正確に戻してください。",
+          "instruction": "G で位置を（0, 0, 0）に戻し、原点がCubeの中心にある状態で終えます。",
+          "location": "3Dビューポート > サイドバー（Nパネル）"
         }
       ],
       "title": "Originの設定"
@@ -251,7 +490,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "位置が指定グリッド単位または対象頂点の許容差内に一致する。",
+          "checklist": [
+            "グリッドへの吸着を確認した",
+            "頂点への吸着を確認した",
+            "スナップをOFFに戻した"
+          ],
+          "description": "増分スナップと頂点スナップの両方を実際に使え、最後はスナップがOFFに戻っている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -259,10 +503,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 9,
+      "explanation": "スナップは、移動などの操作中に位置を特定の目印へ吸着させる機能です。グリッドの刻みに吸着させるIncrement（増分）と、他のオブジェクトの頂点などに吸着させるVertex（頂点）では、使いどころが異なります。",
       "id": "BL-05-09",
       "lesson_id": "BL-05",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "スナップは「効かせたいときだけON」が基本です。ONのままにすると、自由な配置ができずイライラの原因になります。",
       "objective": "Increment・VertexなどのSnapを使って位置を合わせる。",
       "prerequisites": [
         "BL-05-08"
@@ -271,9 +516,32 @@
       "source_judgment": "自動検査：transform values",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "指定モードのSnapを有効にし、オブジェクトをグリッドまたは頂点へ合わせる。"
+          "expected_action": "SNAP_ON_INCREMENT",
+          "hint": "磁石が青く（強調表示に）なっていればONです。",
+          "instruction": "ヘッダーの磁石アイコン（スナップ切替）をクリックしてスナップをONにします。その横のプルダウンで「スナップ先」が「増分（Increment）」になっていることを確認します。",
+          "location": "3Dビューポート > ヘッダー"
+        },
+        {
+          "expected_action": "MOVE_SNAP_GRID",
+          "focus": {
+            "kind": "object",
+            "name": "Cube"
+          },
+          "hint": "数値表示を見ると、位置が整数単位で切り替わっているはずです。",
+          "instruction": "Cubeを選択して G キーで動かします。Cubeがグリッドのマス目にカクカクと吸着しながら動くことを確認し、適当な位置で確定します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "MOVE_SNAP_VERTEX",
+          "hint": "吸着すると対象の頂点にマークが出ます。精密な位置合わせ（面同士をぴったり付ける等）に使う機能です。",
+          "instruction": "スナップ先を「頂点（Vertex）」に切り替えます。Cube.001（無ければ追加した立方体）を近くに置き、Cubeを G で動かして、その頂点に近づけます。頂点同士が吸着する感触と、吸着点の表示を確認し、確定します。",
+          "location": "3Dビューポート > ヘッダー"
+        },
+        {
+          "expected_action": "SNAP_OFF",
+          "hint": "OFFに戻すまでがこのModuleの作法です。",
+          "instruction": "磁石アイコンをもう一度クリックしてスナップをOFFに戻し、Cubeの位置を（0, 0, 0）に戻して終えます。",
+          "location": "3Dビューポート > ヘッダー"
         }
       ],
       "title": "Snap"
@@ -282,7 +550,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "適用対象のTransform値が初期値に戻り、寸法・向きは保たれている。",
+          "checklist": [
+            "スケールの適用で数値が1に戻った",
+            "回転の適用で数値が0に戻った"
+          ],
+          "description": "スケールと回転のApplyを実行し、見た目が変わらないまま数値だけが初期値に戻ることを確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -290,10 +562,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "Apply（適用）は、スケールや回転の数値を「形そのもの」に焼き込んで、数値を初期値（スケール1.0・回転0）にリセットする操作です。見た目は変わらないのに数値だけが整うため分かりにくい操作ですが、後のモディファイアーや物理演算の誤作動を防ぐ重要な下処理です。",
       "id": "BL-05-10",
       "lesson_id": "BL-05",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "Applyは取り消し（Ctrl+Z）で戻せますが、保存してしまうと「どの数値だったか」は失われます。適用は意図を持って行ってください。",
       "objective": "現在のTransformをメッシュ側へ適用できる。",
       "prerequisites": [
         "BL-05-09"
@@ -302,9 +575,38 @@
       "source_judgment": "自動検査：transform＋dimensions",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "Ctrl+AメニューからScaleまたはRotationをApplyする。"
+          "expected_action": "SCALE_TO_2",
+          "focus": {
+            "kind": "object",
+            "name": "Cube"
+          },
+          "hint": "この「見た目は2倍、数値も2」という状態がApply前の姿です。",
+          "instruction": "Cubeを選択し、S → 2 → Enter で2倍に拡大します。サイドバーのスケールが（2, 2, 2）になることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "APPLY_SCALE",
+          "hint": "Ctrl+Aはこの文脈では「全選択」ではなく「Apply（適用）」です。Blender特有の意味なので注意してください。",
+          "instruction": "オブジェクトモードで Ctrl+A を押します。適用メニューが開くので「スケール」を選びます。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "VERIFY_APPLIED",
+          "hint": "大きさが数値に焼き込まれ、新しい「元の大きさ」になりました。",
+          "instruction": "見た目の大きさは変わらないまま、サイドバーのスケールが（1, 1, 1）に戻っていることを確認します。",
+          "location": "3Dビューポート > サイドバー（Nパネル）"
+        },
+        {
+          "expected_action": "APPLY_ROTATION",
+          "hint": "回転の適用は、傾きを「デフォルトの姿勢」にする操作です。",
+          "instruction": "R → Z → 30 → Enter で30度回転し、今度は Ctrl+A > 回転 で適用します。回転の数値が0に戻り、傾いた姿勢がそのまま「正面向き」として扱われることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "UNDO_ALL",
+          "hint": "サイドバーの数値が初期値に戻っていることを必ず確認してください。",
+          "instruction": "Ctrl+Zを数回押して、このModuleの変更をすべて取り消し、Cubeを初期状態（位置0・回転0・スケール1）に戻して終えます。",
+          "location": "3Dビューポート > サイドバー（Nパネル）"
         }
       ],
       "title": "Apply Transform"
@@ -313,7 +615,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "checklist": [
+            "3つの変形を数値どおりに行った",
+            "全てのトランスフォームを適用した",
+            "数値が初期値に戻っていることを確認した"
+          ],
+          "description": "指定どおりの変形（位置・回転・スケール）を実行した上で全てApplyされ、見た目を保ったまま数値が初期値に戻っている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -321,10 +628,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 14,
+      "explanation": "BL-05の総仕上げです。指定された数値どおりにCubeを変形し、最後にApplyまで行う一連の流れを通します。数値入力・軸制約・原点・適用を組み合わせる、実作業そのものの練習です。",
       "id": "BL-05-SUMMARY",
       "lesson_id": "BL-05",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "各段階でサイドバーの数値を確認しながら進めてください。ずれていたら、その場で数値を手入力で直すのが正しい対処です。",
       "objective": "",
       "prerequisites": [
         "BL-05-01",
@@ -342,9 +650,38 @@
       "source_judgment": "PROPERTY / VISUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "機能/パネルを特定し、小さな検証データで「Apply Transform」を実施。設定値・対象・結果を記録して再実行する。"
+          "expected_action": "SUMMARY_POSITION",
+          "focus": {
+            "kind": "object",
+            "name": "Cube"
+          },
+          "hint": "方法はどちらでも構いません。結果の数値が正しければ正解です。",
+          "instruction": "Cubeを選択し、位置を数値入力で（2, 1, 0）にします（G → X → 2 → Enter、G → Y → 1 → Enter、またはサイドバーへ直接入力）。",
+          "location": "3Dビューポート > サイドバー（Nパネル）"
+        },
+        {
+          "expected_action": "SUMMARY_ROTATE",
+          "hint": "回転Zの数値が30°になることを確認してください。",
+          "instruction": "R → Z → 30 → Enter でZ軸に30度回転します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "SUMMARY_SCALE",
+          "hint": "スケールの3つの数値がすべて1.5になることを確認してください。",
+          "instruction": "S → 1.5 → Enter で均等に1.5倍に拡大します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "SUMMARY_APPLY_ALL",
+          "hint": "見た目がそのままに、数値がすべて初期値へ戻ります。",
+          "instruction": "Ctrl+A を押し、「全てのトランスフォーム」を選んで位置・回転・スケールをまとめて適用します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "SUMMARY_VERIFY",
+          "hint": "この「傾いて大きいのに数値は素直」という状態こそ、Applyの結果です。",
+          "instruction": "サイドバーで、位置（0,0,0）・回転（0,0,0）・スケール（1,1,1）になっていることを確認して終えます。",
+          "location": "3Dビューポート > サイドバー（Nパネル）"
         }
       ],
       "title": "Summary｜指定された位置・回転・スケールへの変形"

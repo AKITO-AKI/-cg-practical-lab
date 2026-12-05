@@ -1,11 +1,19 @@
-"""現在の Module のガイドパネル（Guided 表示）。
+"""現在の Module のガイドパネル。
 
-表示順（元設計書 4.6 の必須項目に準拠）:
-  Module ID・タイトル → 状態 → 目標 → 解説 → 操作手順 → ヒント
-  → Clear条件 → 確認結果 → ボタン（確認する / やり直す / 次のModule）
+初見の学習者が Module を開いた瞬間に「何を・どこで・どうすれば・
+何が達成条件か」が分かることを目的にした表示順:
 
-Guided 形式: 操作手順は1つずつ表示し、学習者が実操作してから次へ進む。
-操作直後に自動で次へは進めない（判定は「確認する」を押したときだけ）。
+  Module ID・タイトル → 状態 → 目標 → 解説 → 達成条件（条件ごとの
+  マーカーつきチェックリスト）→ やること（全手順の一覧、現在の手順を
+  強調し、場所タグと「操作先を表示」を併記）→ ヒント（現在の手順の
+  もの）→ 注意事項 → 確認結果 → ボタン（確認する / やり直す /
+  次のModule）
+
+手順は全件を一覧表示し、「前の手順 / 次の手順」ボタンで強調位置
+（▶）を移動する。操作直後に自動で次へは進めない（判定は
+「確認する」を押したときだけ）。
+3D Viewport 左上のバナー（ui/banner.py）にも現在の手順と場所を
+常時表示する。ここではその ON/OFF も切り替える。
 """
 
 import textwrap
@@ -13,9 +21,20 @@ import textwrap
 import bpy
 from bpy.types import Panel
 
-from ..core import loader, progress as progress_mod, session as session_mod
+from ..core import focus as focus_mod
+from ..core import loader
+from ..core import progress as progress_mod
+from ..core import session as session_mod
 
 _WRAP_WIDTH = 34
+
+# 達成条件のマーカー: (アイコン, 表示ラベル)
+_CONDITION_MARKERS = {
+    session_mod.CONDITION_PASS: ("CHECKMARK", "合格"),
+    session_mod.CONDITION_FAIL: ("ERROR", "未達成"),
+    session_mod.CONDITION_MANUAL: ("HIDE_OFF", "要確認・自分の目で確認"),
+    session_mod.CONDITION_UNCHECKED: ("BLANK1", "未確認"),
+}
 
 
 def draw_wrapped(layout, text, icon=None):
@@ -44,6 +63,65 @@ def _condition_label(condition):
         f"{condition.get('property', '')} "
         f"{condition.get('operator', '')} {condition.get('value', '')}"
     )
+
+
+def _draw_conditions(layout, session, module, status):
+    """達成条件を、条件ごとの状態マーカーつきで全件表示する。"""
+    layout.separator()
+    layout.label(text="【達成条件】", icon="FILE_TICK")
+    conditions = module.get("clear_conditions", [])
+    if not conditions:
+        layout.label(text="達成条件が設定されていません。")
+        return
+    for index, condition in enumerate(conditions):
+        state = session_mod.condition_display_state(
+            session, module, status, index, condition
+        )
+        icon, marker = _CONDITION_MARKERS.get(
+            state, _CONDITION_MARKERS[session_mod.CONDITION_UNCHECKED]
+        )
+        draw_wrapped(
+            layout, f"［{marker}］ {_condition_label(condition)}", icon=icon
+        )
+        # 本人確認の具体的な確認項目があれば、条件の下に並べる
+        for item in condition.get("checklist") or []:
+            draw_wrapped(layout, f"　・{item}")
+
+
+def _draw_steps(layout, session, module, status):
+    """やること（手順）を全件一覧表示し、現在の手順を強調する。
+
+    現在の手順の下には【場所：…】タグも表示する。
+    戻り値: 現在の手順（Step dict）。手順が無ければ None。
+    """
+    steps = module.get("steps", [])
+    layout.separator()
+    layout.label(text=f"【やること（手順）】 全{len(steps)}件", icon="SEQUENCE")
+    if not steps:
+        layout.label(text="手順データがありません。")
+        return None
+    idx = max(0, min(session.step_index, len(steps) - 1))
+    cleared = status == progress_mod.CLEARED
+    for i, step in enumerate(steps):
+        if cleared or i < idx:
+            mark = "✓"
+        elif i == idx:
+            mark = "▶"
+        else:
+            mark = "・"
+        draw_wrapped(
+            layout, f"{mark} 手順{i + 1}: {step.get('instruction', '')}"
+        )
+        if i == idx and not cleared:
+            location = focus_mod.step_location(step)
+            if location:
+                draw_wrapped(layout, f"【場所：{location}】")
+    row = layout.row(align=True)
+    row.operator("practical_lab.step_prev", text="前の手順", icon="TRIA_LEFT")
+    row.operator(
+        "practical_lab.step_next", text="次の手順", icon="TRIA_RIGHT"
+    )
+    return steps[idx]
 
 
 class PL_PT_GuidePanel(Panel):
@@ -98,46 +176,38 @@ class PL_PT_GuidePanel(Panel):
             layout.label(text="【解説】", icon="TEXT")
             draw_wrapped(layout, explanation)
 
-        # --- 操作手順（Guided: 1つずつ） ---
-        steps = module.get("steps", [])
-        layout.separator()
-        layout.label(text="【操作手順】", icon="SEQUENCE")
-        if steps:
-            idx = max(0, min(session.step_index, len(steps) - 1))
-            step = steps[idx]
-            layout.label(text=f"手順 {idx + 1} / {len(steps)}")
-            draw_wrapped(layout, step.get("instruction", ""))
-            row = layout.row(align=True)
-            prev_op = row.operator(
-                "practical_lab.step_prev", text="前の手順", icon="TRIA_LEFT"
-            )
-            row2 = layout.row(align=True)
-            next_op = row2.operator(
-                "practical_lab.step_next", text="次の手順", icon="TRIA_RIGHT"
-            )
-            # ボタンの有効/無効は row 単位ではなく operator 単位では
-            # 設定できないため、端では押しても移動しない実装にしている
-            _ = (prev_op, next_op, idx)
-            hint = step.get("hint")
-            if hint:
-                row = layout.row(align=True)
-                row.operator(
-                    "practical_lab.toggle_hint",
-                    text="ヒント" if session.hint_level == 0 else "ヒントを隠す",
-                    icon="QUESTION",
-                )
-                if session.hint_level >= 1:
-                    draw_wrapped(layout, "ヒント: " + hint)
-                if session.hint_level >= 2 and module.get("notes"):
-                    draw_wrapped(layout, "注意: " + module["notes"])
-        else:
-            layout.label(text="手順データがありません。")
+        # --- 達成条件（条件ごとのマーカーつき） ---
+        _draw_conditions(layout, session, module, status)
 
-        # --- Clear条件 ---
-        layout.separator()
-        layout.label(text="【Clear条件】", icon="FILE_TICK")
-        for condition in module.get("clear_conditions", []):
-            draw_wrapped(layout, "・" + _condition_label(condition))
+        # --- やること（手順・全件表示） ---
+        current_step = _draw_steps(layout, session, module, status)
+
+        # --- 操作先ハイライト（対象が決まる手順だけ） ---
+        if (
+            current_step is not None
+            and focus_mod.resolve_focus(current_step) is not None
+        ):
+            row = layout.row(align=True)
+            row.operator(
+                "practical_lab.focus_target",
+                text="操作先を表示",
+                icon="SELECT_SET",
+            )
+
+        # --- ヒント（現在の手順のもの） ---
+        if current_step is not None:
+            hint = current_step.get("hint")
+            if hint:
+                layout.separator()
+                layout.label(text="【ヒント】", icon="QUESTION")
+                draw_wrapped(layout, hint)
+
+        # --- 注意事項 ---
+        notes = module.get("notes")
+        if notes:
+            layout.separator()
+            layout.label(text="【注意事項】", icon="INFO")
+            draw_wrapped(layout, notes)
 
         # --- 確認結果 ---
         if session.last_result_status != "NONE" and session.last_result_text:
@@ -149,6 +219,19 @@ class PL_PT_GuidePanel(Panel):
             )
             layout.label(text="【確認結果】", icon=icon)
             draw_wrapped(layout, session.last_result_text)
+
+        # --- バナー ON/OFF ---
+        layout.separator()
+        row = layout.row(align=True)
+        banner_on = bool(getattr(session, "banner_enabled", True))
+        row.operator(
+            "practical_lab.toggle_banner",
+            text=(
+                "ビューポートバナー: 表示中"
+                if banner_on
+                else "ビューポートバナー: 非表示"
+            ),
+        )
 
         # --- 操作ボタン ---
         layout.separator()

@@ -5,7 +5,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "現在モードがOBJECTである。",
+          "checklist": [
+            "Tabで両モードを行き来した",
+            "ヘッダーのモード表示を確認した"
+          ],
+          "description": "Object ModeとEdit Modeを Tab キーで切り替えられ、今のモードをヘッダー表示で確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -13,19 +17,37 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 5,
+      "explanation": "Blenderの作業は「モード」で分かれています。Object Modeはオブジェクト単位の配置作業、Edit Modeは頂点・辺・面といった部品の編集作業です。今どちらのモードにいるかは、3Dビューポートのヘッダー左上に表示されます。モード違いのまま操作しようとするのは、初心者が最もよくつまずくポイントです。",
       "id": "BL-04-01",
       "lesson_id": "BL-04",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "モードはオブジェクトごとに保持されます。あるオブジェクトをEdit Modeのまま別オブジェクトに移ることはできません（移ると自動でObject Modeになります）。",
       "objective": "Object Modeがオブジェクト単位の操作を行うモードだと理解する。",
       "prerequisites": [],
       "retry_policy": "FAILED_ITEMS_ONLY",
       "source_judgment": "自動検査：context.mode",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "Object Modeを選び、Cube全体を選択する。"
+          "expected_action": "CHECK_MODE_DISPLAY",
+          "hint": "この表示を見る癖がつくと、モード違いの混乱がほぼ無くなります。",
+          "instruction": "3Dビューポートのヘッダー左上を見ます。「オブジェクトモード」と表示されたプルダウンが、現在のモード表示です。",
+          "location": "3Dビューポート > ヘッダー"
+        },
+        {
+          "expected_action": "TAB_TO_EDIT",
+          "focus": {
+            "kind": "object",
+            "name": "Cube"
+          },
+          "hint": "Tabはモードを行き来するトグルキーです。オブジェクトが未選択だと切り替わりません。",
+          "instruction": "Cubeを選択した状態で Tab キーを押します。モードがEdit Modeに切り替わり、Cubeの頂点（点）が表示されることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "TAB_TO_OBJECT",
+          "hint": "ヘッダーのプルダウンから直接モードを選ぶこともできます。キーが効かないときの代替手段です。",
+          "instruction": "もう一度 Tab キーを押し、Object Modeに戻ります。ヘッダーの表示が「オブジェクトモード」に戻ったことを確認します。",
+          "location": "3Dビューポート > ヘッダー"
         }
       ],
       "title": "Object Mode"
@@ -34,7 +56,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "3種類の指定オブジェクトがSceneに存在する。",
+          "checklist": [
+            "追加メニューから3種類を追加した",
+            "アウトライナーで数を数えた"
+          ],
+          "description": "立方体・UV球・円柱の3つが追加され、アウトライナーでオブジェクトが合計6個になっている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -42,10 +68,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "新しいオブジェクトは「追加」メニューから生まれます。立方体・球・円柱といった基本形（プリミティブ）は、ほぼすべてのモデリングの出発点です。追加直後のオブジェクトは選択状態になり、画面下部に「最後の操作を調整」パネルで大きさなどを数値調整できます。",
       "id": "BL-04-02",
       "lesson_id": "BL-04",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "追加のたびにオブジェクトは3Dカーソルの位置に生まれます。カーソルが原点からずれていると、思った場所に出ないので注意してください（Shift+Cで原点に戻せます）。",
       "objective": "Mesh Primitiveを追加できる。",
       "prerequisites": [
         "BL-04-01"
@@ -54,9 +81,40 @@
       "source_judgment": "自動検査：object type/name",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "Shift+AメニューからCube・UV Sphere・Cylinderを追加する。"
+          "expected_action": "ADD_CUBE",
+          "focus": {
+            "kind": "object",
+            "name": "Cube.001"
+          },
+          "hint": "最初からあるCubeと名前が重なるため、新しい方は自動で「.001」付きの名前になります。",
+          "instruction": "オブジェクトモードで Shift+A を押し、追加メニューを開きます。メッシュ > 立方体（Cube）を選びます。新しいCubeが追加され、アウトライナーに「Cube.001」が増えることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "ADD_SPHERE",
+          "focus": {
+            "kind": "object",
+            "name": "Sphere"
+          },
+          "hint": "UV球のオブジェクト名は「Sphere」です。追加直後は画面左下に大きさ等を調整する小さなパネルが出ます。",
+          "instruction": "Shift+A > メッシュ > UV球（UV Sphere）を選びます。球が追加され、アウトライナーに「Sphere」が増えることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "ADD_CYLINDER",
+          "focus": {
+            "kind": "object",
+            "name": "Cylinder"
+          },
+          "hint": "3つとも同じ場所（3Dカーソル位置）に重なって生まれます。重なって見えにくいのは正常です。",
+          "instruction": "Shift+A > メッシュ > 円柱（Cylinder）を選びます。円柱が追加され、アウトライナーに「Cylinder」が増えることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "COUNT_OBJECTS",
+          "hint": "数える習慣は大事です。追加できていない場合はアウトライナーの数が増えていません。",
+          "instruction": "アウトライナーを見て、オブジェクトが合計6個（Cube・Cube.001・Sphere・Cylinder・Camera・Light）になっていることを数えます。",
+          "location": "アウトライナー"
         }
       ],
       "title": "オブジェクトの追加"
@@ -65,7 +123,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "指定オブジェクトがactive objectとなっている。",
+          "checklist": [
+            "ビューポートでクリック選択した",
+            "アウトライナーでクリック選択した",
+            "選択を解除できた"
+          ],
+          "description": "3Dビューポートとアウトライナーの両方から、1つのオブジェクトを選んだり外したりできるようになっている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -73,10 +136,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 6,
+      "explanation": "選択中のオブジェクトはオレンジ色の輪郭で表示され、その中でも最後に選んだ1つが「アクティブオブジェクト」として明るいオレンジで示されます。多くの操作（数値の基準、親子関係、結合など）はアクティブオブジェクトを中心に行われるため、「選択」と「アクティブ」の区別が重要です。",
       "id": "BL-04-03",
       "lesson_id": "BL-04",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "アウトライナーで名前をクリックしても選択できます。画面で重なってクリックしにくいときはこちらが確実です。",
       "objective": "クリックやOutlinerから単一オブジェクトを選択できる。",
       "prerequisites": [
         "BL-04-02"
@@ -85,9 +149,36 @@
       "source_judgment": "自動検査：active object",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "ViewportとOutlinerの両方から指定オブジェクトを選択する。"
+          "expected_action": "SPREAD_OBJECTS",
+          "hint": "ずらす操作自体が移動の復習です。数値入力（G→X→2→Enter）を使うと正確に置けます。",
+          "instruction": "まず準備として、追加した3つのオブジェクトを G キーで少しずつずらし、重ならないよう配置します（Cube.001はX方向へ2、SphereはY方向へ2、CylinderはX方向へ-2など）。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "SELECT_SPHERE",
+          "focus": {
+            "kind": "object",
+            "name": "Sphere"
+          },
+          "hint": "クリックはオブジェクトの表面を狙います。何もない場所をクリックすると選択が外れます。",
+          "instruction": "3Dビューポートで Sphere をクリックします。球だけがオレンジの輪郭になり、アウトライナーでもSphereの行がハイライトされることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "SELECT_FROM_OUTLINER",
+          "focus": {
+            "kind": "object",
+            "name": "Cylinder"
+          },
+          "hint": "アウトライナー選択は、隠れているオブジェクトや重なったオブジェクトを選ぶときに威力を発揮します。",
+          "instruction": "アウトライナーで Cylinder の名前をクリックします。今度は円柱が選択され、球の選択が外れることを確認します。",
+          "location": "アウトライナー"
+        },
+        {
+          "expected_action": "DESELECT_ALL",
+          "hint": "選択解除は Alt+A でも行えます。ビューポートの何もない所をクリックする方法が直感的です。",
+          "instruction": "何もない場所をクリックして選択をすべて解除します。どのオブジェクトにも輪郭が付いていない状態にします。",
+          "location": "3Dビューポート"
         }
       ],
       "title": "単体選択"
@@ -96,7 +187,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "指定した複数オブジェクトが選択され、指定物がactiveである。",
+          "checklist": [
+            "3つまで追加選択できた",
+            "1つだけ選択から外せた"
+          ],
+          "description": "Shift+クリックで複数選択ができ、最後に選んだものがアクティブとして明るく表示されることを確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -104,10 +199,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 6,
+      "explanation": "複数のオブジェクトをまとめて扱いたいときは、Shiftキーを押しながらクリックして選択を追加します。このとき最後に選んだものがアクティブオブジェクト（明るいオレンジ）になり、残りは通常の選択色（濃いオレンジ）で表示されます。",
       "id": "BL-04-04",
       "lesson_id": "BL-04",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "選択中のオブジェクトをShift+クリックすると、そのオブジェクトだけ選択から外れます。追加と解除が同じ操作です。",
       "objective": "複数選択と最後に選択したアクティブオブジェクトを区別する。",
       "prerequisites": [
         "BL-04-03"
@@ -116,9 +212,36 @@
       "source_judgment": "自動検査：selected_objects/active",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "Shiftクリックで複数選択し、最後に指定オブジェクトを選択する。"
+          "expected_action": "SELECT_FIRST",
+          "focus": {
+            "kind": "object",
+            "name": "Cube.001"
+          },
+          "hint": "これが1つ目です。次の手順で追加していきます。",
+          "instruction": "3Dビューポートで Cube.001 をクリックして選択します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "SHIFT_SELECT_SECOND",
+          "focus": {
+            "kind": "object",
+            "name": "Sphere"
+          },
+          "hint": "色の違いが見分けにくい場合は、アウトライナーでアクティブな行が強くハイライトされることでも確認できます。",
+          "instruction": "Shiftキーを押しながら Sphere をクリックします。2つともオレンジになり、後から選んだSphereの方が明るい色（アクティブ）になることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "SHIFT_SELECT_THIRD",
+          "hint": "アウトライナーでも Shift+クリックで範囲ではなく個別追加ができます（Ctrl+クリックでも可）。",
+          "instruction": "Shiftを押しながら Cylinder もクリックし、3つ選択の状態にします。アウトライナーで3つの行がハイライトされることを確認します。",
+          "location": "アウトライナー"
+        },
+        {
+          "expected_action": "SHIFT_DESELECT",
+          "hint": "この「もう一度押すと外れる」が複数選択の調整の基本です。",
+          "instruction": "Shiftを押しながら Sphere をもう一度クリックします。Sphereだけが選択から外れ、2つ選択に戻ることを確認します。",
+          "location": "3Dビューポート"
         }
       ],
       "title": "複数選択とアクティブオブジェクト"
@@ -127,7 +250,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "複製物が作成され、リンク複製側と元のmesh dataが共有される。",
+          "checklist": [
+            "2種類の複製を作った",
+            "リンク複製の追従を目で確認した",
+            "メッシュ名で共有を確認した"
+          ],
+          "description": "Shift+DとAlt+Dの両方で複製を作り、リンク複製だけが元の形の編集に追従することを確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -135,10 +263,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 9,
+      "explanation": "複製には2種類あります。Shift+Dの通常複製は、形のデータも独立した別物になります。Alt+Dのリンク複製は、形のデータ（メッシュ）を共有するため、片方の形を編集するともう片方も同じ形に変わります。用途で使い分ける重要な違いです。",
       "id": "BL-04-05",
       "lesson_id": "BL-04",
-      "notes": "循環参照や誤親子化を避け、変更前の構造を記録しておく。",
+      "notes": "どちらの複製も、複製直後は元の場所と完全に重なって生まれます。必ず移動してから確定するのが事故防止のコツです。",
       "objective": "独立複製とデータ共有するリンク複製の違いを知る。",
       "prerequisites": [
         "BL-04-04"
@@ -147,9 +276,40 @@
       "source_judgment": "自動検査：object count/data identity",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象と参照先の双方を選択/表示して、誤った要素を接続していないか確認する。",
-          "instruction": "Shift+Dで複製し、Alt+Dでリンク複製する。"
+          "expected_action": "DUPLICATE_PLAIN",
+          "focus": {
+            "kind": "object",
+            "name": "Sphere.001"
+          },
+          "hint": "複製中にEscを押すと、その場に重なったまま複製されます。見た目では分からないので注意してください。",
+          "instruction": "Sphereを選択し、Shift+Dを押します。マウス移動で複製が付いてくる状態になるので、X方向へ3移動してクリックで確定します。アウトライナーに「Sphere.001」が増えることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "DUPLICATE_LINKED",
+          "focus": {
+            "kind": "object",
+            "name": "Sphere.002"
+          },
+          "hint": "Alt+Dも見た目は同じ複製ですが、内部ではメッシュを共有しています。次の手順で違いを確かめます。",
+          "instruction": "元のSphereを選択し、今度は Alt+D を押します。Y方向へ-3移動して確定します。アウトライナーに「Sphere.002」が増えることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "PROVE_LINK",
+          "focus": {
+            "kind": "object",
+            "name": "Sphere.002"
+          },
+          "hint": "これが「データ共有」の実感です。変形は確認後にCtrl+Zで戻しておいてください。",
+          "instruction": "Sphere.002（リンク複製）を選択して Tab でEdit Modeに入り、頂点を1つ G で少し動かして Tab で戻ります。元のSphereも同じ形に変形し、Sphere.001（通常複製）は変わらないことを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "CHECK_MESH_NAMES",
+          "hint": "メッシュ名の一致が、共有している証拠です。この確認方法は実作業でも使います。",
+          "instruction": "プロパティエディター > オブジェクトデータプロパティ（緑の三角形アイコン）を開き、SphereとSphere.002でメッシュ名が同じ「Sphere」であること、Sphere.001では「Sphere.001」になっていることを確認します。",
+          "location": "プロパティエディター > オブジェクトデータプロパティ"
         }
       ],
       "title": "複製とリンク複製"
@@ -158,7 +318,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "対象オブジェクトが存在せず、保護対象は残っている。",
+          "checklist": [
+            "Xキーで2つを削除した",
+            "残りのオブジェクトを数えて確認した"
+          ],
+          "description": "複製した2つのオブジェクトだけが削除され、元の6つのオブジェクトがすべて残っている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -166,10 +330,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 6,
+      "explanation": "オブジェクトの削除は X キー（またはDeleteキー）で行います。間違えて消してもCtrl+Zで戻せますが、削除はファイルに保存すると確定するため、「消す前に本当に不要か」を確認する習慣が大切です。このModuleでは前Moduleで作った複製だけを対象にし、大事なオブジェクトは守ります。",
       "id": "BL-04-06",
       "lesson_id": "BL-04",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "CameraとLightはレンダリングに必要なオブジェクトです。このLessonの間は削除対象にしないでください。",
       "objective": "選択オブジェクトを削除できる。",
       "prerequisites": [
         "BL-04-05"
@@ -178,9 +343,32 @@
       "source_judgment": "自動検査：object existence",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "指定された練習用オブジェクトだけを削除する。"
+          "expected_action": "SELECT_DUP_TO_DELETE",
+          "focus": {
+            "kind": "object",
+            "name": "Sphere.001"
+          },
+          "hint": "消す前に「本当にこれか」をアウトライナーで名前確認するのが安全な手順です。",
+          "instruction": "アウトライナーで Sphere.001（前Moduleの通常複製）をクリックして選択します。",
+          "location": "アウトライナー"
+        },
+        {
+          "expected_action": "DELETE_DUP",
+          "hint": "Xキーのメニューはマウスで選ぶほか、表示された状態でDキーを押しても確定できます。",
+          "instruction": "X キーを押し、出てきた確認メニューで「削除」を選びます。アウトライナーからSphere.001が消えることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "DELETE_LINKED",
+          "hint": "リンク複製を消しても、共有していたメッシュデータは元オブジェクトが使っているので消えません。",
+          "instruction": "続けて Sphere.002（リンク複製）も選択し、Xキーで削除します。元のSphereは残っていることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "VERIFY_REMAINING",
+          "hint": "「消した後の確認」までが削除作業です。数が合わない場合はCtrl+Zで戻ってやり直してください。",
+          "instruction": "アウトライナーで、Cube・Cube.001・Sphere・Cylinder・Camera・Lightの6つが残っていることを数えて確認します。",
+          "location": "アウトライナー"
         }
       ],
       "title": "オブジェクトの削除"
@@ -189,7 +377,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "対象オブジェクトが再表示されている。",
+          "checklist": [
+            "HとAlt+Hで切り替えた",
+            "目アイコンで切り替えた"
+          ],
+          "description": "Hキーとアウトライナーの目アイコンの両方で非表示・再表示ができ、最後はすべてのオブジェクトが表示されている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -197,10 +389,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 6,
+      "explanation": "非表示（Hide）は、削除せずにオブジェクトを一時的に画面から消す機能です。作業の邪魔になるものを退けておいたり、隠れている部分を見たりするときに使います。非表示のオブジェクトはデータとして存在し続けるため、レンダリングにも（設定次第で）影響します。",
       "id": "BL-04-07",
       "lesson_id": "BL-04",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "非表示はレンダリング結果にも影響します（初期設定では非表示オブジェクトはレンダリングされません）。最終出力前には表示状態の確認を忘れずに。",
       "objective": "Viewportでオブジェクトを一時的に隠し、再表示できる。",
       "prerequisites": [
         "BL-04-06"
@@ -209,9 +402,32 @@
       "source_judgment": "自動検査：hide_viewport/hidden state",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "Hで非表示、Alt+Hで再表示する。"
+          "expected_action": "HIDE_H",
+          "focus": {
+            "kind": "object",
+            "name": "Cylinder"
+          },
+          "hint": "Hは「Hide」の頭文字です。データは消えていないので、アウトライナーには残ります。",
+          "instruction": "Cylinderを選択し、H キーを押します。円柱が画面から消え、アウトライナーのCylinderの行がグレー表示になることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "UNHIDE_ALL",
+          "hint": "Alt+Hは「すべて表示」です。どのオブジェクトが隠れているか分からなくなったら、このキーで一括表示できます。",
+          "instruction": "Alt+H を押します。隠れていたCylinderが再表示されることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "HIDE_EYE_ICON",
+          "hint": "目のアイコンはビューポート表示の切り替えです。アイコンが見当たらない場合は、アウトライナーの幅を広げてください。",
+          "instruction": "アウトライナーで Cylinder の行の右端にある目のアイコンをクリックします。円柱が再び消えることを確認します。",
+          "location": "アウトライナー"
+        },
+        {
+          "expected_action": "UNHIDE_EYE_ICON",
+          "hint": "達成条件は「全て表示された状態に戻っている」ことです。",
+          "instruction": "もう一度目のアイコンをクリックして表示に戻し、すべてのオブジェクトが見える状態で終えます。",
+          "location": "アウトライナー"
         }
       ],
       "title": "非表示・再表示"
@@ -220,7 +436,11 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "指定名のObjectが存在する。",
+          "checklist": [
+            "F2またはダブルクリックで名前を変更した",
+            "アウトライナーで新しい名前を確認した"
+          ],
+          "description": "球のオブジェクト名が「Ball」、円柱のオブジェクト名が「Pillar」になっている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -228,10 +448,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 6,
+      "explanation": "オブジェクトの名前は、後から見返すときの唯一の手がかりです。「Cube.003」のような自動名のままでは、複雑なシーンで必ず迷子になります。意味のある名前を付ける習慣は、プロの現場でも徹底されている基本作法です。",
       "id": "BL-04-08",
       "lesson_id": "BL-04",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "名前は半角英数字とアンダースコアで付けるのが無難です。日本語名も使えますが、外部ツールとの連携で問題になることがあります。",
       "objective": "オブジェクト名を分かりやすく変更できる。",
       "prerequisites": [
         "BL-04-07"
@@ -240,9 +461,30 @@
       "source_judgment": "自動検査：object.name",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "F2またはOutlinerで指定名へ変更する。"
+          "expected_action": "RENAME_TO_BALL",
+          "focus": {
+            "kind": "object",
+            "name": "Sphere"
+          },
+          "hint": "F2が効かない場合は、アウトライナーで名前をダブルクリックしても同じ入力欄が出ます。",
+          "instruction": "Sphereを選択し、F2 キーを押します。名前の入力欄がポップアップするので、「Ball」と入力してEnterで確定します。アウトライナーの名前が変わることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "RENAME_TO_PILLAR",
+          "focus": {
+            "kind": "object",
+            "name": "Cylinder"
+          },
+          "hint": "サイドバーの名前欄は、座標などの数値と同じ場所にあります。名前変更の方法は複数あるので、やりやすい方法で構いません。",
+          "instruction": "Cylinderを選択し、サイドバー（Nキー）> アイテム の一番上にある名前欄をクリックして「Pillar」と入力し、Enterで確定します。",
+          "location": "3Dビューポート > サイドバー（Nパネル）"
+        },
+        {
+          "expected_action": "VERIFY_NAMES",
+          "hint": "オブジェクト名が変わっても、メッシュデータの名前は元のまま（Sphere／Cylinder）です。両者は別管理だとBL-03で学びました。",
+          "instruction": "アウトライナーを見て、「Ball」と「Pillar」に名前が変わっていることを確認します。",
+          "location": "アウトライナー"
         }
       ],
       "title": "名前変更"
@@ -251,7 +493,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "指定オブジェクトが指定Collectionに所属している。",
+          "checklist": [
+            "コレクションを作成して名前を付けた",
+            "3つのオブジェクトを中へ移動した",
+            "コレクション単位の表示切り替えを確認した"
+          ],
+          "description": "「PracticeObjects」コレクションが作られ、Cube.001・Ball・Pillarの3つがその中に整理されている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -259,10 +506,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "Collection（コレクション）は、オブジェクトを整理するフォルダのような仕組みです。シーンが大きくなると、コレクション単位での表示切り替えや選択が作業効率を大きく左右します。アウトライナーの階層が、そのままコレクションの構造です。",
       "id": "BL-04-09",
       "lesson_id": "BL-04",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "オブジェクトは複数のコレクションに同時所属できますが、まずは「1つの置き場所を決める」運用から始めるのが分かりやすいです。",
       "objective": "複数オブジェクトをCollectionにまとめられる。",
       "prerequisites": [
         "BL-04-08"
@@ -271,9 +519,38 @@
       "source_judgment": "自動検査：collection membership",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "新規Collectionを作成し、指定オブジェクトを移動する。"
+          "expected_action": "NEW_COLLECTION",
+          "hint": "作られた直後は名前が編集できる状態になることがあります。そのまま次の手順で名前を付けます。",
+          "instruction": "アウトライナーの一番上の「シーンコレクション」の行を右クリックし、「新規コレクション」を選びます。「Collection」という名前のコレクションが作られることを確認します。",
+          "location": "アウトライナー"
+        },
+        {
+          "expected_action": "NAME_COLLECTION",
+          "hint": "コレクション名もオブジェクト名と同じく、意味のある名前にするのが作法です。",
+          "instruction": "作られたコレクションの名前をダブルクリックし、「PracticeObjects」に変更します。",
+          "location": "アウトライナー"
+        },
+        {
+          "expected_action": "DRAG_INTO_COLLECTION",
+          "hint": "ドラッグは名前の行をつかんで行います。入れると行がインデント（字下げ）されて表示されます。",
+          "instruction": "Cube.001・Ball・Pillarの3つを、アウトライナー上でドラッグして「PracticeObjects」の中へ入れます。階層が変わることを確認します。",
+          "location": "アウトライナー"
+        },
+        {
+          "expected_action": "MOVE_WITH_M_KEY",
+          "focus": {
+            "kind": "object",
+            "name": "Cube.001"
+          },
+          "hint": "Mキーのメニューは、オブジェクトをコレクション間へ移動するもう一つの方法です。",
+          "instruction": "3Dビューポートで Cube.001 を選択し、M キーを押します。「オブジェクトコレクションを移動」のメニューが出たら「PracticeObjects」を選びます（すでに所属しているため変化はありませんが、操作として確認します）。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "COLLECTION_TOGGLE",
+          "hint": "コレクション単位の表示切り替えが、整理する最大のご褒美です。最後は表示状態に戻して終えてください。",
+          "instruction": "アウトライナーで「PracticeObjects」の目のアイコンをクリックします。中の3つがまとめて非表示になり、もう一度クリックすると戻ることを確認します。",
+          "location": "アウトライナー"
         }
       ],
       "title": "Collectionによる整理"
@@ -282,7 +559,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "checklist": [
+            "追加・複製・名前変更を通して行った",
+            "コレクションへ3つを整理した",
+            "全オブジェクトが表示されている"
+          ],
+          "description": "「SummaryObjects」コレクションの中に Sphere・Ball2・Cylinder が整理され、すべてのオブジェクトが表示された状態になっている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -290,10 +572,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 15,
+      "explanation": "BL-04の総仕上げです。追加・選択・複製・削除・非表示・名前変更・コレクション整理を、指定された手順で通して行います。個別の操作を「作業の流れ」としてつなげることが、このLesson全体のゴールです。",
       "id": "BL-04-SUMMARY",
       "lesson_id": "BL-04",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "指定された名前と所属を正確に守ってください。確認は最終状態で行います。",
       "objective": "",
       "prerequisites": [
         "BL-04-01",
@@ -310,9 +593,48 @@
       "source_judgment": "STATE / PROPERTY",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "機能/パネルを特定し、小さな検証データで「Collection」を実施。設定値・対象・結果を記録して再実行する。"
+          "expected_action": "SUMMARY_NEW",
+          "hint": "初期のCube・Camera・Lightだけの状態から始めます。",
+          "instruction": "ファイル > 新規 > 全般 で新規シーンを開始します（保存を聞かれたら「保存しない」）。",
+          "location": "トップバー"
+        },
+        {
+          "expected_action": "SUMMARY_ADD",
+          "hint": "追加位置は3Dカーソル（原点）です。重なって生まれるのは正常です。",
+          "instruction": "Shift+A > メッシュ から UV球と円柱を追加します。アウトライナーにSphereとCylinderが増えることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "SUMMARY_SPREAD",
+          "hint": "数値入力で正確に置くのがこのLessonの作法です。",
+          "instruction": "Sphereを G→Y→2 で、 Cylinderを G→Y→-2 で移動し、重ならないよう配置します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "SUMMARY_DUP_RENAME",
+          "focus": {
+            "kind": "object",
+            "name": "Sphere.001"
+          },
+          "hint": "複製→移動→名前付け、の3点セットで事故のない複製ができます。",
+          "instruction": "SphereをShift+Dで複製し、X方向へ3移動して確定します。複製側（Sphere.001）を選択し、F2で名前を「Ball2」に変更します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "SUMMARY_COLLECTION",
+          "hint": "Cube・Camera・Lightはシーンコレクション直下に残します。",
+          "instruction": "アウトライナーで新規コレクション「SummaryObjects」を作り、Sphere・Ball2・Cylinderの3つをドラッグして中へ入れます。",
+          "location": "アウトライナー"
+        },
+        {
+          "expected_action": "SUMMARY_HIDE_CYCLE",
+          "focus": {
+            "kind": "object",
+            "name": "Cylinder"
+          },
+          "hint": "最終状態は「全オブジェクト表示」が達成条件です。",
+          "instruction": "CylinderをHキーで隠し、Alt+Hで再表示して、すべて見える状態に戻して終えます。",
+          "location": "3Dビューポート"
         }
       ],
       "title": "Summary｜複数オブジェクトを追加・複製・整理"

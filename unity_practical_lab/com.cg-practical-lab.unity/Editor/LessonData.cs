@@ -152,12 +152,15 @@ namespace CG.PracticalLab.Editor
             return new List<object>();
         }
 
-        public static IDictionary<string, object> GetDict(IDictionary<string, object> dict, string key)
+        public static Dictionary<string, object> GetDict(IDictionary<string, object> dict, string key)
         {
             object value;
-            if (dict != null && dict.TryGetValue(key, out value) && value is IDictionary<string, object>)
+            if (dict != null && dict.TryGetValue(key, out value))
             {
-                return (IDictionary<string, object>)value;
+                // MiniJson のパーサが生成する辞書は常に Dictionary<string, object>
+                // なので、as キャストで安全に具体型へ絞り込める。
+                // Dictionary 以外の IDictionary 実装が入っていた場合は null を返す。
+                return value as Dictionary<string, object>;
             }
             return null;
         }
