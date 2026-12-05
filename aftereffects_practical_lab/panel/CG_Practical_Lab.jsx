@@ -1110,7 +1110,9 @@
 // ------------------------------------------------------------------
 // UI（ScriptUI ドッキング可能パネル）
 // 表示順は Blender 編 / Unity 編と同じ:
-// 目標 → 解説 → 操作手順（1件ずつ）→ ヒント → Clear条件 → 確認結果
+// タイトル＋状態 → 目標 → 解説 → 達成条件（状態マーカー付き）→
+// やること（全手順を番号付き一覧）→ ヒント（現在の手順、常時表示）→
+// 注意事項（ある場合のみ）→【場所】→「操作先を表示」→ 確認結果
 // ------------------------------------------------------------------
 var UI = {};
 
@@ -1164,21 +1166,155 @@ UI.moduleList.selection = selectIndex;
 }
 }
 
-function conditionsText(moduleData) {
+// 達成条件1件の状態マーカー:
+// ［未確認］まだ「確認する」を押していない /［合格］/［未達成］/
+// ［要確認］MANUAL・VISUAL・未実装で本人の目視確認が必要な状態。
+// 手動完了で Module が CLEARED になった場合は、本人確認済みとして
+// ［合格］に読み替える。
+function conditionMarker(result, moduleStatus) {
+if (!result) { return "［未確認］";}
+if (result.status === "PASS") { return "［合格］";}
+if (result.status === "FAIL") { return "［未達成］";}
+if (moduleStatus === "CLEARED") { return "［合格］";}
+return "［要確認］";
+}
+
+function buildConditionsText(moduleData, results, status) {
 var lines = [];
 var conditions = moduleData.clear_conditions || [];
 for (var i = 0; i < conditions.length; i++) {
 var c = conditions[i];
+var result = (results && i < results.length)? results[i]: null;
 var tag = c.type;
 if (c.type === "VISUAL") { tag = "VISUAL（本人確認）";}
-lines.push("・[" + tag + "] " + (c.description || ""));
+lines.push(conditionMarker(result, status) + " [" + tag + "] " +
+(c.description || ""));
 if (c.checklist) {
 for (var j = 0; j < c.checklist.length; j++) {
 lines.push("　　- " + c.checklist[j]);
 }
 }
 }
-return lines.length > 0? lines.join("\n"): "（条件なし）";
+if (lines.length === 0) { return "（条件なし）";}
+if (!results) {
+lines.push("（「確認する」を押すと、各条件の状態がここに表示されます）");
+}
+return lines.join("\n");
+}
+
+function conditionsText(moduleData) {
+var status = moduleStatus(
+moduleData.lesson_id || lessonIdOfModule(moduleData.id),
+moduleData.id);
+return buildConditionsText(moduleData, Session.lastResults, status);
+}
+
+// やること: 全手順を番号付きで一覧表示する。
+// 現在の手順は ▶、終わった手順は ✓、これからの手順は ・。
+function buildStepsText(moduleData, currentIndex) {
+var steps = moduleData.steps || [];
+if (steps.length === 0) { return "（手順の記載がありません）";}
+var lines = [];
+for (var i = 0; i < steps.length; i++) {
+var mark = "・";
+if (i < currentIndex) { mark = "✓";}
+else if (i === currentIndex) { mark = "▶";}
+lines.push(mark + " " + (i + 1) + ". " +
+(steps[i].instruction || ""));
+}
+return lines.join("\n");
+}
+
+// ------------------------------------------------------------------
+// 操作先ハイライト（手順の focus 定義から対象を開く/選ぶ）
+// focus: {"kind":"comp","name":コンポ名} … そのコンポをビューアで開く
+//        {"kind":"layer","comp":コンポ名,"name":レイヤー名}
+//          … コンポを開き、そのレイヤーを選択する
+// 対象が見つからない場合は例外を投げず、理由をメッセージで返す。
+// ------------------------------------------------------------------
+function findCompItemByName(name) {
+if (typeof app === "undefined" ||!app.project ||!name) { return null;}
+try {
+for (var i = 1; i <= app.project.numItems; i++) {
+var item = app.project.item(i);
+if (item instanceof CompItem && item.name === name) { return item;}
+}
+} catch (e) { return null;}
+return null;
+}
+
+function findLayerInComp(comp, name) {
+if (!comp ||!name) { return null;}
+try {
+for (var i = 1; i <= comp.numLayers; i++) {
+var layer = comp.layer(i);
+if (layer && layer.name === name) { return layer;}
+}
+} catch (e) { return null;}
+return null;
+}
+
+function resolveFocusTarget(focus) {
+if (!focus ||!focus.kind) {
+return { ok: false, comp: null, layer: null,
+message: "この手順には操作先の指定がありません"};
+}
+if (focus.kind === "comp") {
+var comp = findCompItemByName(focus.name);
+if (!comp) {
+return { ok: false, comp: null, layer: null,
+message: "コンポジション「" + focus.name +
+"」が見つかりません。先に「練習コンポ作成」で用意してください。"};
+}
+return { ok: true, comp: comp, layer: null,
+message: "コンポジション「" + focus.name + "」を開きました"};
+}
+if (focus.kind === "layer") {
+var lcomp = findCompItemByName(focus.comp);
+if (!lcomp) {
+return { ok: false, comp: null, layer: null,
+message: "コンポジション「" + focus.comp +
+"」が見つかりません。先に「練習コンポ作成」で用意してください。"};
+}
+var layer = findLayerInComp(lcomp, focus.name);
+if (!layer) {
+return { ok: false, comp: null, layer: null,
+message: "レイヤー「" + focus.name + "」がコンポジション「" +
+focus.comp + "」に見つかりません。" +
+"手順どおりに作成できているか確認してください。"};
+}
+return { ok: true, comp: lcomp, layer: layer,
+message: "レイヤー「" + focus.name + "」を選択しました"};
+}
+return { ok: false, comp: null, layer: null,
+message: "未対応の操作先指定です（kind: " + focus.kind + "）"};
+}
+
+function applyFocus(focus) {
+var resolved = resolveFocusTarget(focus);
+if (!resolved.ok) { return resolved;}
+try {
+resolved.comp.openInViewer();
+if (resolved.layer) {
+for (var i = 1; i <= resolved.comp.numLayers; i++) {
+try { resolved.comp.layer(i).selected = false;}
+catch (e1) { /* 選択解除できないレイヤーは無視 */ }
+}
+resolved.layer.selected = true;
+}
+} catch (e) {
+return { ok: false, comp: null, layer: null,
+message: "操作先を表示できませんでした（" + e.toString() + "）"};
+}
+return resolved;
+}
+
+function setSectionVisible(label, control, visible) {
+try { if (label) { label.visible = visible;}} catch (e) {}
+try { if (control) { control.visible = visible;}} catch (e) {}
+try {
+if (UI.rootPanel) { UI.rootPanel.layout.layout(true);}
+} catch (e) {}
 }
 
 function resultsText() {
@@ -1216,6 +1352,12 @@ lines.push("→ まだ条件を満たしていません。× の項目を直し�
 return lines.join("\n");
 }
 
+function statusLabel(status) {
+if (status === "CLEARED") { return "Clear済み";}
+if (status === "IN_PROGRESS") { return "進行中";}
+return "未着手";
+}
+
 function refreshGuide() {
 var moduleData = currentModuleData();
 if (!UI.moduleTitle) { return;}
@@ -1223,38 +1365,49 @@ if (!moduleData) {
 UI.moduleTitle.text = "Module が選択されていません";
 UI.objectiveText.text = "";
 UI.explanationText.text = "";
+UI.conditionsText.text = "";
 UI.stepText.text = "";
 UI.stepCountText.text = "";
 UI.hintText.text = "";
-UI.conditionsText.text = "";
+UI.notesText.text = "";
+setSectionVisible(UI.notesLabel, UI.notesText, false);
+UI.locationText.text = "";
+UI.focusBtn.enabled = false;
 UI.resultText.text = "";
 return;
 }
 var entry = moduleEntry(Session.lessonId, moduleData.id);
+var status = moduleStatus(Session.lessonId, moduleData.id);
 UI.moduleTitle.text = moduleData.id + " " + moduleData.title +
-"（試行 " + entry.attempts + " 回）";
+"［" + statusLabel(status) + "］（試行 " + entry.attempts + " 回）";
 UI.objectiveText.text = moduleData.objective || "";
 UI.explanationText.text = moduleData.explanation || "";
+UI.conditionsText.text = conditionsText(moduleData);
 var steps = moduleData.steps || [];
 if (Session.stepIndex >= steps.length) {
 Session.stepIndex = Math.max(0, steps.length - 1);
 }
 if (steps.length > 0) {
-UI.stepText.text = steps[Session.stepIndex].instruction || "";
+UI.stepText.text = buildStepsText(moduleData, Session.stepIndex);
 UI.stepCountText.text = "手順 " + (Session.stepIndex + 1) +
 " / " + steps.length;
-var hint = steps[Session.stepIndex].hint || "";
-UI.hintText.text = UI._hintVisible? hint: "";
-UI.hintBtn.enabled = hint.length > 0;
+var step = steps[Session.stepIndex];
+UI.hintText.text = step.hint || "";
+UI.locationText.text = "【場所：" + (step.location || "―") + "】";
+var resolved = step.focus? resolveFocusTarget(step.focus): null;
+UI.focusBtn.enabled = !!(resolved && resolved.ok);
 } else {
 UI.stepText.text = "（手順の記載がありません）";
 UI.stepCountText.text = "手順 0 / 0";
 UI.hintText.text = "";
-UI.hintBtn.enabled = false;
+UI.locationText.text = "";
+UI.focusBtn.enabled = false;
 }
 UI.prevStepBtn.enabled = Session.stepIndex > 0;
 UI.nextStepBtn.enabled = Session.stepIndex < steps.length - 1;
-UI.conditionsText.text = conditionsText(moduleData);
+var notes = moduleData.notes || "";
+UI.notesText.text = notes;
+setSectionVisible(UI.notesLabel, UI.notesText, notes.length > 0);
 UI.resultText.text = resultsText();
 var status = moduleStatus(Session.lessonId, moduleData.id);
 UI.checkBtn.enabled = status!== "CLEARED";
@@ -1384,13 +1537,16 @@ selectModule(this.selection.moduleId);
 }
 };
 
+UI.rootPanel = panel;
 UI.moduleTitle = makeLabel(panel, "Module");
-makeLabel(panel, "");
+makeLabel(panel, "【目標】");
 UI.objectiveText = makeText(panel, "", 36);
-makeLabel(panel, "");
+makeLabel(panel, "【解説】");
 UI.explanationText = makeText(panel, "", 52);
-makeLabel(panel, "");
-UI.stepText = makeText(panel, "", 52);
+makeLabel(panel, "【達成条件】");
+UI.conditionsText = makeText(panel, "", 68);
+makeLabel(panel, "【やること】");
+UI.stepText = makeText(panel, "", 96);
 var stepNav = panel.add("group");
 stepNav.orientation = "row";
 stepNav.alignChildren = ["left", "center"];
@@ -1400,27 +1556,31 @@ UI.stepCountText = stepNav.add("statictext", undefined, "手順 0 / 0");
 UI.prevStepBtn.onClick = function () {
 if (Session.stepIndex > 0) {
 Session.stepIndex--;
-UI._hintVisible = false;
 refreshGuide();
 }
 };
 UI.nextStepBtn.onClick = function () {
 Session.stepIndex++;
-UI._hintVisible = false;
 refreshGuide();
 };
-UI.hintBtn = panel.add("button", undefined, "ヒントを表示");
-UI.hintBtn.alignment = ["fill", "top"];
-UI.hintBtn.onClick = function () {
-UI._hintVisible =!UI._hintVisible;
-this.text = UI._hintVisible? "ヒントを隠す": "ヒントを表示";
-refreshGuide();
-};
+makeLabel(panel, "【ヒント】");
 UI.hintText = makeText(panel, "", 36);
+UI.notesLabel = makeLabel(panel, "【注意事項】");
+UI.notesText = makeText(panel, "", 36);
+UI.locationText = makeLabel(panel, "");
+UI.focusBtn = panel.add("button", undefined, "操作先を表示");
+UI.focusBtn.alignment = ["fill", "top"];
+UI.focusBtn.onClick = function () {
+var moduleData = currentModuleData();
+if (!moduleData) { return;}
+var steps = moduleData.steps || [];
+var step = steps[Session.stepIndex];
+if (!step ||!step.focus) { return;}
+var res = applyFocus(step.focus);
+UI.resultText.text = res.message;
+};
 
-makeLabel(panel, "");
-UI.conditionsText = makeText(panel, "", 52);
-makeLabel(panel, "");
+makeLabel(panel, "【確認結果】");
 UI.resultText = makeText(panel, "", 68);
 
 var actions = panel.add("group");
@@ -1529,6 +1689,13 @@ loadCatalog: loadCatalog,
 loadLesson: loadLesson,
 moduleStatus: moduleStatus,
 isUnlocked: isUnlocked,
+conditionMarker: conditionMarker,
+buildConditionsText: buildConditionsText,
+buildStepsText: buildStepsText,
+findCompItemByName: findCompItemByName,
+findLayerInComp: findLayerInComp,
+resolveFocusTarget: resolveFocusTarget,
+applyFocus: applyFocus,
 loadProgress: loadProgress,
 saveProgress: saveProgress,
 lessonIdOfModule: lessonIdOfModule,

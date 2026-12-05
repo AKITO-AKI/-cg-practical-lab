@@ -18,7 +18,7 @@ Node.js でパースできない。検証では先頭が `#` の行を除去し�
 ExtendScript のオブジェクトモデル（`app.project` / CompItem /
 FootageItem / FolderItem / Layer 各種 / Property ツリー）と
 File / Folder I/O をスタブで再現し、UI を起動せずにパネルの
-中核ロジックだけを実行して検証する。35 項目すべてパス（2026-12-05）。
+中核ロジックだけを実行して検証する。53 項目すべてパス（2026-12-05）。
 
 - 自前 JSON ポリフィルで catalog + 全 29 Lesson（253 Module:
   番号付き 224 + Summary 29）をパースできること
@@ -40,6 +40,28 @@ File / Folder I/O をスタブで再現し、UI を起動せずにパネルの
   読み書きと、旧フラット形式 progress.json の読み込み時移行
   （状態・試行回数・手動完了フラグの保持、Lesson 状態の再計算、
   移行後のファイル保存し直し、移行データでのロック判定）
+
+### 2b. ガイド表示・操作先ハイライトの検証（2026-12-05 追加）
+
+パネル UI を Blender 編 / Unity 編と同構成に刷新した際に、
+表示用ロジックと操作先ハイライトを検証項目へ追加した。
+
+- 達成条件マーカー `conditionMarker`: 結果なし→［未確認］、
+  PASS→［合格］、FAIL→［未達成］、MANUAL_PENDING /
+  NOT_IMPLEMENTED→［要確認］、手動完了で CLEARED の場合は
+  本人確認分も［合格］へ読み替え
+- `buildConditionsText`: マーカー付き条件一覧、VISUAL の
+  「本人確認」表記、チェックリスト併記、未確認時の案内文
+- `buildStepsText`: 全手順一覧の ✓（完了）/ ▶（現在）/ ・（未達）
+  マーカーと番号付け
+- 操作先ハイライト: `findCompItemByName` / `findLayerInComp` の
+  名前検索、`applyFocus` によるコンポ表示とレイヤー選択
+  （他のレイヤーの選択解除を含む）、対象が無い場合・未対応 kind・
+  focus 自体が無い場合に例外を投げず ok=false と理由を返すこと
+- 拡充データ品質監査: 全 29 Lesson / 253 Module について
+  explanation 非空、手順 3〜6 件、全手順に location、
+  MANUAL・VISUAL 条件への checklist 付与、定型文
+  （ボイラープレート）の残存ゼロを機械チェック
 
 ### 3. カリキュラム変換の検証（tools/convert_ae.py）
 
