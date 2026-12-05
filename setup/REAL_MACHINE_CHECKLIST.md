@@ -17,9 +17,22 @@
       osascript のフォルダ選択・`open` の実挙動は未検証）
 - [ ] 初回実行時の Gatekeeper 挙動（右クリック→「開く」が必要か）を
       確認し、必要なら `00_はじめに.md` の案内どおりで開けること
-- [ ] Windows 実機で `windows_setup.bat` を実行し、4ステップが
-      完了すること（作成環境では未実行。特に AE コピーの管理者権限
-      まわりと日本語表示の文字コードを確認）
+- [ ] Windows 実機で `windows_setup.bat` をダブルクリック実行し、
+      4ステップが完了すること（作成環境では PowerShell の構文検証と
+      ロジックのスモークテストまで実施済み。以下は実機でのみ確認可能）
+  - [ ] UAC 昇格: 非管理者で起動 →「ユーザー アカウント制御」で
+        「はい」→ 管理者で再起動して全ステップが進むこと。
+        「いいえ」の場合は AE だけが「管理者権限が必要です」と
+        表示されてスキップされ、他が完了すること
+  - [ ] Blender 検出: `%ProgramFiles%\Blender Foundation\Blender *`
+        から blender.exe が見つかり、アドオン導入まで進むこと
+  - [ ] AE コピー: `Adobe After Effects *\Support Files\Scripts\
+        ScriptUI Panels` へ jsx と Lessons がコピーされること
+  - [ ] Unity フォルダ選択ダイアログが表示され、選んだプロジェクトの
+        `Packages` へコピーされること（キャンセル時はスキップ表示）
+  - [ ] 日本語表示が文字化けしないこと（.bat は ASCII のみ、
+        .ps1 は UTF-8 BOM 付きで保存されている）
+  - [ ] `installers\install_log.txt` に実行ログが残ること
 
 ## Blender（Blender 4.5 LTS 実機）
 

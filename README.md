@@ -18,7 +18,7 @@
 | `aftereffects_practical_lab/` | After Effects ScriptUIパネル（ExtendScript / AE 2024・2025想定、`panel/CG_Practical_Lab.jsx`） |
 | `hub_app/` | 統合アプリ（ゼロビルドのローカルWebアプリ。ダッシュボード・カリキュラム閲覧・3領域の進捗統合。`index.html` をブラウザで開くだけで動作） |
 | `setup/` | セットアップガイド（`SETUP.md`）と実機検証チェックリスト（`REAL_MACHINE_CHECKLIST.md`） |
-| `release/CG_PRACTICAL_LAB_v0.1/` | 配布用リリースパッケージ。入口は `00_はじめに.md`。ダブルクリックで導入できるインストーラー（`installers/macos_setup.command` / `windows_setup.bat`）、Blender アドオン ZIP、Unity パッケージ（.tgz＋フォルダ版）、AE パネル、統合アプリを同梱 |
+| `release/CG_PRACTICAL_LAB_v0.1/` | 配布用リリースパッケージ。入口は `00_はじめに.md`。ダブルクリックで導入できるインストーラー（`installers/macos_setup.command` / Windows は `windows_setup.bat`＋本体 `windows_setup.ps1`）、Blender アドオン ZIP、Unity パッケージ（.tgz＋フォルダ版）、AE パネル、統合アプリを同梱 |
 | `tools/` | カリキュラム変換・統合データ生成ツール |
 | `docs/` | ロードマップ等のドキュメント |
 

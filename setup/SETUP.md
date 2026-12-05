@@ -11,7 +11,10 @@ PC 内のローカル JSON に保存されます。
 
 - **macOS**: `installers/macos_setup.command` をダブルクリック
 - **Windows**: `installers/windows_setup.bat` をダブルクリック
-  （After Effects まで入れる場合は右クリック→「管理者として実行」）
+  （本体は `windows_setup.ps1`。After Effects のコピーに必要な
+  管理者権限は、途中で出る「ユーザー アカウント制御」で「はい」を
+  押せば自動で昇格します。断った場合は AE だけスキップされ、
+  他はそのまま完了します）
 
 セットアップスクリプトが、入っているホストアプリを自動で見つけて
 次をすべて行います（入っていないソフトは自動でスキップ、
@@ -21,7 +24,7 @@ PC 内のローカル JSON に保存されます。
 |---|---|
 | Blender | アドオンのインストール＋有効化＋設定保存 |
 | After Effects | `Scripts/ScriptUI Panels` へパネルと Lessons をコピー（macOS は sudo、Windows は管理者権限が必要） |
-| Unity | プロジェクトを選ぶ（Windows はパス入力）と `Packages/` へパッケージをコピー |
+| Unity | プロジェクトをフォルダ選択ダイアログで選ぶと `Packages/` へパッケージをコピー |
 | 統合アプリ | 書類フォルダの `CG_Practical_LAB_Hub` へコピーし、最後にブラウザで開く |
 
 以下（第1節〜）は、スクリプトが使えない場合の **手動導入の
