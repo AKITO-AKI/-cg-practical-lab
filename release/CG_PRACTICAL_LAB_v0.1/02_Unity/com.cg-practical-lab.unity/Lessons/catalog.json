@@ -1,0 +1,193 @@
+{
+  "course_id": "cg_practical_lab",
+  "description": "Blender / Unity / After Effects を実操作で学ぶ初心者向けチュートリアル。Unity 編 全37 Lessons（UN-00〜UN-36）を収録。",
+  "lessons": [
+    {
+      "file": "UN-00.json",
+      "id": "UN-00",
+      "title": "Unityとは・開発環境"
+    },
+    {
+      "file": "UN-01.json",
+      "id": "UN-01",
+      "title": "Unity Editor基礎"
+    },
+    {
+      "file": "UN-02.json",
+      "id": "UN-02",
+      "title": "Project・Asset管理"
+    },
+    {
+      "file": "UN-03.json",
+      "id": "UN-03",
+      "title": "Scene・GameObject"
+    },
+    {
+      "file": "UN-04.json",
+      "id": "UN-04",
+      "title": "Transform・Hierarchy"
+    },
+    {
+      "file": "UN-05.json",
+      "id": "UN-05",
+      "title": "Componentの仕組み"
+    },
+    {
+      "file": "UN-06.json",
+      "id": "UN-06",
+      "title": "Prefab"
+    },
+    {
+      "file": "UN-07.json",
+      "id": "UN-07",
+      "title": "3DモデルのImport"
+    },
+    {
+      "file": "UN-08.json",
+      "id": "UN-08",
+      "title": "Material・Shader基礎"
+    },
+    {
+      "file": "UN-09.json",
+      "id": "UN-09",
+      "title": "Camera"
+    },
+    {
+      "file": "UN-10.json",
+      "id": "UN-10",
+      "title": "Lighting"
+    },
+    {
+      "file": "UN-11.json",
+      "id": "UN-11",
+      "title": "Render Pipeline・Shader Graph"
+    },
+    {
+      "file": "UN-12.json",
+      "id": "UN-12",
+      "title": "C#開発環境"
+    },
+    {
+      "file": "UN-13.json",
+      "id": "UN-13",
+      "title": "C#変数・データ型・演算子"
+    },
+    {
+      "file": "UN-14.json",
+      "id": "UN-14",
+      "title": "C#制御構造・メソッド"
+    },
+    {
+      "file": "UN-15.json",
+      "id": "UN-15",
+      "title": "C#配列・クラス・オブジェクト指向"
+    },
+    {
+      "file": "UN-16.json",
+      "id": "UN-16",
+      "title": "MonoBehaviourとUnityの実行構造"
+    },
+    {
+      "file": "UN-17.json",
+      "id": "UN-17",
+      "title": "GameObject・Componentの制御"
+    },
+    {
+      "file": "UN-18.json",
+      "id": "UN-18",
+      "title": "Input System"
+    },
+    {
+      "file": "UN-19.json",
+      "id": "UN-19",
+      "title": "Character Controller"
+    },
+    {
+      "file": "UN-20.json",
+      "id": "UN-20",
+      "title": "Camera Follow"
+    },
+    {
+      "file": "UN-21.json",
+      "id": "UN-21",
+      "title": "Physics基礎"
+    },
+    {
+      "file": "UN-22.json",
+      "id": "UN-22",
+      "title": "Collision・Trigger"
+    },
+    {
+      "file": "UN-23.json",
+      "id": "UN-23",
+      "title": "Animation Clip"
+    },
+    {
+      "file": "UN-24.json",
+      "id": "UN-24",
+      "title": "Animator Controller"
+    },
+    {
+      "file": "UN-25.json",
+      "id": "UN-25",
+      "title": "Blend Tree"
+    },
+    {
+      "file": "UN-26.json",
+      "id": "UN-26",
+      "title": "Raycast"
+    },
+    {
+      "file": "UN-27.json",
+      "id": "UN-27",
+      "title": "UI・Event System"
+    },
+    {
+      "file": "UN-28.json",
+      "id": "UN-28",
+      "title": "Script間連携・状態管理"
+    },
+    {
+      "file": "UN-29.json",
+      "id": "UN-29",
+      "title": "Audio"
+    },
+    {
+      "file": "UN-30.json",
+      "id": "UN-30",
+      "title": "2D制作基礎"
+    },
+    {
+      "file": "UN-31.json",
+      "id": "UN-31",
+      "title": "2D Physics・操作"
+    },
+    {
+      "file": "UN-32.json",
+      "id": "UN-32",
+      "title": "2D Animation・Tilemap"
+    },
+    {
+      "file": "UN-33.json",
+      "id": "UN-33",
+      "title": "Level Design・空間設計"
+    },
+    {
+      "file": "UN-34.json",
+      "id": "UN-34",
+      "title": "Debug・Testing・Optimization"
+    },
+    {
+      "file": "UN-35.json",
+      "id": "UN-35",
+      "title": "Build・配布"
+    },
+    {
+      "file": "UN-36.json",
+      "id": "UN-36",
+      "title": "最終制作・統合実習"
+    }
+  ],
+  "title": "CG PRACTICAL LAB",
+  "version": "1.0"
+}

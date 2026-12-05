@@ -1,0 +1,481 @@
+{
+  "lesson_id": "UN-32",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "複数Sprite画像が個別SpriteまたはSprite SheetとしてImportされている。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-32-01",
+      "lesson_id": "UN-32",
+      "notes": "Sliceの格子サイズは教材画像の寸法に合わせる。",
+      "objective": "複数Sprite画像が個別SpriteまたはSprite SheetとしてImportされている。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "教材画像をAssetsへImport"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Sprite Sheetの場合Sprite ModeをMultiple"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Sprite Editorを開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Slice方式を教材指定に設定"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Slice"
+        },
+        {
+          "expected_action": "",
+          "hint": "必要なSpriteフレームがProject上に分割表示される。",
+          "instruction": "Apply。"
+        }
+      ],
+      "title": "Spriteの複数素材準備"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Animation Windowを開き、対象ObjectのAnimation編集場所を識別できる。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-32-02",
+      "lesson_id": "UN-32",
+      "notes": "Animation Clip保存時はAssets内の専用フォルダを選ぶ。",
+      "objective": "Animation Windowを開き、対象ObjectのAnimation編集場所を識別できる。",
+      "prerequisites": [
+        "UN-32-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "キャラクターObjectを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Window > Animation > Animation"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Animation Windowの表示を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "Animation Windowに対象Objectと作成Animation Clipが表示される。",
+          "instruction": "Createを押し、Assets/Animationsに「Idle.anim」を保存。"
+        }
+      ],
+      "title": "Animation Windowの確認"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Idle ClipにSpriteフレームが時系列で登録されている。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-32-03",
+      "lesson_id": "UN-32",
+      "notes": "録画ボタンがONの間は意図しないPropertyも記録され得る。",
+      "objective": "Idle ClipにSpriteフレームが時系列で登録されている。",
+      "prerequisites": [
+        "UN-32-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Animation Windowで録画状態を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Sprite RendererのSpriteプロパティを選ぶ"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "各時刻にフレームSpriteを設定"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "録画停止"
+        },
+        {
+          "expected_action": "",
+          "hint": "Idle.animに複数Sprite Keyがあり、Previewでループ表示できる。",
+          "instruction": "Previewで再生。"
+        }
+      ],
+      "title": "Idle Animation Clip作成"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "ClipのSamplesまたは時間配置を変更して再生速度を調整できる。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-32-04",
+      "lesson_id": "UN-32",
+      "notes": "速度調整時はフレーム数とClip全体の長さを両方見る。",
+      "objective": "ClipのSamplesまたは時間配置を変更して再生速度を調整できる。",
+      "prerequisites": [
+        "UN-32-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Idle.animを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Animation WindowのSamples値を変更"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Preview"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "必要ならKeyframe間隔を移動"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "速度差を比較"
+        },
+        {
+          "expected_action": "",
+          "hint": "指定Samplesまたはフレーム間隔で動きが再生される。",
+          "instruction": "指定値に戻す。"
+        }
+      ],
+      "title": "Animation速度調整"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Animator Controllerがキャラクターに割り当てられている。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-32-05",
+      "lesson_id": "UN-32",
+      "notes": "Animation ClipとControllerは別のAssetである。",
+      "objective": "Animator Controllerがキャラクターに割り当てられている。",
+      "prerequisites": [
+        "UN-32-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Assets/AnimationsでCreate > Animator Controller"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "「Player2D.controller」と命名"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "キャラクターObjectを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Animator ComponentのControllerへ割当"
+        },
+        {
+          "expected_action": "",
+          "hint": "Animator ComponentがPlayer2D.controllerを参照している。",
+          "instruction": "Animator Windowで開く。"
+        }
+      ],
+      "title": "Animator Controllerの作成"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Idle StateをEntryから再生する基本構造がある。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-32-06",
+      "lesson_id": "UN-32",
+      "notes": "Stateの色や矢印でDefaultと遷移を確認する。",
+      "objective": "Idle StateをEntryから再生する基本構造がある。",
+      "prerequisites": [
+        "UN-32-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Animator WindowへIdle.animをドラッグ"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Stateを確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "EntryからIdleへの遷移を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Idleを右クリックしてSet as Layer Default State"
+        },
+        {
+          "expected_action": "",
+          "hint": "Idleがオレンジ色のDefault Stateとなり再生される。",
+          "instruction": "Playで確認。"
+        }
+      ],
+      "title": "Stateと遷移の設定"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Grid配下にTilemapがあり、Tile Paletteからタイルを配置できる。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-32-07",
+      "lesson_id": "UN-32",
+      "notes": "Tile asset作成先はAssets内の専用フォルダにする。",
+      "objective": "Grid配下にTilemapがあり、Tile Paletteからタイルを配置できる。",
+      "prerequisites": [
+        "UN-32-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Hierarchy右クリック"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "2D Object > Tilemap > Rectangular"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "GridとTilemap生成を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Window > 2D > Tile Palette"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "新規Paletteを作成"
+        },
+        {
+          "expected_action": "",
+          "hint": "Grid/Tilemap構造があり、Tile Paletteに教材タイルが登録される。",
+          "instruction": "SpriteをTile化して登録。"
+        }
+      ],
+      "title": "TilemapとGridの作成"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Tilemap上に簡単な床と壁のマップが構成されている。（確認対象は上記手順の最終状態とする）",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "UN-32-EX01",
+      "lesson_id": "UN-32",
+      "notes": "描画対象Tilemapが選択されているか、PaletteのActive Tilemapを確認する。",
+      "objective": "Tilemap上に簡単な床と壁のマップが構成されている。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Tile Paletteで床Tileを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Sceneビューで横床を描く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "壁Tileを選択して壁を描く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Eraseで不要Tileを消す"
+        },
+        {
+          "expected_action": "",
+          "hint": "教材指定の床・壁形状がTilemap上に描画され、欠けや不要Tileがない。",
+          "instruction": "Gameビューで確認。"
+        }
+      ],
+      "supplementary": true,
+      "title": "Tilemapの床・壁配置"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "UN-32の総合成果が保存され、主要機能の動作を確認済みである。確認できない視覚/操作項目は本人確認記録を残す。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-32-SUMMARY",
+      "lesson_id": "UN-32",
+      "notes": "Summaryは通常ModuleのClear自動継承ではない。総合課題を実行し、保存・起動・操作を個別に確認してClearとする。",
+      "objective": "Lesson内の主要操作を自分で順番に実施し、成果SceneまたはBuildを再確認できる。",
+      "prerequisites": [
+        "UN-32-01",
+        "UN-32-02",
+        "UN-32-03",
+        "UN-32-04",
+        "UN-32-05",
+        "UN-32-06",
+        "UN-32-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE＋STATE＋MANUAL（必要な個別要素はVISUAL/PROPERTYを併用）",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "SpriteフレームをImport/Slice"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Idle.animを作りAnimation WindowでSprite Keyを設定"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Animator ControllerへClipを配置しDefault Stateを設定"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Grid/Tilemapを作成しTile PaletteへTileを登録"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Tilemapへ床/壁を描く"
+        },
+        {
+          "expected_action": "",
+          "hint": "通常Moduleの成果を一度に全部作り直さず、保存済みScene/Assetを順に再利用してチェックリストで確認する。",
+          "instruction": "Gameビューでアニメーションとマップを確認する。"
+        }
+      ],
+      "title": "Summary｜Lesson Summary課題"
+    }
+  ],
+  "objective": "Sprite AnimationとTilemapを用いて、2Dキャラクターの簡単な動きとタイルベースの床・壁を作成する。",
+  "prerequisites": [],
+  "title": "2D Animation・Tilemap"
+}

@@ -1,0 +1,432 @@
+{
+  "lesson_id": "UN-12",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "FirstScript.csがProject内に存在し、開ける。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-12-01",
+      "lesson_id": "UN-12",
+      "notes": "ファイル名とclass名は一致させる。",
+      "objective": "C# Scriptがテキストで記述するプログラムであることとAssetとして保存されることを確認する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "ProjectウィンドウでAssetsを開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "右クリックCreate > C# Script"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "「FirstScript」と命名"
+        },
+        {
+          "expected_action": "",
+          "hint": "拡張子.csとAssetアイコンを確認。",
+          "instruction": "Assetを選択しInspector/IDEで開く。"
+        }
+      ],
+      "title": "C#とは"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Unity ObjectとC# Script/Componentの対応を説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-12-02",
+      "lesson_id": "UN-12",
+      "notes": "Unity用ScriptにはUnity API/MonoBehaviour等の規約がある。",
+      "objective": "Unity ScriptがGameObjectの動作を記述する役割を確認する。",
+      "prerequisites": [
+        "UN-12-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Hierarchyで空GameObjectを作成"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Scriptを開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "MonoBehaviour継承行を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "Script単体とGameObjectに付くComponentの違いを見る。",
+          "instruction": "Unityへ戻りComponentとして追加できる対象か確認。"
+        }
+      ],
+      "title": "UnityとC#の関係"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Unityから選択したエディターで.csを開ける。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-12-03",
+      "lesson_id": "UN-12",
+      "notes": "エディター設定とUnityのコンパイル機能は別。",
+      "objective": "Unityから外部コードエディターを設定し、Scriptを開く。",
+      "prerequisites": [
+        "UN-12-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Edit > Preferences > External Toolsを開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "External Script Editorを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Scriptをダブルクリック"
+        },
+        {
+          "expected_action": "",
+          "hint": "IDE未導入時は使用可能なエディターを確認して設定。",
+          "instruction": "指定IDEで開くことを確認。"
+        }
+      ],
+      "title": "コードエディター"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "HelloUnity.csが保存され、構文エラーなくUnityへ戻る。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-12-04",
+      "lesson_id": "UN-12",
+      "notes": "保存前にUnityへ戻ると変更が反映されない場合がある。",
+      "objective": "新規Scriptの基本構造を読み、保存できる。",
+      "prerequisites": [
+        "UN-12-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Assets/Scripts Folderを作成"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Create C# Script"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "名前を「HelloUnity」"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "IDEで開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "教材の最小コードを確認/入力"
+        },
+        {
+          "expected_action": "",
+          "hint": "波括弧の対応とclass名を確認。",
+          "instruction": "保存。"
+        }
+      ],
+      "title": "Scriptの作成"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "InspectorにHelloUnity Componentが表示される。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-12-05",
+      "lesson_id": "UN-12",
+      "notes": "コンパイルErrorがあるScriptはComponent追加できない。",
+      "objective": "Script ComponentをGameObjectへ追加する。",
+      "prerequisites": [
+        "UN-12-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Hierarchyで空Objectを作成"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "HelloUnity.csをInspectorへドラッグ"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Componentとして表示されることを確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "ドラッグ先はHierarchy ObjectまたはInspector。",
+          "instruction": "Object名を整理。"
+        }
+      ],
+      "title": "Scriptのアタッチ"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "変更がUnityへ反映され、コンパイル結果を確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-12-06",
+      "lesson_id": "UN-12",
+      "notes": "コンパイル中にPlay/編集を連打しない。",
+      "objective": "Script変更時にUnityがコンパイルし、エラーを表示する流れを確認する。",
+      "prerequisites": [
+        "UN-12-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "IDEで指定コードを保存"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Unityへ戻る"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Compilation待機"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Consoleを開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "UnityのCompile待機が終わってから操作する。",
+          "instruction": "成功/失敗表示とScript状態を確認。"
+        }
+      ],
+      "title": "コンパイル"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "ConsoleでErrorを特定し、修正後に該当Errorが消える。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-12-07",
+      "lesson_id": "UN-12",
+      "notes": "ConsoleをClearするだけでは修正にならない。",
+      "objective": "ConsoleのError/Warning/Logを確認し、エラー行を開く。",
+      "prerequisites": [
+        "UN-12-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Window > General > Console"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "教材Errorを発生させるか既存Errorを確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "行をクリック"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "IDEで位置を開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "最初のErrorから読み、後続Errorが連鎖か確認。",
+          "instruction": "コードを戻してError解消。"
+        }
+      ],
+      "title": "Consoleとエラー"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "コメントがコード実行に影響しないことを確認し、主要構造を指摘できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-12-08",
+      "lesson_id": "UN-12",
+      "notes": "コメントアウトで必要処理を無効化しない。",
+      "objective": "コメントと処理行を区別し、教材Scriptを上から読める。",
+      "prerequisites": [
+        "UN-12-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Scriptに//コメントを追加"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "保存"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Unityでコンパイル確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "//は行コメント、/* */は範囲コメント。",
+          "instruction": "class/field/methodの位置を教材注釈と照合。"
+        }
+      ],
+      "title": "コメントとコードの読み方"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "FirstScriptがComponentとして付与され、実行時ログを確認でき、Consoleに該当コンパイルErrorがない。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-12-SUMMARY",
+      "lesson_id": "UN-12",
+      "notes": "Summaryは通常ModuleのClearを自動継承しない。統合状態・保存・再実行を独立に確認する。",
+      "objective": "新規Scriptを作成し、IDEで編集、GameObjectへAttach、UnityでCompileし、Debug.Logを出してConsoleで確認する。",
+      "prerequisites": [
+        "UN-12-01",
+        "UN-12-02",
+        "UN-12-03",
+        "UN-12-04",
+        "UN-12-05",
+        "UN-12-06",
+        "UN-12-07",
+        "UN-12-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE＋STATE＋MANUAL（Lessonに応じPROPERTY/VISUALを併用）",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "通常Moduleで作成したAsset/Scene/Scriptを再利用し、チェックリストに沿って順番に統合する。",
+          "instruction": "新規Scriptを作成し、IDEで編集、GameObjectへAttach、UnityでCompileし、Debug.Logを出してConsoleで確認する。"
+        }
+      ],
+      "title": "Summary｜最初のC# Scriptを作成・実行"
+    }
+  ],
+  "objective": "新規Scriptを作成し、IDEで編集、GameObjectへAttach、UnityでCompileし、Debug.Logを出してConsoleで確認する。",
+  "prerequisites": [],
+  "title": "C#開発環境"
+}

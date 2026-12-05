@@ -1,0 +1,437 @@
+{
+  "lesson_id": "AE-08",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "同じ始点・終点でも補間設定の違いが再生結果に現れ、Graph Editorの変更を説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-08-01",
+      "lesson_id": "AE-08",
+      "notes": "操作対象の選択ミスに注意。ショートカットは環境設定やOSで異なることがある。破壊的な変更前にプロジェクトを保存する。",
+      "objective": "「補間の基本」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Timelineで対象Keyframeを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "右クリック／Animationメニューで補間方式を変更"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Graph Editorを開いて曲線を調整"
+        },
+        {
+          "expected_action": "",
+          "hint": "迷ったら対象Layer／パネルを選択してから操作する。値を変更する前に現在値を記録し、結果を比較する。",
+          "instruction": "再生して動きの差を観察する。"
+        }
+      ],
+      "title": "補間の基本"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "同じ始点・終点でも補間設定の違いが再生結果に現れ、Graph Editorの変更を説明できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-08-02",
+      "lesson_id": "AE-08",
+      "notes": "操作対象の選択ミスに注意。ショートカットは環境設定やOSで異なることがある。破壊的な変更前にプロジェクトを保存する。",
+      "objective": "「Linear」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+      "prerequisites": [
+        "AE-08-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Timelineで対象Keyframeを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "右クリック／Animationメニューで補間方式を変更"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Graph Editorを開いて曲線を調整"
+        },
+        {
+          "expected_action": "",
+          "hint": "迷ったら対象Layer／パネルを選択してから操作する。値を変更する前に現在値を記録し、結果を比較する。",
+          "instruction": "再生して動きの差を観察する。"
+        }
+      ],
+      "title": "Linear"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "同じ始点・終点でも補間設定の違いが再生結果に現れ、Graph Editorの変更を説明できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-08-03",
+      "lesson_id": "AE-08",
+      "notes": "操作対象の選択ミスに注意。ショートカットは環境設定やOSで異なることがある。破壊的な変更前にプロジェクトを保存する。",
+      "objective": "「Hold」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+      "prerequisites": [
+        "AE-08-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Timelineで対象Keyframeを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "右クリック／Animationメニューで補間方式を変更"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Graph Editorを開いて曲線を調整"
+        },
+        {
+          "expected_action": "",
+          "hint": "迷ったら対象Layer／パネルを選択してから操作する。値を変更する前に現在値を記録し、結果を比較する。",
+          "instruction": "再生して動きの差を観察する。"
+        }
+      ],
+      "title": "Hold"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "同じ始点・終点でも補間設定の違いが再生結果に現れ、Graph Editorの変更を説明できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-08-04",
+      "lesson_id": "AE-08",
+      "notes": "操作対象の選択ミスに注意。ショートカットは環境設定やOSで異なることがある。破壊的な変更前にプロジェクトを保存する。",
+      "objective": "「Bezier」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+      "prerequisites": [
+        "AE-08-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Timelineで対象Keyframeを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "右クリック／Animationメニューで補間方式を変更"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Graph Editorを開いて曲線を調整"
+        },
+        {
+          "expected_action": "",
+          "hint": "迷ったら対象Layer／パネルを選択してから操作する。値を変更する前に現在値を記録し、結果を比較する。",
+          "instruction": "再生して動きの差を観察する。"
+        }
+      ],
+      "title": "Bezier"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "同じ始点・終点でも補間設定の違いが再生結果に現れ、Graph Editorの変更を説明できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-08-05",
+      "lesson_id": "AE-08",
+      "notes": "操作対象の選択ミスに注意。ショートカットは環境設定やOSで異なることがある。破壊的な変更前にプロジェクトを保存する。",
+      "objective": "「Easy Ease」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+      "prerequisites": [
+        "AE-08-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Timelineで対象Keyframeを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "右クリック／Animationメニューで補間方式を変更"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Graph Editorを開いて曲線を調整"
+        },
+        {
+          "expected_action": "",
+          "hint": "迷ったら対象Layer／パネルを選択してから操作する。値を変更する前に現在値を記録し、結果を比較する。",
+          "instruction": "再生して動きの差を観察する。"
+        }
+      ],
+      "title": "Easy Ease"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "同じ始点・終点でも補間設定の違いが再生結果に現れ、Graph Editorの変更を説明できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-08-06",
+      "lesson_id": "AE-08",
+      "notes": "操作対象の選択ミスに注意。ショートカットは環境設定やOSで異なることがある。破壊的な変更前にプロジェクトを保存する。",
+      "objective": "「Ease In・Ease Out」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+      "prerequisites": [
+        "AE-08-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Timelineで対象Keyframeを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "右クリック／Animationメニューで補間方式を変更"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Graph Editorを開いて曲線を調整"
+        },
+        {
+          "expected_action": "",
+          "hint": "迷ったら対象Layer／パネルを選択してから操作する。値を変更する前に現在値を記録し、結果を比較する。",
+          "instruction": "再生して動きの差を観察する。"
+        }
+      ],
+      "title": "Ease In・Ease Out"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "同じ始点・終点でも補間設定の違いが再生結果に現れ、Graph Editorの変更を説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-08-07",
+      "lesson_id": "AE-08",
+      "notes": "操作対象の選択ミスに注意。ショートカットは環境設定やOSで異なることがある。破壊的な変更前にプロジェクトを保存する。",
+      "objective": "「Speed Graph」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+      "prerequisites": [
+        "AE-08-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Timelineで対象Keyframeを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "右クリック／Animationメニューで補間方式を変更"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Graph Editorを開いて曲線を調整"
+        },
+        {
+          "expected_action": "",
+          "hint": "迷ったら対象Layer／パネルを選択してから操作する。値を変更する前に現在値を記録し、結果を比較する。",
+          "instruction": "再生して動きの差を観察する。"
+        }
+      ],
+      "title": "Speed Graph"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "同じ始点・終点でも補間設定の違いが再生結果に現れ、Graph Editorの変更を説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-08-08",
+      "lesson_id": "AE-08",
+      "notes": "操作対象の選択ミスに注意。ショートカットは環境設定やOSで異なることがある。破壊的な変更前にプロジェクトを保存する。",
+      "objective": "「Value Graph」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+      "prerequisites": [
+        "AE-08-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Timelineで対象Keyframeを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "右クリック／Animationメニューで補間方式を変更"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Graph Editorを開いて曲線を調整"
+        },
+        {
+          "expected_action": "",
+          "hint": "迷ったら対象Layer／パネルを選択してから操作する。値を変更する前に現在値を記録し、結果を比較する。",
+          "instruction": "再生して動きの差を観察する。"
+        }
+      ],
+      "title": "Value Graph"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "同じ始点・終点でも補間設定の違いが再生結果に現れ、Graph Editorの変更を説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-08-09",
+      "lesson_id": "AE-08",
+      "notes": "操作対象の選択ミスに注意。ショートカットは環境設定やOSで異なることがある。破壊的な変更前にプロジェクトを保存する。",
+      "objective": "「速度・加速度の調整」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+      "prerequisites": [
+        "AE-08-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Timelineで対象Keyframeを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "右クリック／Animationメニューで補間方式を変更"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Graph Editorを開いて曲線を調整"
+        },
+        {
+          "expected_action": "",
+          "hint": "迷ったら対象Layer／パネルを選択してから操作する。値を変更する前に現在値を記録し、結果を比較する。",
+          "instruction": "再生して動きの差を観察する。"
+        }
+      ],
+      "title": "速度・加速度の調整"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "同一移動にLinearとEase系など異なる補間を適用し、Graph Editorの調整前後を再生比較して説明できる。",
+          "type": "VISUAL"
+        },
+        {
+          "check": "project_saved",
+          "description": "プロジェクトが .aep ファイルとして保存されている",
+          "operator": "==",
+          "type": "STATE",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-08-SUMMARY",
+      "lesson_id": "AE-08",
+      "notes": "",
+      "objective": "同じ移動でも異なる動きになるようカーブを調整。各Moduleで作成した操作結果を一つのプロジェクト内でまとめ、作業ファイルを保存する。",
+      "prerequisites": [
+        "AE-08-01",
+        "AE-08-02",
+        "AE-08-03",
+        "AE-08-04",
+        "AE-08-05",
+        "AE-08-06",
+        "AE-08-07",
+        "AE-08-08",
+        "AE-08-09"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL + STATE（プロジェクト保存状態も確認）",
+      "steps": [],
+      "title": "Summary｜同じ移動でも異なる動きになるようカーブを調整"
+    }
+  ],
+  "notes": "After Effectsを起動できること。未経験者は各Moduleを上から順に実施し、途中で不明な表示が出た場合は保存してから確認する。",
+  "objective": "",
+  "prerequisites": [],
+  "title": "Interpolation・Graph Editor"
+}

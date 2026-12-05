@@ -19,10 +19,11 @@
   - **進捗フォーマット統一**: AE パネルがフラット形式（トップレベル `modules`）で書いていた progress.json を、Blender / Unity と共通のネスト形式（`lessons → modules`）へ変更。旧フラット形式のファイルは読み込み時に自動移行（状態・試行回数・手動完了フラグを保持し、Lesson 状態を再計算して保存し直す）。AE テストに移行ケースを追加し 35 件全パス。統合アプリは両形式対応のまま（後方互換として維持）
   - **全スイート監査（2026-12-05）**: Blender スタブテスト 54 件全パス / AE ロジックテスト 35 件全パス / 統合アプリ スモークテスト 9 件全パス（`hub_app/tests/run_hub_smoke.js` として新規に保存）/ Unity C# 機械チェック OK / `tools/build_hub_data.py` 再生成で 99 Lessons・番号付き 789・Summary 99・補足演習 10 を再確認
   - **データ整合性監査**: 3 ホスト全 Lesson JSON のパース、Module ID の全域一意性（898 件・重複 0）、各ホストの catalog と Lesson ファイルの一致、module の lesson_id 整合、前提（prerequisites）参照の存在と同一 Lesson 内であることを検証し、問題 0 件
+- **P7 リリースパッケージ＆インストーラー** ✅：`release/CG_PRACTICAL_LAB_v0.1/` を作成。入口ドキュメント `00_はじめに.md`、Blender アドオン ZIP（フォルダごと圧縮、そのまま「ディスクからインストール」可能）、Unity UPM tarball（`package/` プレフィックス）＋フォルダ版、AE パネル一式、統合アプリを同梱。インストーラー `installers/macos_setup.command`（ダブルクリック実行。Blender 自動導入＝ヘッドレスで install_blender_addon.py を実行し install→enable→設定保存、AE は sudo コピー、Unity は osascript のフォルダ選択で Packages へコピー、統合アプリは書類フォルダへコピーして開く）と `installers/windows_setup.bat`（同等範囲、管理者権限の注意付き）を実装。検証: ZIP 解凍コピーに対するスタブテスト 54 件全パス、install_blender_addon.py は偽 bpy で呼び出し順と成功/失敗マーカーを検証、macOS スクリプトはサンドボックス（スタブ Blender・偽 AE/プロジェクト・仮 HOME）で4ステップ完了＋冪等性＋全スキップ時の graceful 終了を確認。実機（Mac/Windows）での実行確認は REAL_MACHINE_CHECKLIST の最優先項目として残置
 
 ## 残っている作業
 
-1. **実機検証**（`setup/REAL_MACHINE_CHECKLIST.md`）— 作成環境に各ホスト本体が無いため未実施。主な項目:
+1. **実機検証**（`setup/REAL_MACHINE_CHECKLIST.md`）— 作成環境に各ホスト本体が無いため未実施。最優先はインストーラーの macOS 実機実行（P7）。主な項目:
    - Blender: 実機でのパネル描画、BL-00 の通し Clear フロー（自動判定 BL-00-04 / BL-00-06 を含む）
    - Unity: 実機コンパイル、UN-00 のガイド進行と UN-01〜UN-09 の PROPERTY 自動判定、変換分自動判定 3 件
    - After Effects: パネルレイアウトと日本語表示、Null レイヤー判定ヒューリスティクスの実測、Property ツリー走査の速度

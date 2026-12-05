@@ -1,0 +1,284 @@
+{
+  "lesson_id": "UN-25",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "用途選択。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-25-01",
+      "lesson_id": "UN-25",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "Blend Tree用途を自力で説明・操作する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "用途説明。"
+        }
+      ],
+      "title": "Blend Tree用途"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Parameter存在/型。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-25-02",
+      "lesson_id": "UN-25",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "Parameter作成を自力で説明・操作する。",
+      "prerequisites": [
+        "UN-25-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "Float Parameter追加。"
+        }
+      ],
+      "title": "Parameter作成"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "State構造。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-25-03",
+      "lesson_id": "UN-25",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "Blend Tree Stateを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-25-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "StateをBlend Tree化。"
+        }
+      ],
+      "title": "Blend Tree State"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Blend Type。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-25-04",
+      "lesson_id": "UN-25",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "1D Blendを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-25-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "1Dを選択。"
+        }
+      ],
+      "title": "1D Blend"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Threshold一致。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-25-05",
+      "lesson_id": "UN-25",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "Thresholdを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-25-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "Threshold値設定。"
+        }
+      ],
+      "title": "Threshold"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Motion数/参照。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-25-06",
+      "lesson_id": "UN-25",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "Motion割当を自力で説明・操作する。",
+      "prerequisites": [
+        "UN-25-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "Idle/Walk/Runを割当。"
+        }
+      ],
+      "title": "Motion割当"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "軸理解。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-25-EX01",
+      "lesson_id": "UN-25",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "2D Blend概念を自力で説明・操作する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "2D方向パラメータの例を見る。"
+        }
+      ],
+      "supplementary": true,
+      "title": "2D Blend概念"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "混合変化確認。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "UN-25-EX02",
+      "lesson_id": "UN-25",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "Blend結果検証を自力で説明・操作する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "Parameter値を変えPlay。"
+        }
+      ],
+      "supplementary": true,
+      "title": "Blend結果検証"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "8 Moduleの必須状態が再検査を通過し、Lesson固有のSummary成果（Light配置/Shader Graph/C#実行/データ構造/入力・CC制御）が存在。未解決Compile Error/Exceptionなし。Manual確認項目を本人が完了。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-25-SUMMARY",
+      "lesson_id": "UN-25",
+      "notes": "コードの静的構造だけで動作正当性を断定しない。",
+      "objective": "Blend Treeの8 Moduleを統合し、操作を通しで再現する。",
+      "prerequisites": [
+        "UN-25-01",
+        "UN-25-02",
+        "UN-25-03",
+        "UN-25-04",
+        "UN-25-05",
+        "UN-25-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE / PROPERTY / STRUCTURE + 必要なVISUAL・MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "未達を状態・参照・コード構造・実行確認に分けて戻る。",
+          "instruction": "STEP 01 操作項目を振り返る。STEP 02 専用Practiceを初期状態から一連操作。STEP 03 Scene/Asset/Inspector/Consoleを確認。STEP 04 保存・再オープンして再検査。"
+        }
+      ],
+      "title": "Summary｜Lesson Summary課題"
+    }
+  ],
+  "objective": "Blend Parameterで複数Animationを滑らかに混合する。開始状態：Unity 6.3 LTS / Windows / URP。専用Practice SceneまたはProjectコピーを使用。終了状態：当Lessonの規定Asset/Component/コードと操作確認が保存され、Consoleに未解決Errorがない。",
+  "prerequisites": [],
+  "title": "Blend Tree"
+}

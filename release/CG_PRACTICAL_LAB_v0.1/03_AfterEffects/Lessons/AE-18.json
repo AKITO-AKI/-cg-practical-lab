@@ -1,0 +1,349 @@
+{
+  "lesson_id": "AE-18",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "補正前の揺れを説明し、比較用状態を保持する",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-18-01",
+      "lesson_id": "AE-18",
+      "notes": "画面端の欠けやCropを伴うことがある",
+      "objective": "Stabilizationが動きを解析し画面を補正する仕組みを理解する",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "手持ちFootageをCompositionへ配置"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "元映像をPreview"
+        },
+        {
+          "expected_action": "",
+          "hint": "揺れの少ない短い素材から始める",
+          "instruction": "補正目的を決める"
+        }
+      ],
+      "title": "手ブレ補正の概念"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "解析完了後に揺れが軽減された結果を確認",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-18-02",
+      "lesson_id": "AE-18",
+      "notes": "適用中にLayerを大きく変更しない",
+      "objective": "Warp Stabilizerを適用して揺れを抑える",
+      "prerequisites": [
+        "AE-18-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Footage Layer選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Effect"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Distort"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Warp Stabilizer VFX（または検索）"
+        },
+        {
+          "expected_action": "",
+          "hint": "短いクリップで処理を待つ",
+          "instruction": "解析完了を待つ"
+        }
+      ],
+      "title": "Warp Stabilizer"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "揺れと画角欠けのバランスを選べる",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-18-03",
+      "lesson_id": "AE-18",
+      "notes": "高い補正値は歪み・画角変化を増やす",
+      "objective": "Smoothness/補正方法を調整して画角を確認する",
+      "prerequisites": [
+        "AE-18-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Effect ControlsでSmoothnessを調整"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Method/Framingを確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "Smoothnessを低めから試す",
+          "instruction": "端のCropを比較"
+        }
+      ],
+      "title": "補正量とCrop"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "解析ポイントが表示され、処理完了状態になる",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-18-04",
+      "lesson_id": "AE-18",
+      "notes": "固定カメラ/平面だけの素材は解決が難しい",
+      "objective": "3D空間カメラ解析機能を起動する",
+      "prerequisites": [
+        "AE-18-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "別Footageまたは複製Layer選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Effect"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Perspective"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "3D Camera Tracker"
+        },
+        {
+          "expected_action": "",
+          "hint": "カメラ移動がある映像を選ぶ",
+          "instruction": "Analyze"
+        }
+      ],
+      "title": "3D Camera Tracker"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "画面内に解析点が複数領域で分布している",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-18-05",
+      "lesson_id": "AE-18",
+      "notes": "動く被写体だけを追う素材では誤解決しやすい",
+      "objective": "解析点の分布と安定性を確認する",
+      "prerequisites": [
+        "AE-18-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "解析完了"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "画面上のTrack Pointsを観察"
+        },
+        {
+          "expected_action": "",
+          "hint": "背景に特徴が多い素材を使う",
+          "instruction": "不要点や不安定な領域を確認"
+        }
+      ],
+      "title": "トラッキング解析"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "解決カメラと点群がComposition内に表示される",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-18-06",
+      "lesson_id": "AE-18",
+      "notes": "解決精度は素材・動き・レンズ条件に依存",
+      "objective": "3D Camera TrackerのSolve結果を確認する",
+      "prerequisites": [
+        "AE-18-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "TrackerのSolve/解析結果を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "点群を選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "安定した背景特徴を中心に見る",
+          "instruction": "平面/座標軸を表示"
+        }
+      ],
+      "title": "カメラ解決"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "追加素材が映像空間に固定されたように追従する",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-18-07",
+      "lesson_id": "AE-18",
+      "notes": "3D Camera Trackingは発展項目。失敗時は素材条件を見直し、基本Lessonを先に確実に",
+      "objective": "解析点からText/Null等を生成し3D追従配置する",
+      "prerequisites": [
+        "AE-18-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "点群を複数選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Create Text/Null等"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "生成Layerを確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "まずCreate Nullで位置を検証",
+          "instruction": "位置/スケールを微調整"
+        }
+      ],
+      "title": "3D空間への素材配置"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "選択手法の解析が完了し、揺れ軽減または空間追従を確認。適用前後を比較できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-18-SUMMARY",
+      "lesson_id": "AE-18",
+      "notes": "操作完了だけでなく、再生結果・Layer構造・意図した見た目を検証する",
+      "objective": "Stabilization・3D Camera Trackingの基礎操作を再現し、Lesson技術を小作品へ統合する",
+      "prerequisites": [
+        "AE-18-01",
+        "AE-18-02",
+        "AE-18-03",
+        "AE-18-04",
+        "AE-18-05",
+        "AE-18-06",
+        "AE-18-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL / STRUCTURE / MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "手持ち映像へWarp Stabilizerを適用して補正量を調整、または別素材で3D Camera Tracker解析"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Solve"
+        },
+        {
+          "expected_action": "",
+          "hint": "作業前にCompositionを複製し、最小構成を完成してから追加要素を盛る",
+          "instruction": "Null/Text配置。"
+        }
+      ],
+      "title": "Summary｜映像の安定化または3D追従配置を実施"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "Stabilization・3D Camera Tracking"
+}

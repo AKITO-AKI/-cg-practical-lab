@@ -1,0 +1,432 @@
+{
+  "lesson_id": "UN-19",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Player Object・Camera・移動ScriptがSceneに存在する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-19-01",
+      "lesson_id": "UN-19",
+      "notes": "Physics/Rigidbody/Collider詳細はUN-21/22で扱い、ここでは範囲外。",
+      "objective": "Player・Camera・移動Scriptの構成を作り、移動処理の流れを確認する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Capsule等のPlayer Objectを作成"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Main Cameraを配置"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "PlayerMove Scriptを作成"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Hierarchy/Inspectorで構成確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "最初は単純な床とPlayerだけで検証。",
+          "instruction": "Scene保存。"
+        }
+      ],
+      "title": "キャラクター移動の基本構造"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Character ControllerがPlayerに付与され、形状/主要値を確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-19-02",
+      "lesson_id": "UN-19",
+      "notes": "Rigidbody方式と混在させない。",
+      "objective": "Character Controller Componentを追加し、Inspector設定を確認する。",
+      "prerequisites": [
+        "UN-19-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Playerを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Add Component > Character Controller"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Center/Height/Radius/Slope Limit等を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "Capsule形状がキャラクターに合うよう設定。",
+          "instruction": "Edit Collider相当の形状表示を確認。"
+        }
+      ],
+      "title": "Character Controller"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "WASD/指定キーで前後左右へ移動できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-19-03",
+      "lesson_id": "UN-19",
+      "notes": "Moveへ渡す移動量とdeltaTimeの扱いを教材仕様に合わせる。",
+      "objective": "入力値を使って前後左右へCharacter Controllerを動かす。",
+      "prerequisites": [
+        "UN-19-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Input System/教材入力を用意"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Scriptで入力Vectorを取得"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Transform基準方向を計算"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "CharacterController.Moveへ渡す教材コード"
+        },
+        {
+          "expected_action": "",
+          "hint": "入力Vectorと移動方向の対応を小さな値で確認。",
+          "instruction": "Playで4方向確認。"
+        }
+      ],
+      "title": "前後左右の移動"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Inspectorの速度値変更が移動速度に反映される。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-19-04",
+      "lesson_id": "UN-19",
+      "notes": "Play中の変更値は停止後に戻る場合がある。",
+      "objective": "速度変数をInspectorから調整し、移動差を確認する。",
+      "prerequisites": [
+        "UN-19-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Scriptに[SerializeField] speedを定義"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Inspectorで値を設定"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Playで移動"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "値を変更して比較"
+        },
+        {
+          "expected_action": "",
+          "hint": "値は一度に一段階ずつ変える。",
+          "instruction": "指定値へ戻す。"
+        }
+      ],
+      "title": "移動速度"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "接地条件を満たすとジャンプし、指定挙動が起きる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-19-05",
+      "lesson_id": "UN-19",
+      "notes": "接地判定/重力実装は教材コードに従い、物理詳細はUN-21/22へ。",
+      "objective": "ジャンプ入力で上方向の速度/移動を与える構造を確認する。",
+      "prerequisites": [
+        "UN-19-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "ScriptへJump入力とジャンプ値を教材例で追加"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "接地判定の参照/条件を設定"
+        },
+        {
+          "expected_action": "",
+          "hint": "ジャンプ処理と通常移動処理を分けて読む。",
+          "instruction": "Playで地上ジャンプを確認。"
+        }
+      ],
+      "title": "ジャンプ"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "着地時に接地状態が検出され、重力で床を抜けない教材構成を確認。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-19-06",
+      "lesson_id": "UN-19",
+      "notes": "Character ControllerはRigidbodyとは異なる移動方式。",
+      "objective": "接地状態と重力処理の役割を分けて確認する。",
+      "prerequisites": [
+        "UN-19-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "教材Scriptのgrounded判定とgravity値を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Playerを床へ置く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Playで落下/着地状態を観察"
+        },
+        {
+          "expected_action": "",
+          "hint": "接地判定の位置/対象Layerを確認。",
+          "instruction": "重力値を調整して比較。"
+        }
+      ],
+      "title": "重力と接地"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "走行入力時に通常移動と速度差がある。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-19-07",
+      "lesson_id": "UN-19",
+      "notes": "走行中のカメラ/入力異常がないかも見る。",
+      "objective": "走行入力またはキー状態で速度を切り替える。",
+      "prerequisites": [
+        "UN-19-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Run入力/キーを教材設定"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Scriptで通常速度とRun速度を切替"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Playで歩行/走行比較"
+        },
+        {
+          "expected_action": "",
+          "hint": "倍率や別Speed変数をInspectorで確認。",
+          "instruction": "Inspector値を調整。"
+        }
+      ],
+      "title": "走行"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "前後左右・走行・ジャンプが想定条件で動き、重大Errorがない。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-19-08",
+      "lesson_id": "UN-19",
+      "notes": "入力設定とController設定の両方を確認し、Rigidbodyを追加しない。",
+      "objective": "Input System・速度・ジャンプ・走行を統合し操作可能なPlayerを作る。",
+      "prerequisites": [
+        "UN-19-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Input Actionsを確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Player Script参照を割当"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "通常移動/Run/Jump処理を統合"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Playで全入力を試す"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Console確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "機能ごとに試してから同時操作をテスト。",
+          "instruction": "Scene保存。"
+        }
+      ],
+      "title": "操作と移動の統合"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "操作可能な3D PlayerがScene保存され、主要入力が機能し、Console重大Errorなし。Physics/C​​ollider/Rigidbody学習内容は含めない。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-19-SUMMARY",
+      "lesson_id": "UN-19",
+      "notes": "Summaryは通常ModuleのClearを自動継承しない。統合状態・保存・再実行を独立に確認する。",
+      "objective": "Character Controllerを持つPlayerへInput Systemを接続し、前後左右・速度調整・ジャンプ・重力/接地・走行を統合して動作確認する。",
+      "prerequisites": [
+        "UN-19-01",
+        "UN-19-02",
+        "UN-19-03",
+        "UN-19-04",
+        "UN-19-05",
+        "UN-19-06",
+        "UN-19-07",
+        "UN-19-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE＋STATE＋MANUAL（Lessonに応じPROPERTY/VISUALを併用）",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "通常Moduleで作成したAsset/Scene/Scriptを再利用し、チェックリストに沿って順番に統合する。",
+          "instruction": "Character Controllerを持つPlayerへInput Systemを接続し、前後左右・速度調整・ジャンプ・重力/接地・走行を統合して動作確認する。"
+        }
+      ],
+      "title": "Summary｜基本的な3Dプレイヤー操作を実装"
+    }
+  ],
+  "objective": "Character Controllerを持つPlayerへInput Systemを接続し、前後左右・速度調整・ジャンプ・重力/接地・走行を統合して動作確認する。",
+  "prerequisites": [],
+  "title": "Character Controller"
+}

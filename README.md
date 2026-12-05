@@ -18,6 +18,7 @@
 | `aftereffects_practical_lab/` | After Effects ScriptUIパネル（ExtendScript / AE 2024・2025想定、`panel/CG_Practical_Lab.jsx`） |
 | `hub_app/` | 統合アプリ（ゼロビルドのローカルWebアプリ。ダッシュボード・カリキュラム閲覧・3領域の進捗統合。`index.html` をブラウザで開くだけで動作） |
 | `setup/` | セットアップガイド（`SETUP.md`）と実機検証チェックリスト（`REAL_MACHINE_CHECKLIST.md`） |
+| `release/CG_PRACTICAL_LAB_v0.1/` | 配布用リリースパッケージ。入口は `00_はじめに.md`。ダブルクリックで導入できるインストーラー（`installers/macos_setup.command` / `windows_setup.bat`）、Blender アドオン ZIP、Unity パッケージ（.tgz＋フォルダ版）、AE パネル、統合アプリを同梱 |
 | `tools/` | カリキュラム変換・統合データ生成ツール |
 | `docs/` | ロードマップ等のドキュメント |
 
@@ -37,8 +38,15 @@
   カリキュラム整合性監査（99 Lessons / 番号付き 789 +
   Summary 99 + 補足演習 10 = 898 Module、ID の全域一意性・
   カタログ整合・前提参照を検証、問題 0 件）
+- **リリース v0.1 を作成**（`release/CG_PRACTICAL_LAB_v0.1/`）:
+  ダブルクリックで導入できるインストーラー（macOS / Windows）と
+  各ホスト用パッケージを同梱。導入導線はこれが正規ルートで、
+  手動手順はフォールバック。インストーラーは Linux サンドボックスで
+  ドライラン検証済み（スタブ Blender + 偽アプリ配置で4ステップ
+  完了・再実行の冪等性・未導入時の graceful スキップを確認）
 - 残るのは **実機検証**（`setup/REAL_MACHINE_CHECKLIST.md`。
-  作成環境に各ホスト本体が無いため未実施）→ デモプレイ →
+  作成環境に各ホスト本体が無いため未実施。インストーラーの
+  macOS 実機実行が最優先項目）→ デモプレイ →
   フィードバック → ブラッシュアップ
 - Unity の対象バージョンは **Unity 6.3 LTS で確定**
   （2026-12-05 本人決定。コードは 6.3 / 2022.3 両対応の API のみ

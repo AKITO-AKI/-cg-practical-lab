@@ -1,0 +1,377 @@
+{
+  "lesson_id": "AE-02",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "check": "project_items_count",
+          "description": "素材がProjectパネルに存在する",
+          "operator": ">=",
+          "type": "STATE",
+          "value": 1
+        },
+        {
+          "description": "素材がProjectパネルに存在し、分類または参照修復／置換が意図どおりであることを確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-02-01",
+      "lesson_id": "AE-02",
+      "notes": "操作対象の選択ミスに注意。ショートカットは環境設定やOSで異なることがある。破壊的な変更前にプロジェクトを保存する。",
+      "objective": "「動画素材の読み込み」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "File"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Import"
+        },
+        {
+          "expected_action": "",
+          "hint": "迷ったら対象Layer／パネルを選択してから操作する。値を変更する前に現在値を記録し、結果を比較する。",
+          "instruction": "Fileで対象ファイルを選択しProjectパネルへ登録。該当する管理・置換・再リンク操作はProjectパネルで対象を右クリックして実行する。"
+        }
+      ],
+      "title": "動画素材の読み込み"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "check": "project_items_count",
+          "description": "素材がProjectパネルに存在する",
+          "operator": ">=",
+          "type": "STATE",
+          "value": 1
+        },
+        {
+          "description": "素材がProjectパネルに存在し、分類または参照修復／置換が意図どおりであることを確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-02-02",
+      "lesson_id": "AE-02",
+      "notes": "操作対象の選択ミスに注意。ショートカットは環境設定やOSで異なることがある。破壊的な変更前にプロジェクトを保存する。",
+      "objective": "「静止画素材の読み込み」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+      "prerequisites": [
+        "AE-02-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "File"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Import"
+        },
+        {
+          "expected_action": "",
+          "hint": "迷ったら対象Layer／パネルを選択してから操作する。値を変更する前に現在値を記録し、結果を比較する。",
+          "instruction": "Fileで対象ファイルを選択しProjectパネルへ登録。該当する管理・置換・再リンク操作はProjectパネルで対象を右クリックして実行する。"
+        }
+      ],
+      "title": "静止画素材の読み込み"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "check": "project_items_count",
+          "description": "素材がProjectパネルに存在する",
+          "operator": ">=",
+          "type": "STATE",
+          "value": 1
+        },
+        {
+          "description": "素材がProjectパネルに存在し、分類または参照修復／置換が意図どおりであることを確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-02-03",
+      "lesson_id": "AE-02",
+      "notes": "操作対象の選択ミスに注意。ショートカットは環境設定やOSで異なることがある。破壊的な変更前にプロジェクトを保存する。",
+      "objective": "「音声素材の読み込み」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+      "prerequisites": [
+        "AE-02-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "File"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Import"
+        },
+        {
+          "expected_action": "",
+          "hint": "迷ったら対象Layer／パネルを選択してから操作する。値を変更する前に現在値を記録し、結果を比較する。",
+          "instruction": "Fileで対象ファイルを選択しProjectパネルへ登録。該当する管理・置換・再リンク操作はProjectパネルで対象を右クリックして実行する。"
+        }
+      ],
+      "title": "音声素材の読み込み"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "check": "project_items_count",
+          "description": "素材がProjectパネルに存在する",
+          "operator": ">=",
+          "type": "STATE",
+          "value": 1
+        },
+        {
+          "description": "素材がProjectパネルに存在し、分類または参照修復／置換が意図どおりであることを確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-02-04",
+      "lesson_id": "AE-02",
+      "notes": "操作対象の選択ミスに注意。ショートカットは環境設定やOSで異なることがある。破壊的な変更前にプロジェクトを保存する。",
+      "objective": "「フッテージの管理」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+      "prerequisites": [
+        "AE-02-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "File"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Import"
+        },
+        {
+          "expected_action": "",
+          "hint": "迷ったら対象Layer／パネルを選択してから操作する。値を変更する前に現在値を記録し、結果を比較する。",
+          "instruction": "Fileで対象ファイルを選択しProjectパネルへ登録。該当する管理・置換・再リンク操作はProjectパネルで対象を右クリックして実行する。"
+        }
+      ],
+      "title": "フッテージの管理"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "check": "project_items_count",
+          "description": "素材がProjectパネルに存在する",
+          "operator": ">=",
+          "type": "STATE",
+          "value": 1
+        },
+        {
+          "description": "素材がProjectパネルに存在し、分類または参照修復／置換が意図どおりであることを確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-02-05",
+      "lesson_id": "AE-02",
+      "notes": "操作対象の選択ミスに注意。ショートカットは環境設定やOSで異なることがある。破壊的な変更前にプロジェクトを保存する。",
+      "objective": "「Footageの差し替え」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+      "prerequisites": [
+        "AE-02-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "File"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Import"
+        },
+        {
+          "expected_action": "",
+          "hint": "迷ったら対象Layer／パネルを選択してから操作する。値を変更する前に現在値を記録し、結果を比較する。",
+          "instruction": "Fileで対象ファイルを選択しProjectパネルへ登録。該当する管理・置換・再リンク操作はProjectパネルで対象を右クリックして実行する。"
+        }
+      ],
+      "title": "Footageの差し替え"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "check": "project_items_count",
+          "description": "素材がProjectパネルに存在する",
+          "operator": ">=",
+          "type": "STATE",
+          "value": 1
+        },
+        {
+          "description": "素材がProjectパネルに存在し、分類または参照修復／置換が意図どおりであることを確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-02-06",
+      "lesson_id": "AE-02",
+      "notes": "操作対象の選択ミスに注意。ショートカットは環境設定やOSで異なることがある。破壊的な変更前にプロジェクトを保存する。",
+      "objective": "「Missing Footageへの対応」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+      "prerequisites": [
+        "AE-02-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "File"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Import"
+        },
+        {
+          "expected_action": "",
+          "hint": "迷ったら対象Layer／パネルを選択してから操作する。値を変更する前に現在値を記録し、結果を比較する。",
+          "instruction": "Fileで対象ファイルを選択しProjectパネルへ登録。該当する管理・置換・再リンク操作はProjectパネルで対象を右クリックして実行する。"
+        }
+      ],
+      "title": "Missing Footageへの対応"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "check": "project_items_count",
+          "description": "素材がProjectパネルに存在する",
+          "operator": ">=",
+          "type": "STATE",
+          "value": 1
+        },
+        {
+          "description": "素材がProjectパネルに存在し、分類または参照修復／置換が意図どおりであることを確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-02-07",
+      "lesson_id": "AE-02",
+      "notes": "操作対象の選択ミスに注意。ショートカットは環境設定やOSで異なることがある。破壊的な変更前にプロジェクトを保存する。",
+      "objective": "「フォルダ構成」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+      "prerequisites": [
+        "AE-02-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "File"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Import"
+        },
+        {
+          "expected_action": "",
+          "hint": "迷ったら対象Layer／パネルを選択してから操作する。値を変更する前に現在値を記録し、結果を比較する。",
+          "instruction": "Fileで対象ファイルを選択しProjectパネルへ登録。該当する管理・置換・再リンク操作はProjectパネルで対象を右クリックして実行する。"
+        }
+      ],
+      "title": "フォルダ構成"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "動画・静止画・音声を読み込み、フォルダ分類し、少なくとも1素材をCompositionに配置して参照できる。",
+          "type": "VISUAL"
+        },
+        {
+          "check": "project_saved",
+          "description": "プロジェクトが .aep ファイルとして保存されている",
+          "operator": "==",
+          "type": "STATE",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-02-SUMMARY",
+      "lesson_id": "AE-02",
+      "notes": "",
+      "objective": "素材を読み込み、整理してCompositionで使用。各Moduleで作成した操作結果を一つのプロジェクト内でまとめ、作業ファイルを保存する。",
+      "prerequisites": [
+        "AE-02-01",
+        "AE-02-02",
+        "AE-02-03",
+        "AE-02-04",
+        "AE-02-05",
+        "AE-02-06",
+        "AE-02-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL + STATE（プロジェクト保存状態も確認）",
+      "steps": [],
+      "title": "Summary｜素材を読み込み、整理してCompositionで使用"
+    }
+  ],
+  "notes": "After Effectsを起動できること。未経験者は各Moduleを上から順に実施し、途中で不明な表示が出た場合は保存してから確認する。",
+  "objective": "",
+  "prerequisites": [],
+  "title": "素材の読み込み・管理"
+}

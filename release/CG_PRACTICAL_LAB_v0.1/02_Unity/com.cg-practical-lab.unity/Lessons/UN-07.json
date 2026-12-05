@@ -1,0 +1,345 @@
+{
+  "lesson_id": "UN-07",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "FBXが受け渡しの標準形式だと説明できる",
+            "取り込み用のFBXファイルを用意できた"
+          ],
+          "description": "モデルの形式の特徴を理解し、取り込み用ファイルを用意できた",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 5,
+      "explanation": "UnityはFBXやOBJなどの形式の3Dモデルを取り込めます。中でもFBXは、形・骨（Rig）・アニメーションをまとめて運べるため、Blenderなど他ソフトからの受け渡しの標準です。Blender編のBL-30で書き出しを学んだFBXが、ここでの受け取り対象になります。",
+      "id": "UN-07-01",
+      "lesson_id": "UN-07",
+      "notes": "このLessonではFBXを前提に進めます。他形式でも、取り込みの考え方は共通です。",
+      "objective": "Unityが扱える3Dモデルの形式（FBX等）と、形式ごとの特徴の概要を理解する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "PREPARE_FBX_FILE",
+          "hint": "保存先が分からない場合は、BL-30の手順を振り返って再書き出ししてください。",
+          "instruction": "Blender編で書き出したFBXファイル（BL-30で作成したもの）の保存場所を確認します。無い場合は、Blenderで練習用モデル（Cubeで構いません）をFBXで書き出しておきます。"
+        },
+        {
+          "expected_action": "COMPARE_FORMATS",
+          "hint": "OBJは形と質感の一部だけ、FBXは骨とアニメーションも運べる、という違いが要点です。",
+          "instruction": "FBXとOBJの違い（アニメーションや骨を持てるかどうか）を、説明を読んで整理します。"
+        }
+      ],
+      "title": "3Dモデルの形式"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "FBXを取り込んでモデルAssetが表示された",
+            "Assetの中にMesh等が含まれていることを確認した"
+          ],
+          "description": "FBXを取り込み、モデルAssetの構成を確認できた",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "取り込みは、FBXファイルをProjectウィンドウ（Assets内）へドラッグ＆ドロップするか、Assetsフォルダへコピーするだけです。Unityが自動でImport処理を行い、モデルAssetとして使えるようになります。",
+      "id": "UN-07-02",
+      "lesson_id": "UN-07",
+      "notes": "元のFBXファイルをAssetsの外で移動・削除しても、取り込み済みのAssetは影響を受けません（コピーとして取り込まれます）。",
+      "objective": "FBXファイルをAssetsへ取り込み、ProjectウィンドウにモデルAssetとして表示できるようになる。",
+      "prerequisites": [
+        "UN-07-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "IMPORT_FBX",
+          "hint": "フォルダ分けはUN-02の整理ルールに従います。先にフォルダを作ってから入れてください。",
+          "instruction": "Projectウィンドウで「Models」フォルダを作成し、用意したFBXファイルをその中へドラッグ＆ドロップします。"
+        },
+        {
+          "expected_action": "INSPECT_IMPORTED_MODEL",
+          "hint": "FBX Assetは「入れ物」になっていて、Mesh・Material・アニメーションが部品として入っています。",
+          "instruction": "ProjectウィンドウにモデルのAssetが表示され、左の三角で展開すると中にMeshやMaterialが含まれていることを確認します。"
+        }
+      ],
+      "title": "FBX Import"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Modelタブを開いて主要項目を確認できた",
+            "設定変更にはApplyが必要だと理解した"
+          ],
+          "description": "Modelタブの主要項目を確認できた",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "モデルAssetを選ぶと、InspectorにImport Settingsが表示され、Model／Rig／Animation／Materialsのタブに分かれています。Modelタブは、大きさの倍率やMeshの扱いなど「形そのもの」に関する設定です。変更したらApplyで再Importします。",
+      "id": "UN-07-03",
+      "lesson_id": "UN-07",
+      "notes": "Import Settingsの変更は、そのAssetを使う全ての場面に影響します。値を変えたら必ずApplyを押し、結果を確認してください。",
+      "objective": "Import SettingsのModelタブで、Scale FactorやMesh圧縮などの基本項目を確認できるようになる。",
+      "prerequisites": [
+        "UN-07-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "OPEN_MODEL_TAB",
+          "hint": "ProjectウィンドウでAssetを選択した状態でInspectorを見ます。SceneのInstanceではなくAsset側を選ぶのがポイントです。",
+          "instruction": "取り込んだモデルAssetを選び、InspectorのModelタブを開きます。"
+        },
+        {
+          "expected_action": "REVIEW_MODEL_SETTINGS",
+          "hint": "Scale Factorは取り込み時の大きさの倍率です。Blenderから書き出したモデルは通常1のままで問題ありません。",
+          "instruction": "Scale FactorとMesh Compressionの項目を確認します（ここでは値の変更はしません）。"
+        }
+      ],
+      "title": "Modelタブの設定"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "モデルをSceneに配置して形を確認できた",
+            "Cubeと比べて大きさに問題がないことを確認した"
+          ],
+          "description": "取り込んだモデルをSceneで確認できた",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 5,
+      "explanation": "取り込みが正しくできたかは、Sceneに置いてみるのが一番確実です。形の崩れ、大きさの桁違い、向きの違いといった問題は、この確認で見つかります。",
+      "id": "UN-07-04",
+      "lesson_id": "UN-07",
+      "notes": "大きさが極端におかしい場合は、Unity側のScale Factorで直すより、Blender側の書き出し設定を見直すのが基本です。",
+      "objective": "取り込んだモデルのMeshをSceneに配置して、形と大きさを確認できるようになる。",
+      "prerequisites": [
+        "UN-07-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "PLACE_IMPORTED_MODEL",
+          "hint": "大きすぎる・小さすぎる場合は、まずFキーで視点を寄せてから大きさを判断してください。",
+          "instruction": "モデルAssetをScene Viewへドラッグして配置します。"
+        },
+        {
+          "expected_action": "COMPARE_SIZE",
+          "hint": "Unityの1単位は1mが目安です。Blender側の書き出し設定（BL-30）で倍率が掛かっていると桁がずれます。",
+          "instruction": "Scene ViewとGame Viewで形を確認し、Cube（1m四方）と並べて大きさの感覚を比べます。"
+        }
+      ],
+      "title": "Meshの確認"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Import Settings側とInstance側の調整の切り分けを説明できる",
+            "軸変換の項目の場所を確認した"
+          ],
+          "description": "調整場所の切り分けを理解した",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "モデルの「素の状態」の問題（全体の倍率や、軸の向きの違い）はImport Settings側で直し、「この場所での置き方」はInstance側のTransformで調整する、という切り分けが基本です。両方をInstanceのTransformだけで直そうとすると、管理が煩雑になります。",
+      "id": "UN-07-05",
+      "lesson_id": "UN-07",
+      "notes": "軸や倍率の問題は、可能ならBlender側の書き出し設定（BL-30）で解決するのが最もきれいです。Unity側の調整は「受け取り側の応急処置」と考えてください。",
+      "objective": "取り込んだモデルの大きさと向きの問題を、Import Settingsと配置側のどちらで直すべきか判断できるようになる。",
+      "prerequisites": [
+        "UN-07-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "CHECK_INSTANCE_TRANSFORM",
+          "hint": "BlenderとUnityでは軸の扱いが異なるため、書き出し時の設定によってはモデルが倒れて取り込まれることがあります。",
+          "instruction": "配置したモデルのInstanceを選び、TransformのRotationで向きの調整ができることを確認します（必要なければ値の変更は不要です）。"
+        },
+        {
+          "expected_action": "CHECK_AXIS_SETTINGS",
+          "hint": "値の変更は、実際に向きの問題が出ている場合だけ行い、Apply後にSceneで再確認してください。",
+          "instruction": "モデルAssetのImport Settings（Modelタブ）にある「Bake Axis Conversion」などの軸変換項目の存在を確認します。"
+        }
+      ],
+      "title": "Scale・Rotation"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Rigタブの役割を説明できる",
+            "Animation Typeの選択肢を確認した"
+          ],
+          "description": "Rigタブの役割を理解した",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 5,
+      "explanation": "Rigタブは、モデルの骨（Armature／ボーン）に関する設定です。Animation Typeで「骨なし（None）」「一般の骨（Generic）」「人型（Humanoid）」を指定します。骨の無いモデルではNoneのままで問題ありません。",
+      "id": "UN-07-06",
+      "lesson_id": "UN-07",
+      "notes": "Rigタブの設定を間違えると、アニメーションが再生できない原因になります。骨付きモデルを取り込むときは必ず確認する場所です。",
+      "objective": "Rigタブが骨（ボーン）に関する設定であり、Animation Typeでモデルの種類を指定することを理解する。",
+      "prerequisites": [
+        "UN-07-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "OPEN_RIG_TAB",
+          "hint": "Modelタブの隣にあります。",
+          "instruction": "モデルAssetのImport Settingsで、Rigタブを開きます。"
+        },
+        {
+          "expected_action": "CHECK_ANIMATION_TYPE",
+          "hint": "人型キャラクターの場合はHumanoidを選ぶことで、Unityの人型アニメーションの仕組みが使えるようになります（詳しくはアニメーションのLessonで扱います）。",
+          "instruction": "Animation Typeの選択肢（None／Generic／Humanoid）を確認し、今のモデルに骨が無い場合はNoneになっていることを確認します。"
+        }
+      ],
+      "title": "Rigタブ"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Animationタブでクリップ一覧を確認できた",
+            "範囲の調整がここで行えることを理解した"
+          ],
+          "description": "Animationタブでクリップ一覧を確認できた",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 5,
+      "explanation": "Animationタブは、FBXに含まれるアニメーションの取り込み設定です。クリップの名前や再生範囲（フレーム）を確認・調整できます。アニメーションが無いモデルでは、クリップ一覧は空になります。",
+      "id": "UN-07-07",
+      "lesson_id": "UN-07",
+      "notes": "アニメーションの再生や制御は、後のAnimation関連のLessonで扱います。ここでは「取り込み時に確認する場所」として覚えてください。",
+      "objective": "Animationタブで、取り込んだアニメーションクリップの一覧と範囲を確認できるようになる。",
+      "prerequisites": [
+        "UN-07-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "OPEN_ANIMATION_TAB",
+          "hint": "Rigタブの隣にあります。",
+          "instruction": "モデルAssetのImport Settingsで、Animationタブを開きます。"
+        },
+        {
+          "expected_action": "CHECK_CLIP_LIST",
+          "hint": "Blender側で複数のアニメーションを書き出した場合、ここに複数行が並びます。範囲の切り分けもここで行います。",
+          "instruction": "クリップの一覧欄を確認し、アニメーションの有無に応じて「クリップがある／無い」のどちらかであることを確認します。"
+        }
+      ],
+      "title": "Animationタブ"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "書き出し→取り込み→タブ確認→配置を通して実施できた",
+            "問題発生時に確認すべき場所を説明できる"
+          ],
+          "description": "書き出しから配置までを通して実施できた",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 15,
+      "explanation": "このLessonの総仕上げです。Blender側のFBX書き出しから、Unity側の取り込み、Model／Rig／Animationタブの確認、Sceneへの配置までを一続きで行います。これはBlender編とUnity編をつなぐ、この教材の中心的な流れです。",
+      "id": "UN-07-SUMMARY",
+      "lesson_id": "UN-07",
+      "notes": "Summaryは通常ModuleのClearを自動で引き継ぎません。実際に書き出しから配置までを通してからClearにしてください。",
+      "objective": "Blenderで書き出したモデルをUnityへ導入し、タブごとの確認までを通して実施できるようになる。",
+      "prerequisites": [
+        "UN-07-01",
+        "UN-07-02",
+        "UN-07-03",
+        "UN-07-04",
+        "UN-07-05",
+        "UN-07-06",
+        "UN-07-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "SUMMARY_EXPORT_FBX",
+          "hint": "書き出し対象はシンプルなモデルで構いません。",
+          "instruction": "Blenderで練習用モデルをFBXで書き出します（BL-30の手順。既に書き出し済みのファイルがあればそれでも構いません）。"
+        },
+        {
+          "expected_action": "SUMMARY_IMPORT_FBX",
+          "hint": "UN-07-02と同じ手順です。",
+          "instruction": "FBXをUnityのAssets（Modelsフォルダ）へ取り込み、ProjectウィンドウにモデルAssetが現れることを確認します。"
+        },
+        {
+          "expected_action": "SUMMARY_REVIEW_AND_PLACE",
+          "hint": "問題があれば、まずBlender側の書き出し設定を疑うのが基本です。",
+          "instruction": "Model／Rig／Animationの3タブを順に確認し、Sceneへ配置して形と大きさを確認します。"
+        }
+      ],
+      "title": "Summary｜Blender製モデルをUnityへ導入"
+    }
+  ],
+  "objective": "3Dモデルの形式とFBXの取り込み手順を理解し、Blenderで書き出したモデルをUnityへ導入して、Import Settings（Model／Rig／Animation）の確認ができるようになる。",
+  "prerequisites": [],
+  "title": "3DモデルのImport"
+}

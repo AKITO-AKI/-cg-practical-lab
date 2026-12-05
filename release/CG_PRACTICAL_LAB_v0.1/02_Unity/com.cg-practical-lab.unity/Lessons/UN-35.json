@@ -1,0 +1,460 @@
+{
+  "lesson_id": "UN-35",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Build対象Platformが目的のOSに設定されている。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-35-01",
+      "lesson_id": "UN-35",
+      "notes": "Platform切替はImport再処理を伴う場合がある。",
+      "objective": "Build対象Platformが目的のOSに設定されている。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "File > Build Settings (またはBuild Profiles)を開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Platform一覧を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "教材指定Platformを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Switch Platformを実行"
+        },
+        {
+          "expected_action": "",
+          "hint": "指定PlatformがActiveで、切替が完了している。",
+          "instruction": "完了を待つ。"
+        }
+      ],
+      "title": "Build対象Platformの確認"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "ビルド対象SceneがScene Listに登録されている。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-35-02",
+      "lesson_id": "UN-35",
+      "notes": "登録忘れは起動時に別Sceneや空画面になる原因になる。",
+      "objective": "ビルド対象SceneがScene Listに登録されている。",
+      "prerequisites": [
+        "UN-35-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "File > Build Settings/Build Profilesを開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Scenes In Build/Scene Listを確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "現在SceneをAdd Open Scenesで登録"
+        },
+        {
+          "expected_action": "",
+          "hint": "実行対象Sceneがリストに登録され、有効になっている。",
+          "instruction": "順番とチェックを確認。"
+        }
+      ],
+      "title": "SceneのBuild登録"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Product Name・解像度・Fullscreen等の基本設定が指定値に一致する。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-35-03",
+      "lesson_id": "UN-35",
+      "notes": "項目名や場所はUnity Version/Platformで変わることがある。",
+      "objective": "Product Name・解像度・Fullscreen等の基本設定が指定値に一致する。",
+      "prerequisites": [
+        "UN-35-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Build SettingsからPlayer Settingsを開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Company/Product Nameを確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Resolution and Presentationを開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "指定された基本Player Settings値が設定されている。",
+          "instruction": "教材指定の画面設定を入力。"
+        }
+      ],
+      "title": "Player Settingsの確認"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Build用フォルダが作成され、既存成果物と分けられている。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-35-04",
+      "lesson_id": "UN-35",
+      "notes": "Assets内へ実行ファイルを出力しない。",
+      "objective": "Build用フォルダが作成され、既存成果物と分けられている。",
+      "prerequisites": [
+        "UN-35-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "プロジェクト外または指定場所に「Build_UN35」フォルダを作成"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "フォルダが空か確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "出力先フォルダが存在し、今回のBuild用として識別できる。",
+          "instruction": "出力先として選択する準備をする。"
+        }
+      ],
+      "title": "Build出力先の準備"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Unityが指定PlatformのBuild成果物を生成している。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-35-05",
+      "lesson_id": "UN-35",
+      "notes": "Buildエラーが出た場合はConsole/Buildログを確認してから再実行する。",
+      "objective": "Unityが指定PlatformのBuild成果物を生成している。",
+      "prerequisites": [
+        "UN-35-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Build Settings/ProfilesでBuildを押す"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "出力先Build_UN35を選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "実行ファイル名を指定"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "保存"
+        },
+        {
+          "expected_action": "",
+          "hint": "Build完了し、指定フォルダ内に実行可能成果物が生成される。",
+          "instruction": "進行完了まで待つ。"
+        }
+      ],
+      "title": "Buildの実行"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "生成したアプリをEditor外で起動し、Sceneが表示される。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-35-06",
+      "lesson_id": "UN-35",
+      "notes": "OSのセキュリティ警告は出所を確認し、信頼できる自作成果物のみ起動する。",
+      "objective": "生成したアプリをEditor外で起動し、Sceneが表示される。",
+      "prerequisites": [
+        "UN-35-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Build出力フォルダを開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "生成された実行ファイルを起動"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "画面表示を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "入力操作を試す"
+        },
+        {
+          "expected_action": "",
+          "hint": "Editor外で起動し、指定Sceneと基本操作が動く。",
+          "instruction": "終了する。"
+        }
+      ],
+      "title": "Build成果物の起動"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "実行ファイルと必要な付属ファイルが適切な場所にまとまっている。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-35-07",
+      "lesson_id": "UN-35",
+      "notes": "実行ファイルだけを別場所へ移動すると起動できない場合がある。",
+      "objective": "実行ファイルと必要な付属ファイルが適切な場所にまとまっている。",
+      "prerequisites": [
+        "UN-35-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Build出力を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "実行ファイルと付属Data/Library等が同じ成果物構成であることを確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Readmeを作成"
+        },
+        {
+          "expected_action": "",
+          "hint": "必要ファイルが揃い、Readmeとともに配布用フォルダが存在する。",
+          "instruction": "フォルダ名を「UN35_Distribution」に整理。"
+        }
+      ],
+      "title": "配布フォルダの整理"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Buildを再起動し、基本動作・画面・終了までの確認を記録できる。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-35-EX01",
+      "lesson_id": "UN-35",
+      "notes": "Editor内のPlay成功だけでBuildの動作を保証しない。",
+      "objective": "Buildを再起動し、基本動作・画面・終了までの確認を記録できる。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "配布用フォルダからアプリ起動"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "開始画面を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "主要操作を試す"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Console相当のユーザー向け問題がないか確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "終了"
+        },
+        {
+          "expected_action": "",
+          "hint": "起動・主要操作・終了が確認され、配布チェック記録がある。",
+          "instruction": "チェック記録を保存。"
+        }
+      ],
+      "supplementary": true,
+      "title": "配布前チェック"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "UN-35の総合成果が保存され、主要機能の動作を確認済みである。確認できない視覚/操作項目は本人確認記録を残す。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-35-SUMMARY",
+      "lesson_id": "UN-35",
+      "notes": "Summaryは通常ModuleのClear自動継承ではない。総合課題を実行し、保存・起動・操作を個別に確認してClearとする。",
+      "objective": "Lesson内の主要操作を自分で順番に実施し、成果SceneまたはBuildを再確認できる。",
+      "prerequisites": [
+        "UN-35-01",
+        "UN-35-02",
+        "UN-35-03",
+        "UN-35-04",
+        "UN-35-05",
+        "UN-35-06",
+        "UN-35-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE＋STATE＋MANUAL（必要な個別要素はVISUAL/PROPERTYを併用）",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象Platformを切替"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Scene Listに実行Sceneを登録"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Player Settingsの名称/画面設定を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Build用Folderを用意"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Buildを実行"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Editor外で成果物を起動し主要操作を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "通常Moduleの成果を一度に全部作り直さず、保存済みScene/Assetを順に再利用してチェックリストで確認する。",
+          "instruction": "配布FolderとReadmeを整理する。"
+        }
+      ],
+      "title": "Summary｜Lesson Summary課題"
+    }
+  ],
+  "objective": "対象Platformを設定し、SceneをBuild Settingsへ登録して実行ファイルを生成・起動確認する。",
+  "prerequisites": [],
+  "title": "Build・配布"
+}

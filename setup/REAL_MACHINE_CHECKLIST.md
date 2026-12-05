@@ -6,6 +6,21 @@
 基本の導入確認は `setup/SETUP.md` の「初回スモークチェック」を
 先に済ませてください。
 
+## インストーラー（最初に実施）
+
+- [ ] **【最優先】macOS 実機（作者の iMac）で
+      `release/CG_PRACTICAL_LAB_v0.1/installers/macos_setup.command`
+      をダブルクリック実行**し、4ステップ（Blender / After Effects /
+      Unity / 統合アプリ）がすべて完了すること
+      （作成環境は Linux のため、スタブ Blender と偽アプリ配置での
+      ドライランまでしか検証できていない。実アプリ検出・sudo コピー・
+      osascript のフォルダ選択・`open` の実挙動は未検証）
+- [ ] 初回実行時の Gatekeeper 挙動（右クリック→「開く」が必要か）を
+      確認し、必要なら `00_はじめに.md` の案内どおりで開けること
+- [ ] Windows 実機で `windows_setup.bat` を実行し、4ステップが
+      完了すること（作成環境では未実行。特に AE コピーの管理者権限
+      まわりと日本語表示の文字コードを確認）
+
 ## Blender（Blender 4.5 LTS 実機）
 
 - [ ] ZIP からのインストールと有効化で、コンソールにエラーが

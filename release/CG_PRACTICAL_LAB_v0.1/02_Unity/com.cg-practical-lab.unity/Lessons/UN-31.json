@@ -1,0 +1,510 @@
+{
+  "lesson_id": "UN-31",
+  "modules": [
+    {
+      "allow_manual_completion": false,
+      "clear_conditions": [
+        {
+          "check": "component_exists",
+          "component": "Rigidbody2D",
+          "description": "対象SpriteにRigidbody 2Dが追加されている。（確認対象は上記手順の最終状態とする）",
+          "operator": ">=",
+          "type": "STRUCTURE",
+          "value": 1
+        }
+      ],
+      "explanation": "",
+      "id": "UN-31-01",
+      "lesson_id": "UN-31",
+      "notes": "3D RigidbodyではなくRigidbody 2Dを追加する。",
+      "objective": "対象SpriteにRigidbody 2Dが追加されている。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "HierarchyでキャラクターSpriteを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "InspectorのAdd Component"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Rigidbody 2Dを検索"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "追加"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Body TypeをDynamicに設定"
+        },
+        {
+          "expected_action": "",
+          "hint": "Rigidbody 2Dが存在し、Play中に重力の影響を受ける。",
+          "instruction": "Playで落下を確認。"
+        }
+      ],
+      "title": "Rigidbody 2Dの追加"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Spriteに用途に合うCollider 2Dが設定されている。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-31-02",
+      "lesson_id": "UN-31",
+      "notes": "Collider編集時はSceneビューのEdit Collider操作を確認する。",
+      "objective": "Spriteに用途に合うCollider 2Dが設定されている。",
+      "prerequisites": [
+        "UN-31-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "キャラクターを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Add ComponentからCapsule Collider 2Dを追加"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Edit Colliderで輪郭を調整"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "床ObjectにBox Collider 2Dを追加"
+        },
+        {
+          "expected_action": "",
+          "hint": "キャラクターと床にCollider 2Dがあり、Collider形状がSpriteに概ね沿う。",
+          "instruction": "Sceneで重なりを確認。"
+        }
+      ],
+      "title": "Collider 2Dの形状"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Dynamic Rigidbody 2Dが床Collider上で停止する。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-31-03",
+      "lesson_id": "UN-31",
+      "notes": "床にDynamic Rigidbody 2Dを付ける必要は通常ない。",
+      "objective": "Dynamic Rigidbody 2Dが床Collider上で停止する。",
+      "prerequisites": [
+        "UN-31-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "床を選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Box Collider 2Dを確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "キャラクターのRigidbody 2D Gravity Scaleを1に設定"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Play"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "落下と床接触を観察"
+        },
+        {
+          "expected_action": "",
+          "hint": "Play中、キャラクターが床を通過せず上に留まる。",
+          "instruction": "停止を確認。"
+        }
+      ],
+      "title": "床と物理接触"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Gravity ScaleとMassの変更による動きの違いを比較できる。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-31-04",
+      "lesson_id": "UN-31",
+      "notes": "Massの変化が全状況で落下速度を変えるわけではない。",
+      "objective": "Gravity ScaleとMassの変更による動きの違いを比較できる。",
+      "prerequisites": [
+        "UN-31-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "キャラクターのRigidbody 2Dを開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Gravity Scaleを0、1、2と順に変更"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "各設定でPlay"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Massも値を変えて比較"
+        },
+        {
+          "expected_action": "",
+          "hint": "各設定差を観察記録し、Gravity Scaleの指定値に戻せる。",
+          "instruction": "最後に初期値へ戻す。"
+        }
+      ],
+      "title": "重力と質量の調整"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "入力を受け取る簡単な操作用ScriptがObjectに付いている。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-31-05",
+      "lesson_id": "UN-31",
+      "notes": "初心者は教材コードを一文字ずつ確認し、Consoleの赤いエラーを放置しない。",
+      "objective": "入力を受け取る簡単な操作用ScriptがObjectに付いている。",
+      "prerequisites": [
+        "UN-31-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "ProjectでAssets/Scriptsを作成"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Create C# Script「PlayerMove2D」"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "開いて教材コードを入力"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "保存"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Unityへ戻る"
+        },
+        {
+          "expected_action": "",
+          "hint": "Scriptがコンパイルされ、Inspector上にComponentとして表示される。",
+          "instruction": "キャラクターへScriptをドラッグして追加。"
+        }
+      ],
+      "title": "移動入力の準備"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "左右キーまたは指定入力でキャラクターを左右移動できる。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-31-06",
+      "lesson_id": "UN-31",
+      "notes": "コードは教材版を使う。入力方式設定が教材と一致しているか確認する。",
+      "objective": "左右キーまたは指定入力でキャラクターを左右移動できる。",
+      "prerequisites": [
+        "UN-31-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "PlayerMove2Dの教材コードでHorizontal入力を取得"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "速度変数を設定"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Rigidbody2Dの速度へ反映する記述を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "保存"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "UnityでPlay"
+        },
+        {
+          "expected_action": "",
+          "hint": "Play中に左右入力で移動し、入力を離すと指定挙動になる。",
+          "instruction": "左右キーを押す。"
+        }
+      ],
+      "title": "左右移動の実装"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "接地時にジャンプ入力を受け、空中で連続ジャンプしない構成を作る。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-31-07",
+      "lesson_id": "UN-31",
+      "notes": "GroundCheck位置とLayerMaskを必ず一致させる。",
+      "objective": "接地時にジャンプ入力を受け、空中で連続ジャンプしない構成を作る。",
+      "prerequisites": [
+        "UN-31-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "教材のGroundCheck用空Objectを作成"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "キャラクター下部へ配置"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "床LayerをGroundに設定"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Scriptの接地判定参照を割当"
+        },
+        {
+          "expected_action": "",
+          "hint": "床上でジャンプでき、教材仕様では空中連続ジャンプが抑制される。",
+          "instruction": "Playでジャンプを確認。"
+        }
+      ],
+      "title": "ジャンプと接地確認"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "移動・ジャンプ・接触を一連で試し、基本的な調整を行える。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-31-EX01",
+      "lesson_id": "UN-31",
+      "notes": "Play中の変更は通常停止後に保持されない。編集値はPlay停止後に設定する。",
+      "objective": "移動・ジャンプ・接触を一連で試し、基本的な調整を行える。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Play"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "左右移動"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "床端から落下"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "ジャンプ"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "壁に接触"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "停止を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Gravity Scale・速度値を一つずつ調整"
+        },
+        {
+          "expected_action": "",
+          "hint": "指定操作を再現し、変更した値と動作結果を記録できる。",
+          "instruction": "停止して保存。"
+        }
+      ],
+      "supplementary": true,
+      "title": "物理操作の調整・検証"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "UN-31の総合成果が保存され、主要機能の動作を確認済みである。確認できない視覚/操作項目は本人確認記録を残す。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-31-SUMMARY",
+      "lesson_id": "UN-31",
+      "notes": "Summaryは通常ModuleのClear自動継承ではない。総合課題を実行し、保存・起動・操作を個別に確認してClearとする。",
+      "objective": "Lesson内の主要操作を自分で順番に実施し、成果SceneまたはBuildを再確認できる。",
+      "prerequisites": [
+        "UN-31-01",
+        "UN-31-02",
+        "UN-31-03",
+        "UN-31-04",
+        "UN-31-05",
+        "UN-31-06",
+        "UN-31-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE＋STATE＋MANUAL（必要な個別要素はVISUAL/PROPERTYを併用）",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "キャラクターSpriteと床を用意"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "キャラクターへRigidbody 2DとCollider 2D、床へCollider 2Dを設定"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "教材PlayerMove2D Scriptを追加し入力参照を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Playで落下/接地/左右移動/ジャンプを試す"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Gravity Scaleや速度を指定値へ調整"
+        },
+        {
+          "expected_action": "",
+          "hint": "通常Moduleの成果を一度に全部作り直さず、保存済みScene/Assetを順に再利用してチェックリストで確認する。",
+          "instruction": "操作結果を記録する。"
+        }
+      ],
+      "title": "Summary｜Lesson Summary課題"
+    }
+  ],
+  "objective": "Rigidbody 2D、Collider 2D、入力操作を組み合わせ、2Dキャラクターが安全に動き、衝突する仕組みを作る。",
+  "prerequisites": [],
+  "title": "2D Physics・操作"
+}

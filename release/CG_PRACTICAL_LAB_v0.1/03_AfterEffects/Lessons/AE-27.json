@@ -1,0 +1,424 @@
+{
+  "lesson_id": "AE-27",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Renderの基本を設定または実行し、出力ファイルの状態を確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-27-01",
+      "lesson_id": "AE-27",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "Renderの基本の基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Compositionを選択し、Render Queueまたは出力手段を開く。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象設定（設定・形式・コーデック・解像度/FPS・保存先）を指定する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "レンダー後、生成ファイルを開いて再生・仕様を確認する。"
+        }
+      ],
+      "title": "Renderの基本"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Render Queueを設定または実行し、出力ファイルの状態を確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-27-02",
+      "lesson_id": "AE-27",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "Render Queueの基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-27-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Compositionを選択し、Render Queueまたは出力手段を開く。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象設定（設定・形式・コーデック・解像度/FPS・保存先）を指定する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "レンダー後、生成ファイルを開いて再生・仕様を確認する。"
+        }
+      ],
+      "title": "Render Queue"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Render Settingsを設定または実行し、出力ファイルの状態を確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-27-03",
+      "lesson_id": "AE-27",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "Render Settingsの基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-27-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Compositionを選択し、Render Queueまたは出力手段を開く。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象設定（設定・形式・コーデック・解像度/FPS・保存先）を指定する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "レンダー後、生成ファイルを開いて再生・仕様を確認する。"
+        }
+      ],
+      "title": "Render Settings"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Output Moduleを設定または実行し、出力ファイルの状態を確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-27-04",
+      "lesson_id": "AE-27",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "Output Moduleの基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-27-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Compositionを選択し、Render Queueまたは出力手段を開く。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象設定（設定・形式・コーデック・解像度/FPS・保存先）を指定する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "レンダー後、生成ファイルを開いて再生・仕様を確認する。"
+        }
+      ],
+      "title": "Output Module"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "ファイル形式を設定または実行し、出力ファイルの状態を確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-27-05",
+      "lesson_id": "AE-27",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "ファイル形式の基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-27-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Compositionを選択し、Render Queueまたは出力手段を開く。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象設定（設定・形式・コーデック・解像度/FPS・保存先）を指定する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "レンダー後、生成ファイルを開いて再生・仕様を確認する。"
+        }
+      ],
+      "title": "ファイル形式"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "コーデックを設定または実行し、出力ファイルの状態を確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-27-06",
+      "lesson_id": "AE-27",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "コーデックの基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-27-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Compositionを選択し、Render Queueまたは出力手段を開く。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象設定（設定・形式・コーデック・解像度/FPS・保存先）を指定する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "レンダー後、生成ファイルを開いて再生・仕様を確認する。"
+        }
+      ],
+      "title": "コーデック"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "解像度・FPSを設定または実行し、出力ファイルの状態を確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-27-07",
+      "lesson_id": "AE-27",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "解像度・FPSの基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-27-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Compositionを選択し、Render Queueまたは出力手段を開く。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象設定（設定・形式・コーデック・解像度/FPS・保存先）を指定する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "レンダー後、生成ファイルを開いて再生・仕様を確認する。"
+        }
+      ],
+      "title": "解像度・FPS"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "保存先とファイル管理を設定または実行し、出力ファイルの状態を確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-27-08",
+      "lesson_id": "AE-27",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "保存先とファイル管理の基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-27-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Compositionを選択し、Render Queueまたは出力手段を開く。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象設定（設定・形式・コーデック・解像度/FPS・保存先）を指定する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "レンダー後、生成ファイルを開いて再生・仕様を確認する。"
+        }
+      ],
+      "title": "保存先とファイル管理"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "出力後の映像確認を設定または実行し、出力ファイルの状態を確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-27-09",
+      "lesson_id": "AE-27",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "出力後の映像確認の基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-27-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Compositionを選択し、Render Queueまたは出力手段を開く。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象設定（設定・形式・コーデック・解像度/FPS・保存先）を指定する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "レンダー後、生成ファイルを開いて再生・仕様を確認する。"
+        }
+      ],
+      "title": "出力後の映像確認"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "設定した形式・解像度・FPS・保存先で書き出し、出力ファイルを実際に再生して確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-27-SUMMARY",
+      "lesson_id": "AE-27",
+      "notes": "完成条件を満たす前に演出を増やしすぎない。",
+      "objective": "指定条件で映像を出力して再生確認",
+      "prerequisites": [
+        "AE-27-01",
+        "AE-27-02",
+        "AE-27-03",
+        "AE-27-04",
+        "AE-27-05",
+        "AE-27-06",
+        "AE-27-07",
+        "AE-27-08",
+        "AE-27-09"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "課題の尺・目的を決め、必要な素材とレイヤーを整理する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "本Lessonで扱った機能を選び、作業順に実装する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "途中で迷ったら、まず最小構成で成立させてから装飾を追加する。",
+          "instruction": "全体をプレビューし、破綻・不足を修正して提出状態にする。"
+        }
+      ],
+      "title": "Summary｜指定条件で映像を出力して再生確認"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "Render・Export"
+}

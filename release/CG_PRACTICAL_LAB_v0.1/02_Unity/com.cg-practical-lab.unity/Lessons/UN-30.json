@@ -1,0 +1,490 @@
+{
+  "lesson_id": "UN-30",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "2Dテンプレートのプロジェクトが作成され、Editorが正常に開いている。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-30-01",
+      "lesson_id": "UN-30",
+      "notes": "テンプレート選択後にCreate projectを押す。初回起動は時間がかかる場合がある。",
+      "objective": "2Dテンプレートのプロジェクトが作成され、Editorが正常に開いている。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Unity HubからNew projectを選ぶ"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "2Dテンプレートを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Project nameを「UN30_2D_Basics」と入力"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "保存先を選ぶ"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Create project"
+        },
+        {
+          "expected_action": "",
+          "hint": "2Dテンプレートを選んだか、プロジェクト名と保存先を確認する。",
+          "instruction": "Editor起動を確認。"
+        }
+      ],
+      "title": "2Dプロジェクトの作成"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Scene・Game・Hierarchy・Project・Inspectorの役割を識別できる。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-30-02",
+      "lesson_id": "UN-30",
+      "notes": "レイアウトを崩してもWindowメニューから戻せる。まだ設定変更はしない。",
+      "objective": "Scene・Game・Hierarchy・Project・Inspectorの役割を識別できる。",
+      "prerequisites": [
+        "UN-30-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Editor上部でSceneとGameタブを順に開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Hierarchyの空欄を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Project内のAssetsを開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Inspectorを表示"
+        },
+        {
+          "expected_action": "",
+          "hint": "5つの領域をそれぞれ正しく説明または指差しできる。",
+          "instruction": "各領域を指差し確認。"
+        }
+      ],
+      "title": "2D用Editor画面の確認"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "画像素材がProject内に入り、Spriteとして設定されている。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-30-03",
+      "lesson_id": "UN-30",
+      "notes": "画像をSceneへ直接ドラッグする前にImport設定をApplyする。",
+      "objective": "画像素材がProject内に入り、Spriteとして設定されている。",
+      "prerequisites": [
+        "UN-30-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "教材のPNGをAssetsへドラッグ"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Projectで画像を選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "InspectorのTexture TypeをSprite (2D and UI)に設定"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Apply"
+        },
+        {
+          "expected_action": "",
+          "hint": "選択素材のTexture TypeがSpriteで、プレビューが表示される。",
+          "instruction": "プレビューを確認。"
+        }
+      ],
+      "title": "Sprite素材のImport"
+    },
+    {
+      "allow_manual_completion": false,
+      "clear_conditions": [
+        {
+          "check": "component_exists",
+          "component": "SpriteRenderer",
+          "description": "SpriteがScene内のGameObjectとして配置されている。（確認対象は上記手順の最終状態とする）",
+          "operator": ">=",
+          "type": "STRUCTURE",
+          "value": 1
+        }
+      ],
+      "explanation": "",
+      "id": "UN-30-04",
+      "lesson_id": "UN-30",
+      "notes": "Sprite Rendererが見えない場合は、対象ObjectのInspectorを確認する。",
+      "objective": "SpriteがScene内のGameObjectとして配置されている。",
+      "prerequisites": [
+        "UN-30-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Project内のSpriteをSceneビューへドラッグ"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Hierarchyに追加されたObjectを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "InspectorでSprite Rendererを確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "HierarchyにSprite Objectがあり、Sprite Rendererが対象画像を参照している。",
+          "instruction": "Gameビューに映るか確認。"
+        }
+      ],
+      "title": "SpriteのScene配置"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "SpriteのPosition・Rotation・Scaleを数値で変更できる。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-30-05",
+      "lesson_id": "UN-30",
+      "notes": "2D平面では通常Z位置とX/Y回転を不用意に変更しない。",
+      "objective": "SpriteのPosition・Rotation・Scaleを数値で変更できる。",
+      "prerequisites": [
+        "UN-30-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Spriteを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "InspectorのTransformを開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Position X/Yを変更"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Rotation Zを変更"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Scale X/Yを変更"
+        },
+        {
+          "expected_action": "",
+          "hint": "Transformの数値変更がScene/Game表示に反映され、最後に指定値へ戻っている。",
+          "instruction": "値を教材指定値へ戻す。"
+        }
+      ],
+      "title": "SpriteのTransform調整"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "前後表示の順序をSorting LayerとOrderで制御できる。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-30-06",
+      "lesson_id": "UN-30",
+      "notes": "Hierarchyの上下順ではなくRendererの描画順設定を使う。",
+      "objective": "前後表示の順序をSorting LayerとOrderで制御できる。",
+      "prerequisites": [
+        "UN-30-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Sprite Rendererを開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Sorting Layerの追加画面から「Background」を作成"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "背景Spriteへ設定"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "別Spriteを「Foreground」に設定"
+        },
+        {
+          "expected_action": "",
+          "hint": "背景Spriteが背面、前景Spriteが前面に描画される。",
+          "instruction": "Order in Layerを変更して比較。"
+        }
+      ],
+      "title": "Sorting LayerとOrder"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Orthographic CameraのSizeと位置で2D画面を調整できる。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-30-07",
+      "lesson_id": "UN-30",
+      "notes": "Sizeを小さくすると画面に映る範囲が狭くなる。",
+      "objective": "Orthographic CameraのSizeと位置で2D画面を調整できる。",
+      "prerequisites": [
+        "UN-30-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Main Cameraを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "ProjectionがOrthographicであることを確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Position X/Yを調整"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Sizeを変更"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Gameビューで範囲を比較"
+        },
+        {
+          "expected_action": "",
+          "hint": "Gameビューに指定Spriteが収まり、CameraがOrthographicになっている。",
+          "instruction": "指定値に設定。"
+        }
+      ],
+      "title": "Cameraと2D表示範囲"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Sceneを保存し、再度開いて配置状態を再現できる。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-30-EX01",
+      "lesson_id": "UN-30",
+      "notes": "SceneファイルとProject自体の保存先を混同しない。",
+      "objective": "Sceneを保存し、再度開いて配置状態を再現できる。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "File > Save As"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Assets/Scenesに「UN30_2DScene」と保存"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Sceneを閉じるか別Sceneを開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "ProjectからUN30_2DSceneを再度開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "保存したSceneを再度開いてSprite・Camera・Sortingが保持されている。",
+          "instruction": "配置と描画を確認。"
+        }
+      ],
+      "supplementary": true,
+      "title": "2Dシーンの保存と再確認"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "UN-30の総合成果が保存され、主要機能の動作を確認済みである。確認できない視覚/操作項目は本人確認記録を残す。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-30-SUMMARY",
+      "lesson_id": "UN-30",
+      "notes": "Summaryは通常ModuleのClear自動継承ではない。総合課題を実行し、保存・起動・操作を個別に確認してClearとする。",
+      "objective": "Lesson内の主要操作を自分で順番に実施し、成果SceneまたはBuildを再確認できる。",
+      "prerequisites": [
+        "UN-30-01",
+        "UN-30-02",
+        "UN-30-03",
+        "UN-30-04",
+        "UN-30-05",
+        "UN-30-06",
+        "UN-30-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE＋STATE＋MANUAL（必要な個別要素はVISUAL/PROPERTYを併用）",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "新規2D Projectを開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Sprite素材をImportしSprite設定をApply"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Sceneへ背景/前景Spriteを配置"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Sorting Layer/Orderを設定"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Orthographic CameraでGameビューを整える"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "SceneをAssets/Scenesへ保存"
+        },
+        {
+          "expected_action": "",
+          "hint": "通常Moduleの成果を一度に全部作り直さず、保存済みScene/Assetを順に再利用してチェックリストで確認する。",
+          "instruction": "保存Sceneを再オープンして表示を再確認する。"
+        }
+      ],
+      "title": "Summary｜Lesson Summary課題"
+    }
+  ],
+  "objective": "Unityの2Dプロジェクトを作り、SpriteをScene上に配置して、基本的な2Dシーンを保存・再表示する。",
+  "prerequisites": [],
+  "title": "2D制作基礎"
+}

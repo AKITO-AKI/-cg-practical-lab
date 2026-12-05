@@ -1,0 +1,292 @@
+{
+  "lesson_id": "UN-27",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "理解選択。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-27-01",
+      "lesson_id": "UN-27",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "UI用途を自力で説明・操作する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "用途確認。"
+        }
+      ],
+      "title": "UI用途"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Canvas存在。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-27-02",
+      "lesson_id": "UN-27",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "Canvasを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-27-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "Canvas作成。"
+        }
+      ],
+      "title": "Canvas"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Mode値。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-27-03",
+      "lesson_id": "UN-27",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "Render Modeを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-27-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "Render Mode確認。"
+        }
+      ],
+      "title": "Render Mode"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Text Asset/Component。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-27-04",
+      "lesson_id": "UN-27",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "Text/TMPを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-27-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "Text/TMP配置。"
+        }
+      ],
+      "title": "Text/TMP"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Button存在。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-27-05",
+      "lesson_id": "UN-27",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "Buttonを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-27-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "Button配置。"
+        }
+      ],
+      "title": "Button"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "EventSystem存在。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-27-06",
+      "lesson_id": "UN-27",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "EventSystemを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-27-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "EventSystem存在確認。"
+        }
+      ],
+      "title": "EventSystem"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "参照/Method登録。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-27-07",
+      "lesson_id": "UN-27",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "OnClick接続を自力で説明・操作する。",
+      "prerequisites": [
+        "UN-27-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "OnClickへ対象Method登録。"
+        }
+      ],
+      "title": "OnClick接続"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "クリック反応。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-27-08",
+      "lesson_id": "UN-27",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "Play操作を自力で説明・操作する。",
+      "prerequisites": [
+        "UN-27-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "Playでクリック確認。"
+        }
+      ],
+      "title": "Play操作"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "8 Moduleの必須状態が再検査を通過し、Lesson固有のSummary成果（Light配置/Shader Graph/C#実行/データ構造/入力・CC制御）が存在。未解決Compile Error/Exceptionなし。Manual確認項目を本人が完了。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-27-SUMMARY",
+      "lesson_id": "UN-27",
+      "notes": "コードの静的構造だけで動作正当性を断定しない。",
+      "objective": "UI・Event Systemの8 Moduleを統合し、操作を通しで再現する。",
+      "prerequisites": [
+        "UN-27-01",
+        "UN-27-02",
+        "UN-27-03",
+        "UN-27-04",
+        "UN-27-05",
+        "UN-27-06",
+        "UN-27-07",
+        "UN-27-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE / PROPERTY / STRUCTURE + 必要なVISUAL・MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "未達を状態・参照・コード構造・実行確認に分けて戻る。",
+          "instruction": "STEP 01 操作項目を振り返る。STEP 02 専用Practiceを初期状態から一連操作。STEP 03 Scene/Asset/Inspector/Consoleを確認。STEP 04 保存・再オープンして再検査。"
+        }
+      ],
+      "title": "Summary｜Lesson Summary課題"
+    }
+  ],
+  "objective": "Canvas上にUIを作り、ButtonイベントをScriptへ接続する。開始状態：Unity 6.3 LTS / Windows / URP。専用Practice SceneまたはProjectコピーを使用。終了状態：当Lessonの規定Asset/Component/コードと操作確認が保存され、Consoleに未解決Errorがない。",
+  "prerequisites": [],
+  "title": "UI・Event System"
+}

@@ -1,0 +1,153 @@
+{
+  "course_id": "cg_practical_lab",
+  "description": "Blender / Unity / After Effects を実操作で学ぶ初心者向けチュートリアル。After Effects 編 全29 Lessons（AE-00〜AE-28）を収録。",
+  "lessons": [
+    {
+      "file": "AE-00.json",
+      "id": "AE-00",
+      "title": "After Effects導入"
+    },
+    {
+      "file": "AE-01.json",
+      "id": "AE-01",
+      "title": "インターフェース・画面構成"
+    },
+    {
+      "file": "AE-02.json",
+      "id": "AE-02",
+      "title": "素材の読み込み・管理"
+    },
+    {
+      "file": "AE-03.json",
+      "id": "AE-03",
+      "title": "Composition"
+    },
+    {
+      "file": "AE-04.json",
+      "id": "AE-04",
+      "title": "Layer・Timeline"
+    },
+    {
+      "file": "AE-05.json",
+      "id": "AE-05",
+      "title": "Transform"
+    },
+    {
+      "file": "AE-06.json",
+      "id": "AE-06",
+      "title": "映像時間・編集基礎"
+    },
+    {
+      "file": "AE-07.json",
+      "id": "AE-07",
+      "title": "Keyframeアニメーション"
+    },
+    {
+      "file": "AE-08.json",
+      "id": "AE-08",
+      "title": "Interpolation・Graph Editor"
+    },
+    {
+      "file": "AE-09.json",
+      "id": "AE-09",
+      "title": "Text Animation"
+    },
+    {
+      "file": "AE-10.json",
+      "id": "AE-10",
+      "title": "Shape Layer"
+    },
+    {
+      "file": "AE-11.json",
+      "id": "AE-11",
+      "title": "Mask"
+    },
+    {
+      "file": "AE-12.json",
+      "id": "AE-12",
+      "title": "Track Matte"
+    },
+    {
+      "file": "AE-13.json",
+      "id": "AE-13",
+      "title": "Pre-compose・Parenting"
+    },
+    {
+      "file": "AE-14.json",
+      "id": "AE-14",
+      "title": "Effects & Presets"
+    },
+    {
+      "file": "AE-15.json",
+      "id": "AE-15",
+      "title": "Color Correction"
+    },
+    {
+      "file": "AE-16.json",
+      "id": "AE-16",
+      "title": "Glow・光演出"
+    },
+    {
+      "file": "AE-17.json",
+      "id": "AE-17",
+      "title": "Tracking"
+    },
+    {
+      "file": "AE-18.json",
+      "id": "AE-18",
+      "title": "Stabilization・3D Camera Tracking"
+    },
+    {
+      "file": "AE-19.json",
+      "id": "AE-19",
+      "title": "Compositing"
+    },
+    {
+      "file": "AE-20.json",
+      "id": "AE-20",
+      "title": "3D Layer"
+    },
+    {
+      "file": "AE-21.json",
+      "id": "AE-21",
+      "title": "Camera"
+    },
+    {
+      "file": "AE-22.json",
+      "id": "AE-22",
+      "title": "Light・Shadow"
+    },
+    {
+      "file": "AE-23.json",
+      "id": "AE-23",
+      "title": "3D Text・Extrusion"
+    },
+    {
+      "file": "AE-24.json",
+      "id": "AE-24",
+      "title": "Audio・映像同期"
+    },
+    {
+      "file": "AE-25.json",
+      "id": "AE-25",
+      "title": "Expressions基礎"
+    },
+    {
+      "file": "AE-26.json",
+      "id": "AE-26",
+      "title": "Motion Graphics・映像構成"
+    },
+    {
+      "file": "AE-27.json",
+      "id": "AE-27",
+      "title": "Render・Export"
+    },
+    {
+      "file": "AE-28.json",
+      "id": "AE-28",
+      "title": "最終映像制作"
+    }
+  ],
+  "title": "CG PRACTICAL LAB",
+  "version": "1.0"
+}

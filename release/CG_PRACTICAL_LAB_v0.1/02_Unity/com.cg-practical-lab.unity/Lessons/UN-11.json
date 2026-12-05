@@ -1,0 +1,367 @@
+{
+  "lesson_id": "UN-11",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "使用中Pipelineの設定箇所とAssetを特定できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-11-01",
+      "lesson_id": "UN-11",
+      "notes": "Pipeline切替は見た目やMaterial互換性へ影響する。",
+      "objective": "Projectが使用するRender Pipeline Assetと描画方式の位置づけを確認する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Project Settings > Graphics/Qualityを開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Scriptable Render Pipeline Assetの割当を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Project内の関連Assetを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "GraphicsとQualityの両方に割当がある場合を確認。",
+          "instruction": "名称と設定箇所を記録。"
+        }
+      ],
+      "title": "Render Pipelineとは"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Built-in構成の確認結果と対象Shader/Materialが記録される。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-11-02",
+      "lesson_id": "UN-11",
+      "notes": "本LessonではProject全体のPipeline変更を強制しない。",
+      "objective": "Built-in環境の特徴と既存Materialの描画を確認する。",
+      "prerequisites": [
+        "UN-11-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "教材Project/指定Sceneを開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Graphics設定でSRP Asset割当状況を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Built-in用Material/ShaderのInspectorを確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "割当Assetが空かどうかだけでなくQuality側も確認。",
+          "instruction": "Game表示を記録。"
+        }
+      ],
+      "title": "Built-in"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "URP AssetとRenderer設定の関係をProject上で確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-11-03",
+      "lesson_id": "UN-11",
+      "notes": "URP導入/変換はバックアップProjectで行う。",
+      "objective": "URP AssetとRenderer設定の所在を確認する。",
+      "prerequisites": [
+        "UN-11-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "ProjectでUniversal Render Pipeline Assetを検索"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "選択してInspector確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Project SettingsのGraphics/Qualityで割当を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "Asset名とInspectorの参照を見比べる。",
+          "instruction": "Renderer Asset参照を辿る。"
+        }
+      ],
+      "title": "URP"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "HDRP Assetの存在/割当と主要設定箇所を識別できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-11-04",
+      "lesson_id": "UN-11",
+      "notes": "HDRPは対応環境要件があり、全Projectへ無条件導入しない。",
+      "objective": "HDRP Assetと品質/描画設定の基本を確認する。",
+      "prerequisites": [
+        "UN-11-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Project内でHD Render Pipeline Assetを検索"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Inspectorを開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Project Settingsの割当欄を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "Assetの種類と現在Projectで使われているかを区別。",
+          "instruction": "教材資料の設定項目を照合。"
+        }
+      ],
+      "title": "HDRP"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "MaterialのShaderとPipelineを照合し、描画異常の有無を説明できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "UN-11-05",
+      "lesson_id": "UN-11",
+      "notes": "ピンク表示はShader不適合など複数原因があり得る。",
+      "objective": "MaterialのShaderが現在Pipelineと適合するかを確認する。",
+      "prerequisites": [
+        "UN-11-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "SceneのMaterialを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "InspectorでShader名を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Pipeline Assetの種類を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "Material Inspectorと画面表示を併せて見る。",
+          "instruction": "ピンク表示/警告の有無をGameビューで確認。"
+        }
+      ],
+      "title": "PipelineとMaterialの関係"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Graph Assetが保存され、Shader Graph編集画面を開ける。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-11-06",
+      "lesson_id": "UN-11",
+      "notes": "Shader Graphは対応PipelineとPackage構成が必要。",
+      "objective": "Shader Graphを開き、Graph AssetとMaterialの関係を確認する。",
+      "prerequisites": [
+        "UN-11-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Package ManagerでShader Graphの導入状態を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "ProjectでGraph Assetを作成/開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Graph Inspectorと保存先を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "Createメニューに項目がない場合Package/対応Pipelineを確認。",
+          "instruction": "対応Materialを作成。"
+        }
+      ],
+      "title": "Shader Graph"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Node接続が保存され、Material上で指定色が描画される。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "UN-11-07",
+      "lesson_id": "UN-11",
+      "notes": "未接続Nodeは描画結果に反映されない。",
+      "objective": "基本Nodeを接続し、色を出力するShaderを作る。",
+      "prerequisites": [
+        "UN-11-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Shader Graphを開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Color Nodeを追加"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "出力NodeのBase Colorへ接続"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Save Asset"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "MaterialへGraphを割当"
+        },
+        {
+          "expected_action": "",
+          "hint": "接続線が正しい入力ポートへ届いているか確認。",
+          "instruction": "対象Meshで表示確認。"
+        }
+      ],
+      "title": "NodeによるShader構成"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Pipeline/Asset/Materialの関係を説明でき、Shader Graph MaterialがScene上で意図した色を表示する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-11-SUMMARY",
+      "lesson_id": "UN-11",
+      "notes": "Summaryは通常ModuleのClearを自動継承しない。統合状態・保存・再実行を独立に確認する。",
+      "objective": "ProjectのPipelineを特定し、適合Materialを確認。Shader GraphでColor Nodeから出力へ接続した簡易Shaderを作成・適用する。",
+      "prerequisites": [
+        "UN-11-01",
+        "UN-11-02",
+        "UN-11-03",
+        "UN-11-04",
+        "UN-11-05",
+        "UN-11-06",
+        "UN-11-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE＋STATE＋MANUAL（Lessonに応じPROPERTY/VISUALを併用）",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "通常Moduleで作成したAsset/Scene/Scriptを再利用し、チェックリストに沿って順番に統合する。",
+          "instruction": "ProjectのPipelineを特定し、適合Materialを確認。Shader GraphでColor Nodeから出力へ接続した簡易Shaderを作成・適用する。"
+        }
+      ],
+      "title": "Summary｜使用中のPipelineを確認し、基本的なShaderを構成"
+    }
+  ],
+  "objective": "ProjectのPipelineを特定し、適合Materialを確認。Shader GraphでColor Nodeから出力へ接続した簡易Shaderを作成・適用する。",
+  "prerequisites": [],
+  "title": "Render Pipeline・Shader Graph"
+}

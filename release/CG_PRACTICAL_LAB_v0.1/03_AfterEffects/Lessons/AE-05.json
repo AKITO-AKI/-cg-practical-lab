@@ -1,0 +1,370 @@
+{
+  "lesson_id": "AE-05",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "設定したプロパティ値が数値欄とComposition上の見た目に反映されている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-05-01",
+      "lesson_id": "AE-05",
+      "notes": "操作対象の選択ミスに注意。ショートカットは環境設定やOSで異なることがある。破壊的な変更前にプロジェクトを保存する。",
+      "objective": "「Anchor Point」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Timelineで対象Layerを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "該当Transformプロパティを表示（プロパティ名をクリック／ショートカット）"
+        },
+        {
+          "expected_action": "",
+          "hint": "迷ったら対象Layer／パネルを選択してから操作する。値を変更する前に現在値を記録し、結果を比較する。",
+          "instruction": "数値入力またはCompositionビューで調整する。"
+        }
+      ],
+      "title": "Anchor Point"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "設定したプロパティ値が数値欄とComposition上の見た目に反映されている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-05-02",
+      "lesson_id": "AE-05",
+      "notes": "操作対象の選択ミスに注意。ショートカットは環境設定やOSで異なることがある。破壊的な変更前にプロジェクトを保存する。",
+      "objective": "「Position」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+      "prerequisites": [
+        "AE-05-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Timelineで対象Layerを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "該当Transformプロパティを表示（プロパティ名をクリック／ショートカット）"
+        },
+        {
+          "expected_action": "",
+          "hint": "迷ったら対象Layer／パネルを選択してから操作する。値を変更する前に現在値を記録し、結果を比較する。",
+          "instruction": "数値入力またはCompositionビューで調整する。"
+        }
+      ],
+      "title": "Position"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "設定したプロパティ値が数値欄とComposition上の見た目に反映されている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-05-03",
+      "lesson_id": "AE-05",
+      "notes": "操作対象の選択ミスに注意。ショートカットは環境設定やOSで異なることがある。破壊的な変更前にプロジェクトを保存する。",
+      "objective": "「Scale」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+      "prerequisites": [
+        "AE-05-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Timelineで対象Layerを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "該当Transformプロパティを表示（プロパティ名をクリック／ショートカット）"
+        },
+        {
+          "expected_action": "",
+          "hint": "迷ったら対象Layer／パネルを選択してから操作する。値を変更する前に現在値を記録し、結果を比較する。",
+          "instruction": "数値入力またはCompositionビューで調整する。"
+        }
+      ],
+      "title": "Scale"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "設定したプロパティ値が数値欄とComposition上の見た目に反映されている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-05-04",
+      "lesson_id": "AE-05",
+      "notes": "操作対象の選択ミスに注意。ショートカットは環境設定やOSで異なることがある。破壊的な変更前にプロジェクトを保存する。",
+      "objective": "「Rotation」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+      "prerequisites": [
+        "AE-05-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Timelineで対象Layerを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "該当Transformプロパティを表示（プロパティ名をクリック／ショートカット）"
+        },
+        {
+          "expected_action": "",
+          "hint": "迷ったら対象Layer／パネルを選択してから操作する。値を変更する前に現在値を記録し、結果を比較する。",
+          "instruction": "数値入力またはCompositionビューで調整する。"
+        }
+      ],
+      "title": "Rotation"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "設定したプロパティ値が数値欄とComposition上の見た目に反映されている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-05-05",
+      "lesson_id": "AE-05",
+      "notes": "操作対象の選択ミスに注意。ショートカットは環境設定やOSで異なることがある。破壊的な変更前にプロジェクトを保存する。",
+      "objective": "「Opacity」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+      "prerequisites": [
+        "AE-05-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Timelineで対象Layerを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "該当Transformプロパティを表示（プロパティ名をクリック／ショートカット）"
+        },
+        {
+          "expected_action": "",
+          "hint": "迷ったら対象Layer／パネルを選択してから操作する。値を変更する前に現在値を記録し、結果を比較する。",
+          "instruction": "数値入力またはCompositionビューで調整する。"
+        }
+      ],
+      "title": "Opacity"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "設定したプロパティ値が数値欄とComposition上の見た目に反映されている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-05-06",
+      "lesson_id": "AE-05",
+      "notes": "操作対象の選択ミスに注意。ショートカットは環境設定やOSで異なることがある。破壊的な変更前にプロジェクトを保存する。",
+      "objective": "「プロパティの表示」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+      "prerequisites": [
+        "AE-05-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Timelineで対象Layerを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "該当Transformプロパティを表示（プロパティ名をクリック／ショートカット）"
+        },
+        {
+          "expected_action": "",
+          "hint": "迷ったら対象Layer／パネルを選択してから操作する。値を変更する前に現在値を記録し、結果を比較する。",
+          "instruction": "数値入力またはCompositionビューで調整する。"
+        }
+      ],
+      "title": "プロパティの表示"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "設定したプロパティ値が数値欄とComposition上の見た目に反映されている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-05-07",
+      "lesson_id": "AE-05",
+      "notes": "操作対象の選択ミスに注意。ショートカットは環境設定やOSで異なることがある。破壊的な変更前にプロジェクトを保存する。",
+      "objective": "「Parenting」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+      "prerequisites": [
+        "AE-05-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Timelineで対象Layerを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "該当Transformプロパティを表示（プロパティ名をクリック／ショートカット）"
+        },
+        {
+          "expected_action": "",
+          "hint": "迷ったら対象Layer／パネルを選択してから操作する。値を変更する前に現在値を記録し、結果を比較する。",
+          "instruction": "数値入力またはCompositionビューで調整する。"
+        }
+      ],
+      "title": "Parenting"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "設定したプロパティ値が数値欄とComposition上の見た目に反映されている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-05-08",
+      "lesson_id": "AE-05",
+      "notes": "操作対象の選択ミスに注意。ショートカットは環境設定やOSで異なることがある。破壊的な変更前にプロジェクトを保存する。",
+      "objective": "「2D・3D Layerの基本」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+      "prerequisites": [
+        "AE-05-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Timelineで対象Layerを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "該当Transformプロパティを表示（プロパティ名をクリック／ショートカット）"
+        },
+        {
+          "expected_action": "",
+          "hint": "迷ったら対象Layer／パネルを選択してから操作する。値を変更する前に現在値を記録し、結果を比較する。",
+          "instruction": "数値入力またはCompositionビューで調整する。"
+        }
+      ],
+      "title": "2D・3D Layerの基本"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Anchor Point／Position／Scale／Rotation／Opacityのうち指定された各値を変更し、Parentingまたは3D切替を含む配置結果を確認できる。",
+          "type": "VISUAL"
+        },
+        {
+          "check": "project_saved",
+          "description": "プロジェクトが .aep ファイルとして保存されている",
+          "operator": "==",
+          "type": "STATE",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-05-SUMMARY",
+      "lesson_id": "AE-05",
+      "notes": "",
+      "objective": "各種Transformを設定してレイヤーを配置。各Moduleで作成した操作結果を一つのプロジェクト内でまとめ、作業ファイルを保存する。",
+      "prerequisites": [
+        "AE-05-01",
+        "AE-05-02",
+        "AE-05-03",
+        "AE-05-04",
+        "AE-05-05",
+        "AE-05-06",
+        "AE-05-07",
+        "AE-05-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL + STATE（プロジェクト保存状態も確認）",
+      "steps": [],
+      "title": "Summary｜各種Transformを設定してレイヤーを配置"
+    }
+  ],
+  "notes": "After Effectsを起動できること。未経験者は各Moduleを上から順に実施し、途中で不明な表示が出た場合は保存してから確認する。",
+  "objective": "",
+  "prerequisites": [],
+  "title": "Transform"
+}

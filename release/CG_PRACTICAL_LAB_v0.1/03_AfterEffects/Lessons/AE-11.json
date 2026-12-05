@@ -1,0 +1,333 @@
+{
+  "lesson_id": "AE-11",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Mask操作対象のLayerとMask欄を識別できる",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-11-01",
+      "lesson_id": "AE-11",
+      "notes": "Shape Layer作成操作と混同しない",
+      "objective": "MaskがLayerの表示領域を制限する仕組みと理解する",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "MaskはLayerに対して作成する",
+          "instruction": "Footage Layerを選択し、TimelineのMask項目が現れる場所を確認。Pen/Shape Toolの使い分けを確認"
+        }
+      ],
+      "title": "Maskとは"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "輪郭内外で表示が変化する",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-11-02",
+      "lesson_id": "AE-11",
+      "notes": "Layer未選択で描くとShape作成になる場合",
+      "objective": "映像の一部をマスクで表示する",
+      "prerequisites": [
+        "AE-11-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Footage Layerを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Pen ToolでComposition上に閉じた輪郭を描く"
+        },
+        {
+          "expected_action": "",
+          "hint": "簡単な四角形から始める",
+          "instruction": "Mask 1が生成される"
+        }
+      ],
+      "title": "Maskの作成"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "マスク形状が意図した輪郭へ変わる",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-11-03",
+      "lesson_id": "AE-11",
+      "notes": "選択ToolとPen Toolで頂点追加/削除の動作が異なる",
+      "objective": "Mask Pathの頂点を調整する",
+      "prerequisites": [
+        "AE-11-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Mask Pathを展開"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "頂点を選択しドラッグ"
+        },
+        {
+          "expected_action": "",
+          "hint": "頂点数を増やしすぎず輪郭を整える",
+          "instruction": "必要に応じてBezierハンドルを調整"
+        }
+      ],
+      "title": "Path編集"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "マスク境界が硬い状態から柔らかくなる",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-11-04",
+      "lesson_id": "AE-11",
+      "notes": "Featherはマスク境界をぼかし、映像全体のBlurとは別",
+      "objective": "境界を柔らかくする",
+      "prerequisites": [
+        "AE-11-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Mask Featherを展開"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "数値を上げる"
+        },
+        {
+          "expected_action": "",
+          "hint": "小さい値から徐々に増やす",
+          "instruction": "Compositionで境界のぼけを確認"
+        }
+      ],
+      "title": "Feather"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "マスク境界が内外へ移動する",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-11-05",
+      "lesson_id": "AE-11",
+      "notes": "FeatherとExpansionは異なる調整",
+      "objective": "マスク範囲を拡大縮小する",
+      "prerequisites": [
+        "AE-11-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Mask Expansionを展開"
+        },
+        {
+          "expected_action": "",
+          "hint": "数値を少しずつ変えて比較",
+          "instruction": "正値・負値を入力して輪郭の変化を比較"
+        }
+      ],
+      "title": "Expansion"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "3モードの表示結果の差を説明できる",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-11-06",
+      "lesson_id": "AE-11",
+      "notes": "複数Maskの順序・モードで結果が変わる",
+      "objective": "Mask Modeの違いを比較する",
+      "prerequisites": [
+        "AE-11-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Mask ModeをAdd、Subtract、Intersectへ切替"
+        },
+        {
+          "expected_action": "",
+          "hint": "同一Layerに2つのMaskを作る",
+          "instruction": "表示領域を観察"
+        }
+      ],
+      "title": "Add・Subtract・Intersect"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "マスク形状が時間に沿って変化する",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-11-07",
+      "lesson_id": "AE-11",
+      "notes": "急な頂点移動は不自然な形状を生みやすい",
+      "objective": "Mask Pathを時間変化させる",
+      "prerequisites": [
+        "AE-11-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Mask PathにKeyframe"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "時間を移動"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "頂点を動かす"
+        },
+        {
+          "expected_action": "",
+          "hint": "変形量を小さくして追跡しやすくする",
+          "instruction": "再生"
+        }
+      ],
+      "title": "Mask Animation"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "対象領域だけが自然に表示され、境界に破綻がない",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-11-08",
+      "lesson_id": "AE-11",
+      "notes": "MaskはLayer内の切り抜き、Matteは別Layer参照という違いを後で比較",
+      "objective": "映像の一部分を残す切り抜きを完成させる",
+      "prerequisites": [
+        "AE-11-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "素材LayerにMaskを作成"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Mode/Feather/Expansionを調整"
+        },
+        {
+          "expected_action": "",
+          "hint": "輪郭と背景の明暗差がある素材を選ぶ",
+          "instruction": "背景または別Layerと重ねる"
+        }
+      ],
+      "title": "マスクによる映像切り抜き"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定領域が表示され、境界が不自然に硬くない。必要な区間では形状変化が追従する。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-11-SUMMARY",
+      "lesson_id": "AE-11",
+      "notes": "操作完了だけでなく、再生結果・Layer構造・意図した見た目を検証する",
+      "objective": "Maskの基礎操作を再現し、Lesson技術を小作品へ統合する",
+      "prerequisites": [
+        "AE-11-01",
+        "AE-11-02",
+        "AE-11-03",
+        "AE-11-04",
+        "AE-11-05",
+        "AE-11-06",
+        "AE-11-07",
+        "AE-11-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL / STRUCTURE / MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "作業前にCompositionを複製し、最小構成を完成してから追加要素を盛る",
+          "instruction": "動画Layerに閉じたMaskを作り、Path/Feather/Expansion/Modeを調整。短い区間ではMask Animationも試す。"
+        }
+      ],
+      "title": "Summary｜マスクを使って映像の一部分を切り抜く"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "Mask"
+}

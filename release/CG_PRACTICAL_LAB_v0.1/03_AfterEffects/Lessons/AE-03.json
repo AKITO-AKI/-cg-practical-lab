@@ -1,0 +1,450 @@
+{
+  "lesson_id": "AE-03",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "設定値が指定条件と一致し、Compositionが作成・再設定・整理されている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-03-01",
+      "lesson_id": "AE-03",
+      "notes": "操作対象の選択ミスに注意。ショートカットは環境設定やOSで異なることがある。破壊的な変更前にプロジェクトを保存する。",
+      "objective": "「Compositionとは」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Compositionメニュー"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "New Composition（または設定ダイアログ）を開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "各項目を指定"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "OK"
+        },
+        {
+          "expected_action": "",
+          "hint": "迷ったら対象Layer／パネルを選択してから操作する。値を変更する前に現在値を記録し、結果を比較する。",
+          "instruction": "ProjectパネルとCompositionビューで作成結果を確認する。"
+        }
+      ],
+      "title": "Compositionとは"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "設定値が指定条件と一致し、Compositionが作成・再設定・整理されている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-03-02",
+      "lesson_id": "AE-03",
+      "notes": "操作対象の選択ミスに注意。ショートカットは環境設定やOSで異なることがある。破壊的な変更前にプロジェクトを保存する。",
+      "objective": "「新規Composition」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+      "prerequisites": [
+        "AE-03-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Compositionメニュー"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "New Composition（または設定ダイアログ）を開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "各項目を指定"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "OK"
+        },
+        {
+          "expected_action": "",
+          "hint": "迷ったら対象Layer／パネルを選択してから操作する。値を変更する前に現在値を記録し、結果を比較する。",
+          "instruction": "ProjectパネルとCompositionビューで作成結果を確認する。"
+        }
+      ],
+      "title": "新規Composition"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "設定値が指定条件と一致し、Compositionが作成・再設定・整理されている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-03-03",
+      "lesson_id": "AE-03",
+      "notes": "操作対象の選択ミスに注意。ショートカットは環境設定やOSで異なることがある。破壊的な変更前にプロジェクトを保存する。",
+      "objective": "「解像度」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+      "prerequisites": [
+        "AE-03-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Compositionメニュー"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "New Composition（または設定ダイアログ）を開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "各項目を指定"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "OK"
+        },
+        {
+          "expected_action": "",
+          "hint": "迷ったら対象Layer／パネルを選択してから操作する。値を変更する前に現在値を記録し、結果を比較する。",
+          "instruction": "ProjectパネルとCompositionビューで作成結果を確認する。"
+        }
+      ],
+      "title": "解像度"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "設定値が指定条件と一致し、Compositionが作成・再設定・整理されている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-03-04",
+      "lesson_id": "AE-03",
+      "notes": "操作対象の選択ミスに注意。ショートカットは環境設定やOSで異なることがある。破壊的な変更前にプロジェクトを保存する。",
+      "objective": "「FPS」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+      "prerequisites": [
+        "AE-03-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Compositionメニュー"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "New Composition（または設定ダイアログ）を開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "各項目を指定"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "OK"
+        },
+        {
+          "expected_action": "",
+          "hint": "迷ったら対象Layer／パネルを選択してから操作する。値を変更する前に現在値を記録し、結果を比較する。",
+          "instruction": "ProjectパネルとCompositionビューで作成結果を確認する。"
+        }
+      ],
+      "title": "FPS"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "設定値が指定条件と一致し、Compositionが作成・再設定・整理されている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-03-05",
+      "lesson_id": "AE-03",
+      "notes": "操作対象の選択ミスに注意。ショートカットは環境設定やOSで異なることがある。破壊的な変更前にプロジェクトを保存する。",
+      "objective": "「デュレーション」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+      "prerequisites": [
+        "AE-03-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Compositionメニュー"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "New Composition（または設定ダイアログ）を開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "各項目を指定"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "OK"
+        },
+        {
+          "expected_action": "",
+          "hint": "迷ったら対象Layer／パネルを選択してから操作する。値を変更する前に現在値を記録し、結果を比較する。",
+          "instruction": "ProjectパネルとCompositionビューで作成結果を確認する。"
+        }
+      ],
+      "title": "デュレーション"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "設定値が指定条件と一致し、Compositionが作成・再設定・整理されている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-03-06",
+      "lesson_id": "AE-03",
+      "notes": "操作対象の選択ミスに注意。ショートカットは環境設定やOSで異なることがある。破壊的な変更前にプロジェクトを保存する。",
+      "objective": "「ピクセルアスペクト比」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+      "prerequisites": [
+        "AE-03-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Compositionメニュー"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "New Composition（または設定ダイアログ）を開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "各項目を指定"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "OK"
+        },
+        {
+          "expected_action": "",
+          "hint": "迷ったら対象Layer／パネルを選択してから操作する。値を変更する前に現在値を記録し、結果を比較する。",
+          "instruction": "ProjectパネルとCompositionビューで作成結果を確認する。"
+        }
+      ],
+      "title": "ピクセルアスペクト比"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "設定値が指定条件と一致し、Compositionが作成・再設定・整理されている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-03-07",
+      "lesson_id": "AE-03",
+      "notes": "操作対象の選択ミスに注意。ショートカットは環境設定やOSで異なることがある。破壊的な変更前にプロジェクトを保存する。",
+      "objective": "「Composition設定の変更」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+      "prerequisites": [
+        "AE-03-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Compositionメニュー"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "New Composition（または設定ダイアログ）を開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "各項目を指定"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "OK"
+        },
+        {
+          "expected_action": "",
+          "hint": "迷ったら対象Layer／パネルを選択してから操作する。値を変更する前に現在値を記録し、結果を比較する。",
+          "instruction": "ProjectパネルとCompositionビューで作成結果を確認する。"
+        }
+      ],
+      "title": "Composition設定の変更"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "設定値が指定条件と一致し、Compositionが作成・再設定・整理されている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-03-08",
+      "lesson_id": "AE-03",
+      "notes": "操作対象の選択ミスに注意。ショートカットは環境設定やOSで異なることがある。破壊的な変更前にプロジェクトを保存する。",
+      "objective": "「Compositionの管理」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+      "prerequisites": [
+        "AE-03-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Compositionメニュー"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "New Composition（または設定ダイアログ）を開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "各項目を指定"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "OK"
+        },
+        {
+          "expected_action": "",
+          "hint": "迷ったら対象Layer／パネルを選択してから操作する。値を変更する前に現在値を記録し、結果を比較する。",
+          "instruction": "ProjectパネルとCompositionビューで作成結果を確認する。"
+        }
+      ],
+      "title": "Compositionの管理"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定した解像度・FPS・デュレーション・ピクセルアスペクト比のCompositionを作り、設定を再確認できる。",
+          "type": "VISUAL"
+        },
+        {
+          "check": "project_saved",
+          "description": "プロジェクトが .aep ファイルとして保存されている",
+          "operator": "==",
+          "type": "STATE",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-03-SUMMARY",
+      "lesson_id": "AE-03",
+      "notes": "",
+      "objective": "指定条件でCompositionを作成・設定。各Moduleで作成した操作結果を一つのプロジェクト内でまとめ、作業ファイルを保存する。",
+      "prerequisites": [
+        "AE-03-01",
+        "AE-03-02",
+        "AE-03-03",
+        "AE-03-04",
+        "AE-03-05",
+        "AE-03-06",
+        "AE-03-07",
+        "AE-03-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL + STATE（プロジェクト保存状態も確認）",
+      "steps": [],
+      "title": "Summary｜指定条件でCompositionを作成・設定"
+    }
+  ],
+  "notes": "After Effectsを起動できること。未経験者は各Moduleを上から順に実施し、途中で不明な表示が出た場合は保存してから確認する。",
+  "objective": "",
+  "prerequisites": [],
+  "title": "Composition"
+}

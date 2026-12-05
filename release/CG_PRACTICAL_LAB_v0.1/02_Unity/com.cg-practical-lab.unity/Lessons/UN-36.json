@@ -1,0 +1,663 @@
+{
+  "lesson_id": "UN-36",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "作品目的・プレイヤー行動・ゴール・必須要素を短い企画書に定義できる。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-36-01",
+      "lesson_id": "UN-36",
+      "notes": "初回制作は規模を小さくし、要件を増やしすぎない。",
+      "objective": "作品目的・プレイヤー行動・ゴール・必須要素を短い企画書に定義できる。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "教材テンプレートへ作品名を書く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "探索目的を一文で記述"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "開始地点/ゴール/達成条件を記入"
+        },
+        {
+          "expected_action": "",
+          "hint": "企画書に目的・開始・ゴール・達成条件・必須機能が記載されている。",
+          "instruction": "必須Scene/操作/演出をチェックリスト化。"
+        }
+      ],
+      "title": "制作要件と企画"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "作品用ProjectとSceneが整理された構成になっている。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-36-02",
+      "lesson_id": "UN-36",
+      "notes": "フォルダは用途別に分け、同名Assetを乱立させない。",
+      "objective": "作品用ProjectとSceneが整理された構成になっている。",
+      "prerequisites": [
+        "UN-36-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Projectを教材指定設定で作成"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Assets内にScenes、Scripts、Prefabs、Materials、Audio等のFolderを作成"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "開始Sceneを保存"
+        },
+        {
+          "expected_action": "",
+          "hint": "ProjectとSceneが作成され、必要FolderとSceneが存在する。",
+          "instruction": "Scene名を命名。"
+        }
+      ],
+      "title": "プロジェクトとScene構成"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "床・通路・障害物・目標地点から小規模探索空間が構成される。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-36-03",
+      "lesson_id": "UN-36",
+      "notes": "先にBlockoutで経路を確認し、細かな装飾は後にする。",
+      "objective": "床・通路・障害物・目標地点から小規模探索空間が構成される。",
+      "prerequisites": [
+        "UN-36-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Primitiveを配置して床/壁/通路を作る"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "開始地点を設ける"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "目印と目的物を配置"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Hierarchy名を整理"
+        },
+        {
+          "expected_action": "",
+          "hint": "プレイヤーが開始地点から目的地点へ進める空間構造がある。",
+          "instruction": "Sceneを保存。"
+        }
+      ],
+      "title": "探索空間Blockout"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "プレイヤー移動とCamera Followが組み合わされて動く。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-36-04",
+      "lesson_id": "UN-36",
+      "notes": "参照未設定やCameraの追従対象を確認する。",
+      "objective": "プレイヤー移動とCamera Followが組み合わされて動く。",
+      "prerequisites": [
+        "UN-36-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "既習のPlayer Controllerを配置"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "必要Componentを確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Camera Follow Script/設定を割当"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Play"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "移動・視点追従を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "プレイヤーが移動し、Cameraが教材仕様に沿って追従する。",
+          "instruction": "値を調整。"
+        }
+      ],
+      "title": "プレイヤー操作の統合"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Collider/Triggerを用いて探索の目的物または到達条件が検出される。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-36-05",
+      "lesson_id": "UN-36",
+      "notes": "Trigger設定とRigidbody要件を教材手順で確認する。",
+      "objective": "Collider/Triggerを用いて探索の目的物または到達条件が検出される。",
+      "prerequisites": [
+        "UN-36-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "目的物Objectを配置"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Colliderを追加"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "教材仕様でIs Triggerを設定"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "検出Scriptを割当"
+        },
+        {
+          "expected_action": "",
+          "hint": "目的物との接触時に指定イベントまたは達成状態が発生する。",
+          "instruction": "Playで接触/到達を試す。"
+        }
+      ],
+      "title": "衝突と目的物の実装"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "少なくとも1つのAnimation、Audio、UI要素が作品へ組み込まれる。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-36-06",
+      "lesson_id": "UN-36",
+      "notes": "音量やUI表示はGameビューで見聞きし、参照設定も確認する。",
+      "objective": "少なくとも1つのAnimation、Audio、UI要素が作品へ組み込まれる。",
+      "prerequisites": [
+        "UN-36-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "目的物/プレイヤーへAnimation Clipを割当"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "AudioSourceへ教材音源を設定"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Canvasに簡単な表示UIを作成"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "各参照を設定"
+        },
+        {
+          "expected_action": "",
+          "hint": "Animation・Audio・UIの各要素がSceneに存在し、指定イベントで動作する。",
+          "instruction": "Playで動作確認。"
+        }
+      ],
+      "title": "Animation・Audio・UI演出"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "プレイテストで見つけた問題を修正し、改善後に再テストできる。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-36-07",
+      "lesson_id": "UN-36",
+      "notes": "Play中に修正せず停止後に編集し、再テストを必ず行う。",
+      "objective": "プレイテストで見つけた問題を修正し、改善後に再テストできる。",
+      "prerequisites": [
+        "UN-36-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "開始からゴールまでPlayで通過"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "不具合/迷いやすさをメモ"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Consoleを確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "空間/Script/表示の該当箇所を修正"
+        },
+        {
+          "expected_action": "",
+          "hint": "ゴール到達テスト成功、主要Errorなし、最低1件の確認/改善記録がある。",
+          "instruction": "再通過テスト。"
+        }
+      ],
+      "title": "Debug・Level改善・Test"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "作品をBuildし、提出フォルダにProject関連成果と説明をまとめる。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-36-08",
+      "lesson_id": "UN-36",
+      "notes": "Build出力と編集用Projectは分けて保管する。",
+      "objective": "作品をBuildし、提出フォルダにProject関連成果と説明をまとめる。",
+      "prerequisites": [
+        "UN-36-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Build対象Platformを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Scene Listへ開始Sceneを登録"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Build実行"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "成果物を起動"
+        },
+        {
+          "expected_action": "",
+          "hint": "Buildが起動し、提出物一覧と操作説明がフォルダ内に存在する。",
+          "instruction": "提出フォルダへBuild・企画書・操作説明・スクリーンショットを整理。"
+        }
+      ],
+      "title": "Buildと提出整理"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "UI要素とAudio要素がSceneに存在し、少なくとも指定場面で表示更新または音声再生が再現できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-36-09",
+      "lesson_id": "UN-36",
+      "notes": "音声ファイルの参照切れ、AudioSourceの設定、Canvasの表示位置、Gameビューでの視認性/聴取を確認する。",
+      "objective": "作品内でUI表示とAudioを適切な場面に組み込み、プレイヤーへ状態・反応を伝えられる。",
+      "prerequisites": [
+        "UN-36-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE＋VISUAL＋MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Canvas上に目的/達成状態を示すUIを配置"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Text等の表示内容を設定"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "AudioSourceと教材音源を用意"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "開始・接触・達成など該当イベントへUI更新または音声再生を接続"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず一つのUI表示と一つの音声反応を成立させ、イベント接続を確認してから配置や音量を調整する。",
+          "instruction": "Playで表示と音声を確認。"
+        }
+      ],
+      "title": "UI・Audio"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "3〜5種類のイベントについて発生条件と期待反応が記録され、実行テストで各イベントの発火と反応を確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-36-10",
+      "lesson_id": "UN-36",
+      "notes": "同一イベントの重複登録、Trigger/Rigidbody条件、イベント順序、終了後の再発火に注意する。",
+      "objective": "作品の進行に必要な3〜5種類のイベントを定義し、発生条件と反応を対応づけて実装・確認できる。",
+      "prerequisites": [
+        "UN-36-09"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL＋STRUCTURE＋VISUAL（該当時）",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "イベント表にイベント名・発生条件・反応を3〜5件記入"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "開始/移動/接触/目的達成/UI更新/音声等から作品に必要なものを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "各条件をScriptまたはTriggerへ接続"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Playで一件ずつ発火"
+        },
+        {
+          "expected_action": "",
+          "hint": "イベントごとに「条件→処理→確認結果」の3列で記録し、複数イベントを同時に試さず個別テストする。",
+          "instruction": "重複発火や未発火を修正。"
+        }
+      ],
+      "title": "3〜5種類のイベント"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Build成果物がEditor外で起動し、開始・主要操作・イベント反応・ゴール/終了を確認済みで、検証結果と提出物が保存されている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-36-11",
+      "lesson_id": "UN-36",
+      "notes": "Editor内の成功だけでBuild成功とみなさない。出力先の旧Buildを誤検証せず、更新時刻と対象版を確認する。",
+      "objective": "完成作品を対象Platform向けにBuildし、Editor外で起動・主要操作・イベント・UI/Audioを検証して提出可能な状態にできる。",
+      "prerequisites": [
+        "UN-36-10"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE＋VISUAL＋MANUAL＋STRUCTURE（設定/Scene構成）",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Build対象Platformを確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "開始SceneをBuild設定へ登録"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "必要なPlayer Settingsを確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Buildを出力"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Editor外で起動"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "開始からゴールまで操作"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "イベント3〜5件、UI/Audio、終了条件をチェックリストで確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "不具合を修正して再Build/再テスト"
+        },
+        {
+          "expected_action": "",
+          "hint": "Editor内PlayとBuild実行は別々に確認し、失敗時はConsole/Build設定/Scene登録/参照Assetを順に切り分ける。",
+          "instruction": "提出物と検証記録を整理。"
+        }
+      ],
+      "title": "最終Build・検証"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "UN-36の総合成果が保存され、主要機能の動作を確認済みである。確認できない視覚/操作項目は本人確認記録を残す。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-36-SUMMARY",
+      "lesson_id": "UN-36",
+      "notes": "Summaryは通常ModuleのClear自動継承ではない。総合課題を実行し、保存・起動・操作を個別に確認してClearとする。",
+      "objective": "Lesson内の主要操作を自分で順番に実施し、成果SceneまたはBuildを再確認できる。",
+      "prerequisites": [
+        "UN-36-01",
+        "UN-36-02",
+        "UN-36-03",
+        "UN-36-04",
+        "UN-36-05",
+        "UN-36-06",
+        "UN-36-07",
+        "UN-36-08",
+        "UN-36-09",
+        "UN-36-10",
+        "UN-36-11"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE＋STATE＋MANUAL（必要な個別要素はVISUAL/PROPERTYを併用）",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "企画書で目的/開始/ゴール/達成条件を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Project Folder/Sceneを整理"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Blockout探索空間を作成"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "プレイヤー操作とCamera Followを統合"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Trigger目的物を実装"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Animation/Audio/UIを配置"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Playテストと改善"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Buildを生成/起動"
+        },
+        {
+          "expected_action": "",
+          "hint": "通常Moduleの成果を一度に全部作り直さず、保存済みScene/Assetを順に再利用してチェックリストで確認する。",
+          "instruction": "提出Folderに成果と操作説明をまとめる。"
+        }
+      ],
+      "title": "Summary｜Lesson Summary課題"
+    }
+  ],
+  "objective": "既習内容を組み合わせて小規模な3D探索作品を完成させ、Scene・操作・演出・Buildまでの制作工程をまとめる。",
+  "prerequisites": [],
+  "title": "最終制作・統合実習"
+}

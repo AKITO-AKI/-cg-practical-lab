@@ -1,0 +1,385 @@
+{
+  "lesson_id": "UN-17",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "対象Component参照が取得され、Nullでないことを確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-17-01",
+      "lesson_id": "UN-17",
+      "notes": "存在しないComponent取得時のnullを考慮。",
+      "objective": "同一GameObjectから指定Componentを取得する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象Objectに教材Componentを追加"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "ScriptでGetComponent<T>()を呼ぶ"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "取得有無をDebug.Log"
+        },
+        {
+          "expected_action": "",
+          "hint": "取得する型と実際のComponentを一致させる。",
+          "instruction": "Playで確認。"
+        }
+      ],
+      "title": "GetComponent"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "参照変数経由でComponentの値を読み書きできる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-17-02",
+      "lesson_id": "UN-17",
+      "notes": "参照先が別GameObjectではないか確認。",
+      "objective": "Component参照を変数に保持し、メンバーへアクセスする。",
+      "prerequisites": [
+        "UN-17-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "取得したComponentを変数へ保存"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "教材プロパティを読み取る/変更"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Debug.Log"
+        },
+        {
+          "expected_action": "",
+          "hint": "型宣言・取得・使用の順に追う。",
+          "instruction": "Playで反映確認。"
+        }
+      ],
+      "title": "Component参照"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Inspector参照欄に対象が割り当てられ、Scriptが参照を使う。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-17-03",
+      "lesson_id": "UN-17",
+      "notes": "未割当参照はNullエラーの原因。",
+      "objective": "SerializeField等の参照欄へObject/Componentを割り当てる。",
+      "prerequisites": [
+        "UN-17-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Scriptに教材参照Fieldを追加"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Compile"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象GameObjectを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Inspector欄へ参照対象をドラッグ"
+        },
+        {
+          "expected_action": "",
+          "hint": "参照欄の型とドラッグするObjectを合わせる。",
+          "instruction": "Playで利用確認。"
+        }
+      ],
+      "title": "Inspectorからの参照設定"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "private FieldがInspectorに表示され、割当値が利用される。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-17-04",
+      "lesson_id": "UN-17",
+      "notes": "SerializeFieldはアクセス修飾子をpublicに変えない。",
+      "objective": "private FieldをSerializeFieldでInspectorに表示する。",
+      "prerequisites": [
+        "UN-17-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "private参照Fieldへ[SerializeField]を追加"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "保存/Compile"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Inspectorで欄が表示される"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象を割当"
+        },
+        {
+          "expected_action": "",
+          "hint": "属性の角括弧とField位置を確認。",
+          "instruction": "Play確認。"
+        }
+      ],
+      "title": "SerializeField"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Play中に複製Objectが生成される。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-17-05",
+      "lesson_id": "UN-17",
+      "notes": "生成を毎Frame行うと大量Objectが増える。",
+      "objective": "Prefabまたは指定Objectを実行時に複製生成する。",
+      "prerequisites": [
+        "UN-17-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "ProjectにPrefabを用意"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "ScriptのInstantiate例へ参照を設定"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Play"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "HierarchyにClone生成を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "生成元Asset/参照欄が設定済みか確認。",
+          "instruction": "停止。"
+        }
+      ],
+      "title": "Instantiate"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Play中に指定対象が破棄される。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-17-06",
+      "lesson_id": "UN-17",
+      "notes": "親Objectや重要Scene Objectを誤指定しない。",
+      "objective": "指定Object/Componentを削除する処理を確認する。",
+      "prerequisites": [
+        "UN-17-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "教材用Cloneを用意"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "ScriptでDestroy対象を指定"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Play"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Hierarchyから対象が消えることを確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "Destroy対象を教材用Objectに限定する。",
+          "instruction": "停止。"
+        }
+      ],
+      "title": "Destroy"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "SetActiveで対象Objectが表示/非表示または処理停止する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-17-07",
+      "lesson_id": "UN-17",
+      "notes": "自分自身を無効化すると以後の処理が止まることがある。",
+      "objective": "GameObjectのActive状態を切り替える。",
+      "prerequisites": [
+        "UN-17-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象Objectを用意"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "ScriptからSetActive(false/true)を呼ぶ教材処理を設定"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Play"
+        },
+        {
+          "expected_action": "",
+          "hint": "GameObject.activeSelfを確認。",
+          "instruction": "Hierarchy表示/画面を確認。"
+        }
+      ],
+      "title": "SetActive"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Component取得・参照設定・生成・破棄・Active切替が実行され、Hierarchy/Inspectorで確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-17-SUMMARY",
+      "lesson_id": "UN-17",
+      "notes": "Summaryは通常ModuleのClearを自動継承しない。統合状態・保存・再実行を独立に確認する。",
+      "objective": "Inspector参照で対象Componentを受け取り、GetComponentで取得比較。PrefabをInstantiateし、条件に応じDestroyまたはSetActiveで制御する。",
+      "prerequisites": [
+        "UN-17-01",
+        "UN-17-02",
+        "UN-17-03",
+        "UN-17-04",
+        "UN-17-05",
+        "UN-17-06",
+        "UN-17-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE＋STATE＋MANUAL（Lessonに応じPROPERTY/VISUALを併用）",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "通常Moduleで作成したAsset/Scene/Scriptを再利用し、チェックリストに沿って順番に統合する。",
+          "instruction": "Inspector参照で対象Componentを受け取り、GetComponentで取得比較。PrefabをInstantiateし、条件に応じDestroyまたはSetActiveで制御する。"
+        }
+      ],
+      "title": "Summary｜Scriptからオブジェクトを取得・生成・削除"
+    }
+  ],
+  "objective": "Inspector参照で対象Componentを受け取り、GetComponentで取得比較。PrefabをInstantiateし、条件に応じDestroyまたはSetActiveで制御する。",
+  "prerequisites": [],
+  "title": "GameObject・Componentの制御"
+}

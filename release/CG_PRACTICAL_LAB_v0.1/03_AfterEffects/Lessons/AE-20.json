@@ -1,0 +1,324 @@
+{
+  "lesson_id": "AE-20",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "3D空間の軸と奥行き方向を説明し、Z値変更による位置差を画面で示せる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-20-01",
+      "lesson_id": "AE-20",
+      "notes": "操作前に対象レイヤーを選択しているか確認。変更が見えない場合は3Dスイッチ・表示状態・現在のビューを確認する。",
+      "objective": "After Effectsの3D空間が、レイヤーに奥行き軸Zを加えて配置する仕組みだと理解する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "新規コンポジションを作成し、平面またはテキストを追加する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "レイヤーの3Dスイッチを確認し、座標表示がX/Y/Zになる状態を観察する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "値を一度に複数変えず、1項目ずつ動かして結果を比較する。",
+          "instruction": "Z値を変えて前後位置の変化をプレビューする。"
+        }
+      ],
+      "title": "AEにおける3D空間"
+    },
+    {
+      "allow_manual_completion": false,
+      "clear_conditions": [
+        {
+          "check": "layer_property_exists",
+          "description": "対象レイヤーが3D化され、3軸の位置・回転項目が利用できる。",
+          "operator": "==",
+          "property": "threeDLayer",
+          "type": "PROPERTY",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-20-02",
+      "lesson_id": "AE-20",
+      "notes": "操作前に対象レイヤーを選択しているか確認。変更が見えない場合は3Dスイッチ・表示状態・現在のビューを確認する。",
+      "objective": "2Dレイヤーを3Dレイヤーへ切り替え、3Dプロパティを表示できる。",
+      "prerequisites": [
+        "AE-20-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "レイヤーの3Dスイッチ（立方体）をONにする。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Transformを展開し、3D化で追加されたOrientation等を確認する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "値を一度に複数変えず、1項目ずつ動かして結果を比較する。",
+          "instruction": "3DスイッチをOFF/ONして表示・操作項目の差を比べる。"
+        }
+      ],
+      "title": "3D Layer"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "各軸を独立して変更し、画面上の横・縦・奥行き移動を示せる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-20-03",
+      "lesson_id": "AE-20",
+      "notes": "操作前に対象レイヤーを選択しているか確認。変更が見えない場合は3Dスイッチ・表示状態・現在のビューを確認する。",
+      "objective": "3軸Positionを使ってレイヤーの位置を個別に調整する。",
+      "prerequisites": [
+        "AE-20-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "3DレイヤーのTransform > Positionを開く。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "X、Y、Zの値を一つずつ変更し、変化を観察する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "値を一度に複数変えず、1項目ずつ動かして結果を比較する。",
+          "instruction": "元の値へ戻す操作も確認する。"
+        }
+      ],
+      "title": "X・Y・Z Position"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "3軸それぞれで異なる回転が発生することを画面で示せる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-20-04",
+      "lesson_id": "AE-20",
+      "notes": "操作前に対象レイヤーを選択しているか確認。変更が見えない場合は3Dスイッチ・表示状態・現在のビューを確認する。",
+      "objective": "3軸回転の違いを把握し、3Dレイヤーの向きを調整する。",
+      "prerequisites": [
+        "AE-20-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "3DレイヤーのRotation項目を開く。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "X/Y/Z Rotationを順番に少量ずつ変更する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "値を一度に複数変えず、1項目ずつ動かして結果を比較する。",
+          "instruction": "必要なら値をリセットし、軸ごとの回転差を比較する。"
+        }
+      ],
+      "title": "X・Y・Z Rotation"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "複数レイヤーが意図した位置と奥行きに配置され、重なりが確認できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-20-05",
+      "lesson_id": "AE-20",
+      "notes": "操作前に対象レイヤーを選択しているか確認。変更が見えない場合は3Dスイッチ・表示状態・現在のビューを確認する。",
+      "objective": "複数の3Dレイヤーを異なる位置・奥行きに配置する。",
+      "prerequisites": [
+        "AE-20-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "複数のレイヤーを作り3DスイッチをONにする。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "PositionのX/Y/Zを調整して前後・左右・上下に配置する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "値を一度に複数変えず、1項目ずつ動かして結果を比較する。",
+          "instruction": "コンポジションをプレビューして配置を整える。"
+        }
+      ],
+      "title": "3D空間での配置"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "2D/3Dの違いを、プロパティ表示と画面上の振る舞いの両方で説明できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-20-06",
+      "lesson_id": "AE-20",
+      "notes": "操作前に対象レイヤーを選択しているか確認。変更が見えない場合は3Dスイッチ・表示状態・現在のビューを確認する。",
+      "objective": "2Dと3Dの操作項目・空間上の振る舞いの違いを比較する。",
+      "prerequisites": [
+        "AE-20-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "2Dレイヤーと3Dレイヤーを同じコンポジションに置く。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "3Dスイッチを切り替え、Position/Rotation項目を比較する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "値を一度に複数変えず、1項目ずつ動かして結果を比較する。",
+          "instruction": "カメラ視点やZ配置に対する反応の違いをプレビューする。"
+        }
+      ],
+      "title": "2D・3D Layerの違い"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Z位置の変更で前後関係を意図どおりに調整できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-20-07",
+      "lesson_id": "AE-20",
+      "notes": "操作前に対象レイヤーを選択しているか確認。変更が見えない場合は3Dスイッチ・表示状態・現在のビューを確認する。",
+      "objective": "3Dレイヤーの奥行きによる前後関係を理解する。",
+      "prerequisites": [
+        "AE-20-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "3D化したレイヤーを2枚以上用意する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Z位置を変えて前後関係を入れ替える。"
+        },
+        {
+          "expected_action": "",
+          "hint": "値を一度に複数変えず、1項目ずつ動かして結果を比較する。",
+          "instruction": "視点を変え、重なりがどう見えるか確認する。"
+        }
+      ],
+      "title": "3D Layerの重なり"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "異なるZ位置に複数の3Dレイヤーを置き、前後関係とX/Y/Z位置を確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-20-SUMMARY",
+      "lesson_id": "AE-20",
+      "notes": "完成条件を満たす前に演出を増やしすぎない。",
+      "objective": "3D空間に複数のレイヤーを配置",
+      "prerequisites": [
+        "AE-20-01",
+        "AE-20-02",
+        "AE-20-03",
+        "AE-20-04",
+        "AE-20-05",
+        "AE-20-06",
+        "AE-20-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "課題の尺・目的を決め、必要な素材とレイヤーを整理する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "本Lessonで扱った機能を選び、作業順に実装する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "途中で迷ったら、まず最小構成で成立させてから装飾を追加する。",
+          "instruction": "全体をプレビューし、破綻・不足を修正して提出状態にする。"
+        }
+      ],
+      "title": "Summary｜3D空間に複数のレイヤーを配置"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "3D Layer"
+}
