@@ -21,7 +21,7 @@
 
 ## Unity Editor拡張のマイルストーン
 
-- **U1 データ量産** ✅：変換ツール（tools/convert_unity.py）でUN-00〜UN-36全37 Lessonsを生成（番号付き280件＋Summary 37件＋補足演習10件を検証済み）。UN-00は手作りの詳細データ。自動判定化は忠実に評価できる3件（UN-10-07 ReflectionProbe / UN-30-04 SpriteRenderer / UN-31-01 Rigidbody2D）のみで、他はMANUAL 313件・VISUAL 11件
+- **U1 データ量産** ✅：変換ツール（tools/convert_unity.py）でUN-00〜UN-36全37 Lessonsを生成（番号付き280件＋Summary 37件＋補足演習10件を検証済み）。UN-00は手作りの詳細データ。UN-01〜UN-09は文書にタイトルしか無かったため、UN-00の形式で詳細コンテンツを新規作成（2026-12-05、全75 Module）。自動判定は変換分3件（UN-10-07 ReflectionProbe / UN-30-04 SpriteRenderer / UN-31-01 Rigidbody2D）に加え、UN-01〜UN-09の手作成分で41件（STATE 3・STRUCTURE 21・PROPERTY 17）。全Lessonの条件内訳は MANUAL 312件・VISUAL 11件・STRUCTURE 24件・PROPERTY 17件・STATE 3件
 - **U2 拡張機能本体** ✅：UPMパッケージ（unity_practical_lab/com.cg-practical-lab.unity）。EditorWindow（Window > PRACTICAL LAB）、AssetDatabase経由のLesson JSON読み込み、判定エンジン（STATE／PROPERTY／STRUCTURE／MANUAL／VISUAL→本人確認への縮退）、進捗のローカルJSON保存（Library/CgPracticalLab/progress.json）、練習エリア（PL_Practice配下のLesson専用エリア）の作成・リセット
 - **U3 実機検証** ⬜：Unity実機でのコンパイル・動作確認は未実施（作成環境にUnity本体とC#コンパイラが無いため）。括弧バランス等の機械的チェックと手動整合性確認まで実施済み（記録: unity_practical_lab/tests/README.md）。実機確認はデモプレイ工程で最初に行う
 
