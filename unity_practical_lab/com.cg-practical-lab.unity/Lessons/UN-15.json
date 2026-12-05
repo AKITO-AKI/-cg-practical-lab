@@ -1,0 +1,469 @@
+{
+  "lesson_id": "UN-15",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "配列要素がIndex指定でログ表示される。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-15-01",
+      "lesson_id": "UN-15",
+      "notes": "配列長を超えるIndexへアクセスしない。",
+      "objective": "同じ型の複数値を配列へ格納し、Indexで参照する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "int[] valuesを教材例で宣言"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "初期値を設定"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "values[0]等をDebug.Log"
+        },
+        {
+          "expected_action": "",
+          "hint": "Indexは0から始まる。",
+          "instruction": "Compile/Play。"
+        }
+      ],
+      "title": "配列"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Listに要素が追加されCount/内容が確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-15-02",
+      "lesson_id": "UN-15",
+      "notes": "必要なusingと型指定を忘れない。",
+      "objective": "List<T>へ要素を追加し、Countと内容を確認する。",
+      "prerequisites": [
+        "UN-15-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "using System.Collections.Genericを追加"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "List<string>を作成"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Addを複数回"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Countと要素をログ"
+        },
+        {
+          "expected_action": "",
+          "hint": "List<T>のTが要素型。",
+          "instruction": "Play。"
+        }
+      ],
+      "title": "List"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "全要素が一度ずつログ出力される。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-15-03",
+      "lesson_id": "UN-15",
+      "notes": "foreach中のコレクション変更は避ける。",
+      "objective": "コレクションの各要素をforeachで順に処理する。",
+      "prerequisites": [
+        "UN-15-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "配列またはListを用意"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "foreach変数と処理ブロックを記述"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "各要素をDebug.Log"
+        },
+        {
+          "expected_action": "",
+          "hint": "要素数とログ件数を比較。",
+          "instruction": "Playで出力順確認。"
+        }
+      ],
+      "title": "foreach"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "class定義がエラーなくコンパイルされる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-15-04",
+      "lesson_id": "UN-15",
+      "notes": "Unity Component用classと通常データclassを区別。",
+      "objective": "データと処理をまとめるclassを定義する。",
+      "prerequisites": [
+        "UN-15-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Script内または別ファイルに教材Dataクラスを定義"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Fieldとメソッドを記述"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "保存"
+        },
+        {
+          "expected_action": "",
+          "hint": "class名とファイル名/命名規則を確認。",
+          "instruction": "Compile。"
+        }
+      ],
+      "title": "Class"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "生成したInstanceの値/処理結果が表示される。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-15-05",
+      "lesson_id": "UN-15",
+      "notes": "未生成/nullの参照を利用しない。",
+      "objective": "classからInstanceを生成し、値を設定して利用する。",
+      "prerequisites": [
+        "UN-15-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Data型変数をnewで生成"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Fieldへ値を設定"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "メソッドを呼ぶ"
+        },
+        {
+          "expected_action": "",
+          "hint": "newで生成した参照を変数に保持する。",
+          "instruction": "Debug.Logで結果を確認。"
+        }
+      ],
+      "title": "Instance"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Field/Propertyの定義とアクセス結果を確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-15-06",
+      "lesson_id": "UN-15",
+      "notes": "Unity Serialize対応は通常Propertyと同じではない。",
+      "objective": "FieldとPropertyの基本的な読み書きを比較する。",
+      "prerequisites": [
+        "UN-15-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "教材classへFieldとPropertyを定義"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Instanceから値を設定/取得"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "ログで確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "Propertyのget/set構文を読み分ける。",
+          "instruction": "Inspector表示との違いを説明。"
+        }
+      ],
+      "title": "Field・Property"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "アクセス範囲の違いをコードで確認し、適切な修飾子を使う。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-15-07",
+      "lesson_id": "UN-15",
+      "notes": "public化はInspector表示や安全性を自動保証しない。",
+      "objective": "アクセス修飾子で外部からのアクセス範囲を変える。",
+      "prerequisites": [
+        "UN-15-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Fieldをprivate/publicで切替"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Compile結果とアクセス可否を教材例で確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "まずprivateを基本に必要な公開範囲を考える。",
+          "instruction": "private値を必要に応じProperty経由で扱う。"
+        }
+      ],
+      "title": "public・private"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "enum値を使った分岐が実行できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-15-08",
+      "lesson_id": "UN-15",
+      "notes": "文字列比較で状態管理するよりenumを検討。",
+      "objective": "enumで意味のある選択肢を定義しswitchで扱う。",
+      "prerequisites": [
+        "UN-15-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "enum Modeを定義"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "変数へ値を設定"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "switchで各値を分岐"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Debug.Log"
+        },
+        {
+          "expected_action": "",
+          "hint": "enum値は識別子として記述する。",
+          "instruction": "Compile/Play。"
+        }
+      ],
+      "title": "Enum"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "値型と参照型の結果差を実行ログで説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-15-09",
+      "lesson_id": "UN-15",
+      "notes": "浅いコピー/複雑な参照の話へ拡張せず基本例に限定。",
+      "objective": "値型コピーと参照型参照の基本差を教材例で観察する。",
+      "prerequisites": [
+        "UN-15-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "intを別変数へコピーして値変更"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "class Instance参照を別変数へ代入"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "片方から変更"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "ログ比較"
+        },
+        {
+          "expected_action": "",
+          "hint": "コピーと同一Instance参照の違いを見る。",
+          "instruction": "差を記録。"
+        }
+      ],
+      "title": "参照型と値型の基礎"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "コレクションを走査し、class InstanceのField/Propertyを扱い、enum状態に応じた出力を確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-15-SUMMARY",
+      "lesson_id": "UN-15",
+      "notes": "Summaryは通常ModuleのClearを自動継承しない。統合状態・保存・再実行を独立に確認する。",
+      "objective": "複数データをListで管理し、foreachで処理。Data class/Instanceに値を保持し、enumで状態を選ぶ簡単なデータ管理Scriptを作る。",
+      "prerequisites": [
+        "UN-15-01",
+        "UN-15-02",
+        "UN-15-03",
+        "UN-15-04",
+        "UN-15-05",
+        "UN-15-06",
+        "UN-15-07",
+        "UN-15-08",
+        "UN-15-09"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE＋STATE＋MANUAL（Lessonに応じPROPERTY/VISUALを併用）",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "通常Moduleで作成したAsset/Scene/Scriptを再利用し、チェックリストに沿って順番に統合する。",
+          "instruction": "複数データをListで管理し、foreachで処理。Data class/Instanceに値を保持し、enumで状態を選ぶ簡単なデータ管理Scriptを作る。"
+        }
+      ],
+      "title": "Summary｜データを管理する簡単なクラスを作成"
+    }
+  ],
+  "objective": "複数データをListで管理し、foreachで処理。Data class/Instanceに値を保持し、enumで状態を選ぶ簡単なデータ管理Scriptを作る。",
+  "prerequisites": [],
+  "title": "C#配列・クラス・オブジェクト指向"
+}

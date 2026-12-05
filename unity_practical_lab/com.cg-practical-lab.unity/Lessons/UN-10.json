@@ -1,0 +1,419 @@
+{
+  "lesson_id": "UN-10",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "LightがSceneに存在し、Gameビューで照明変化を確認できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "UN-10-01",
+      "lesson_id": "UN-10",
+      "notes": "明るさ変更でMaterial自体が変わったと誤認しない。",
+      "objective": "Scene内のLightを確認し、照明の有効/無効と見え方を比較する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "HierarchyでLightを作成または既存Lightを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Inspectorで有効状態を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Scene/Gameを切替"
+        },
+        {
+          "expected_action": "",
+          "hint": "SceneビューだけでなくGameビューで確認。",
+          "instruction": "Intensityを小さく/大きくして比較。"
+        }
+      ],
+      "title": "Lightingの基本"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Rotation変更に応じて照明方向/陰影が変化する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-10-02",
+      "lesson_id": "UN-10",
+      "notes": "Directional Lightは太陽光のように距離減衰を扱わない。",
+      "objective": "Directional Lightの向きで全体の照明方向を変える。",
+      "prerequisites": [
+        "UN-10-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "HierarchyのDirectional Lightを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Rotationを変更"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Gameビューで面の明暗を比較"
+        },
+        {
+          "expected_action": "",
+          "hint": "位置よりRotationが照明方向に効くことを確認。",
+          "instruction": "初期角度へ戻す。"
+        }
+      ],
+      "title": "Directional Light"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Point Lightの位置とRangeに応じて周辺の照明範囲が変わる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-10-03",
+      "lesson_id": "UN-10",
+      "notes": "ライト数や強度を過剰に増やさない。",
+      "objective": "Point Lightを配置し、位置とRangeで局所照明を作る。",
+      "prerequisites": [
+        "UN-10-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "GameObject > Light > Point Light"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Scene上で位置調整"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "InspectorのRange/Intensity変更"
+        },
+        {
+          "expected_action": "",
+          "hint": "Rangeを大きくして変化を見てから戻す。",
+          "instruction": "複数位置で照射範囲を確認。"
+        }
+      ],
+      "title": "Point Light"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "対象面に円錐状の照明が届き、角度変更を確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-10-04",
+      "lesson_id": "UN-10",
+      "notes": "Spot AngleとRangeは別の設定。",
+      "objective": "Spot Lightの向き・角度・Rangeで円錐状の照明を作る。",
+      "prerequisites": [
+        "UN-10-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Spot Lightを作成"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Rotationで対象へ向ける"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Spot Angle/Rangeを変更"
+        },
+        {
+          "expected_action": "",
+          "hint": "SceneのライトアイコンとGameビューを併用。",
+          "instruction": "Gameビューで照射形状を確認。"
+        }
+      ],
+      "title": "Spot Light"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "色/強度の変更が照明結果へ反映され、指定値に戻せる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-10-05",
+      "lesson_id": "UN-10",
+      "notes": "色味の評価は画面/Color Space環境で異なる。",
+      "objective": "色とIntensityを変え、照明の印象を調整する。",
+      "prerequisites": [
+        "UN-10-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Lightを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Colorを変更"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Intensityを段階的に変更"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "比較用スクリーンショットまたはメモを残す"
+        },
+        {
+          "expected_action": "",
+          "hint": "一度に一項目だけ変えて差を把握。",
+          "instruction": "指定値へ戻す。"
+        }
+      ],
+      "title": "光の色と強度"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Shadow設定に応じて影の表示/非表示を確認できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "UN-10-06",
+      "lesson_id": "UN-10",
+      "notes": "影対応状況はRender Pipelineと設定に依存。",
+      "objective": "LightのShadow設定と対象Rendererで影の有無を確認する。",
+      "prerequisites": [
+        "UN-10-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Lightを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Shadowsを有効化"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象Mesh/Rendererの影設定を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Gameビューで影を観察"
+        },
+        {
+          "expected_action": "",
+          "hint": "影が出ない場合はLight・Renderer・Pipeline設定を順に確認。",
+          "instruction": "無効化と比較。"
+        }
+      ],
+      "title": "Shadow"
+    },
+    {
+      "allow_manual_completion": false,
+      "clear_conditions": [
+        {
+          "check": "component_exists",
+          "component": "ReflectionProbe",
+          "description": "ProbeがSceneに存在し、範囲と更新/Bake状態を確認できる。",
+          "operator": ">=",
+          "type": "STRUCTURE",
+          "value": 1
+        }
+      ],
+      "explanation": "",
+      "id": "UN-10-07",
+      "lesson_id": "UN-10",
+      "notes": "Reflection Probeの反映はMaterialやPipeline設定にも依存。",
+      "objective": "Reflection Probeの役割を確認し、配置/範囲を調整する。",
+      "prerequisites": [
+        "UN-10-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "GameObject > Light > Reflection Probeを作成"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Scene内へ配置"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Box Sizeを調整"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象の反射設定とBake/更新操作を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "Probeの影響範囲をScene Gizmoで見る。",
+          "instruction": "表示差を比較。"
+        }
+      ],
+      "title": "Reflection"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Lighting設定が指定値となり、環境光の変化を画面で確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-10-08",
+      "lesson_id": "UN-10",
+      "notes": "Lighting設定UIはUnityバージョンで配置が異なる場合がある。",
+      "objective": "環境光設定を確認し、Scene全体の明るさを整える。",
+      "prerequisites": [
+        "UN-10-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Window > Rendering > Lightingを開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Environment項目を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Source/Color/Intensityを教材指定値に設定"
+        },
+        {
+          "expected_action": "",
+          "hint": "Lighting WindowとScene/Gameの両方を確認。",
+          "instruction": "Gameビューで比較。"
+        }
+      ],
+      "title": "Environment Lighting"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "照明3種の役割を説明でき、Gameビューで意図した明暗/色/影が確認できるSceneを保存。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-10-SUMMARY",
+      "lesson_id": "UN-10",
+      "notes": "Summaryは通常ModuleのClearを自動継承しない。統合状態・保存・再実行を独立に確認する。",
+      "objective": "小規模SceneへDirectional/Point/Spot Lightを使い分け、色・強度・Shadow・Reflection/Environment設定を調整して保存。",
+      "prerequisites": [
+        "UN-10-01",
+        "UN-10-02",
+        "UN-10-03",
+        "UN-10-04",
+        "UN-10-05",
+        "UN-10-06",
+        "UN-10-07",
+        "UN-10-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE＋STATE＋MANUAL（Lessonに応じPROPERTY/VISUALを併用）",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "通常Moduleで作成したAsset/Scene/Scriptを再利用し、チェックリストに沿って順番に統合する。",
+          "instruction": "小規模SceneへDirectional/Point/Spot Lightを使い分け、色・強度・Shadow・Reflection/Environment設定を調整して保存。"
+        }
+      ],
+      "title": "Summary｜3D空間の照明を設定"
+    }
+  ],
+  "objective": "小規模SceneへDirectional/Point/Spot Lightを使い分け、色・強度・Shadow・Reflection/Environment設定を調整して保存。",
+  "prerequisites": [],
+  "title": "Lighting"
+}

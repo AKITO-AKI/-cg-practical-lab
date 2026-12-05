@@ -1,0 +1,449 @@
+{
+  "lesson_id": "UN-33",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Levelの開始地点・到達地点・プレイ範囲を簡単な図で定義できる。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-33-01",
+      "lesson_id": "UN-33",
+      "notes": "装飾に入る前にプレイ目的と範囲を決める。",
+      "objective": "Levelの開始地点・到達地点・プレイ範囲を簡単な図で定義できる。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "紙または簡易メモに開始点・ゴール・範囲を描く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Sceneで仮床/Planeを配置"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "開始地点とゴール位置を決める"
+        },
+        {
+          "expected_action": "",
+          "hint": "開始・ゴール・プレイ範囲がメモとSceneで確認できる。",
+          "instruction": "メモとSceneを照合。"
+        }
+      ],
+      "title": "Levelの目的と範囲"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "仮形状Objectで基本空間が構成されている。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-33-02",
+      "lesson_id": "UN-33",
+      "notes": "最初は色や装飾より通行可能な形状を優先する。",
+      "objective": "仮形状Objectで基本空間が構成されている。",
+      "prerequisites": [
+        "UN-33-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "HierarchyでCube/Plane等を作成"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "床を配置"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "壁・段差・目印を複製配置"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Object名をFloor、Wall、Goal等へ変更"
+        },
+        {
+          "expected_action": "",
+          "hint": "必要な床・壁・段差・目印がHierarchyに存在する。",
+          "instruction": "視点を確認。"
+        }
+      ],
+      "title": "Blockout用Primitive配置"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "開始からゴールまでの経路が視覚的に追える。（確認対象は上記手順の最終状態とする）",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "UN-33-03",
+      "lesson_id": "UN-33",
+      "notes": "目印を増やしすぎると重要な方向が埋もれる。",
+      "objective": "開始からゴールまでの経路が視覚的に追える。",
+      "prerequisites": [
+        "UN-33-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Sceneビューで開始点からゴールへ線を引くように配置を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "通路幅と曲がり角を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "目印Objectを要所に配置"
+        },
+        {
+          "expected_action": "",
+          "hint": "開始からゴールへ迷わず進める経路が存在する。",
+          "instruction": "Gameビューで経路を追う。"
+        }
+      ],
+      "title": "プレイヤー導線の設計"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "障害物が導線を遮りすぎず、通過/回避の選択を作る。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-33-04",
+      "lesson_id": "UN-33",
+      "notes": "プレイヤー能力を超える段差や閉塞を作らない。",
+      "objective": "障害物が導線を遮りすぎず、通過/回避の選択を作る。",
+      "prerequisites": [
+        "UN-33-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "通路上へ障害物を1つ配置"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "別ルートまたはジャンプ可能な段差を設ける"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Playでプレイヤー移動を試す"
+        },
+        {
+          "expected_action": "",
+          "hint": "教材操作で障害物を越える/避けることができ、意図しない詰みがない。",
+          "instruction": "通行不能箇所を修正。"
+        }
+      ],
+      "title": "障害物と段差の配置"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "重要な道・ゴール・危険物が背景と区別できる。（確認対象は上記手順の最終状態とする）",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "UN-33-05",
+      "lesson_id": "UN-33",
+      "notes": "色だけで意味を示さず、形や配置も併用する。",
+      "objective": "重要な道・ゴール・危険物が背景と区別できる。",
+      "prerequisites": [
+        "UN-33-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "床・壁・目印のMaterial/Colorを変更"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Gameビューでプレイヤー視点確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "重要物と背景の色差を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "ゴールと進路の目印が背景から識別できる。",
+          "instruction": "必要な色を調整。"
+        }
+      ],
+      "title": "視認性とコントラスト"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "CameraがLevelを見せ、必要な範囲が画面内に収まる。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-33-06",
+      "lesson_id": "UN-33",
+      "notes": "Sceneビューで見えていることとGameビューに映ることは異なる。",
+      "objective": "CameraがLevelを見せ、必要な範囲が画面内に収まる。",
+      "prerequisites": [
+        "UN-33-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Main Cameraを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Position/Projection/Sizeまたは視野を調整"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Gameビューで開始・中間・ゴールを確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "重要なLevel範囲がGameビュー内に映り、Cameraが意図しない場所を向かない。",
+          "instruction": "教材指定の値へ設定。"
+        }
+      ],
+      "title": "Cameraとプレイ範囲"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Levelを実際に通過し、問題点を1つ以上修正できる。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-33-07",
+      "lesson_id": "UN-33",
+      "notes": "Play Mode中の編集は停止時に戻るため、修正はPlay停止後に行う。",
+      "objective": "Levelを実際に通過し、問題点を1つ以上修正できる。",
+      "prerequisites": [
+        "UN-33-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Play"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "開始点からゴールまで操作"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "迷い/衝突/見落とし箇所をメモ"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Play停止"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "該当配置を修正"
+        },
+        {
+          "expected_action": "",
+          "hint": "ゴール到達テストが成功し、記録した問題点に対する修正が確認できる。",
+          "instruction": "再テスト。"
+        }
+      ],
+      "title": "プレイテストと改善"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Level ObjectがHierarchyで分類され、Sceneが保存されている。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-33-08",
+      "lesson_id": "UN-33",
+      "notes": "親Objectへの移動でTransformが変わった場合は位置を再確認する。",
+      "objective": "Level ObjectがHierarchyで分類され、Sceneが保存されている。",
+      "prerequisites": [
+        "UN-33-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "HierarchyにEnvironment、Gameplay、Markers等のEmpty Parentを作成"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "該当Objectを子に移動"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "命名を整える"
+        },
+        {
+          "expected_action": "",
+          "hint": "Object分類が見通せ、Scene保存後も構造が保持される。",
+          "instruction": "File > Save。"
+        }
+      ],
+      "title": "Levelの整理と保存"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "UN-33の総合成果が保存され、主要機能の動作を確認済みである。確認できない視覚/操作項目は本人確認記録を残す。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-33-SUMMARY",
+      "lesson_id": "UN-33",
+      "notes": "Summaryは通常ModuleのClear自動継承ではない。総合課題を実行し、保存・起動・操作を個別に確認してClearとする。",
+      "objective": "Lesson内の主要操作を自分で順番に実施し、成果SceneまたはBuildを再確認できる。",
+      "prerequisites": [
+        "UN-33-01",
+        "UN-33-02",
+        "UN-33-03",
+        "UN-33-04",
+        "UN-33-05",
+        "UN-33-06",
+        "UN-33-07",
+        "UN-33-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE＋STATE＋MANUAL（必要な個別要素はVISUAL/PROPERTYを併用）",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "開始/ゴール/プレイ範囲を定義"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "PrimitiveでBlockoutを作成"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "通路・障害物・目印を配置"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Cameraの表示範囲と視認性を調整"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Playで開始からゴールまで通過"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "問題箇所を修正"
+        },
+        {
+          "expected_action": "",
+          "hint": "通常Moduleの成果を一度に全部作り直さず、保存済みScene/Assetを順に再利用してチェックリストで確認する。",
+          "instruction": "Hierarchyを分類しSceneを保存する。"
+        }
+      ],
+      "title": "Summary｜Lesson Summary課題"
+    }
+  ],
+  "objective": "プレイヤーが進める小規模な2D/3D空間を、目的・導線・障害・視認性を意識して設計し、Sceneとして保存する。",
+  "prerequisites": [],
+  "title": "Level Design・空間設計"
+}

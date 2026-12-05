@@ -1,0 +1,290 @@
+{
+  "lesson_id": "UN-22",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "理解選択。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-22-01",
+      "lesson_id": "UN-22",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "Collider役割を自力で説明・操作する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "Collider用途を選ぶ。"
+        }
+      ],
+      "title": "Collider役割"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Collider状態。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-22-02",
+      "lesson_id": "UN-22",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "Box/Sphere/Capsuleを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-22-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "形状を付け比較。"
+        }
+      ],
+      "title": "Box/Sphere/Capsule"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "構成説明。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-22-03",
+      "lesson_id": "UN-22",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "Rigidbody要件を自力で説明・操作する。",
+      "prerequisites": [
+        "UN-22-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "物理構成を確認。"
+        }
+      ],
+      "title": "Rigidbody要件"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "接触状態。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-22-04",
+      "lesson_id": "UN-22",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "Collision接触を自力で説明・操作する。",
+      "prerequisites": [
+        "UN-22-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "接触する2物体を配置。"
+        }
+      ],
+      "title": "Collision接触"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Trigger値。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-22-05",
+      "lesson_id": "UN-22",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "Trigger設定を自力で説明・操作する。",
+      "prerequisites": [
+        "UN-22-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "Is Triggerを切替。"
+        }
+      ],
+      "title": "Trigger設定"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Method構造/ログ。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-22-06",
+      "lesson_id": "UN-22",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "OnCollisionイベントを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-22-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "Collision callbackログ。"
+        }
+      ],
+      "title": "OnCollisionイベント"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Method構造/ログ。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-22-07",
+      "lesson_id": "UN-22",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "OnTriggerイベントを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-22-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "Trigger callbackログ。"
+        }
+      ],
+      "title": "OnTriggerイベント"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Play検証。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-22-EX01",
+      "lesson_id": "UN-22",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "判定境界テストを自力で説明・操作する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "境界/重複/無効化を検証。"
+        }
+      ],
+      "supplementary": true,
+      "title": "判定境界テスト"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "8 Moduleの必須状態が再検査を通過し、Lesson固有のSummary成果（Light配置/Shader Graph/C#実行/データ構造/入力・CC制御）が存在。未解決Compile Error/Exceptionなし。Manual確認項目を本人が完了。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-22-SUMMARY",
+      "lesson_id": "UN-22",
+      "notes": "コードの静的構造だけで動作正当性を断定しない。",
+      "objective": "Collision・Triggerの8 Moduleを統合し、操作を通しで再現する。",
+      "prerequisites": [
+        "UN-22-01",
+        "UN-22-02",
+        "UN-22-03",
+        "UN-22-04",
+        "UN-22-05",
+        "UN-22-06",
+        "UN-22-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE / PROPERTY / STRUCTURE + 必要なVISUAL・MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "未達を状態・参照・コード構造・実行確認に分けて戻る。",
+          "instruction": "STEP 01 操作項目を振り返る。STEP 02 専用Practiceを初期状態から一連操作。STEP 03 Scene/Asset/Inspector/Consoleを確認。STEP 04 保存・再オープンして再検査。"
+        }
+      ],
+      "title": "Summary｜Lesson Summary課題"
+    }
+  ],
+  "objective": "Collider接触とTrigger通知を区別し、イベントを検証する。開始状態：Unity 6.3 LTS / Windows / URP。専用Practice SceneまたはProjectコピーを使用。終了状態：当Lessonの規定Asset/Component/コードと操作確認が保存され、Consoleに未解決Errorがない。",
+  "prerequisites": [],
+  "title": "Collision・Trigger"
+}

@@ -1,0 +1,492 @@
+{
+  "lesson_id": "UN-34",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "ConsoleのLog・Warning・Errorを区別して確認できる。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-34-01",
+      "lesson_id": "UN-34",
+      "notes": "Clearはメッセージを消す操作で、エラー自体を修正するものではない。",
+      "objective": "ConsoleのLog・Warning・Errorを区別して確認できる。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Window > General > Consoleを開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "教材プロジェクトを実行"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "各メッセージ種別アイコンを確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Clearで表示を整理"
+        },
+        {
+          "expected_action": "",
+          "hint": "Consoleを開き、3種のメッセージの意味を区別できる。",
+          "instruction": "再実行。"
+        }
+      ],
+      "title": "Console Windowの確認"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "ScriptにDebug.Logがあり、実行時にConsoleへ出力される。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-34-02",
+      "lesson_id": "UN-34",
+      "notes": "ログを大量に出し続ける処理は後で削除または制御する。",
+      "objective": "ScriptにDebug.Logがあり、実行時にConsoleへ出力される。",
+      "prerequisites": [
+        "UN-34-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "教材Scriptを開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "指定イベント内へDebug.Log(\"Test\")を追加"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "保存"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Unityへ戻る"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Playまたはイベント実行"
+        },
+        {
+          "expected_action": "",
+          "hint": "Consoleに指定テキストが一度以上出力される。",
+          "instruction": "Console出力を確認。"
+        }
+      ],
+      "title": "Debug.Logによる確認"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "ConsoleのErrorから該当Scriptと行を開ける。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-34-03",
+      "lesson_id": "UN-34",
+      "notes": "エラーメッセージを飛ばして別箇所を変更しない。",
+      "objective": "ConsoleのErrorから該当Scriptと行を開ける。",
+      "prerequisites": [
+        "UN-34-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Consoleの赤いErrorをクリック"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Stack TraceのScript名/行番号を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "ダブルクリックでIDEを開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "該当行を読む"
+        },
+        {
+          "expected_action": "",
+          "hint": "エラーの発生Scriptと行番号を特定し、原因候補を説明できる。",
+          "instruction": "教材の正しいコードと比較。"
+        }
+      ],
+      "title": "エラー位置の特定"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Inspector参照未設定を見つけ、必要な参照を割り当てられる。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-34-04",
+      "lesson_id": "UN-34",
+      "notes": "型と参照先Componentが一致するか確認する。",
+      "objective": "Inspector参照未設定を見つけ、必要な参照を割り当てられる。",
+      "prerequisites": [
+        "UN-34-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "教材Scriptの参照欄を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "参照Objectが未設定の状態を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Console Errorを再現"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Inspectorへ対象Objectをドラッグ"
+        },
+        {
+          "expected_action": "",
+          "hint": "参照が割り当てられ、対象Null Reference Errorが再発しない。",
+          "instruction": "Playして再検証。"
+        }
+      ],
+      "title": "Null Referenceの基礎確認"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "不具合を一定の手順で再現し、結果を記録できる。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-34-05",
+      "lesson_id": "UN-34",
+      "notes": "手順は「適当に操作」ではなく具体的な入力・状態で記述する。",
+      "objective": "不具合を一定の手順で再現し、結果を記録できる。",
+      "prerequisites": [
+        "UN-34-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "症状を一文で記述"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "開始状態を決める"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "操作を番号付きで記録"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "同じ手順を再実行"
+        },
+        {
+          "expected_action": "",
+          "hint": "再現手順と期待/実際結果が記録され、同じ操作で確認できる。",
+          "instruction": "発生有無と期待結果を記入。"
+        }
+      ],
+      "title": "再現手順とテスト項目"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Profilerを開き、実行中のCPU/GPUなどの計測欄を確認できる。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-34-06",
+      "lesson_id": "UN-34",
+      "notes": "Profilerの数値は環境やEditor状態で変化する。単一値だけで性能を断定しない。",
+      "objective": "Profilerを開き、実行中のCPU/GPUなどの計測欄を確認できる。",
+      "prerequisites": [
+        "UN-34-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Window > Analysis > Profilerを開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Play"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "CPU UsageなどのModuleを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "数秒計測"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "停止"
+        },
+        {
+          "expected_action": "",
+          "hint": "Profilerが実行中データを取得し、グラフを表示する。",
+          "instruction": "計測グラフを確認。"
+        }
+      ],
+      "title": "Profilerの基本計測"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定された不要Objectまたは処理を減らし、変更前後を比較できる。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-34-07",
+      "lesson_id": "UN-34",
+      "notes": "削除前にScene複製を作り、必要Objectを誤って消さない。",
+      "objective": "指定された不要Objectまたは処理を減らし、変更前後を比較できる。",
+      "prerequisites": [
+        "UN-34-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "教材Sceneを複製保存"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "不要な装飾Objectを数個削除または非表示"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Play/Profilerで比較"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "変更点を記録"
+        },
+        {
+          "expected_action": "",
+          "hint": "削減対象がSceneから除去され、変更前後の比較記録がある。",
+          "instruction": "元Sceneを保持。"
+        }
+      ],
+      "title": "簡単な負荷削減"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "修正後に関連機能を再確認し、既存動作を維持できる。（確認対象は上記手順の最終状態とする）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-34-08",
+      "lesson_id": "UN-34",
+      "notes": "Warningは内容を確認してから扱い、すべてを機械的に無視しない。",
+      "objective": "修正後に関連機能を再確認し、既存動作を維持できる。",
+      "prerequisites": [
+        "UN-34-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "修正内容を保存"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "ConsoleをClear"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Play"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "不具合の再現手順を実施"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "関連する移動/表示/入力も試す"
+        },
+        {
+          "expected_action": "",
+          "hint": "対象エラーが解消し、関連機能が動作し、重大Errorが残っていない。",
+          "instruction": "Console結果を記録。"
+        }
+      ],
+      "title": "修正後の回帰テスト"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "UN-34の総合成果が保存され、主要機能の動作を確認済みである。確認できない視覚/操作項目は本人確認記録を残す。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-34-SUMMARY",
+      "lesson_id": "UN-34",
+      "notes": "Summaryは通常ModuleのClear自動継承ではない。総合課題を実行し、保存・起動・操作を個別に確認してClearとする。",
+      "objective": "Lesson内の主要操作を自分で順番に実施し、成果SceneまたはBuildを再確認できる。",
+      "prerequisites": [
+        "UN-34-01",
+        "UN-34-02",
+        "UN-34-03",
+        "UN-34-04",
+        "UN-34-05",
+        "UN-34-06",
+        "UN-34-07",
+        "UN-34-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE＋STATE＋MANUAL（必要な個別要素はVISUAL/PROPERTYを併用）",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Consoleを開き教材Sceneを実行"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Debug.Logで確認ログを表示"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Error発生時はScript/行番号/参照を確認して修正"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Profilerで実行データを見る"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "必要ならScene複製で不要Objectを削減"
+        },
+        {
+          "expected_action": "",
+          "hint": "通常Moduleの成果を一度に全部作り直さず、保存済みScene/Assetを順に再利用してチェックリストで確認する。",
+          "instruction": "再現手順と回帰テスト結果を記録する。"
+        }
+      ],
+      "title": "Summary｜Lesson Summary課題"
+    }
+  ],
+  "objective": "ConsoleとProfilerなどの基本確認を通じ、エラーを見つけて直し、動作確認と簡単な軽量化を行う。",
+  "prerequisites": [],
+  "title": "Debug・Testing・Optimization"
+}

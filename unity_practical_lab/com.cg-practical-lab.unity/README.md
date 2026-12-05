@@ -1,0 +1,124 @@
+# CG PRACTICAL LAB（Unity Editor 拡張）
+
+実操作で学ぶ、完全初心者向けのチュートリアル拡張機能です。
+Unity Editor 内に専用ウィンドウ「PRACTICAL LAB」を追加し、
+Lesson / Module の手順をガイドしながら、実際の操作結果を判定します。
+
+- 対象: Unity 2022 LTS（2022.3 で動作想定。詳細は「前提と未検証事項」）
+- 学習者の環境にネット接続・AI は不要です（進捗は PC 内にのみ保存）
+- カリキュラム: Unity 編 全37 Lessons（UN-00〜UN-36）
+  - 番号付き Module 280件 + Summary 37件 + 補足演習 10件
+  - UN-00 は手作業で作成した詳細データ（手順・ヒント・本人確認チェックリストつき）
+  - UN-01 以降はカリキュラム文書（v3 統合マスター）から一括変換したデータ
+    （変換ツール: パッケージ外の `tools/convert_unity.py`）
+
+## インストール手順
+
+次のどちらかの方法でプロジェクトへ取り込みます。
+
+方法 A（フォルダコピー）:
+
+1. この `com.cg-practical-lab.unity` フォルダを、プロジェクトの
+   `Packages/` フォルダの中にコピーします。
+
+方法 B（ローカルパス追加）:
+
+1. Unity Editor で Window > Package Manager を開きます。
+2. 左上の「+」から「Add package from disk...」を選び、
+   このフォルダの `package.json` を指定します。
+
+取り込み後、メニュー **Window > PRACTICAL LAB** からウィンドウを開きます。
+
+## 使い方
+
+1. 左カラムで Lesson を選び（移動は自由）、Module を選びます
+   （前の Module を Clear すると次が解放されます。補足演習はいつでも
+   選べます）。
+2. 右カラムのガイドに表示される手順を1つずつ実施します。
+   困ったら「ヒントを表示」でヒントを見られます。
+3. 操作が終わったら「確認する」を押します。Clear 条件を満たせば
+   Clear です。満たしていない場合は、未達成の条件だけが分かります。
+4. 本人確認（MANUAL）の条件がある Module は、自動条件を満たしたあとに
+   「手動で完了にする」ボタンで Clear を記録します。
+   視覚確認（VISUAL）の条件も、確認項目を見ながら本人確認で
+   完了させる方式です。
+5. 「やり直す」で Module を進行中に戻し、手順の最初から再実施できます。
+
+### 練習環境（Practice）
+
+ガイド下部の「練習環境」から使います。
+
+- 「練習エリアを作成」: Scene 内に練習専用の Root GameObject
+  `PL_Practice` と、Lesson 専用の子エリア `PL_Practice/<Lesson ID>` を
+  用意します。練習はこの中だけで行い、既存の GameObject には触れません。
+- 「練習エリアをリセット」: その Lesson のエリアの中身だけを初期状態に
+  戻します。エリアの外側は一切変更しません。
+- 作成・リセットは Undo で取り消せます。
+
+進捗（未着手 / 進行中 / Clear、試行回数、Clear 日時）は、プロジェクトの
+`Library/CgPracticalLab/progress.json` に保存され、Editor の再起動や
+ドメインリロードをまたいで保持されます（Library フォルダは通常、
+バージョン管理の対象外です）。リセットはウィンドウ上部の
+「進捗をリセット」から行えます。
+
+## 判定の仕組み
+
+- STATE: Scene の GameObject 数、Editor の再生状態、Scene の保存状態など
+- PROPERTY: GameObject / Component のプロパティ値を SerializedObject の
+  ドットパスで取得して比較（対応型: Integer / Float / Boolean / String /
+  Enum / ObjectReference の一部）
+- STRUCTURE: GameObject の存在（名前パターン・タグ）、Component の有無、
+  親子関係（子孫の数）
+- MANUAL: 本人確認（チェックリスト対応）
+- VISUAL: Editor 内では合否を確定せず、本人確認へ自動で切り替える
+- 未対応の条件は「判定不可」として正直に表示し、Clear にはしません
+
+### データに関する注意
+
+- 変換データ（UN-01 以降）の Clear 条件は、文書の判定方式を Unity Editor
+  側で忠実に評価できる場合にのみ自動判定化し、それ以外は文書の
+  Clear 条件文をそのまま使った本人確認（MANUAL）または視覚確認
+  （VISUAL）にしています。自動判定化したのは次の3件のみです。
+  - UN-10-07: ReflectionProbe が Scene に存在する
+  - UN-30-04: SpriteRenderer が Scene に存在する
+  - UN-31-01: Rigidbody2D が Scene に存在する
+- 各 Module の `source_judgment` に文書側の判定方式が残してあるので、
+  今後 Validator を追加するときの手がかりになります。
+- 補足演習（ID が `UN-XX-EXnn` の Module）は、文書で「IDなし」とされた
+  補足課題です。任意で取り組め、進捗率の計算には含めません。
+
+## フォルダ構成
+
+```
+com.cg-practical-lab.unity/
+  package.json          UPM パッケージ定義（Unity 2022.3 想定）
+  Lessons/              カリキュラムデータ（catalog.json / UN-00.json 〜 UN-36.json）
+  Editor/
+    CG.PracticalLab.Editor.asmdef
+    LessonData.cs       データモデル + JSON パーサ（MiniJson）
+    LessonLoader.cs     AssetDatabase 経由のデータ読み込み
+    ProgressStore.cs    進捗のローカル JSON 保存（Library/CgPracticalLab/）
+    ValidatorEngine.cs  判定エンジン + Scene 検索補助
+    PracticeSceneUtility.cs  練習エリア（PL_Practice）の作成・リセット
+    PracticalLabWindow.cs    メインウィンドウ（Window > PRACTICAL LAB）
+```
+
+データ読み込み方式の決定: Lesson JSON はパッケージ内の `Lessons/` に置き、
+`Packages/com.cg-practical-lab.unity/Lessons/...` のパスで AssetDatabase
+から TextAsset として読み込みます（見つからない場合は FindAssets で
+フォールバック検索）。Player 用の StreamingAssets は使いません。
+
+## 前提と未検証事項
+
+- Unity バージョンは **2022 LTS（2022.3）** を想定しています。
+  カリキュラム文書側は Unity 6.3 LTS での実機検証を別途求めているため、
+  対象バージョンの最終確定は利用者側の判断待ちです（本パッケージの
+  コードは 2022.3 / Unity 6 の両方で使える API のみに限定しています）。
+- 本パッケージは Unity 本体のない環境で作成されました。
+  **Unity 実機でのコンパイル・動作確認は未実施**です。
+  作成環境で可能な範囲として、C# の手動整合性確認（名前空間、
+  クラス名とファイル名の一致、Blender 固有概念の混入チェック、
+  括弧バランス等）を実施しています。詳細はパッケージ外の
+  `unity_practical_lab/tests/README.md` を参照してください。
+- 初回の実機確認では、ウィンドウの表示、UN-00 のガイド進行、
+  UN-30-04 等の自動判定、進捗の保存・復元を確認してください。

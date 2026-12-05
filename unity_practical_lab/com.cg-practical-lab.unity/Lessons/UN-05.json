@@ -1,0 +1,247 @@
+{
+  "lesson_id": "UN-05",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "（詳細仕様は文書に未記載）タイトルの内容を実施し、結果を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "data_status": "title_only",
+      "explanation": "",
+      "id": "UN-05-01",
+      "lesson_id": "UN-05",
+      "notes": "",
+      "objective": "",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "",
+      "steps": [],
+      "title": "Componentとは"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "（詳細仕様は文書に未記載）タイトルの内容を実施し、結果を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "data_status": "title_only",
+      "explanation": "",
+      "id": "UN-05-02",
+      "lesson_id": "UN-05",
+      "notes": "",
+      "objective": "",
+      "prerequisites": [
+        "UN-05-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "",
+      "steps": [],
+      "title": "Transform Component"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "（詳細仕様は文書に未記載）タイトルの内容を実施し、結果を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "data_status": "title_only",
+      "explanation": "",
+      "id": "UN-05-03",
+      "lesson_id": "UN-05",
+      "notes": "",
+      "objective": "",
+      "prerequisites": [
+        "UN-05-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "",
+      "steps": [],
+      "title": "Mesh Filter"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "（詳細仕様は文書に未記載）タイトルの内容を実施し、結果を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "data_status": "title_only",
+      "explanation": "",
+      "id": "UN-05-04",
+      "lesson_id": "UN-05",
+      "notes": "",
+      "objective": "",
+      "prerequisites": [
+        "UN-05-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "",
+      "steps": [],
+      "title": "Mesh Renderer"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "（詳細仕様は文書に未記載）タイトルの内容を実施し、結果を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "data_status": "title_only",
+      "explanation": "",
+      "id": "UN-05-05",
+      "lesson_id": "UN-05",
+      "notes": "",
+      "objective": "",
+      "prerequisites": [
+        "UN-05-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "",
+      "steps": [],
+      "title": "Componentの追加"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "（詳細仕様は文書に未記載）タイトルの内容を実施し、結果を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "data_status": "title_only",
+      "explanation": "",
+      "id": "UN-05-06",
+      "lesson_id": "UN-05",
+      "notes": "",
+      "objective": "",
+      "prerequisites": [
+        "UN-05-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "",
+      "steps": [],
+      "title": "Componentの削除"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "（詳細仕様は文書に未記載）タイトルの内容を実施し、結果を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "data_status": "title_only",
+      "explanation": "",
+      "id": "UN-05-07",
+      "lesson_id": "UN-05",
+      "notes": "",
+      "objective": "",
+      "prerequisites": [
+        "UN-05-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "",
+      "steps": [],
+      "title": "Inspectorの設定"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "（詳細仕様は文書に未記載）タイトルの内容を実施し、結果を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "data_status": "title_only",
+      "explanation": "",
+      "id": "UN-05-08",
+      "lesson_id": "UN-05",
+      "notes": "",
+      "objective": "",
+      "prerequisites": [
+        "UN-05-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "",
+      "steps": [],
+      "title": "ComponentとGameObjectの関係"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "（詳細仕様は文書に未記載）タイトルの内容を実施し、結果を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "data_status": "title_only",
+      "explanation": "",
+      "id": "UN-05-SUMMARY",
+      "lesson_id": "UN-05",
+      "notes": "",
+      "objective": "",
+      "prerequisites": [
+        "UN-05-01",
+        "UN-05-02",
+        "UN-05-03",
+        "UN-05-04",
+        "UN-05-05",
+        "UN-05-06",
+        "UN-05-07",
+        "UN-05-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "",
+      "steps": [],
+      "title": "Summary｜必要なComponentを組み合わせてオブジェクトを構成"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "Componentの仕組み"
+}

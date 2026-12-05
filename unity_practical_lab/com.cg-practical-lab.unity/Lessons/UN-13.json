@@ -1,0 +1,432 @@
+{
+  "lesson_id": "UN-13",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "変数名と保持値、ログ出力の対応を説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-13-01",
+      "lesson_id": "UN-13",
+      "notes": "変数はComponentのInspector表示とは同一ではない。",
+      "objective": "変数が値を保持する名前付き領域であることを例で確認する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "HelloUnity Scriptを開く"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "教材例の変数宣言を読む"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Inspectorではなくコード内で値が保持される点を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "宣言・値・利用箇所を色分けして読む。",
+          "instruction": "Debug.Logで表示。"
+        }
+      ],
+      "title": "変数とは"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Consoleに代入した値が表示される。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-13-02",
+      "lesson_id": "UN-13",
+      "notes": "同じ名前を同一スコープで重複宣言しない。",
+      "objective": "型と名前を指定し、値を代入してログへ出す。",
+      "prerequisites": [
+        "UN-13-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Script内に教材指定のint score宣言"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "値を代入"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Debug.Log(score)"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "保存"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "UnityでCompile"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Play"
+        },
+        {
+          "expected_action": "",
+          "hint": "セミコロンと大文字小文字を確認。",
+          "instruction": "Console確認。"
+        }
+      ],
+      "title": "変数の宣言と代入"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "整数値と演算結果がConsoleに出る。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-13-03",
+      "lesson_id": "UN-13",
+      "notes": "整数除算では小数部分が切り捨てられる。",
+      "objective": "整数型intを使い、整数演算の結果を確認する。",
+      "prerequisites": [
+        "UN-13-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "int a/bを宣言"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "整数値を代入"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "加算/減算"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Debug.Log結果を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "小数を扱うfloatとの違いを比較。",
+          "instruction": "値を変えて再実行。"
+        }
+      ],
+      "title": "int"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "小数値がログへ表示され、型の違いを教材例で確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-13-04",
+      "lesson_id": "UN-13",
+      "notes": "精度や表示桁数は型/出力形式により異なる。",
+      "objective": "小数型の値を宣言し、計算結果を表示する。",
+      "prerequisites": [
+        "UN-13-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "floatとdoubleの変数を作成"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "小数値を代入"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "計算"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Debug.Log"
+        },
+        {
+          "expected_action": "",
+          "hint": "floatリテラルには必要に応じてfを付ける。",
+          "instruction": "UnityでCompile/Play。"
+        }
+      ],
+      "title": "float・double"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "true/falseと文字列がConsoleに表示される。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-13-05",
+      "lesson_id": "UN-13",
+      "notes": "boolへ文字列を代入するなど型を混同しない。",
+      "objective": "真偽値boolと文字列stringを宣言・出力する。",
+      "prerequisites": [
+        "UN-13-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "bool isReady=true、string messageを教材どおり宣言"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Debug.Logで両方表示"
+        },
+        {
+          "expected_action": "",
+          "hint": "文字列はダブルクォートで囲む。",
+          "instruction": "値を変更して再実行。"
+        }
+      ],
+      "title": "bool・string"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "変換前後の型/値を確認し、指定変換が実行される。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-13-06",
+      "lesson_id": "UN-13",
+      "notes": "小数から整数への変換で値が変わる可能性。",
+      "objective": "数値型の変換を明示し、変換結果を比較する。",
+      "prerequisites": [
+        "UN-13-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "int値とfloat値を用意"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "教材のCastまたはConvert例を入力"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "変換前後をDebug.Log"
+        },
+        {
+          "expected_action": "",
+          "hint": "変換が暗黙か明示か教材コードを見分ける。",
+          "instruction": "Compile/Play。"
+        }
+      ],
+      "title": "型変換"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "各演算の期待結果がログで確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-13-07",
+      "lesson_id": "UN-13",
+      "notes": "0で除算しない。",
+      "objective": "加減乗除・剰余の結果を変数で計算する。",
+      "prerequisites": [
+        "UN-13-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "教材Scriptに+ - * / %の各例を記述"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "結果を別変数へ代入"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Debug.Log"
+        },
+        {
+          "expected_action": "",
+          "hint": "演算順序と括弧を使って式を明確に。",
+          "instruction": "Playで確認。"
+        }
+      ],
+      "title": "算術演算子"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "比較/論理式のtrue/falseを期待どおり確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-13-08",
+      "lesson_id": "UN-13",
+      "notes": "=代入と==比較を取り違えない。",
+      "objective": "比較と論理演算のbool結果を使って判定する。",
+      "prerequisites": [
+        "UN-13-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "数値2つを定義"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "== != > < >= <=を試す"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "&&/||/!の例を追加"
+        },
+        {
+          "expected_action": "",
+          "hint": "式を小さく分けて結果を検証。",
+          "instruction": "Debug.Log結果を確認。"
+        }
+      ],
+      "title": "比較・論理演算子"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "int/float/bool/stringの用途を区別し、指定計算と判定結果がConsoleに出る。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-13-SUMMARY",
+      "lesson_id": "UN-13",
+      "notes": "Summaryは通常ModuleのClearを自動継承しない。統合状態・保存・再実行を独立に確認する。",
+      "objective": "score/速度/状態を変数で定義し、算術計算と比較条件を行い、結果をDebug.Logで出力する小さな計算Scriptを作る。",
+      "prerequisites": [
+        "UN-13-01",
+        "UN-13-02",
+        "UN-13-03",
+        "UN-13-04",
+        "UN-13-05",
+        "UN-13-06",
+        "UN-13-07",
+        "UN-13-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE＋STATE＋MANUAL（Lessonに応じPROPERTY/VISUALを併用）",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "通常Moduleで作成したAsset/Scene/Scriptを再利用し、チェックリストに沿って順番に統合する。",
+          "instruction": "score/速度/状態を変数で定義し、算術計算と比較条件を行い、結果をDebug.Logで出力する小さな計算Scriptを作る。"
+        }
+      ],
+      "title": "Summary｜変数を使った基本的な計算・判定"
+    }
+  ],
+  "objective": "score/速度/状態を変数で定義し、算術計算と比較条件を行い、結果をDebug.Logで出力する小さな計算Scriptを作る。",
+  "prerequisites": [],
+  "title": "C#変数・データ型・演算子"
+}

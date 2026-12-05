@@ -19,6 +19,12 @@
 - **M3 練習環境** ✅：Practice Collectionの作成・リセット（共有オブジェクトは削除せずリンク解除のみ）、保存先を事前表示する別名保存（連番で上書き回避）
 - **M4 データ量産** ✅：変換ツール（tools/convert_curriculum.py）でBL-00〜BL-32全33 Lessonsを生成（番号付き285件＋Summary 33件を検証済み）。BL-00/BL-01は手作りデータの方が豊富なため保持。Validator単体テストは tests/run_tests.py（54件）
 
+## Unity Editor拡張のマイルストーン
+
+- **U1 データ量産** ✅：変換ツール（tools/convert_unity.py）でUN-00〜UN-36全37 Lessonsを生成（番号付き280件＋Summary 37件＋補足演習10件を検証済み）。UN-00は手作りの詳細データ。自動判定化は忠実に評価できる3件（UN-10-07 ReflectionProbe / UN-30-04 SpriteRenderer / UN-31-01 Rigidbody2D）のみで、他はMANUAL 313件・VISUAL 11件
+- **U2 拡張機能本体** ✅：UPMパッケージ（unity_practical_lab/com.cg-practical-lab.unity）。EditorWindow（Window > PRACTICAL LAB）、AssetDatabase経由のLesson JSON読み込み、判定エンジン（STATE／PROPERTY／STRUCTURE／MANUAL／VISUAL→本人確認への縮退）、進捗のローカルJSON保存（Library/CgPracticalLab/progress.json）、練習エリア（PL_Practice配下のLesson専用エリア）の作成・リセット
+- **U3 実機検証** ⬜：Unity実機でのコンパイル・動作確認は未実施（作成環境にUnity本体とC#コンパイラが無いため）。括弧バランス等の機械的チェックと手動整合性確認まで実施済み（記録: unity_practical_lab/tests/README.md）。実機確認はデモプレイ工程で最初に行う
+
 ## カリキュラム確定値（2026-12-05）
 
 - 99 Lessons（Blender 33 / Unity 37 / After Effects 29）

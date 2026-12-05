@@ -1,0 +1,292 @@
+{
+  "lesson_id": "UN-24",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "理解選択。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-24-01",
+      "lesson_id": "UN-24",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "Animatorの役割を自力で説明・操作する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "Animator概念確認。"
+        }
+      ],
+      "title": "Animatorの役割"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Asset存在。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-24-02",
+      "lesson_id": "UN-24",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "Controller Assetを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-24-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "Controller作成。"
+        }
+      ],
+      "title": "Controller Asset"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Component存在。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-24-03",
+      "lesson_id": "UN-24",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "Animator Componentを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-24-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "対象へAnimator追加。"
+        }
+      ],
+      "title": "Animator Component"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "State存在。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-24-04",
+      "lesson_id": "UN-24",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "State追加を自力で説明・操作する。",
+      "prerequisites": [
+        "UN-24-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "ClipをStateへ配置。"
+        }
+      ],
+      "title": "State追加"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Clip参照。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-24-05",
+      "lesson_id": "UN-24",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "Motion割当を自力で説明・操作する。",
+      "prerequisites": [
+        "UN-24-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "Motion参照設定。"
+        }
+      ],
+      "title": "Motion割当"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Default一致。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-24-06",
+      "lesson_id": "UN-24",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "Default Stateを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-24-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "Default指定。"
+        }
+      ],
+      "title": "Default State"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Transition構造。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-24-07",
+      "lesson_id": "UN-24",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "Transitionを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-24-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "Transition条件/Exit Time。"
+        }
+      ],
+      "title": "Transition"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "実行遷移確認。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-24-08",
+      "lesson_id": "UN-24",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "Play検証を自力で説明・操作する。",
+      "prerequisites": [
+        "UN-24-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "PlayでState遷移確認。"
+        }
+      ],
+      "title": "Play検証"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "8 Moduleの必須状態が再検査を通過し、Lesson固有のSummary成果（Light配置/Shader Graph/C#実行/データ構造/入力・CC制御）が存在。未解決Compile Error/Exceptionなし。Manual確認項目を本人が完了。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-24-SUMMARY",
+      "lesson_id": "UN-24",
+      "notes": "コードの静的構造だけで動作正当性を断定しない。",
+      "objective": "Animator Controllerの8 Moduleを統合し、操作を通しで再現する。",
+      "prerequisites": [
+        "UN-24-01",
+        "UN-24-02",
+        "UN-24-03",
+        "UN-24-04",
+        "UN-24-05",
+        "UN-24-06",
+        "UN-24-07",
+        "UN-24-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE / PROPERTY / STRUCTURE + 必要なVISUAL・MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "未達を状態・参照・コード構造・実行確認に分けて戻る。",
+          "instruction": "STEP 01 操作項目を振り返る。STEP 02 専用Practiceを初期状態から一連操作。STEP 03 Scene/Asset/Inspector/Consoleを確認。STEP 04 保存・再オープンして再検査。"
+        }
+      ],
+      "title": "Summary｜Lesson Summary課題"
+    }
+  ],
+  "objective": "Animator ControllerとState/Transitionを作成しClipを再生する。開始状態：Unity 6.3 LTS / Windows / URP。専用Practice SceneまたはProjectコピーを使用。終了状態：当Lessonの規定Asset/Component/コードと操作確認が保存され、Consoleに未解決Errorがない。",
+  "prerequisites": [],
+  "title": "Animator Controller"
+}

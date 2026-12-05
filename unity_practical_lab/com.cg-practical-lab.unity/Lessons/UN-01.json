@@ -1,0 +1,247 @@
+{
+  "lesson_id": "UN-01",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "（詳細仕様は文書に未記載）タイトルの内容を実施し、結果を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "data_status": "title_only",
+      "explanation": "",
+      "id": "UN-01-01",
+      "lesson_id": "UN-01",
+      "notes": "",
+      "objective": "",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "",
+      "steps": [],
+      "title": "Editor画面の構成"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "（詳細仕様は文書に未記載）タイトルの内容を実施し、結果を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "data_status": "title_only",
+      "explanation": "",
+      "id": "UN-01-02",
+      "lesson_id": "UN-01",
+      "notes": "",
+      "objective": "",
+      "prerequisites": [
+        "UN-01-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "",
+      "steps": [],
+      "title": "Scene View"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "（詳細仕様は文書に未記載）タイトルの内容を実施し、結果を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "data_status": "title_only",
+      "explanation": "",
+      "id": "UN-01-03",
+      "lesson_id": "UN-01",
+      "notes": "",
+      "objective": "",
+      "prerequisites": [
+        "UN-01-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "",
+      "steps": [],
+      "title": "Game View"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "（詳細仕様は文書に未記載）タイトルの内容を実施し、結果を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "data_status": "title_only",
+      "explanation": "",
+      "id": "UN-01-04",
+      "lesson_id": "UN-01",
+      "notes": "",
+      "objective": "",
+      "prerequisites": [
+        "UN-01-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "",
+      "steps": [],
+      "title": "Hierarchy"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "（詳細仕様は文書に未記載）タイトルの内容を実施し、結果を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "data_status": "title_only",
+      "explanation": "",
+      "id": "UN-01-05",
+      "lesson_id": "UN-01",
+      "notes": "",
+      "objective": "",
+      "prerequisites": [
+        "UN-01-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "",
+      "steps": [],
+      "title": "Inspector"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "（詳細仕様は文書に未記載）タイトルの内容を実施し、結果を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "data_status": "title_only",
+      "explanation": "",
+      "id": "UN-01-06",
+      "lesson_id": "UN-01",
+      "notes": "",
+      "objective": "",
+      "prerequisites": [
+        "UN-01-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "",
+      "steps": [],
+      "title": "Project"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "（詳細仕様は文書に未記載）タイトルの内容を実施し、結果を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "data_status": "title_only",
+      "explanation": "",
+      "id": "UN-01-07",
+      "lesson_id": "UN-01",
+      "notes": "",
+      "objective": "",
+      "prerequisites": [
+        "UN-01-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "",
+      "steps": [],
+      "title": "Console"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "（詳細仕様は文書に未記載）タイトルの内容を実施し、結果を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "data_status": "title_only",
+      "explanation": "",
+      "id": "UN-01-08",
+      "lesson_id": "UN-01",
+      "notes": "",
+      "objective": "",
+      "prerequisites": [
+        "UN-01-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "",
+      "steps": [],
+      "title": "ウィンドウの配置変更"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "（詳細仕様は文書に未記載）タイトルの内容を実施し、結果を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "data_status": "title_only",
+      "explanation": "",
+      "id": "UN-01-SUMMARY",
+      "lesson_id": "UN-01",
+      "notes": "",
+      "objective": "",
+      "prerequisites": [
+        "UN-01-01",
+        "UN-01-02",
+        "UN-01-03",
+        "UN-01-04",
+        "UN-01-05",
+        "UN-01-06",
+        "UN-01-07",
+        "UN-01-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "",
+      "steps": [],
+      "title": "Summary｜各ウィンドウを使った基本操作"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "Unity Editor基礎"
+}

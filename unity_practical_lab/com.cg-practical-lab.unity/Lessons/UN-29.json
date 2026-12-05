@@ -1,0 +1,292 @@
+{
+  "lesson_id": "UN-29",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "理解選択。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-29-01",
+      "lesson_id": "UN-29",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "Audioの役割を自力で説明・操作する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "音声用途を確認。"
+        }
+      ],
+      "title": "Audioの役割"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Clip Asset存在。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-29-02",
+      "lesson_id": "UN-29",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "AudioClip Assetを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-29-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "配布ClipをImport。"
+        }
+      ],
+      "title": "AudioClip Asset"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Component/参照。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-29-03",
+      "lesson_id": "UN-29",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "Audio Sourceを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-29-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "Source追加/Clip割当。"
+        }
+      ],
+      "title": "Audio Source"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Listener存在。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-29-04",
+      "lesson_id": "UN-29",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "Audio Listenerを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-29-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "Listener位置を確認。"
+        }
+      ],
+      "title": "Audio Listener"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "値一致。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-29-05",
+      "lesson_id": "UN-29",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "Play On Awakeを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-29-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "自動再生切替。"
+        }
+      ],
+      "title": "Play On Awake"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "値一致。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-29-06",
+      "lesson_id": "UN-29",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "音量/Loopを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-29-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "Volume/Loop設定。"
+        }
+      ],
+      "title": "音量/Loop"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "値一致。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-29-07",
+      "lesson_id": "UN-29",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "2D/3D Spatial Blendを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-29-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "Spatial Blendを比較。"
+        }
+      ],
+      "title": "2D/3D Spatial Blend"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "音の出力/距離をManual確認。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-29-08",
+      "lesson_id": "UN-29",
+      "notes": "既存Assetを上書きせずPractice複製で実施。見た目・挙動の主観判定はVISUALまたはMANUALへ分離。",
+      "objective": "再生・停止テストを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-29-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Inspector/Hierarchy/Project/Consoleのどこで対象を確認するか先に特定する。",
+          "instruction": "Play/Stopと距離変化確認。"
+        }
+      ],
+      "title": "再生・停止テスト"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "8 Moduleの必須状態が再検査を通過し、Lesson固有のSummary成果（Light配置/Shader Graph/C#実行/データ構造/入力・CC制御）が存在。未解決Compile Error/Exceptionなし。Manual確認項目を本人が完了。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-29-SUMMARY",
+      "lesson_id": "UN-29",
+      "notes": "コードの静的構造だけで動作正当性を断定しない。",
+      "objective": "Audioの8 Moduleを統合し、操作を通しで再現する。",
+      "prerequisites": [
+        "UN-29-01",
+        "UN-29-02",
+        "UN-29-03",
+        "UN-29-04",
+        "UN-29-05",
+        "UN-29-06",
+        "UN-29-07",
+        "UN-29-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE / PROPERTY / STRUCTURE + 必要なVISUAL・MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "未達を状態・参照・コード構造・実行確認に分けて戻る。",
+          "instruction": "STEP 01 操作項目を振り返る。STEP 02 専用Practiceを初期状態から一連操作。STEP 03 Scene/Asset/Inspector/Consoleを確認。STEP 04 保存・再オープンして再検査。"
+        }
+      ],
+      "title": "Summary｜Lesson Summary課題"
+    }
+  ],
+  "objective": "Audio Source/Listenerと再生・音量・空間音響の基礎を扱う。開始状態：Unity 6.3 LTS / Windows / URP。専用Practice SceneまたはProjectコピーを使用。終了状態：当Lessonの規定Asset/Component/コードと操作確認が保存され、Consoleに未解決Errorがない。",
+  "prerequisites": [],
+  "title": "Audio"
+}

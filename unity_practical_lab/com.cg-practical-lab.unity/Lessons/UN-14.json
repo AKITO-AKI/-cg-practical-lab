@@ -1,0 +1,474 @@
+{
+  "lesson_id": "UN-14",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "条件true/falseで対応ログが切り替わる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-14-01",
+      "lesson_id": "UN-14",
+      "notes": "if条件に代入を誤記しない。",
+      "objective": "条件の真偽で処理を分ける。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Scriptにbool条件を用意"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "if/elseで異なるDebug.Log"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "保存/Compile/Play"
+        },
+        {
+          "expected_action": "",
+          "hint": "条件式を括弧内に置き、処理ブロックを確認。",
+          "instruction": "条件を反転して結果比較。"
+        }
+      ],
+      "title": "if・else"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "3段階以上の値で適切な分岐結果を確認。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-14-02",
+      "lesson_id": "UN-14",
+      "notes": "先に広すぎる条件を書くと後続分岐へ到達しない。",
+      "objective": "複数条件を順番に評価する分岐を作る。",
+      "prerequisites": [
+        "UN-14-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "整数levelを定義"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "if/else if/elseを教材例で記述"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "各値を変更"
+        },
+        {
+          "expected_action": "",
+          "hint": "上から評価される順番を意識する。",
+          "instruction": "Playして出力を比較。"
+        }
+      ],
+      "title": "else if"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定caseとdefaultが期待どおり実行される。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-14-03",
+      "lesson_id": "UN-14",
+      "notes": "break抜け/重複caseに注意。",
+      "objective": "値に応じたcase分岐とdefaultを実行する。",
+      "prerequisites": [
+        "UN-14-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "enumまたはint modeを用意"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "switch/case/defaultを入力"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "各caseにログ"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "breakを確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "caseごとのbreak位置を確認。",
+          "instruction": "mode変更して実行。"
+        }
+      ],
+      "title": "switch"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定回数分ログが出力される。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-14-04",
+      "lesson_id": "UN-14",
+      "notes": "終了条件を誤ると無限ループになる。",
+      "objective": "回数を決めた繰り返し処理を実行する。",
+      "prerequisites": [
+        "UN-14-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "for初期値・条件・更新式を教材例で記述"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "ループ内Debug.Log"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Play"
+        },
+        {
+          "expected_action": "",
+          "hint": "初期化・条件・更新の3部を読み分ける。",
+          "instruction": "回数を変更して比較。"
+        }
+      ],
+      "title": "for"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "条件がfalseになりループが停止する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-14-05",
+      "lesson_id": "UN-14",
+      "notes": "停止条件のないwhileをPlayで実行しない。",
+      "objective": "条件が成立する間の繰り返しを確認する。",
+      "prerequisites": [
+        "UN-14-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "カウンタを宣言"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "while条件を記述"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "ループ内でカウンタ更新とログ"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Play"
+        },
+        {
+          "expected_action": "",
+          "hint": "ループ内で条件を変化させる処理を確認。",
+          "instruction": "終了値を確認。"
+        }
+      ],
+      "title": "while"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "メソッドがclass内に定義され、コンパイルされる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-14-06",
+      "lesson_id": "UN-14",
+      "notes": "別メソッドの内部へ誤って定義しない。",
+      "objective": "処理を名前付きメソッドへ分けて定義する。",
+      "prerequisites": [
+        "UN-14-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "class内に教材メソッドを追加"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Debug.Logを記述"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "UnityでCompile"
+        },
+        {
+          "expected_action": "",
+          "hint": "メソッド名・戻り型・括弧・本体を識別。",
+          "instruction": "メソッド定義位置を確認。"
+        }
+      ],
+      "title": "メソッド"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "渡した引数値がメソッド内で利用される。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-14-07",
+      "lesson_id": "UN-14",
+      "notes": "引数名と実引数を混同しない。",
+      "objective": "メソッドへ引数を渡して処理に利用する。",
+      "prerequisites": [
+        "UN-14-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "void ShowMessage(string text)等の教材例を定義"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "呼び出し側で値を渡す"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "ログ表示"
+        },
+        {
+          "expected_action": "",
+          "hint": "呼び出し側と定義側の型/個数を一致。",
+          "instruction": "引数値を変えて再実行。"
+        }
+      ],
+      "title": "引数"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "戻り値が受け取られ、期待値がログに出る。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-14-08",
+      "lesson_id": "UN-14",
+      "notes": "戻り値が必要なメソッドでreturn漏れをしない。",
+      "objective": "メソッドから値を返し、呼び出し元で受け取る。",
+      "prerequisites": [
+        "UN-14-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "int戻り値の教材メソッドを定義"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "returnを記述"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "呼び出し側変数へ代入"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "ログ"
+        },
+        {
+          "expected_action": "",
+          "hint": "戻り型とreturn値の型を一致させる。",
+          "instruction": "Compile/Play。"
+        }
+      ],
+      "title": "戻り値"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "呼出順とログ順が対応する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-14-09",
+      "lesson_id": "UN-14",
+      "notes": "UnityのEntry Pointと通常メソッド呼出しを区別。",
+      "objective": "複数メソッドを順に呼び、処理を組み合わせる。",
+      "prerequisites": [
+        "UN-14-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Main相当の呼出メソッドから複数メソッドを呼ぶ教材構造を作成"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "順序を変えてログ確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Play"
+        },
+        {
+          "expected_action": "",
+          "hint": "定義しただけでは呼び出されないことを確認。",
+          "instruction": "記録。"
+        }
+      ],
+      "title": "メソッドの呼び出し"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "複数条件が正しく分岐し、ループが停止し、メソッド呼出/戻り値がConsoleで検証できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "UN-14-SUMMARY",
+      "lesson_id": "UN-14",
+      "notes": "Summaryは通常ModuleのClearを自動継承しない。統合状態・保存・再実行を独立に確認する。",
+      "objective": "条件分岐・for/while・引数付きメソッド・戻り値メソッドを一つのScriptにまとめ、値に応じた処理と繰り返し計算を実行。",
+      "prerequisites": [
+        "UN-14-01",
+        "UN-14-02",
+        "UN-14-03",
+        "UN-14-04",
+        "UN-14-05",
+        "UN-14-06",
+        "UN-14-07",
+        "UN-14-08",
+        "UN-14-09"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE＋STATE＋MANUAL（Lessonに応じPROPERTY/VISUALを併用）",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "通常Moduleで作成したAsset/Scene/Scriptを再利用し、チェックリストに沿って順番に統合する。",
+          "instruction": "条件分岐・for/while・引数付きメソッド・戻り値メソッドを一つのScriptにまとめ、値に応じた処理と繰り返し計算を実行。"
+        }
+      ],
+      "title": "Summary｜条件分岐・繰り返し・メソッドを組み合わせる"
+    }
+  ],
+  "objective": "条件分岐・for/while・引数付きメソッド・戻り値メソッドを一つのScriptにまとめ、値に応じた処理と繰り返し計算を実行。",
+  "prerequisites": [],
+  "title": "C#制御構造・メソッド"
+}
