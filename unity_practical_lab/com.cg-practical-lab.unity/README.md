@@ -4,7 +4,7 @@
 Unity Editor 内に専用ウィンドウ「PRACTICAL LAB」を追加し、
 Lesson / Module の手順をガイドしながら、実際の操作結果を判定します。
 
-- 対象: Unity 2022 LTS（2022.3 で動作想定。詳細は「前提と未検証事項」）
+- 対象: Unity 6.3 LTS（確定：2026-12-05 本人決定。詳細は「前提と未検証事項」）
 - 学習者の環境にネット接続・AI は不要です（進捗は PC 内にのみ保存）
 - カリキュラム: Unity 編 全37 Lessons（UN-00〜UN-36）
   - 番号付き Module 280件 + Summary 37件 + 補足演習 10件
@@ -99,7 +99,7 @@ Lesson / Module の手順をガイドしながら、実際の操作結果を判�
 
 ```
 com.cg-practical-lab.unity/
-  package.json          UPM パッケージ定義（Unity 2022.3 想定）
+  package.json          UPM パッケージ定義（Unity 6.3 LTS 対象）
   Lessons/              カリキュラムデータ（catalog.json / UN-00.json 〜 UN-36.json）
   Editor/
     CG.PracticalLab.Editor.asmdef
@@ -118,10 +118,10 @@ com.cg-practical-lab.unity/
 
 ## 前提と未検証事項
 
-- Unity バージョンは **2022 LTS（2022.3）** を想定しています。
-  カリキュラム文書側は Unity 6.3 LTS での実機検証を別途求めているため、
-  対象バージョンの最終確定は利用者側の判断待ちです（本パッケージの
-  コードは 2022.3 / Unity 6 の両方で使える API のみに限定しています）。
+- Unity バージョンは **Unity 6.3 LTS** を対象とします
+  （確定：2026-12-05 本人決定。カリキュラム文書の基準に一致）。
+  本パッケージのコードは Unity 6.3 / 2022.3 の両方で使える API のみに
+  限定していますが、対象・実機検証は 6.3 LTS で行います。
 - 本パッケージは Unity 本体のない環境で作成されました。
   **Unity 実機でのコンパイル・動作確認は未実施**です。
   作成環境で可能な範囲として、C# の手動整合性確認（名前空間、

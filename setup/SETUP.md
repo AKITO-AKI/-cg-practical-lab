@@ -9,18 +9,19 @@ PC 内のローカル JSON に保存されます。
 | ソフト | バージョン | 備考 |
 |---|---|---|
 | Blender | **4.5 LTS** | Blender 編の対象バージョン |
-| Unity | **未確定（下記参照）** | Unity 編 |
+| Unity | **6.3 LTS** | Unity 編の対象バージョン（確定：2026-12-05 本人決定） |
 | After Effects | **2024 / 2025** | ExtendScript / ScriptUI の範囲で実装 |
 | Web ブラウザ | 現在の主要ブラウザ | 統合アプリ（hub_app）用。file:// で動作 |
 
-### Unity のバージョンについて（要判断）
+### Unity のバージョンについて（確定済み）
 
-- カリキュラム文書（統合マスター最終版 v3）側の基準: **Unity 6.3 LTS**
-- パッケージ（`com.cg-practical-lab.unity`）の互換設定: **Unity 2022.3**
-  （`package.json` の `"unity": "2022.3"`。コードは 2022.3 / Unity 6 の
-  両方で使える API のみに限定してある）
-- **最終確定は利用者の判断待ち**です。実機検証（
-  `setup/REAL_MACHINE_CHECKLIST.md`）を行うバージョンで確定してください。
+- 対象バージョン: **Unity 6.3 LTS**（確定：2026-12-05 本人決定。
+  カリキュラム文書＝統合マスター最終版 v3 の基準に一致）
+- パッケージ（`com.cg-practical-lab.unity`）の互換設定も **Unity 6.3**
+  （`package.json` の `"unity": "6000.3"`）
+- コードは Unity 6.3 / 2022.3 の両方で使える API のみに限定してあるが、
+  導入・実機検証（`setup/REAL_MACHINE_CHECKLIST.md`）は 6.3 LTS で
+  行ってください。
 
 ## 2. 導入の順番
 

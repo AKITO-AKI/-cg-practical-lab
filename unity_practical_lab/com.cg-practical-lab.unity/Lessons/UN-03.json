@@ -78,7 +78,7 @@
       "steps": [
         {
           "expected_action": "CREATE_NEW_SCENE",
-          "hint": "2022 LTSとUnity 6でダイアログの見た目は少し異なりますが、「New Scene→テンプレート選択→Create」の流れは共通です。",
+          "hint": "Unity 6と2022 LTSでダイアログの見た目は少し異なりますが、「New Scene→テンプレート選択→Create」の流れは共通です。",
           "instruction": "File > New Sceneを開き、テンプレート（3D向けのもの）を選んで「Create」を押します。保存を促すダイアログが出たら、現在のSceneを保存してから進みます。"
         },
         {

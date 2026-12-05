@@ -28,7 +28,8 @@
 
 ## 手動整合性確認（実施済み）
 
-- 使用 API は Unity 2022.3 / Unity 6 の双方に存在するものに限定した
+- 対象は Unity 6.3 LTS（確定：2026-12-05 本人決定）。使用 API は
+  Unity 6.3 / 2022.3 の双方に存在するものに限定した
   （EditorWindow、AssetDatabase、SerializedObject/SerializedProperty、
   EditorPrefs、Undo、SceneManager 等）。
 - SerializedProperty の型分岐（Integer/Float/Boolean/String/Enum/
