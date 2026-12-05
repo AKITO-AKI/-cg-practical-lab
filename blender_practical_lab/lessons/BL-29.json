@@ -1,0 +1,292 @@
+{
+  "lesson_id": "BL-29",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "対象形状に操作結果が反映され、選択範囲・形状/トポロジーが課題の期待状態と一致する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-29-01",
+      "lesson_id": "BL-29",
+      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
+      "objective": "「Mesh Primitive」の編集対象と作用範囲を把握し、形状を意図どおり変更する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
+          "instruction": "練習複製を作りModeと選択範囲を確認して「Mesh Primitive」を実行。複数視点で形状を検査し、Undoを使って条件を比較する。"
+        }
+      ],
+      "title": "Mesh Primitive"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定要素間の接続/階層が成立し、参照先を操作した際の連動が期待どおり確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-29-02",
+      "lesson_id": "BL-29",
+      "notes": "循環参照や誤親子化を避け、変更前の構造を記録しておく。",
+      "objective": "「Curve系Node」の要素間の参照・接続・階層関係を理解し、正しく構成する。",
+      "prerequisites": [
+        "BL-29-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象と参照先の双方を選択/表示して、誤った要素を接続していないか確認する。",
+          "instruction": "対象を階層/一覧表示で選び、「Curve系Node」に必要な接続先と順序を設定。構造表示を確認して連動テストを行う。"
+        }
+      ],
+      "title": "Curve系Node"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-29-03",
+      "lesson_id": "BL-29",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "「Instance」の概念・用途を理解し、対応機能を操作して結果を確かめる。",
+      "prerequisites": [
+        "BL-29-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "機能/パネルを特定し、小さな検証データで「Instance」を実施。設定値・対象・結果を記録して再実行する。"
+        }
+      ],
+      "title": "Instance"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-29-04",
+      "lesson_id": "BL-29",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "「Distribute Points」の概念・用途を理解し、対応機能を操作して結果を確かめる。",
+      "prerequisites": [
+        "BL-29-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "機能/パネルを特定し、小さな検証データで「Distribute Points」を実施。設定値・対象・結果を記録して再実行する。"
+        }
+      ],
+      "title": "Distribute Points"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-29-05",
+      "lesson_id": "BL-29",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "「Instance on Points」の概念・用途を理解し、対応機能を操作して結果を確かめる。",
+      "prerequisites": [
+        "BL-29-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "機能/パネルを特定し、小さな検証データで「Instance on Points」を実施。設定値・対象・結果を記録して再実行する。"
+        }
+      ],
+      "title": "Instance on Points"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-29-06",
+      "lesson_id": "BL-29",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "「属性・Selection」の概念・用途を理解し、対応機能を操作して結果を確かめる。",
+      "prerequisites": [
+        "BL-29-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "機能/パネルを特定し、小さな検証データで「属性・Selection」を実施。設定値・対象・結果を記録して再実行する。"
+        }
+      ],
+      "title": "属性・Selection"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "対象形状に操作結果が反映され、選択範囲・形状/トポロジーが課題の期待状態と一致する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-29-07",
+      "lesson_id": "BL-29",
+      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
+      "objective": "「Procedural Modeling」の編集対象と作用範囲を把握し、形状を意図どおり変更する。",
+      "prerequisites": [
+        "BL-29-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE / PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
+          "instruction": "練習複製を作りModeと選択範囲を確認して「Procedural Modeling」を実行。複数視点で形状を検査し、Undoを使って条件を比較する。"
+        }
+      ],
+      "title": "Procedural Modeling"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-29-08",
+      "lesson_id": "BL-29",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "「パラメータ調整可能なGeometry」の概念・用途を理解し、対応機能を操作して結果を確かめる。",
+      "prerequisites": [
+        "BL-29-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "機能/パネルを特定し、小さな検証データで「パラメータ調整可能なGeometry」を実施。設定値・対象・結果を記録して再実行する。"
+        }
+      ],
+      "title": "パラメータ調整可能なGeometry"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-29-SUMMARY",
+      "lesson_id": "BL-29",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "",
+      "prerequisites": [
+        "BL-29-01",
+        "BL-29-02",
+        "BL-29-03",
+        "BL-29-04",
+        "BL-29-05",
+        "BL-29-06",
+        "BL-29-07",
+        "BL-29-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "機能/パネルを特定し、小さな検証データで「パラメータ調整可能なGeometry」を実施。設定値・対象・結果を記録して再実行する。"
+        }
+      ],
+      "title": "Summary｜ノードによる簡単なプロシージャル生成"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "Geometry Nodes応用"
+}

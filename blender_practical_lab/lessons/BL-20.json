@@ -1,0 +1,292 @@
+{
+  "lesson_id": "BL-20",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-20-01",
+      "lesson_id": "BL-20",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "「リギングとは」の概念・用途を理解し、対応機能を操作して結果を確かめる。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL / VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "機能/パネルを特定し、小さな検証データで「リギングとは」を実施。設定値・対象・結果を記録して再実行する。"
+        }
+      ],
+      "title": "リギングとは"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-20-02",
+      "lesson_id": "BL-20",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "「Armature」の概念・用途を理解し、対応機能を操作して結果を確かめる。",
+      "prerequisites": [
+        "BL-20-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "機能/パネルを特定し、小さな検証データで「Armature」を実施。設定値・対象・結果を記録して再実行する。"
+        }
+      ],
+      "title": "Armature"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-20-03",
+      "lesson_id": "BL-20",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "「Bone」の概念・用途を理解し、対応機能を操作して結果を確かめる。",
+      "prerequisites": [
+        "BL-20-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "機能/パネルを特定し、小さな検証データで「Bone」を実施。設定値・対象・結果を記録して再実行する。"
+        }
+      ],
+      "title": "Bone"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-20-04",
+      "lesson_id": "BL-20",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "「Edit ModeとPose Mode」の概念・用途を理解し、対応機能を操作して結果を確かめる。",
+      "prerequisites": [
+        "BL-20-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE / PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "機能/パネルを特定し、小さな検証データで「Edit ModeとPose Mode」を実施。設定値・対象・結果を記録して再実行する。"
+        }
+      ],
+      "title": "Edit ModeとPose Mode"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定要素間の接続/階層が成立し、参照先を操作した際の連動が期待どおり確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-20-05",
+      "lesson_id": "BL-20",
+      "notes": "循環参照や誤親子化を避け、変更前の構造を記録しておく。",
+      "objective": "「骨格の基本構造」の要素間の参照・接続・階層関係を理解し、正しく構成する。",
+      "prerequisites": [
+        "BL-20-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象と参照先の双方を選択/表示して、誤った要素を接続していないか確認する。",
+          "instruction": "対象を階層/一覧表示で選び、「骨格の基本構造」に必要な接続先と順序を設定。構造表示を確認して連動テストを行う。"
+        }
+      ],
+      "title": "骨格の基本構造"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-20-06",
+      "lesson_id": "BL-20",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "「Boneの配置」の概念・用途を理解し、対応機能を操作して結果を確かめる。",
+      "prerequisites": [
+        "BL-20-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "機能/パネルを特定し、小さな検証データで「Boneの配置」を実施。設定値・対象・結果を記録して再実行する。"
+        }
+      ],
+      "title": "Boneの配置"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定要素間の接続/階層が成立し、参照先を操作した際の連動が期待どおり確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-20-07",
+      "lesson_id": "BL-20",
+      "notes": "循環参照や誤親子化を避け、変更前の構造を記録しておく。",
+      "objective": "「Boneの親子関係」の要素間の参照・接続・階層関係を理解し、正しく構成する。",
+      "prerequisites": [
+        "BL-20-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象と参照先の双方を選択/表示して、誤った要素を接続していないか確認する。",
+          "instruction": "対象を階層/一覧表示で選び、「Boneの親子関係」に必要な接続先と順序を設定。構造表示を確認して連動テストを行う。"
+        }
+      ],
+      "title": "Boneの親子関係"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-20-08",
+      "lesson_id": "BL-20",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "「Boneの名前と整理」の概念・用途を理解し、対応機能を操作して結果を確かめる。",
+      "prerequisites": [
+        "BL-20-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "機能/パネルを特定し、小さな検証データで「Boneの名前と整理」を実施。設定値・対象・結果を記録して再実行する。"
+        }
+      ],
+      "title": "Boneの名前と整理"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-20-SUMMARY",
+      "lesson_id": "BL-20",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "",
+      "prerequisites": [
+        "BL-20-01",
+        "BL-20-02",
+        "BL-20-03",
+        "BL-20-04",
+        "BL-20-05",
+        "BL-20-06",
+        "BL-20-07",
+        "BL-20-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "機能/パネルを特定し、小さな検証データで「Boneの名前と整理」を実施。設定値・対象・結果を記録して再実行する。"
+        }
+      ],
+      "title": "Summary｜簡易的なArmatureを構築"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "Rigging基礎"
+}

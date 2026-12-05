@@ -1,0 +1,356 @@
+{
+  "lesson_id": "BL-07",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "頂点・辺・面の構成が規定どおり増え、上部に押し出し部分が存在する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-07-01",
+      "lesson_id": "BL-07",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "面や辺を押し出して新しい形状を作れる。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：mesh topology/counts",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "上面を選択しEで指定距離押し出す。"
+        }
+      ],
+      "title": "Extrude（押し出し）"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "上面に内側境界が生成され、規定の面構成になっている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-07-02",
+      "lesson_id": "BL-07",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "面の内側に新しい境界を作れる。",
+      "prerequisites": [
+        "BL-07-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：mesh topology/counts",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "上面を選択しIで指定幅のInsetを行う。"
+        }
+      ],
+      "title": "Inset（差し込み）"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定エッジに面取り面が生成され、幅・Segment数が条件を満たす。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-07-03",
+      "lesson_id": "BL-07",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "角を面取りし、鋭いエッジを加工できる。",
+      "prerequisites": [
+        "BL-07-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：mesh topology/counts＋寸法",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "指定エッジを選びCtrl+Bで幅とSegmentsを設定する。"
+        }
+      ],
+      "title": "Bevel（面取り）"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定領域に連続エッジループが形成されている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-07-04",
+      "lesson_id": "BL-07",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "メッシュに連続するエッジループを追加できる。",
+      "prerequisites": [
+        "BL-07-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：edge connectivity/counts",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Ctrl+Rで指定位置にLoop Cutを追加する。"
+        }
+      ],
+      "title": "Loop Cut"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "対象ループの座標が指定範囲内にあり、接続が維持されている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-07-05",
+      "lesson_id": "BL-07",
+      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
+      "objective": "既存エッジをメッシュ表面に沿って移動できる。",
+      "prerequisites": [
+        "BL-07-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：頂点位置/接続",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
+          "instruction": "追加したループをGGでスライドし、指定位置に置く。"
+        }
+      ],
+      "title": "Edge Slide"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定面が分割され、切断線がメッシュに存在する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-07-06",
+      "lesson_id": "BL-07",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "任意の位置に切れ目を入れて面を分割できる。",
+      "prerequisites": [
+        "BL-07-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：edge/face connectivity",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "KでKnifeを起動し、指定箇所を切断・確定する。"
+        }
+      ],
+      "title": "Knife"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "境界が閉じ、指定面が生成される。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-07-07",
+      "lesson_id": "BL-07",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "境界頂点・辺から面を作成できる。",
+      "prerequisites": [
+        "BL-07-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：face count/boundary edges",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "開いた境界を選択しFで面を作成する。"
+        }
+      ],
+      "title": "Fill"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "2つのループ間に規定数の接続面が生成される。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-07-08",
+      "lesson_id": "BL-07",
+      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
+      "objective": "2つの境界ループを面で接続できる。",
+      "prerequisites": [
+        "BL-07-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：mesh connectivity/counts",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
+          "instruction": "対向する2つのEdge Loopを選択してBridge Edge Loopsを実行する。"
+        }
+      ],
+      "title": "Bridge Edge Loops"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "選択頂点と周辺頂点が異なる量で移動し、比例変形が確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-07-09",
+      "lesson_id": "BL-07",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "選択頂点の周囲へ滑らかな影響を広げて変形できる。",
+      "prerequisites": [
+        "BL-07-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：vertex displacement＋手動確認",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Oで有効化し、頂点を移動して影響半径を調整する。"
+        }
+      ],
+      "title": "Proportional Editing"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定された境界・頂点の接続状態がサンプルと一致する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-07-10",
+      "lesson_id": "BL-07",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "メッシュを切り裂く操作と分離する操作の違いを理解する。",
+      "prerequisites": [
+        "BL-07-09"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：mesh connectivity",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "用意された境界付近でV（Rip）またはY（Split）を実行する。"
+        }
+      ],
+      "title": "Rip・Split"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-07-SUMMARY",
+      "lesson_id": "BL-07",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "",
+      "prerequisites": [
+        "BL-07-01",
+        "BL-07-02",
+        "BL-07-03",
+        "BL-07-04",
+        "BL-07-05",
+        "BL-07-06",
+        "BL-07-07",
+        "BL-07-08",
+        "BL-07-09",
+        "BL-07-10"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "機能/パネルを特定し、小さな検証データで「その他の基本編集操作」を実施。設定値・対象・結果を記録して再実行する。"
+        }
+      ],
+      "title": "Summary｜複数の編集ツールを組み合わせたメッシュ制作"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "Mesh編集ツール"
+}

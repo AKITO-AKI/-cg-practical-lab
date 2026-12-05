@@ -1,0 +1,247 @@
+{
+  "lesson_id": "BL-32",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "（詳細仕様は文書に未記載）タイトルの内容を実施し、結果を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "data_status": "title_only",
+      "explanation": "",
+      "id": "BL-32-01",
+      "lesson_id": "BL-32",
+      "notes": "",
+      "objective": "",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "",
+      "steps": [],
+      "title": "アセット設計"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "（詳細仕様は文書に未記載）タイトルの内容を実施し、結果を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "data_status": "title_only",
+      "explanation": "",
+      "id": "BL-32-02",
+      "lesson_id": "BL-32",
+      "notes": "",
+      "objective": "",
+      "prerequisites": [
+        "BL-32-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "",
+      "steps": [],
+      "title": "モジュラーアセット"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "（詳細仕様は文書に未記載）タイトルの内容を実施し、結果を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "data_status": "title_only",
+      "explanation": "",
+      "id": "BL-32-03",
+      "lesson_id": "BL-32",
+      "notes": "",
+      "objective": "",
+      "prerequisites": [
+        "BL-32-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "",
+      "steps": [],
+      "title": "再利用可能なモデル"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "（詳細仕様は文書に未記載）タイトルの内容を実施し、結果を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "data_status": "title_only",
+      "explanation": "",
+      "id": "BL-32-04",
+      "lesson_id": "BL-32",
+      "notes": "",
+      "objective": "",
+      "prerequisites": [
+        "BL-32-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "",
+      "steps": [],
+      "title": "ポリゴン数管理"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "（詳細仕様は文書に未記載）タイトルの内容を実施し、結果を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "data_status": "title_only",
+      "explanation": "",
+      "id": "BL-32-05",
+      "lesson_id": "BL-32",
+      "notes": "",
+      "objective": "",
+      "prerequisites": [
+        "BL-32-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "",
+      "steps": [],
+      "title": "UV・Materialの整理"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "（詳細仕様は文書に未記載）タイトルの内容を実施し、結果を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "data_status": "title_only",
+      "explanation": "",
+      "id": "BL-32-06",
+      "lesson_id": "BL-32",
+      "notes": "",
+      "objective": "",
+      "prerequisites": [
+        "BL-32-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "",
+      "steps": [],
+      "title": "FBX運用"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "（詳細仕様は文書に未記載）タイトルの内容を実施し、結果を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "data_status": "title_only",
+      "explanation": "",
+      "id": "BL-32-07",
+      "lesson_id": "BL-32",
+      "notes": "",
+      "objective": "",
+      "prerequisites": [
+        "BL-32-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "",
+      "steps": [],
+      "title": "ファイル・フォルダ構成"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "（詳細仕様は文書に未記載）タイトルの内容を実施し、結果を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "data_status": "title_only",
+      "explanation": "",
+      "id": "BL-32-08",
+      "lesson_id": "BL-32",
+      "notes": "",
+      "objective": "",
+      "prerequisites": [
+        "BL-32-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "",
+      "steps": [],
+      "title": "Unity用アセットの準備"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "（詳細仕様は文書に未記載）Lessonの内容を通して実施し、結果を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "data_status": "title_only",
+      "explanation": "",
+      "id": "BL-32-SUMMARY",
+      "lesson_id": "BL-32",
+      "notes": "",
+      "objective": "",
+      "prerequisites": [
+        "BL-32-01",
+        "BL-32-02",
+        "BL-32-03",
+        "BL-32-04",
+        "BL-32-05",
+        "BL-32-06",
+        "BL-32-07",
+        "BL-32-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "",
+      "steps": [],
+      "title": "Summary｜3D空間に複数のレイヤーを配置"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "アセット制作・管理"
+}

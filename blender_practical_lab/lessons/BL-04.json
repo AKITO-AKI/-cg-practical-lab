@@ -1,0 +1,324 @@
+{
+  "lesson_id": "BL-04",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "現在モードがOBJECTである。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-04-01",
+      "lesson_id": "BL-04",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "Object Modeがオブジェクト単位の操作を行うモードだと理解する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：context.mode",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Object Modeを選び、Cube全体を選択する。"
+        }
+      ],
+      "title": "Object Mode"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "3種類の指定オブジェクトがSceneに存在する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-04-02",
+      "lesson_id": "BL-04",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "Mesh Primitiveを追加できる。",
+      "prerequisites": [
+        "BL-04-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：object type/name",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Shift+AメニューからCube・UV Sphere・Cylinderを追加する。"
+        }
+      ],
+      "title": "オブジェクトの追加"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定オブジェクトがactive objectとなっている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-04-03",
+      "lesson_id": "BL-04",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "クリックやOutlinerから単一オブジェクトを選択できる。",
+      "prerequisites": [
+        "BL-04-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：active object",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "ViewportとOutlinerの両方から指定オブジェクトを選択する。"
+        }
+      ],
+      "title": "単体選択"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定した複数オブジェクトが選択され、指定物がactiveである。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-04-04",
+      "lesson_id": "BL-04",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "複数選択と最後に選択したアクティブオブジェクトを区別する。",
+      "prerequisites": [
+        "BL-04-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：selected_objects/active",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Shiftクリックで複数選択し、最後に指定オブジェクトを選択する。"
+        }
+      ],
+      "title": "複数選択とアクティブオブジェクト"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "複製物が作成され、リンク複製側と元のmesh dataが共有される。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-04-05",
+      "lesson_id": "BL-04",
+      "notes": "循環参照や誤親子化を避け、変更前の構造を記録しておく。",
+      "objective": "独立複製とデータ共有するリンク複製の違いを知る。",
+      "prerequisites": [
+        "BL-04-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：object count/data identity",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象と参照先の双方を選択/表示して、誤った要素を接続していないか確認する。",
+          "instruction": "Shift+Dで複製し、Alt+Dでリンク複製する。"
+        }
+      ],
+      "title": "複製とリンク複製"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "対象オブジェクトが存在せず、保護対象は残っている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-04-06",
+      "lesson_id": "BL-04",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "選択オブジェクトを削除できる。",
+      "prerequisites": [
+        "BL-04-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：object existence",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "指定された練習用オブジェクトだけを削除する。"
+        }
+      ],
+      "title": "オブジェクトの削除"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "対象オブジェクトが再表示されている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-04-07",
+      "lesson_id": "BL-04",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "Viewportでオブジェクトを一時的に隠し、再表示できる。",
+      "prerequisites": [
+        "BL-04-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：hide_viewport/hidden state",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Hで非表示、Alt+Hで再表示する。"
+        }
+      ],
+      "title": "非表示・再表示"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定名のObjectが存在する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-04-08",
+      "lesson_id": "BL-04",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "オブジェクト名を分かりやすく変更できる。",
+      "prerequisites": [
+        "BL-04-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：object.name",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "F2またはOutlinerで指定名へ変更する。"
+        }
+      ],
+      "title": "名前変更"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定オブジェクトが指定Collectionに所属している。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-04-09",
+      "lesson_id": "BL-04",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "複数オブジェクトをCollectionにまとめられる。",
+      "prerequisites": [
+        "BL-04-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：collection membership",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "新規Collectionを作成し、指定オブジェクトを移動する。"
+        }
+      ],
+      "title": "Collectionによる整理"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-04-SUMMARY",
+      "lesson_id": "BL-04",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "",
+      "prerequisites": [
+        "BL-04-01",
+        "BL-04-02",
+        "BL-04-03",
+        "BL-04-04",
+        "BL-04-05",
+        "BL-04-06",
+        "BL-04-07",
+        "BL-04-08",
+        "BL-04-09"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE / PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "機能/パネルを特定し、小さな検証データで「Collection」を実施。設定値・対象・結果を記録して再実行する。"
+        }
+      ],
+      "title": "Summary｜複数オブジェクトを追加・複製・整理"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "オブジェクト管理"
+}

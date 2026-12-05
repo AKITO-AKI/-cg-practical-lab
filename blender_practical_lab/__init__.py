@@ -20,6 +20,7 @@ bl_info = {
 from . import preferences
 from .core import session as _session
 from .operators import actions as _actions
+from .operators import scene_factory as _scene_factory
 from .ui import guide_panel as _guide_panel
 from .ui import lesson_panel as _lesson_panel
 from .ui import sidebar as _sidebar
@@ -28,6 +29,7 @@ _MODULES = (
     _session,
     preferences,
     _actions,
+    _scene_factory,
     _sidebar,
     _lesson_panel,
     _guide_panel,

@@ -86,6 +86,30 @@ class PL_PT_LessonPanel(Panel):
             )
             op.module_id = module_id
 
+        # --- 練習環境（M3: Practice Collection とファイル保護） ---
+        layout.separator()
+        layout.label(text="練習環境", icon="TOOL_SETTINGS")
+        row = layout.row(align=True)
+        op = row.operator(
+            "practical_lab.start_practice",
+            text="練習エリアを作成",
+            icon="ADD",
+        )
+        op.lesson_id = lesson_data.get("lesson_id", "")
+        op = row.operator(
+            "practical_lab.reset_practice",
+            text="リセット",
+            icon="LOOP_BACK",
+        )
+        op.lesson_id = lesson_data.get("lesson_id", "")
+        row = layout.row(align=True)
+        op = row.operator(
+            "practical_lab.save_practice",
+            text="練習用に保存（別名）",
+            icon="FILE_TICK",
+        )
+        op.lesson_id = lesson_data.get("lesson_id", "")
+
 
 classes = (PL_PT_LessonPanel,)
 

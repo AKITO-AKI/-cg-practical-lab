@@ -1,0 +1,356 @@
+{
+  "lesson_id": "BL-17",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Light Objectが有効で、比較状態を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-17-01",
+      "lesson_id": "BL-17",
+      "notes": "プレビューと最終出力で結果が異なる可能性を考慮し、出力確認を省略しない。",
+      "objective": "光源の位置・種類・強度がレンダーの見え方に影響することを理解する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA＋MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "表示モード、選択対象、適用スロット、カメラ/照明条件を分けて検証する。",
+          "instruction": "既定Lightを選び、ライトなし/ありの表示を切り替えて比較する。"
+        }
+      ],
+      "title": "Lightingの基本"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Light.typeがPOINTで、指定位置・Power・Colorが許容範囲内にある。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-17-02",
+      "lesson_id": "BL-17",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "Point Lightが一点から全方向へ光を放つことを理解する。",
+      "prerequisites": [
+        "BL-17-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：light properties",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Point Lightを追加し、位置・Power・Colorを設定する。"
+        }
+      ],
+      "title": "Point Light"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Light.typeがSUNで、指定Rotation/Strengthが設定される。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-17-03",
+      "lesson_id": "BL-17",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "Sun Lightが位置ではなく方向・角度で照明することを理解する。",
+      "prerequisites": [
+        "BL-17-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：light properties",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Sun Lightを追加し、RotationとStrengthを設定する。"
+        }
+      ],
+      "title": "Sun Light"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Light.typeがSPOTで、指定パラメータが条件に一致する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-17-04",
+      "lesson_id": "BL-17",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "Spot Lightで円錐状の範囲へ光を当てられる。",
+      "prerequisites": [
+        "BL-17-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：light properties",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Spot Lightを追加し、Rotation・Power・Spot Size・Blendを設定する。"
+        }
+      ],
+      "title": "Spot Light"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Light.typeがAREAで、指定Size/Power/Transformが設定される。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-17-05",
+      "lesson_id": "BL-17",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "Area Lightの形状・大きさが影とハイライトの柔らかさに関係することを理解する。",
+      "prerequisites": [
+        "BL-17-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA＋MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Area Lightを追加し、Size/Shape・Power・位置を変更する。"
+        }
+      ],
+      "title": "Area Light"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定Color/Powerが保存され、2つの照明条件が確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-17-06",
+      "lesson_id": "BL-17",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "色と強度を変えて照明の印象を変えられる。",
+      "prerequisites": [
+        "BL-17-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA＋MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "2つのLightに異なるColorとPowerを設定し、比較する。"
+        }
+      ],
+      "title": "Light Color・Power"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "影を出すためのLightと対象物の配置が成立し、影表示を本人確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-17-07",
+      "lesson_id": "BL-17",
+      "notes": "プレビューと最終出力で結果が異なる可能性を考慮し、出力確認を省略しない。",
+      "objective": "光源の位置・サイズ・設定が影に影響することを理解する。",
+      "prerequisites": [
+        "BL-17-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA＋MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "表示モード、選択対象、適用スロット、カメラ/照明条件を分けて検証する。",
+          "instruction": "影が出る配置にライトと物体を置き、Light設定を比較する。"
+        }
+      ],
+      "title": "Shadow"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "World Node TreeのBackground設定値が指定範囲内にある。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-17-08",
+      "lesson_id": "BL-17",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "World SurfaceのBackgroundが環境全体の明るさ・色に影響することを理解する。",
+      "prerequisites": [
+        "BL-17-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：world node values",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "World PropertiesでBackground ColorとStrengthを調整する。"
+        }
+      ],
+      "title": "World Lighting"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "3つのLightが存在し、指定Transform/Power/役割名が設定される。視覚的なバランスは本人確認。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-17-09",
+      "lesson_id": "BL-17",
+      "notes": "プレビューと最終出力で結果が異なる可能性を考慮し、出力確認を省略しない。",
+      "objective": "Key・Fill・Back/Rimの役割を区別し、基本構成を作れる。",
+      "prerequisites": [
+        "BL-17-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA＋MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "表示モード、選択対象、適用スロット、カメラ/照明条件を分けて検証する。",
+          "instruction": "Area Lightを3つ配置し、それぞれの位置・強度・役割を設定する。"
+        }
+      ],
+      "title": "Three-Point Lighting"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定表示モードを確認し、最終的にRendered ViewまたはMaterial Previewに戻す。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-17-10",
+      "lesson_id": "BL-17",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "Material Preview・Rendered View等を使い、ライティング結果を確認できる。",
+      "prerequisites": [
+        "BL-17-09"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE＋MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Solid・Material Preview・Rendered Viewを切り替え、Lightの効果を比較する。"
+        }
+      ],
+      "title": "Previewによる比較"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-17-SUMMARY",
+      "lesson_id": "BL-17",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "",
+      "prerequisites": [
+        "BL-17-01",
+        "BL-17-02",
+        "BL-17-03",
+        "BL-17-04",
+        "BL-17-05",
+        "BL-17-06",
+        "BL-17-07",
+        "BL-17-08",
+        "BL-17-09",
+        "BL-17-10"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "機能/パネルを特定し、小さな検証データで「三点照明の基礎」を実施。設定値・対象・結果を記録して再実行する。"
+        }
+      ],
+      "title": "Summary｜複数のライトを使って対象物を照らす"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "Lighting"
+}

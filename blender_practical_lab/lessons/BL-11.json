@@ -1,0 +1,324 @@
+{
+  "lesson_id": "BL-11",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "必須部位を識別し、本人確認を完了する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-11-01",
+      "lesson_id": "BL-11",
+      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
+      "objective": "頭・胴体・腕・脚など、キャラクターを大きな部位に分けて考えられる。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL＋STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
+          "instruction": "参照シルエット図と部位ガイドを確認し、練習Scene上の部位マーカーを順に選択する。"
+        }
+      ],
+      "title": "キャラクターの構成要素"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定ビューを表示し、練習用ブロックアウトが設定範囲内にある。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-11-02",
+      "lesson_id": "BL-11",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "正面・側面から全体の比率を確認できる。",
+      "prerequisites": [
+        "BL-11-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE＋DATA＋MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "正面/側面ビューを切り替え、頭身・肩幅・胴体・脚のガイド寸法を比較する。"
+        }
+      ],
+      "title": "シルエットとプロポーション"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "頭部Objectが存在し、寸法と向きがガイド範囲に入る。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-11-03",
+      "lesson_id": "BL-11",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "頭部を大きな塊として作成し、輪郭を調整できる。",
+      "prerequisites": [
+        "BL-11-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：object type/dimensions",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "UV SphereまたはCubeを基礎に、Scale・Proportional Editing等で頭部ブロックアウトを作る。"
+        }
+      ],
+      "title": "頭部の基本形状"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "各マーカーが頭部前方の指定範囲に存在する。造形の好みは採点しない。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-11-04",
+      "lesson_id": "BL-11",
+      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
+      "objective": "顔の各要素が前面に配置されることを理解する。",
+      "prerequisites": [
+        "BL-11-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：object transforms＋MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
+          "instruction": "練習用の目・鼻・口マーカーを追加し、正面方向と相対位置を確認する。"
+        }
+      ],
+      "title": "顔の基本配置"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定部位が存在し、上下関係と位置がガイド範囲にある。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-11-05",
+      "lesson_id": "BL-11",
+      "notes": "循環参照や誤親子化を避け、変更前の構造を記録しておく。",
+      "objective": "胴体と骨盤を別のボリュームとして組み立てられる。",
+      "prerequisites": [
+        "BL-11-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：objects/transforms",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象と参照先の双方を選択/表示して、誤った要素を接続していないか確認する。",
+          "instruction": "Cube/Sphere等を使って胸部・腹部・骨盤を作り、親子関係またはCollectionで整理する。"
+        }
+      ],
+      "title": "胴体と骨盤"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "左右の部位数と配置が規定範囲にあり、左右の対応が確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-11-06",
+      "lesson_id": "BL-11",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "腕・脚を上腕/前腕、大腿/下腿などの部位に分けて配置できる。",
+      "prerequisites": [
+        "BL-11-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：object names/counts/transforms",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "円柱や変形Sphereを使い、左右の腕・脚を作成する。"
+        }
+      ],
+      "title": "腕と脚のブロックアウト"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Mirror軸・Merge・Clippingが指定値で、中央の境界が接続している。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-11-07",
+      "lesson_id": "BL-11",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "Mirror Modifierを使い、片側の形状から左右対称部分を作れる。",
+      "prerequisites": [
+        "BL-11-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：modifier properties/mesh",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "中央軸を整えた練習MeshにMirrorを設定し、Merge/Clippingを確認する。"
+        }
+      ],
+      "title": "Mirrorによる左右対称制作"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定されたObject数・名前・Collection構成になる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-11-08",
+      "lesson_id": "BL-11",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "部位別Objectを用途に応じて整理し、必要ならMeshを統合できる。",
+      "prerequisites": [
+        "BL-11-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：object/collection structure",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Joinする部位と別Objectのまま残す部位を区別し、Object名とCollectionを整理する。"
+        }
+      ],
+      "title": "部位の統合と整理"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "3方向の確認を完了し、必要部位が欠落していない。視覚確認は本人チェック。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-11-09",
+      "lesson_id": "BL-11",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "キャラクターの全体形状を正面・側面・斜めから確認できる。",
+      "prerequisites": [
+        "BL-11-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE＋MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Solid表示とMatCap等を切り替え、正面・側面・斜め視点でブロックアウトを確認する。"
+        }
+      ],
+      "title": "基本形状の確認"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-11-SUMMARY",
+      "lesson_id": "BL-11",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "",
+      "prerequisites": [
+        "BL-11-01",
+        "BL-11-02",
+        "BL-11-03",
+        "BL-11-04",
+        "BL-11-05",
+        "BL-11-06",
+        "BL-11-07",
+        "BL-11-08",
+        "BL-11-09"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "機能/パネルを特定し、小さな検証データで「モデルの全体調整」を実施。設定値・対象・結果を記録して再実行する。"
+        }
+      ],
+      "title": "Summary｜簡易キャラクターモデルの制作・構造確認"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "キャラクターモデリング"
+}

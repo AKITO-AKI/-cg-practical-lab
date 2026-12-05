@@ -1,0 +1,292 @@
+{
+  "lesson_id": "BL-28",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定要素間の接続/階層が成立し、参照先を操作した際の連動が期待どおり確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-28-01",
+      "lesson_id": "BL-28",
+      "notes": "循環参照や誤親子化を避け、変更前の構造を記録しておく。",
+      "objective": "「Geometry Nodesとは」の要素間の参照・接続・階層関係を理解し、正しく構成する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象と参照先の双方を選択/表示して、誤った要素を接続していないか確認する。",
+          "instruction": "対象を階層/一覧表示で選び、「Geometry Nodesとは」に必要な接続先と順序を設定。構造表示を確認して連動テストを行う。"
+        }
+      ],
+      "title": "Geometry Nodesとは"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定要素間の接続/階層が成立し、参照先を操作した際の連動が期待どおり確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-28-02",
+      "lesson_id": "BL-28",
+      "notes": "循環参照や誤親子化を避け、変更前の構造を記録しておく。",
+      "objective": "「Geometry Node Editor」の要素間の参照・接続・階層関係を理解し、正しく構成する。",
+      "prerequisites": [
+        "BL-28-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象と参照先の双方を選択/表示して、誤った要素を接続していないか確認する。",
+          "instruction": "対象を階層/一覧表示で選び、「Geometry Node Editor」に必要な接続先と順序を設定。構造表示を確認して連動テストを行う。"
+        }
+      ],
+      "title": "Geometry Node Editor"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定要素間の接続/階層が成立し、参照先を操作した際の連動が期待どおり確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-28-03",
+      "lesson_id": "BL-28",
+      "notes": "循環参照や誤親子化を避け、変更前の構造を記録しておく。",
+      "objective": "「Nodeの基本構造」の要素間の参照・接続・階層関係を理解し、正しく構成する。",
+      "prerequisites": [
+        "BL-28-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象と参照先の双方を選択/表示して、誤った要素を接続していないか確認する。",
+          "instruction": "対象を階層/一覧表示で選び、「Nodeの基本構造」に必要な接続先と順序を設定。構造表示を確認して連動テストを行う。"
+        }
+      ],
+      "title": "Nodeの基本構造"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "対象が正しい条件で実行され、期待する出力/状態変化が再現し、関連エラーが解消されている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-28-04",
+      "lesson_id": "BL-28",
+      "notes": "無関係な箇所を同時変更せず、エラーを残したまま成功判定しない。",
+      "objective": "「Group Input・Output」の役割と実行条件を理解し、動作を検証できる。",
+      "prerequisites": [
+        "BL-28-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "参照欄、実行順序、入力条件、Console/ログを分けて確認する。",
+          "instruction": "対象コンポーネント/コード/イベントを開き「Group Input・Output」の参照と実行箇所を特定。設定後に実行しログと振る舞いを照合する。"
+        }
+      ],
+      "title": "Group Input・Output"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-28-05",
+      "lesson_id": "BL-28",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "「Geometryの受け渡し」の概念・用途を理解し、対応機能を操作して結果を確かめる。",
+      "prerequisites": [
+        "BL-28-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "機能/パネルを特定し、小さな検証データで「Geometryの受け渡し」を実施。設定値・対象・結果を記録して再実行する。"
+        }
+      ],
+      "title": "Geometryの受け渡し"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定要素間の接続/階層が成立し、参照先を操作した際の連動が期待どおり確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-28-06",
+      "lesson_id": "BL-28",
+      "notes": "循環参照や誤親子化を避け、変更前の構造を記録しておく。",
+      "objective": "「Transform系Node」の要素間の参照・接続・階層関係を理解し、正しく構成する。",
+      "prerequisites": [
+        "BL-28-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象と参照先の双方を選択/表示して、誤った要素を接続していないか確認する。",
+          "instruction": "対象を階層/一覧表示で選び、「Transform系Node」に必要な接続先と順序を設定。構造表示を確認して連動テストを行う。"
+        }
+      ],
+      "title": "Transform系Node"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-28-07",
+      "lesson_id": "BL-28",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "「Join・Separate」の概念・用途を理解し、対応機能を操作して結果を確かめる。",
+      "prerequisites": [
+        "BL-28-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "機能/パネルを特定し、小さな検証データで「Join・Separate」を実施。設定値・対象・結果を記録して再実行する。"
+        }
+      ],
+      "title": "Join・Separate"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定要素間の接続/階層が成立し、参照先を操作した際の連動が期待どおり確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-28-08",
+      "lesson_id": "BL-28",
+      "notes": "循環参照や誤親子化を避け、変更前の構造を記録しておく。",
+      "objective": "「Node接続とデバッグ」の要素間の参照・接続・階層関係を理解し、正しく構成する。",
+      "prerequisites": [
+        "BL-28-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象と参照先の双方を選択/表示して、誤った要素を接続していないか確認する。",
+          "instruction": "対象を階層/一覧表示で選び、「Node接続とデバッグ」に必要な接続先と順序を設定。構造表示を確認して連動テストを行う。"
+        }
+      ],
+      "title": "Node接続とデバッグ"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定要素間の接続/階層が成立し、参照先を操作した際の連動が期待どおり確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-28-SUMMARY",
+      "lesson_id": "BL-28",
+      "notes": "循環参照や誤親子化を避け、変更前の構造を記録しておく。",
+      "objective": "",
+      "prerequisites": [
+        "BL-28-01",
+        "BL-28-02",
+        "BL-28-03",
+        "BL-28-04",
+        "BL-28-05",
+        "BL-28-06",
+        "BL-28-07",
+        "BL-28-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象と参照先の双方を選択/表示して、誤った要素を接続していないか確認する。",
+          "instruction": "対象を階層/一覧表示で選び、「Node接続とデバッグ」に必要な接続先と順序を設定。構造表示を確認して連動テストを行う。"
+        }
+      ],
+      "title": "Summary｜基本ノードをつないで簡単な処理を作成"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "Geometry Nodes基礎"
+}

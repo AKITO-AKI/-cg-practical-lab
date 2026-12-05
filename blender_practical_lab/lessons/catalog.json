@@ -1,1 +1,173 @@
-{"course_id":"cg_practical_lab","description":"Blender / Unity / After Effects を実操作で学ぶ初心者向けチュートリアル。M1では Blender 編 BL-00 のみ収録。","lessons":[{"file":"BL-00.json","id":"BL-00","title":"Blender導入・初期設定"}],"title":"CG PRACTICAL LAB","version":"1.0"}
+{
+  "course_id": "cg_practical_lab",
+  "description": "Blender / Unity / After Effects を実操作で学ぶ初心者向けチュートリアル。Blender 編 全33 Lessons（BL-00〜BL-32）を収録。",
+  "lessons": [
+    {
+      "file": "BL-00.json",
+      "id": "BL-00",
+      "title": "Blender導入・初期設定"
+    },
+    {
+      "file": "BL-01.json",
+      "id": "BL-01",
+      "title": "インターフェースと画面構成"
+    },
+    {
+      "file": "BL-02.json",
+      "id": "BL-02",
+      "title": "3D Viewportと空間認識"
+    },
+    {
+      "file": "BL-03.json",
+      "id": "BL-03",
+      "title": "プロジェクト・ファイル管理"
+    },
+    {
+      "file": "BL-04.json",
+      "id": "BL-04",
+      "title": "オブジェクト管理"
+    },
+    {
+      "file": "BL-05.json",
+      "id": "BL-05",
+      "title": "Transform"
+    },
+    {
+      "file": "BL-06.json",
+      "id": "BL-06",
+      "title": "Mesh・Edit Mode基礎"
+    },
+    {
+      "file": "BL-07.json",
+      "id": "BL-07",
+      "title": "Mesh編集ツール"
+    },
+    {
+      "file": "BL-08.json",
+      "id": "BL-08",
+      "title": "Modifier"
+    },
+    {
+      "file": "BL-09.json",
+      "id": "BL-09",
+      "title": "トポロジーとメッシュ構造"
+    },
+    {
+      "file": "BL-10.json",
+      "id": "BL-10",
+      "title": "基本モデリング"
+    },
+    {
+      "file": "BL-11.json",
+      "id": "BL-11",
+      "title": "キャラクターモデリング"
+    },
+    {
+      "file": "BL-12.json",
+      "id": "BL-12",
+      "title": "Sculpting"
+    },
+    {
+      "file": "BL-13.json",
+      "id": "BL-13",
+      "title": "UV展開基礎"
+    },
+    {
+      "file": "BL-14.json",
+      "id": "BL-14",
+      "title": "UV展開応用"
+    },
+    {
+      "file": "BL-15.json",
+      "id": "BL-15",
+      "title": "Material基礎"
+    },
+    {
+      "file": "BL-16.json",
+      "id": "BL-16",
+      "title": "Texture・Shader Node"
+    },
+    {
+      "file": "BL-17.json",
+      "id": "BL-17",
+      "title": "Lighting"
+    },
+    {
+      "file": "BL-18.json",
+      "id": "BL-18",
+      "title": "Camera・Rendering"
+    },
+    {
+      "file": "BL-19.json",
+      "id": "BL-19",
+      "title": "Compositor・画像仕上げ"
+    },
+    {
+      "file": "BL-20.json",
+      "id": "BL-20",
+      "title": "Rigging基礎"
+    },
+    {
+      "file": "BL-21.json",
+      "id": "BL-21",
+      "title": "Skinning・Weight Paint"
+    },
+    {
+      "file": "BL-22.json",
+      "id": "BL-22",
+      "title": "Constraint・IK・FK"
+    },
+    {
+      "file": "BL-23.json",
+      "id": "BL-23",
+      "title": "Animation基礎"
+    },
+    {
+      "file": "BL-24.json",
+      "id": "BL-24",
+      "title": "Dope Sheet・Graph Editor"
+    },
+    {
+      "file": "BL-25.json",
+      "id": "BL-25",
+      "title": "アニメーション原則・ポージング"
+    },
+    {
+      "file": "BL-26.json",
+      "id": "BL-26",
+      "title": "Idle・Walk・Run"
+    },
+    {
+      "file": "BL-27.json",
+      "id": "BL-27",
+      "title": "アニメーションの調整・応用"
+    },
+    {
+      "file": "BL-28.json",
+      "id": "BL-28",
+      "title": "Geometry Nodes基礎"
+    },
+    {
+      "file": "BL-29.json",
+      "id": "BL-29",
+      "title": "Geometry Nodes応用"
+    },
+    {
+      "file": "BL-30.json",
+      "id": "BL-30",
+      "title": "FBX Export"
+    },
+    {
+      "file": "BL-31.json",
+      "id": "BL-31",
+      "title": "Unity連携"
+    },
+    {
+      "file": "BL-32.json",
+      "id": "BL-32",
+      "title": "アセット制作・管理"
+    }
+  ],
+  "title": "CG PRACTICAL LAB",
+  "version": "1.0"
+}

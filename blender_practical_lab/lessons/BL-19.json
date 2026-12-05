@@ -1,0 +1,292 @@
+{
+  "lesson_id": "BL-19",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Scene.use_nodesが有効で、Node Treeが存在する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-19-01",
+      "lesson_id": "BL-19",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "Compositorがレンダー結果をNodeで加工・合成する領域であると理解する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：scene.node_tree",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Compositingワークスペースを開き、Use Nodesを有効化する。"
+        }
+      ],
+      "title": "CompositorとNode Editor"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定Nodeが存在し、ImageからCompositeへのLinkが成立する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-19-02",
+      "lesson_id": "BL-19",
+      "notes": "作業前のファイルを残し、既存データへの上書きやパスの取り違えを避ける。",
+      "objective": "Render Layersから画像を受け取り、Compositeへ出力する基本構造を作れる。",
+      "prerequisites": [
+        "BL-19-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：node types/links",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "アプリ版、保存先、形式、上書き/別名の順に確認する。",
+          "instruction": "Render Layers NodeとComposite Nodeを確認し、Image出力をComposite Image入力へ接続する。"
+        }
+      ],
+      "title": "Render LayersとComposite"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Viewer Nodeと指定Linkが存在し、Backdrop/Viewer表示を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-19-03",
+      "lesson_id": "BL-19",
+      "notes": "循環参照や誤親子化を避け、変更前の構造を記録しておく。",
+      "objective": "Viewer Nodeを使って中間結果を確認できる。",
+      "prerequisites": [
+        "BL-19-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA＋STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象と参照先の双方を選択/表示して、誤った要素を接続していないか確認する。",
+          "instruction": "Viewer Nodeを追加し、対象NodeのImage出力をViewerへ接続する。"
+        }
+      ],
+      "title": "Viewerによるプレビュー"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Glare Nodeが経路上にあり、Type/Quality等が指定条件に一致する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-19-04",
+      "lesson_id": "BL-19",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "明るい部分へGlareを追加できる。",
+      "prerequisites": [
+        "BL-19-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：node properties/links",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Render LayersとCompositeの間へGlare Nodeを挿入し、BloomまたはFog Glow等の指定方式を選ぶ。"
+        }
+      ],
+      "title": "Glare"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Blur Nodeが指定経路にあり、X/Y設定が指定値に一致する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-19-05",
+      "lesson_id": "BL-19",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "Blur Nodeで画像をぼかせる。",
+      "prerequisites": [
+        "BL-19-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA＋MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Blur Nodeを追加し、X/Y方向のサイズを設定して比較する。"
+        }
+      ],
+      "title": "Blur"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "NodeがCompositeまでの経路にあり、指定値が保存されている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-19-06",
+      "lesson_id": "BL-19",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "Color Balance Nodeで画像の色調を調整できる。",
+      "prerequisites": [
+        "BL-19-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：node properties/links",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Color Balance Nodeを追加し、指定モード/パラメータを設定する。"
+        }
+      ],
+      "title": "Color Balance"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定順のNode Treeが成立し、各NodeがCompositeまで接続されている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-19-07",
+      "lesson_id": "BL-19",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "複数Nodeの処理順序によって結果が変わることを理解する。",
+      "prerequisites": [
+        "BL-19-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA＋MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Glare・Blur・Color Balance等を2つ以上接続し、順番を入れ替えて比較する。"
+        }
+      ],
+      "title": "Nodeの順序と接続"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "新しいRender Resultが生成され、指定先へ保存した画像ファイルが存在する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-19-08",
+      "lesson_id": "BL-19",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "Compositorの結果を再レンダーで確認し、画像として保存できる。",
+      "prerequisites": [
+        "BL-19-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "FILE＋MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "F12で再レンダーし、Compositor結果をRender Resultで確認して別名保存する。"
+        }
+      ],
+      "title": "Render結果の確認・保存"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-19-SUMMARY",
+      "lesson_id": "BL-19",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "",
+      "prerequisites": [
+        "BL-19-01",
+        "BL-19-02",
+        "BL-19-03",
+        "BL-19-04",
+        "BL-19-05",
+        "BL-19-06",
+        "BL-19-07",
+        "BL-19-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "機能/パネルを特定し、小さな検証データで「レンダリング結果への適用」を実施。設定値・対象・結果を記録して再実行する。"
+        }
+      ],
+      "title": "Summary｜基本ノードを組み合わせてレンダリング結果を調整"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "Compositor・画像仕上げ"
+}

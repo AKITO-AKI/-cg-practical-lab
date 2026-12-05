@@ -1,0 +1,324 @@
+{
+  "lesson_id": "BL-14",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "UV座標が生成され、指定数の主要Islandが配置されている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-14-01",
+      "lesson_id": "BL-14",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "箱型形状にCube Projectionを使用できる。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：uv coordinates/islands",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "箱型Meshの面を選択し、UメニューからCube Projectionを実行する。"
+        }
+      ],
+      "title": "Cube Projection"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "UV Mapが更新され、側面と端面が展開されている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-14-02",
+      "lesson_id": "BL-14",
+      "notes": "作業前のファイルを残し、既存データへの上書きやパスの取り違えを避ける。",
+      "objective": "円柱形状にCylinder Projectionを使用できる。",
+      "prerequisites": [
+        "BL-14-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA＋MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "アプリ版、保存先、形式、上書き/別名の順に確認する。",
+          "instruction": "円柱Meshを選択し、Cylinder Projectionを実行して向き・Seamの結果を確認する。"
+        }
+      ],
+      "title": "Cylinder Projection"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "UV座標が生成され、球面に対応する展開結果を確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-14-03",
+      "lesson_id": "BL-14",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "球形状にSphere Projectionを使用できる。",
+      "prerequisites": [
+        "BL-14-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA＋MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "UV Sphereを選択し、Sphere Projectionを実行する。"
+        }
+      ],
+      "title": "Sphere Projection"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "UV Mapが作成され、Island数がゼロでなく、指定Margin設定が反映される。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-14-04",
+      "lesson_id": "BL-14",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "面角度を基準に自動分割する投影を使える。",
+      "prerequisites": [
+        "BL-14-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA＋STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "機械部品の練習MeshでSmart UV Projectを実行し、Angle LimitとIsland Marginを調整する。"
+        }
+      ],
+      "title": "Smart UV Project"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定Islandの境界ボックス・角度が許容差内にある。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-14-05",
+      "lesson_id": "BL-14",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "Islandを回転・移動し、UV空間内で整理できる。",
+      "prerequisites": [
+        "BL-14-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：UV coordinates",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Islandを選択し、指定角度・位置へ配置する。"
+        }
+      ],
+      "title": "Islandの整列・移動"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Island間の面積比が実行前より指定許容範囲に近づく。必要なら手動確認を併用。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-14-06",
+      "lesson_id": "BL-14",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "複数Islandの表示密度を揃える操作を理解する。",
+      "prerequisites": [
+        "BL-14-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA＋MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "対象Islandをすべて選択し、Average Islands Scaleを実行する。"
+        }
+      ],
+      "title": "Average Island Scale"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "UV座標が指定Bounds内に収まり、Island間の重なりがない。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-14-07",
+      "lesson_id": "BL-14",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "Islandを重ならないようUV空間へ詰めて配置できる。",
+      "prerequisites": [
+        "BL-14-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：UV bounds/overlap",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Pack Islandsを実行し、Marginを指定する。"
+        }
+      ],
+      "title": "Pack Islands"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定2領域のUV密度が許容差内に入る。厳密な自動評価が難しい場合は補助数値と本人確認を使う。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-14-08",
+      "lesson_id": "BL-14",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "同じテクスチャ解像度に対して、UV面積と3D表面積の関係を理解する。",
+      "prerequisites": [
+        "BL-14-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA＋MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "2つの同程度の大きさの面を比較し、UVの大きさを調整する。"
+        }
+      ],
+      "title": "Texel Densityの概念"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定の重複が解消し、Stretch表示を確認済みにする。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-14-09",
+      "lesson_id": "BL-14",
+      "notes": "",
+      "objective": "UVの歪みや重なりを確認し、必要な修正を行う。",
+      "prerequisites": [
+        "BL-14-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA＋MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Stretch表示とOverlap確認を使い、指定箇所のSeamまたはIsland配置を修正する。"
+        }
+      ],
+      "title": "UV Stretch・Overlap検査"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-14-SUMMARY",
+      "lesson_id": "BL-14",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "",
+      "prerequisites": [
+        "BL-14-01",
+        "BL-14-02",
+        "BL-14-03",
+        "BL-14-04",
+        "BL-14-05",
+        "BL-14-06",
+        "BL-14-07",
+        "BL-14-08",
+        "BL-14-09"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "機能/パネルを特定し、小さな検証データで「UVの最終調整」を実施。設定値・対象・結果を記録して再実行する。"
+        }
+      ],
+      "title": "Summary｜UVを整理し、テクスチャ制作に使える状態にする"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "UV展開応用"
+}

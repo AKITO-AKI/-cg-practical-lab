@@ -1,0 +1,324 @@
+{
+  "lesson_id": "BL-15",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "対象ObjectにMaterial SlotとMaterial datablockが存在する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-15-01",
+      "lesson_id": "BL-15",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "Materialが表面の色・反射・粗さ等を定義することを理解する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：material slots",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "対象ObjectへMaterialを新規作成し、Material Propertiesで表示する。"
+        }
+      ],
+      "title": "Materialとは"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定名のMaterialが存在し、指定Objectへ割り当てられている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-15-02",
+      "lesson_id": "BL-15",
+      "notes": "プレビューと最終出力で結果が異なる可能性を考慮し、出力確認を省略しない。",
+      "objective": "Material PropertiesからMaterialを作成・選択・管理できる。",
+      "prerequisites": [
+        "BL-15-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：material assignment",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "表示モード、選択対象、適用スロット、カメラ/照明条件を分けて検証する。",
+          "instruction": "Materialを作成し、名前を付け、別Objectへ割り当てる。"
+        }
+      ],
+      "title": "Material Properties"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Material Node Treeが有効で、Surface経路がMaterial Outputへ接続されている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-15-03",
+      "lesson_id": "BL-15",
+      "notes": "プレビューと最終出力で結果が異なる可能性を考慮し、出力確認を省略しない。",
+      "objective": "Shader EditorでMaterial Nodeを確認できる。",
+      "prerequisites": [
+        "BL-15-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：node tree links",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "表示モード、選択対象、適用スロット、カメラ/照明条件を分けて検証する。",
+          "instruction": "Use Nodes状態を確認し、Principled BSDFとMaterial Outputの接続を表示する。"
+        }
+      ],
+      "title": "Shader EditorとNode"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Principled BSDF Nodeが存在し、Material Outputへ接続されている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-15-04",
+      "lesson_id": "BL-15",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "Principled BSDFが主要な表面特性をまとめて扱うNodeであると理解する。",
+      "prerequisites": [
+        "BL-15-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：node type/link",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Shader EditorでPrincipled BSDFを選び、主要Inputを確認する。"
+        }
+      ],
+      "title": "Principled BSDF"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Base Color入力値が指定範囲内にある。Socket名はAPI側で対象バージョンの実名を解決する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-15-05",
+      "lesson_id": "BL-15",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "Base Colorを変更して表面色を設定できる。",
+      "prerequisites": [
+        "BL-15-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：node socket value",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Principled BSDFのBase Colorを指定色へ変更する。"
+        }
+      ],
+      "title": "Base Color"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Roughness値が指定され、3段階の比較状態を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-15-06",
+      "lesson_id": "BL-15",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "Roughnessが表面反射のぼけ方に関係することを理解する。",
+      "prerequisites": [
+        "BL-15-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA＋MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Roughnessを低・中・高の指定値へ変更し、Material Previewで見え方を比較する。"
+        }
+      ],
+      "title": "Roughness"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Metallic値が指定され、比較確認を完了する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-15-07",
+      "lesson_id": "BL-15",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "Metallicが金属的な反射特性に関係することを理解する。",
+      "prerequisites": [
+        "BL-15-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA＋MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Metallicを0・中間・1の指定値へ変更し、見え方を比較する。"
+        }
+      ],
+      "title": "Metallic"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "対象Objectに2つ以上のMaterial Slotがあり、指定面のMaterial Indexが設定されている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-15-08",
+      "lesson_id": "BL-15",
+      "notes": "プレビューと最終出力で結果が異なる可能性を考慮し、出力確認を省略しない。",
+      "objective": "1つのMeshの異なる面へ複数Materialを割り当てられる。",
+      "prerequisites": [
+        "BL-15-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：material slots/polygon material_index",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "表示モード、選択対象、適用スロット、カメラ/照明条件を分けて検証する。",
+          "instruction": "Material Slotを追加し、Edit Modeで指定面へ別MaterialをAssignする。"
+        }
+      ],
+      "title": "Material Slotと面への割り当て"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Material設定が保存され、再オープン後も割当とNode値が維持される。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-15-09",
+      "lesson_id": "BL-15",
+      "notes": "プレビューと最終出力で結果が異なる可能性を考慮し、出力確認を省略しない。",
+      "objective": "Material Previewで結果を確認し、Materialを保存できる。",
+      "prerequisites": [
+        "BL-15-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE＋DATA＋FILE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "表示モード、選択対象、適用スロット、カメラ/照明条件を分けて検証する。",
+          "instruction": "Viewport ShadingをMaterial Previewへ切り替え、.blendを保存する。"
+        }
+      ],
+      "title": "Material Previewと保存"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定表現が正しい対象へ適用され、プレビューまたは出力で確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-15-SUMMARY",
+      "lesson_id": "BL-15",
+      "notes": "プレビューと最終出力で結果が異なる可能性を考慮し、出力確認を省略しない。",
+      "objective": "",
+      "prerequisites": [
+        "BL-15-01",
+        "BL-15-02",
+        "BL-15-03",
+        "BL-15-04",
+        "BL-15-05",
+        "BL-15-06",
+        "BL-15-07",
+        "BL-15-08",
+        "BL-15-09"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE / PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "表示モード、選択対象、適用スロット、カメラ/照明条件を分けて検証する。",
+          "instruction": "対象を選択して「複数Materialの管理」関連値を一つずつ調整。ビュー/プレビューを更新し、同じ条件で変更前後を比較する。"
+        }
+      ],
+      "title": "Summary｜オブジェクトに複数のMaterialを設定"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "Material基礎"
+}

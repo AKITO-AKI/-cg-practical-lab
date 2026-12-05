@@ -1,0 +1,356 @@
+{
+  "lesson_id": "BL-05",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Locationが初期値から変化している。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-05-01",
+      "lesson_id": "BL-05",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "Gキーでオブジェクトを移動できる。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：object.location",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Cubeを画面上で移動し、確定する。"
+        }
+      ],
+      "title": "Move（移動）"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Rotationが初期値から変化している。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-05-02",
+      "lesson_id": "BL-05",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "Rキーでオブジェクトを回転できる。",
+      "prerequisites": [
+        "BL-05-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：object.rotation_euler/quaternion",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Cubeを任意角度回転し、確定する。"
+        }
+      ],
+      "title": "Rotate（回転）"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Scaleが指定許容範囲内になる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-05-03",
+      "lesson_id": "BL-05",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "Sキーでオブジェクトの大きさを変更できる。",
+      "prerequisites": [
+        "BL-05-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：object.scale",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Cubeを拡大し、続けて縮小する。"
+        }
+      ],
+      "title": "Scale（拡大縮小）"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定軸以外の値が変化せず、指定軸の値のみ目標に到達する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-05-04",
+      "lesson_id": "BL-05",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "X・Y・Zを指定して1軸方向の変形ができる。",
+      "prerequisites": [
+        "BL-05-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：transform delta",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "G X、R Z、S Yなど指定された軸を使って操作する。"
+        }
+      ],
+      "title": "軸制約"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "各Transform値が目標値の許容差内にある。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-05-05",
+      "lesson_id": "BL-05",
+      "notes": "無関係な箇所を同時変更せず、エラーを残したまま成功判定しない。",
+      "objective": "ショートカット中に数値を入力して正確な変形ができる。",
+      "prerequisites": [
+        "BL-05-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：transform values",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "参照欄、実行順序、入力条件、Console/ログを分けて確認する。",
+          "instruction": "G X 2 Enterなど、指定数値で移動・回転・拡大縮小する。"
+        }
+      ],
+      "title": "数値入力による変形"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "2つの操作結果がガイドの期待値と一致する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-05-06",
+      "lesson_id": "BL-05",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "ワールド軸とオブジェクト自身の軸の違いを理解する。",
+      "prerequisites": [
+        "BL-05-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：transform values＋手動確認",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "回転済みの練習オブジェクトにGlobal/Local方向の移動を行う。"
+        }
+      ],
+      "title": "GlobalとLocal"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "2つの基準で結果が異なることを確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-05-07",
+      "lesson_id": "BL-05",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "複数オブジェクトの回転・拡大縮小の基準点を変更できる。",
+      "prerequisites": [
+        "BL-05-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "手動確認＋位置検査",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Median PointとIndividual Originsを切り替えて回転する。"
+        }
+      ],
+      "title": "Pivot Point"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Origin位置が指定条件に移り、メッシュ形状が保たれる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-05-08",
+      "lesson_id": "BL-05",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "オブジェクトの原点とメッシュ位置の関係を理解する。",
+      "prerequisites": [
+        "BL-05-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：matrix_world＋mesh coordinates",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Origin to Geometry、Geometry to Origin、Origin to 3D Cursorを実行する。"
+        }
+      ],
+      "title": "Originの設定"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "位置が指定グリッド単位または対象頂点の許容差内に一致する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-05-09",
+      "lesson_id": "BL-05",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "Increment・VertexなどのSnapを使って位置を合わせる。",
+      "prerequisites": [
+        "BL-05-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：transform values",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "指定モードのSnapを有効にし、オブジェクトをグリッドまたは頂点へ合わせる。"
+        }
+      ],
+      "title": "Snap"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "適用対象のTransform値が初期値に戻り、寸法・向きは保たれている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-05-10",
+      "lesson_id": "BL-05",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "現在のTransformをメッシュ側へ適用できる。",
+      "prerequisites": [
+        "BL-05-09"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：transform＋dimensions",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Ctrl+AメニューからScaleまたはRotationをApplyする。"
+        }
+      ],
+      "title": "Apply Transform"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-05-SUMMARY",
+      "lesson_id": "BL-05",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "",
+      "prerequisites": [
+        "BL-05-01",
+        "BL-05-02",
+        "BL-05-03",
+        "BL-05-04",
+        "BL-05-05",
+        "BL-05-06",
+        "BL-05-07",
+        "BL-05-08",
+        "BL-05-09",
+        "BL-05-10"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "機能/パネルを特定し、小さな検証データで「Apply Transform」を実施。設定値・対象・結果を記録して再実行する。"
+        }
+      ],
+      "title": "Summary｜指定された位置・回転・スケールへの変形"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "Transform"
+}

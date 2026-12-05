@@ -1,0 +1,356 @@
+{
+  "lesson_id": "BL-18",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "アクティブCameraが設定され、Camera Viewを表示できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-18-01",
+      "lesson_id": "BL-18",
+      "notes": "プレビューと最終出力で結果が異なる可能性を考慮し、出力確認を省略しない。",
+      "objective": "Camera Objectがレンダーで見える範囲を決めることを理解する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA＋STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "表示モード、選択対象、適用スロット、カメラ/照明条件を分けて検証する。",
+          "instruction": "Cameraを選択し、Camera Viewへ切り替える。"
+        }
+      ],
+      "title": "Cameraの基本"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Camera Transformが指定許容範囲にあり、対象がCamera Frame内にある。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-18-02",
+      "lesson_id": "BL-18",
+      "notes": "プレビューと最終出力で結果が異なる可能性を考慮し、出力確認を省略しない。",
+      "objective": "Cameraを移動・回転し、対象をフレーム内に収められる。",
+      "prerequisites": [
+        "BL-18-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA＋MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "表示モード、選択対象、適用スロット、カメラ/照明条件を分けて検証する。",
+          "instruction": "指定位置へCameraを移動し、対象が画面内に入るよう回転・調整する。"
+        }
+      ],
+      "title": "Cameraの配置・整列"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "camera.data.lensが指定値の許容差内にある。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-18-03",
+      "lesson_id": "BL-18",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "焦点距離を変更して画角・遠近感を調整できる。",
+      "prerequisites": [
+        "BL-18-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "CameraのLens/Focal Lengthを指定値へ変更し、画角を比較する。"
+        }
+      ],
+      "title": "Lens・Focal Length"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "camera.data.typeとortho_scaleが指定値に一致する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-18-04",
+      "lesson_id": "BL-18",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "PerspectiveとOrthographicの違いを理解し切り替えられる。",
+      "prerequisites": [
+        "BL-18-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Camera TypeをPerspectiveからOrthographicへ変更し、Orthographic Scaleを設定する。"
+        }
+      ],
+      "title": "Perspective・Orthographic"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "clip_start/clip_endが指定許容範囲にある。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-18-05",
+      "lesson_id": "BL-18",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "CameraのClip Start/Endで描画対象距離を設定できる。",
+      "prerequisites": [
+        "BL-18-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Clip StartとEndを指定値に変更し、対象範囲を確認する。"
+        }
+      ],
+      "title": "Clipping"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "DOF設定が有効で、Focus Objectまたは距離が設定されている。見え方は本人確認。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-18-06",
+      "lesson_id": "BL-18",
+      "notes": "プレビューと最終出力で結果が異なる可能性を考慮し、出力確認を省略しない。",
+      "objective": "Focus ObjectまたはFocal Distanceでピント位置を設定できる。",
+      "prerequisites": [
+        "BL-18-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA＋MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "表示モード、選択対象、適用スロット、カメラ/照明条件を分けて検証する。",
+          "instruction": "Depth of Fieldを有効にし、Focus Objectを指定する。F-Stop等を調整する。"
+        }
+      ],
+      "title": "Depth of Field"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "最終EngineがLesson設定値と一致する。比較確認は本人チェック。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-18-07",
+      "lesson_id": "BL-18",
+      "notes": "作業前のファイルを残し、既存データへの上書きやパスの取り違えを避ける。",
+      "objective": "Workbench・EEVEE・Cyclesの用途の違いを理解し、エンジンを切り替えられる。",
+      "prerequisites": [
+        "BL-18-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA＋MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "アプリ版、保存先、形式、上書き/別名の順に確認する。",
+          "instruction": "Render Propertiesで各Engineを確認し、教材標準のEngineへ戻す。"
+        }
+      ],
+      "title": "Render Engine"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "教材プリセットのEngine別設定が保存されている。存在しない設定を他Engineへ強制しない。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-18-08",
+      "lesson_id": "BL-18",
+      "notes": "作業前のファイルを残し、既存データへの上書きやパスの取り違えを避ける。",
+      "objective": "サンプル数・解像度割合等の基本設定を調整できる。",
+      "prerequisites": [
+        "BL-18-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：scene render settings",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "アプリ版、保存先、形式、上書き/別名の順に確認する。",
+          "instruction": "Engineに応じたSampling等を確認し、練習用の低負荷設定を適用する。"
+        }
+      ],
+      "title": "Render Settings"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "解像度・FPS・形式・保存先が教材条件と一致する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-18-09",
+      "lesson_id": "BL-18",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "解像度・Frame Rate・出力形式・保存先を設定できる。",
+      "prerequisites": [
+        "BL-18-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA＋FILE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Output PropertiesでResolution、FPS、File Format、Output Pathを指定する。"
+        }
+      ],
+      "title": "Output Properties"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "レンダーが完了し、指定ファイルが存在して画像として再読込できる。既存ファイルは上書きしない。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-18-10",
+      "lesson_id": "BL-18",
+      "notes": "作業前のファイルを残し、既存データへの上書きやパスの取り違えを避ける。",
+      "objective": "F12等で静止画をレンダリングし、画像を保存できる。",
+      "prerequisites": [
+        "BL-18-09"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "FILE＋MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "アプリ版、保存先、形式、上書き/別名の順に確認する。",
+          "instruction": "Render Imageを実行し、Render Resultを指定Outputフォルダへ保存する。"
+        }
+      ],
+      "title": "静止画レンダリング・保存"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "対象設定/ファイルが期待状態となり、再起動または再読込後にも結果が維持される。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-18-SUMMARY",
+      "lesson_id": "BL-18",
+      "notes": "作業前のファイルを残し、既存データへの上書きやパスの取り違えを避ける。",
+      "objective": "",
+      "prerequisites": [
+        "BL-18-01",
+        "BL-18-02",
+        "BL-18-03",
+        "BL-18-04",
+        "BL-18-05",
+        "BL-18-06",
+        "BL-18-07",
+        "BL-18-08",
+        "BL-18-09",
+        "BL-18-10"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "アプリ版、保存先、形式、上書き/別名の順に確認する。",
+          "instruction": "関連メニュー/設定を開き現在値を記録してから「静止画・アニメーション出力」を実施。保存または読込先を確認し、再度開いて反映を検証する。"
+        }
+      ],
+      "title": "Summary｜カメラとライトを設定して画像をレンダリング"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "Camera・Rendering"
+}

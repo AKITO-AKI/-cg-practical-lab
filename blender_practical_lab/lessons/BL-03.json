@@ -1,0 +1,260 @@
+{
+  "lesson_id": "BL-03",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定されたSceneとObjectの存在を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-03-01",
+      "lesson_id": "BL-03",
+      "notes": "循環参照や誤親子化を避け、変更前の構造を記録しておく。",
+      "objective": ".blend内にScene・Object・Materialなどのデータが保存されることを理解する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：bpy.data",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象と参照先の双方を選択/表示して、誤った要素を接続していないか確認する。",
+          "instruction": "データブロック一覧やOutlinerを確認し、既定Sceneの構成を確認する。"
+        }
+      ],
+      "title": ".blendファイルとデータブロック"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "保存先とファイル名が指定どおり。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-03-02",
+      "lesson_id": "BL-03",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "上書き保存と保存先変更を区別する。",
+      "prerequisites": [
+        "BL-03-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "ファイル確認",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "練習ファイルをCtrl+Sで保存し、Save Asで別名保存する。"
+        }
+      ],
+      "title": "SaveとSave As"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定された2つのファイルが存在する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-03-03",
+      "lesson_id": "BL-03",
+      "notes": "作業前のファイルを残し、既存データへの上書きやパスの取り違えを避ける。",
+      "objective": "作業の節目で異なるファイル名を使い、復元可能にする。",
+      "prerequisites": [
+        "BL-03-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "ファイル確認",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "アプリ版、保存先、形式、上書き/別名の順に確認する。",
+          "instruction": "ファイル名にv01・v02を付けて別々に保存する。"
+        }
+      ],
+      "title": "バージョン付き保存"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "設定画面と復元入口を確認済みにする。設定変更は任意。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-03-04",
+      "lesson_id": "BL-03",
+      "notes": "作業前のファイルを残し、既存データへの上書きやパスの取り違えを避ける。",
+      "objective": "自動保存・復元機能の場所と目的を理解する。",
+      "prerequisites": [
+        "BL-03-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "手動確認",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "アプリ版、保存先、形式、上書き/別名の順に確認する。",
+          "instruction": "PreferencesのSave & Loadを確認し、Save VersionsとAuto Save関連の項目を確認する。"
+        }
+      ],
+      "title": "Auto SaveとRecovery"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "読み込んだオブジェクトが現在Sceneに存在する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-03-05",
+      "lesson_id": "BL-03",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "別ファイルや画像などの外部データを読み込む方法を知る。",
+      "prerequisites": [
+        "BL-03-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：object/data names",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "配布された練習用.blendから指定オブジェクトを読み込む。"
+        }
+      ],
+      "title": "外部アセットの読み込み"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "両方の方式で取り込んだ対象がSceneに存在する。詳細な参照状態は手動確認を併用。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-03-06",
+      "lesson_id": "BL-03",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "データを独立コピーするAppendと、元データ参照を保つLinkの違いを理解する。",
+      "prerequisites": [
+        "BL-03-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査＋手動確認",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "同じ配布アセットからAppendとLinkをそれぞれ実行する。"
+        }
+      ],
+      "title": "AppendとLink"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "対象画像がPacked状態である。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-03-07",
+      "lesson_id": "BL-03",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "外部参照データを.blend内にまとめる目的を理解する。",
+      "prerequisites": [
+        "BL-03-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：Image.packed_file",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "練習用画像を読み込み、External DataのPack Resourcesを実行する。"
+        }
+      ],
+      "title": "外部データのPack"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-03-SUMMARY",
+      "lesson_id": "BL-03",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "",
+      "prerequisites": [
+        "BL-03-01",
+        "BL-03-02",
+        "BL-03-03",
+        "BL-03-04",
+        "BL-03-05",
+        "BL-03-06",
+        "BL-03-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE / PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "機能/パネルを特定し、小さな検証データで「プロジェクトの整理」を実施。設定値・対象・結果を記録して再実行する。"
+        }
+      ],
+      "title": "Summary｜プロジェクトの作成・保存・外部データ管理"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "プロジェクト・ファイル管理"
+}

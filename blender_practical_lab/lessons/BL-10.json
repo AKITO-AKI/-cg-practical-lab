@@ -1,0 +1,292 @@
+{
+  "lesson_id": "BL-10",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定Primitiveが各1個存在し、Object Typeと名称が条件に一致する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-10-01",
+      "lesson_id": "BL-10",
+      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
+      "objective": "Cube・Cylinder・UV Sphere・Planeなどの基本形状が、異なる形状の出発点になると理解する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：object type/name",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
+          "instruction": "Shift+Aから指定されたPrimitiveを順に追加し、名前を確認する。"
+        }
+      ],
+      "title": "Primitiveの使い分け"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Dimensionsが指定許容差内で、Scale適用状態が課題条件に一致する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-10-02",
+      "lesson_id": "BL-10",
+      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
+      "objective": "Primitiveの寸法を数値で調整できる。",
+      "prerequisites": [
+        "BL-10-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：dimensions/scale",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
+          "instruction": "NパネルまたはTransformで指定寸法に変更し、必要に応じてApply Scaleする。"
+        }
+      ],
+      "title": "基本形状の寸法調整"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定Object数・種類・相対配置が練習Sceneの条件を満たす。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-10-03",
+      "lesson_id": "BL-10",
+      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
+      "objective": "複数のObjectを組み合わせて一つの形を構成できる。",
+      "prerequisites": [
+        "BL-10-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：object count/types/transforms",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
+          "instruction": "Cube・Cylinder等を追加し、移動・回転・拡大縮小で簡単な小物を組み立てる。"
+        }
+      ],
+      "title": "複数形状による構成"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "床・壁・屋根に対応する練習Objectが存在し、目標位置・寸法の許容範囲にある。見た目の細部は採点しない。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-10-04",
+      "lesson_id": "BL-10",
+      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
+      "objective": "建物を床・壁・屋根などの単純な形に分解して作れる。",
+      "prerequisites": [
+        "BL-10-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA＋MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
+          "instruction": "Cubeを複製・変形して床と壁を作り、別Primitiveで屋根の大まかな形を作る。"
+        }
+      ],
+      "title": "家の基本ブロックアウト"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "必要部品が存在し、脚が4本、座面・背もたれが指定位置にある。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-10-05",
+      "lesson_id": "BL-10",
+      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
+      "objective": "家具を座面・脚・背もたれなどの部品に分けて構成できる。",
+      "prerequisites": [
+        "BL-10-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：object count/transforms",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
+          "instruction": "Cubeを使って座面・脚・背もたれを作り、複製と数値入力で配置する。"
+        }
+      ],
+      "title": "椅子の基本ブロックアウト"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "天板1個と脚4個があり、脚の位置が指定範囲にある。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-10-06",
+      "lesson_id": "BL-10",
+      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
+      "objective": "天板と脚の構造を理解し、繰り返し部品を正確に配置できる。",
+      "prerequisites": [
+        "BL-10-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：object count/transforms",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
+          "instruction": "天板を作り、脚1本を作成して複製・配置する。"
+        }
+      ],
+      "title": "テーブルの基本ブロックアウト"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定パーツ・ModifierまたはMesh要素が存在し、基本形状が成立している。外観の美しさは採点しない。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-10-07",
+      "lesson_id": "BL-10",
+      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
+      "objective": "Cube・Cylinder・Bevel等を組み合わせて、単純な小物を作れる。",
+      "prerequisites": [
+        "BL-10-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA＋MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
+          "instruction": "指定された低難度の小物（箱・缶・簡単な道具形状など）を、複数Primitiveと編集操作で作る。"
+        }
+      ],
+      "title": "小物のモデリング"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定名・Collection構成が一致し、保護対象データが残っている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-10-08",
+      "lesson_id": "BL-10",
+      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
+      "objective": "完成したモデルの部品名・Collection・原点を整理できる。",
+      "prerequisites": [
+        "BL-10-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：names/collections",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
+          "instruction": "部品名を変更し、用途別Collectionへ移動し、不要な練習Objectを非表示または削除する。"
+        }
+      ],
+      "title": "オブジェクト整理と仕上げ"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "対象形状に操作結果が反映され、選択範囲・形状/トポロジーが課題の期待状態と一致する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-10-SUMMARY",
+      "lesson_id": "BL-10",
+      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
+      "objective": "",
+      "prerequisites": [
+        "BL-10-01",
+        "BL-10-02",
+        "BL-10-03",
+        "BL-10-04",
+        "BL-10-05",
+        "BL-10-06",
+        "BL-10-07",
+        "BL-10-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
+          "instruction": "練習複製を作りModeと選択範囲を確認して「形状の調整」を実行。複数視点で形状を検査し、Undoを使って条件を比較する。"
+        }
+      ],
+      "title": "Summary｜基本形状を組み合わせて簡単な立体物を制作"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "基本モデリング"
+}

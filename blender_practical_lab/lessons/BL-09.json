@@ -1,0 +1,324 @@
+{
+  "lesson_id": "BL-09",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "違いをガイドのチェック項目で識別し、確認を完了する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-09-01",
+      "lesson_id": "BL-09",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "メッシュを構成する頂点・辺・面のつながり方を理解する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "手動確認＋mesh statistics",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "正常メッシュと問題のある練習メッシュをWireframeで比較する。"
+        }
+      ],
+      "title": "トポロジーとは"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "サンプルメッシュ内の面種類を正しく識別し、指定数を報告する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-09-02",
+      "lesson_id": "BL-09",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "面の頂点数による構造の違いを理解する。",
+      "prerequisites": [
+        "BL-09-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：polygon vertex counts＋手動確認",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Face選択・統計情報を使い、Quad・Triangle・N-gonを見分ける。"
+        }
+      ],
+      "title": "Quad・Triangle・N-gon"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定ループが連続し、選択状態で確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-09-03",
+      "lesson_id": "BL-09",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "エッジの流れが形状・変形に与える影響を理解する。",
+      "prerequisites": [
+        "BL-09-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：edge connectivity",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "エッジループを選択し、連続性をたどって確認する。"
+        }
+      ],
+      "title": "Edge Flow"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定された接続数の頂点を特定する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-09-04",
+      "lesson_id": "BL-09",
+      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
+      "objective": "通常の4方向接続以外の頂点構造を識別する。",
+      "prerequisites": [
+        "BL-09-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：vertex valence＋手動確認",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
+          "instruction": "練習メッシュの頂点接続数を確認し、Poleの位置を見つける。"
+        }
+      ],
+      "title": "Poleと頂点接続数"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "比較画像と照合して指定領域を選択する。厳密な美観採点は行わない。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-09-05",
+      "lesson_id": "BL-09",
+      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
+      "objective": "面が極端に密集・疎になる箇所を認識する。",
+      "prerequisites": [
+        "BL-09-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "手動確認＋簡易統計",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
+          "instruction": "同じ形状の異なるメッシュ密度を比較し、適切な密度の領域を確認する。"
+        }
+      ],
+      "title": "面密度と均一性"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "関節周辺に指定数の連続ループがあり、変形テストができる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-09-06",
+      "lesson_id": "BL-09",
+      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
+      "objective": "関節など変形する箇所にエッジループが必要な理由を理解する。",
+      "prerequisites": [
+        "BL-09-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：loop connectivity＋手動確認",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
+          "instruction": "関節練習Meshでループ位置と間隔を確認し、指定ループを追加する。"
+        }
+      ],
+      "title": "変形を考慮したTopology"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Normal表示状態を確認し、指定面の向きを確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-09-07",
+      "lesson_id": "BL-09",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "法線が面の向きや陰影に関係することを理解する。",
+      "prerequisites": [
+        "BL-09-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "手動確認＋法線データ確認",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Normal表示を有効にし、面の向きを観察する。"
+        }
+      ],
+      "title": "法線の基本"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "対象面の向きが外側にそろい、反転面がなくなる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-09-08",
+      "lesson_id": "BL-09",
+      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
+      "objective": "裏返った面を見つけて修正できる。",
+      "prerequisites": [
+        "BL-09-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：normal orientation＋non-manifold check",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
+          "instruction": "Face Orientation表示で反転面を確認し、Recalculate OutsideまたはFlipを実行する。"
+        }
+      ],
+      "title": "面の向き・反転"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定問題が解消し、検査対象のnon-manifold/duplicateが許容範囲になる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-09-09",
+      "lesson_id": "BL-09",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "重複頂点・穴・非多様体エッジなどの基本的な問題を検出する。",
+      "prerequisites": [
+        "BL-09-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：mesh integrity",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Select All by Traitなどを使い、練習Meshの問題を特定・修正する。"
+        }
+      ],
+      "title": "Topology検査・基本修正"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-09-SUMMARY",
+      "lesson_id": "BL-09",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "",
+      "prerequisites": [
+        "BL-09-01",
+        "BL-09-02",
+        "BL-09-03",
+        "BL-09-04",
+        "BL-09-05",
+        "BL-09-06",
+        "BL-09-07",
+        "BL-09-08",
+        "BL-09-09"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "機能/パネルを特定し、小さな検証データで「トポロジーの確認」を実施。設定値・対象・結果を記録して再実行する。"
+        }
+      ],
+      "title": "Summary｜メッシュ構造を確認し、問題のある部分を修正"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "トポロジーとメッシュ構造"
+}

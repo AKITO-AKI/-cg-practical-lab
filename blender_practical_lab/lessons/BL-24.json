@@ -1,0 +1,292 @@
+{
+  "lesson_id": "BL-24",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-24-01",
+      "lesson_id": "BL-24",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "「Dope Sheet」の概念・用途を理解し、対応機能を操作して結果を確かめる。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "機能/パネルを特定し、小さな検証データで「Dope Sheet」を実施。設定値・対象・結果を記録して再実行する。"
+        }
+      ],
+      "title": "Dope Sheet"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-24-02",
+      "lesson_id": "BL-24",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "「Action Editor」の概念・用途を理解し、対応機能を操作して結果を確かめる。",
+      "prerequisites": [
+        "BL-24-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE / PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "機能/パネルを特定し、小さな検証データで「Action Editor」を実施。設定値・対象・結果を記録して再実行する。"
+        }
+      ],
+      "title": "Action Editor"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定時点の値/ポーズが成立し、再生時に意図した時間変化が確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-24-03",
+      "lesson_id": "BL-24",
+      "notes": "既存キーや時間範囲を不用意に移動/削除せず、静止フレームだけでClearにしない。",
+      "objective": "「キーフレーム編集」を時間軸上で制御し、変化の過程を説明できる。",
+      "prerequisites": [
+        "BL-24-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "現在フレーム、キーの有無、対象チャンネル、補間を順に確認する。",
+          "instruction": "タイムラインで対象とフレーム位置を確認し「キーフレーム編集」を設定。開始・中間・終端をスクラブ/再生して必要箇所を調整する。"
+        }
+      ],
+      "title": "キーフレーム編集"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定要素間の接続/階層が成立し、参照先を操作した際の連動が期待どおり確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-24-04",
+      "lesson_id": "BL-24",
+      "notes": "循環参照や誤親子化を避け、変更前の構造を記録しておく。",
+      "objective": "「Graph Editor」の要素間の参照・接続・階層関係を理解し、正しく構成する。",
+      "prerequisites": [
+        "BL-24-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE / PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象と参照先の双方を選択/表示して、誤った要素を接続していないか確認する。",
+          "instruction": "対象を階層/一覧表示で選び、「Graph Editor」に必要な接続先と順序を設定。構造表示を確認して連動テストを行う。"
+        }
+      ],
+      "title": "Graph Editor"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定時点の値/ポーズが成立し、再生時に意図した時間変化が確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-24-05",
+      "lesson_id": "BL-24",
+      "notes": "既存キーや時間範囲を不用意に移動/削除せず、静止フレームだけでClearにしない。",
+      "objective": "「補間方法」を時間軸上で制御し、変化の過程を説明できる。",
+      "prerequisites": [
+        "BL-24-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "現在フレーム、キーの有無、対象チャンネル、補間を順に確認する。",
+          "instruction": "タイムラインで対象とフレーム位置を確認し「補間方法」を設定。開始・中間・終端をスクラブ/再生して必要箇所を調整する。"
+        }
+      ],
+      "title": "補間方法"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-24-06",
+      "lesson_id": "BL-24",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "「Bezier Handle」の概念・用途を理解し、対応機能を操作して結果を確かめる。",
+      "prerequisites": [
+        "BL-24-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "機能/パネルを特定し、小さな検証データで「Bezier Handle」を実施。設定値・対象・結果を記録して再実行する。"
+        }
+      ],
+      "title": "Bezier Handle"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-24-07",
+      "lesson_id": "BL-24",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "「Timing・Spacing」の概念・用途を理解し、対応機能を操作して結果を確かめる。",
+      "prerequisites": [
+        "BL-24-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "機能/パネルを特定し、小さな検証データで「Timing・Spacing」を実施。設定値・対象・結果を記録して再実行する。"
+        }
+      ],
+      "title": "Timing・Spacing"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-24-08",
+      "lesson_id": "BL-24",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "「カーブ調整」の概念・用途を理解し、対応機能を操作して結果を確かめる。",
+      "prerequisites": [
+        "BL-24-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "機能/パネルを特定し、小さな検証データで「カーブ調整」を実施。設定値・対象・結果を記録して再実行する。"
+        }
+      ],
+      "title": "カーブ調整"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-24-SUMMARY",
+      "lesson_id": "BL-24",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "",
+      "prerequisites": [
+        "BL-24-01",
+        "BL-24-02",
+        "BL-24-03",
+        "BL-24-04",
+        "BL-24-05",
+        "BL-24-06",
+        "BL-24-07",
+        "BL-24-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "機能/パネルを特定し、小さな検証データで「カーブ調整」を実施。設定値・対象・結果を記録して再実行する。"
+        }
+      ],
+      "title": "Summary｜キーフレームとカーブを編集して動きを調整"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "Dope Sheet・Graph Editor"
+}

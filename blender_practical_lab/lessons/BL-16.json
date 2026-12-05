@@ -1,0 +1,324 @@
+{
+  "lesson_id": "BL-16",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Image Texture Nodeと指定Image datablockが存在する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-16-01",
+      "lesson_id": "BL-16",
+      "notes": "プレビューと最終出力で結果が異なる可能性を考慮し、出力確認を省略しない。",
+      "objective": "Image TextureがMaterialへ画像情報を渡すNodeであると理解する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：node/image",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "表示モード、選択対象、適用スロット、カメラ/照明条件を分けて検証する。",
+          "instruction": "Shader EditorでImage Texture Nodeを追加し、教材画像を読み込む。"
+        }
+      ],
+      "title": "Textureの基本"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定Socket間にLinkが存在し、Material Outputまで接続経路がある。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-16-02",
+      "lesson_id": "BL-16",
+      "notes": "プレビューと最終出力で結果が異なる可能性を考慮し、出力確認を省略しない。",
+      "objective": "画像ColorをPrincipled BSDFのBase Colorへ接続できる。",
+      "prerequisites": [
+        "BL-16-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：node links",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "表示モード、選択対象、適用スロット、カメラ/照明条件を分けて検証する。",
+          "instruction": "Image TextureのColor出力をPrincipled BSDFのBase Colorへ接続する。"
+        }
+      ],
+      "title": "Image Textureの接続"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Texture Coordinate Nodeが存在し、UV出力が表示されている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-16-03",
+      "lesson_id": "BL-16",
+      "notes": "プレビューと最終出力で結果が異なる可能性を考慮し、出力確認を省略しない。",
+      "objective": "Texture Coordinate Nodeが複数の座標情報を出力することを理解する。",
+      "prerequisites": [
+        "BL-16-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：node presence",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "表示モード、選択対象、適用スロット、カメラ/照明条件を分けて検証する。",
+          "instruction": "Texture Coordinate Nodeを追加し、UV出力を確認する。"
+        }
+      ],
+      "title": "Texture Coordinate"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "UV→Image Texture→Principled BSDFのLinkが成立し、UV Mapが存在する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-16-04",
+      "lesson_id": "BL-16",
+      "notes": "循環参照や誤親子化を避け、変更前の構造を記録しておく。",
+      "objective": "UV Mapを使って画像をMesh表面へ対応させられる。",
+      "prerequisites": [
+        "BL-16-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：node links/uv map",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象と参照先の双方を選択/表示して、誤った要素を接続していないか確認する。",
+          "instruction": "Texture CoordinateのUV出力をImage TextureのVectorへ接続し、Material Previewで確認する。"
+        }
+      ],
+      "title": "UVとImage Texture"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Node接続順が正しく、指定Transform値が設定されている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-16-05",
+      "lesson_id": "BL-16",
+      "notes": "循環参照や誤親子化を避け、変更前の構造を記録しておく。",
+      "objective": "Mapping NodeでTextureの位置・回転・Scaleを調整できる。",
+      "prerequisites": [
+        "BL-16-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：node links/socket values",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象と参照先の双方を選択/表示して、誤った要素を接続していないか確認する。",
+          "instruction": "UVとImage Textureの間へMappingを挿入し、Location/Rotation/Scaleを変更する。"
+        }
+      ],
+      "title": "Mapping Node"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定値が保存され、比較表示を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-16-06",
+      "lesson_id": "BL-16",
+      "notes": "プレビューと最終出力で結果が異なる可能性を考慮し、出力確認を省略しない。",
+      "objective": "Textureの繰り返し・位置・向きを変更して表示を調整できる。",
+      "prerequisites": [
+        "BL-16-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA＋MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "表示モード、選択対象、適用スロット、カメラ/照明条件を分けて検証する。",
+          "instruction": "Mapping値を変え、同じ画像の見え方を比較する。"
+        }
+      ],
+      "title": "Textureの見え方調整"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Normal Map Nodeを介した接続が存在し、Color Spaceが教材指定状態である。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-16-07",
+      "lesson_id": "BL-16",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "Normal Mapが表面の細かな凹凸表現に使われることを理解する。",
+      "prerequisites": [
+        "BL-16-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：node links/image settings",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "練習用Normal画像をNormal Map Node経由でPrincipled BSDFのNormalへ接続する。"
+        }
+      ],
+      "title": "Normal Mapの基礎"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "ImageがPacked状態または管理対象パスに存在し、再オープンで読み込める。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-16-08",
+      "lesson_id": "BL-16",
+      "notes": "作業前のファイルを残し、既存データへの上書きやパスの取り違えを避ける。",
+      "objective": "使用画像の保存と.blend内へのPackを行い、外部リンク切れを防げる。",
+      "prerequisites": [
+        "BL-16-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA＋FILE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "アプリ版、保存先、形式、上書き/別名の順に確認する。",
+          "instruction": "画像を指定Assetsフォルダへ保存し、Pack Resourcesを実行する。"
+        }
+      ],
+      "title": "Image保存・Pack"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "必須Node・Linkが維持され、指定Group/Label等が存在する。見た目の整列は本人確認。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-16-09",
+      "lesson_id": "BL-16",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "Nodeの配置・名前・Frame等を使って読みやすく整理できる。",
+      "prerequisites": [
+        "BL-16-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA＋MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Nodeを整理し、必要に応じてRerouteやFrameを使う。"
+        }
+      ],
+      "title": "Node Treeの整理"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-16-SUMMARY",
+      "lesson_id": "BL-16",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "",
+      "prerequisites": [
+        "BL-16-01",
+        "BL-16-02",
+        "BL-16-03",
+        "BL-16-04",
+        "BL-16-05",
+        "BL-16-06",
+        "BL-16-07",
+        "BL-16-08",
+        "BL-16-09"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE / PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "機能/パネルを特定し、小さな検証データで「外部ファイル管理」を実施。設定値・対象・結果を記録して再実行する。"
+        }
+      ],
+      "title": "Summary｜UVとTextureを組み合わせてMaterialを制作"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "Texture・Shader Node"
+}

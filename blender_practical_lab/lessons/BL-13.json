@@ -1,0 +1,324 @@
+{
+  "lesson_id": "BL-13",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "対象ObjectにUV Mapがあり、UV Editorで対応面を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-13-01",
+      "lesson_id": "BL-13",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "UVがMeshの各面を2D空間へ対応させる座標であると理解する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA＋MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "UV Editingワークスペースへ移動し、3D ViewportとUV Editorで同じ面を選択して対応を確認する。"
+        }
+      ],
+      "title": "UVとは"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定UV座標が初期値から変化し、最後に指定位置へ戻す。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-13-02",
+      "lesson_id": "BL-13",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "UV Editor上でUV要素を選択・移動・回転・拡大縮小できる。",
+      "prerequisites": [
+        "BL-13-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：uv coordinates",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "UV EditorでIslandまたはUV頂点を選択し、G/R/Sで操作する。"
+        }
+      ],
+      "title": "UV Editorの基本操作"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "UV Mapが指定名で存在し、active/render状態が条件に一致する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-13-03",
+      "lesson_id": "BL-13",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "UV Mapを作成し、アクティブUV Mapを切り替えられる。",
+      "prerequisites": [
+        "BL-13-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：mesh.uv_layers",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Object Data PropertiesでUV Mapを追加し、名前を付けてアクティブにする。"
+        }
+      ],
+      "title": "UV Mapの作成・管理"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定Edgeにuse_seamが設定されている。配置の意図は図解で確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-13-04",
+      "lesson_id": "BL-13",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "SeamがUnwrap時に展開の切れ目となることを理解する。",
+      "prerequisites": [
+        "BL-13-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：edge seam flags＋MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Cylinderの側面と底面境界のEdgeを選び、Mark Seamを実行する。"
+        }
+      ],
+      "title": "Seamの概念"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定EdgeのSeam状態がtrue/falseで一致する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-13-05",
+      "lesson_id": "BL-13",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "Seamを追加・解除できる。",
+      "prerequisites": [
+        "BL-13-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：edge seam flags",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "指定EdgeにMark Seamを行い、別のEdgeではClear Seamを行う。"
+        }
+      ],
+      "title": "Mark/Clear Seam"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "UV座標が作成・更新され、複数UV位置が平面上に展開される。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-13-06",
+      "lesson_id": "BL-13",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "Seamに沿ってMeshをUV展開できる。",
+      "prerequisites": [
+        "BL-13-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：uv coordinates/island count",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Edit Modeで対象面を選び、UメニューからUnwrapを実行する。"
+        }
+      ],
+      "title": "Unwrap"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Island単位の選択と移動を完了し、UVデータが保持される。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-13-07",
+      "lesson_id": "BL-13",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "UV Islandが連続したUV領域であると理解し、選択できる。",
+      "prerequisites": [
+        "BL-13-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA＋MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "UV EditorでIsland単位に選択し、別Islandへ移動してから元位置へ戻す。"
+        }
+      ],
+      "title": "UV Island"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "UV座標の範囲・向き・サイズが指定許容差内にある。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-13-08",
+      "lesson_id": "BL-13",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "UV Islandの位置・回転・サイズを調整できる。",
+      "prerequisites": [
+        "BL-13-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "DATA：uv coordinates",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Islandを指定座標へ移動・回転・拡大縮小する。"
+        }
+      ],
+      "title": "UVのTransform"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定オーバーレイ/表示を確認し、本人チェックを記録する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-13-09",
+      "lesson_id": "BL-13",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "Stretch・Overlap・Bounds等の表示を使い、UV状態を確認できる。",
+      "prerequisites": [
+        "BL-13-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE＋MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "UV Editorの表示オプションを切り替え、UVの重なり・歪みを確認する。"
+        }
+      ],
+      "title": "UVの表示と確認"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-13-SUMMARY",
+      "lesson_id": "BL-13",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "",
+      "prerequisites": [
+        "BL-13-01",
+        "BL-13-02",
+        "BL-13-03",
+        "BL-13-04",
+        "BL-13-05",
+        "BL-13-06",
+        "BL-13-07",
+        "BL-13-08",
+        "BL-13-09"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "機能/パネルを特定し、小さな検証データで「UVの確認」を実施。設定値・対象・結果を記録して再実行する。"
+        }
+      ],
+      "title": "Summary｜基本的なオブジェクトをUV展開"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "UV展開基礎"
+}

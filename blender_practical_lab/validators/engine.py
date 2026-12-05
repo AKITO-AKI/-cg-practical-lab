@@ -5,16 +5,27 @@
 - 可能な限りデータブロックを直接検査し、UI 依存の判定は補助にする。
 - 数値の等値比較には浮動小数点の許容誤差を設ける。
 
-M1 で対応する条件タイプ:
+対応する条件タイプ:
 - STATE    : シーンやファイルの状態（オブジェクト数、保存状態など）
 - PROPERTY : プロパティ値の比較（ワークスペース名、設定値、バージョン等）
+- STRUCTURE: 構造の検査（structure.py。Object の存在・Collection 所属・
+             Modifier・親子関係・Material Slot 数など）
+- CUSTOM   : Lesson 専用 Validator（validators/custom/ のレジストリ経由。
+             設計書 3.1「専用 Validator を持つ」方針）
 - MANUAL   : 本人確認。エンジンは「手動確認待ち」を返す
-- STRUCTURE / VISUAL : M1 では未実装として NOT_IMPLEMENTED_YET を返す
-  （落とさず、理由を表示して手動完了へ誘導できるようにする）
+- VISUAL   : 視覚確認。アドオン内では合否を確定しない（設計書 3.5）。
+             条件に checklist があればそれを提示し、本人確認
+             （MANUAL_PENDING、degraded_from="VISUAL"）へ縮退させる
 
 条件の書式（Module JSON の clear_conditions）:
   {"type": "STATE", "target": "scene", "property": "armature_count",
    "operator": ">=", "value": 1, "description": "学習者向けの説明文"}
+  {"type": "STRUCTURE", "check": "object_exists", "object_type": "MESH",
+   "operator": ">=", "value": 1, "description": "..."}
+  {"type": "CUSTOM", "validator": "active_object_named",
+   "params": {"name": "Cube"}, "description": "..."}
+  {"type": "VISUAL", "description": "...",
+   "checklist": ["確認項目1", "確認項目2"]}
 
 target の解決:
   scene       -> bpy.context.scene（object_count 等の集計プロパティも可）
@@ -177,33 +188,101 @@ def compare(actual, operator, expected):
 # 判定本体
 # ---------------------------------------------------------------------------
 
+def _checklist_text(condition):
+    """条件の checklist（本人確認用の具体的確認項目）を文章化する。"""
+    checklist = condition.get("checklist") or []
+    if not checklist:
+        return ""
+    lines = ["確認項目:"]
+    for item in checklist:
+        lines.append(f"・{item}")
+    return "\n".join(lines)
+
+
+def _evaluate_custom(condition, base):
+    """CUSTOM 条件: Lesson 専用 Validator（レジストリ経由）を実行する。"""
+    from . import custom as custom_pkg
+
+    name = str(condition.get("validator", ""))
+    description = condition.get("description", "")
+    func = None
+    try:
+        func = custom_pkg.get_validator(name)
+    except Exception:
+        func = None
+    if func is None:
+        base.update(
+            status=NOT_IMPLEMENTED_YET,
+            message=f"専用 Validator が見つかりません: {name or '(未指定)'}",
+        )
+        return base
+    try:
+        passed, message, current = func(condition)
+    except Exception as exc:  # 判定で Blender を落とさない
+        base.update(
+            status=FAIL,
+            message=f"専用 Validator の実行中に問題が発生しました（{exc}）。",
+        )
+        return base
+    base["current"] = current
+    if passed is None:
+        base.update(
+            status=NOT_IMPLEMENTED_YET,
+            message=message or "この環境では判定できません。",
+        )
+    elif passed:
+        base.update(status=PASS, message=message or description or "条件を満たしています。")
+    else:
+        base.update(status=FAIL, message=message or f"未達成: {description}")
+    return base
+
+
 def evaluate_condition(condition):
     """Clear条件1件を判定し、結果 dict を返す。
 
     返り値: {"status": PASS/FAIL/MANUAL_PENDING/NOT_IMPLEMENTED_YET,
              "condition": 元の条件, "current": 現在値, "message": 説明文}
+    VISUAL から縮退した結果には "degraded_from": "VISUAL" が付く。
     """
     ctype = str(condition.get("type", "")).upper()
     description = condition.get("description", "")
     base = {"condition": condition, "current": None}
 
     if ctype == "MANUAL":
+        message = description or "本人確認が必要です。"
+        checklist = _checklist_text(condition)
+        if checklist:
+            message = message + "\n" + checklist
+        base.update(status=MANUAL_PENDING, message=message)
+        return base
+
+    if ctype == "VISUAL":
+        # 視覚的な合否はアドオン内で確定しない（設計書 3.5）。
+        # checklist を提示して本人確認へ縮退させる。
+        message = (
+            "視覚確認（本人確認）: "
+            + (description or "画面の結果を目で確認してください。")
+        )
+        checklist = _checklist_text(condition)
+        if checklist:
+            message = message + "\n" + checklist
         base.update(
             status=MANUAL_PENDING,
-            message=description or "本人確認が必要です。",
+            message=message,
+            degraded_from="VISUAL",
         )
         return base
 
-    if ctype in ("STRUCTURE", "VISUAL"):
-        base.update(
-            status=NOT_IMPLEMENTED_YET,
-            message=(
-                f"{ctype} 判定は今後のマイルストーンで実装予定です"
-                "（M1 では未対応）。"
-                + (f" 条件: {description}" if description else "")
-            ),
-        )
+    if ctype == "STRUCTURE":
+        from . import structure
+
+        status, current, message = structure.evaluate_structure(condition)
+        base.update(status=status, message=message)
+        base["current"] = current
         return base
+
+    if ctype == "CUSTOM":
+        return _evaluate_custom(condition, base)
 
     if ctype not in ("STATE", "PROPERTY"):
         base.update(
@@ -263,6 +342,15 @@ def evaluate_module(module):
     else:
         status = RESULT_PASS
     return {"status": status, "items": items}
+
+
+def degraded_items(result):
+    """VISUAL から本人確認へ縮退した項目だけを返す。"""
+    return [
+        i
+        for i in result.get("items", [])
+        if i.get("degraded_from") == "VISUAL"
+    ]
 
 
 def failed_items(result):

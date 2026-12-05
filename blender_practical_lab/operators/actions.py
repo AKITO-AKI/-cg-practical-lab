@@ -160,7 +160,10 @@ class PL_OT_Check(Operator):
             lines = ["自動で確認できる条件は満たしました。"]
             for item in result["items"]:
                 if item["status"] == engine.MANUAL_PENDING:
-                    lines.append("・本人確認: " + item["message"])
+                    if item.get("degraded_from") == "VISUAL":
+                        lines.append("・" + item["message"])
+                    else:
+                        lines.append("・本人確認: " + item["message"])
             if session.manual_pending:
                 lines.append(
                     "内容を確認できたら「手動で完了にする」を押してください。"

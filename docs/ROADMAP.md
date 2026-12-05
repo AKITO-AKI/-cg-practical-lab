@@ -14,10 +14,10 @@
 
 ## Blenderアドオンのマイルストーン
 
-- **M1 骨格**：Nパネル表示、カタログJSON読み込み、Module表示（目標→解説→手順→ヒント→確認結果）、手動Clear、進捗JSON保存
-- **M2 判定エンジン**：Validator基盤の拡充とLesson専用Validator
-- **M3 練習環境**：Scene Factory、ファイル保護、リセット
-- **M4 データ量産**：カリキュラム全量のLesson JSON変換と流し込み、Validator単体テスト
+- **M1 骨格** ✅：Nパネル表示、カタログJSON読み込み、Module表示（目標→解説→手順→ヒント→確認結果）、手動Clear、進捗JSON保存
+- **M2 判定エンジン** ✅：STRUCTURE構造検査、VISUAL→本人確認（チェックリスト）への縮退、Lesson専用Validatorレジストリ＋実例2件（アクティブオブジェクト／エリア種別）、BL-01実データ
+- **M3 練習環境** ✅：Practice Collectionの作成・リセット（共有オブジェクトは削除せずリンク解除のみ）、保存先を事前表示する別名保存（連番で上書き回避）
+- **M4 データ量産** ✅：変換ツール（tools/convert_curriculum.py）でBL-00〜BL-32全33 Lessonsを生成（番号付き285件＋Summary 33件を検証済み）。BL-00/BL-01は手作りデータの方が豊富なため保持。Validator単体テストは tests/run_tests.py（54件）
 
 ## カリキュラム確定値（2026-12-05）
 

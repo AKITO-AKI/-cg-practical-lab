@@ -1,0 +1,356 @@
+{
+  "lesson_id": "BL-08",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "ModifierがStackに存在し、適用前後の違いを確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-08-01",
+      "lesson_id": "BL-08",
+      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
+      "objective": "Modifierが元Meshを直接編集せず、評価結果を生成する仕組みを理解する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査＋手動確認",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
+          "instruction": "CubeにModifierを追加し、元Meshと表示結果を比較する。"
+        }
+      ],
+      "title": "Modifierの概念"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Stack内の順序と有効状態が指定条件に一致する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-08-02",
+      "lesson_id": "BL-08",
+      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
+      "objective": "複数Modifierの順序と有効・無効を操作できる。",
+      "prerequisites": [
+        "BL-08-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：modifier collection",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
+          "instruction": "2種類のModifierを追加し、順番・Viewport表示を切り替える。"
+        }
+      ],
+      "title": "Modifier Stack"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Mirrorが存在し、軸・Merge・Clippingが指定設定である。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-08-03",
+      "lesson_id": "BL-08",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "左右対称の形状を片側から作成できる。",
+      "prerequisites": [
+        "BL-08-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：modifier type/properties",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "中心で分割した練習MeshにMirrorを追加し、Merge/Clippingを確認する。"
+        }
+      ],
+      "title": "Mirror Modifier"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定レベルのModifierが存在し、評価Meshの密度が増えている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-08-04",
+      "lesson_id": "BL-08",
+      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
+      "objective": "面を細分化して滑らかな形状を作れる。",
+      "prerequisites": [
+        "BL-08-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：modifier properties/evaluated mesh",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
+          "instruction": "CubeにSubdivision Surfaceを追加し、Viewport/Render Levelsを変更する。"
+        }
+      ],
+      "title": "Subdivision Surface"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定設定が保存され、エッジにベベルが適用されている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-08-05",
+      "lesson_id": "BL-08",
+      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
+      "objective": "エッジに幅を設定して面取りできる。",
+      "prerequisites": [
+        "BL-08-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：modifier properties",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
+          "instruction": "Bevel Modifierを追加し、Amount・Segments・Limit Methodを設定する。"
+        }
+      ],
+      "title": "Bevel Modifier"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定厚みのSolidifyが存在し、評価Meshに厚みがある。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-08-06",
+      "lesson_id": "BL-08",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "薄い面に厚みを追加できる。",
+      "prerequisites": [
+        "BL-08-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：modifier properties/evaluated mesh",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "平面または薄いMeshへSolidifyを追加しThicknessを設定する。"
+        }
+      ],
+      "title": "Solidify Modifier"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "複製数とOffsetが指定条件に一致する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-08-07",
+      "lesson_id": "BL-08",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "同じ形状を規則的に複製できる。",
+      "prerequisites": [
+        "BL-08-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：modifier properties/evaluated dimensions",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Arrayを追加しCountとRelative Offsetを設定する。"
+        }
+      ],
+      "title": "Array Modifier"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "対象ObjectとOperandが設定され、評価形状が期待状態になる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-08-08",
+      "lesson_id": "BL-08",
+      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "objective": "別Objectを使ったUnion・Difference・Intersectを理解する。",
+      "prerequisites": [
+        "BL-08-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：modifier properties＋mesh result",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
+          "instruction": "Operandを指定し、Differenceなど指定Operationを設定する。"
+        }
+      ],
+      "title": "Boolean Modifier"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "対象ModifierがStackから消え、メッシュ形状が保持されている。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-08-09",
+      "lesson_id": "BL-08",
+      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
+      "objective": "Modifier結果をMeshへ確定する意味を理解する。",
+      "prerequisites": [
+        "BL-08-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査：modifier list＋mesh counts",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
+          "instruction": "練習ファイルの指定ModifierをApplyする。"
+        }
+      ],
+      "title": "ModifierのApply"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "指定順のStackが完成し、比較結果を本人が確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-08-10",
+      "lesson_id": "BL-08",
+      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
+      "objective": "順序によって結果が変化することを理解する。",
+      "prerequisites": [
+        "BL-08-09"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "自動検査＋手動確認",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
+          "instruction": "Mirror・Bevel・Subdivisionを指定順に設定し、順序を入れ替えて比較する。"
+        }
+      ],
+      "title": "Modifierの組み合わせ"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "対象形状に操作結果が反映され、選択範囲・形状/トポロジーが課題の期待状態と一致する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "BL-08-SUMMARY",
+      "lesson_id": "BL-08",
+      "notes": "原形を保持した複製で試し、破壊的編集前後の形状を確認する。",
+      "objective": "",
+      "prerequisites": [
+        "BL-08-01",
+        "BL-08-02",
+        "BL-08-03",
+        "BL-08-04",
+        "BL-08-05",
+        "BL-08-06",
+        "BL-08-07",
+        "BL-08-08",
+        "BL-08-09",
+        "BL-08-10"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE / PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "Mode、要素種別、軸/方向、適用範囲、数値入力を順に切り分ける。",
+          "instruction": "練習複製を作りModeと選択範囲を確認して「複数Modifierの組み合わせ」を実行。複数視点で形状を検査し、Undoを使って条件を比較する。"
+        }
+      ],
+      "title": "Summary｜複数のModifierを適用・調整して形状を制作"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "Modifier"
+}

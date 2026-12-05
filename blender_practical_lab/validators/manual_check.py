@@ -20,14 +20,19 @@ def has_manual_conditions(module):
 def can_manual_complete(module, result):
     """手動完了が許可される状態かどうか。
 
-    条件: 自動判定に FAIL がなく、かつ
-      - MANUAL 条件を含む、または
-      - allow_manual_completion が true、または
-      - 未実装（STRUCTURE/VISUAL）の条件だけが残っている
+    条件: 自動判定に FAIL がなく、かつ本人確認を要する項目が残っており、
+    次のいずれかを満たす。
+      - MANUAL 条件を含む
+      - allow_manual_completion が true
+      - VISUAL 条件が本人確認へ縮退している
+        （視覚確認は設計上、本人確認で扱うことが決まっているため、
+         allow_manual_completion の指定がなくても手動完了できる）
+      - 未実装の条件だけが残っている場合は allow_manual_completion が必要
     """
     if result is None:
         return False
-    statuses = [i["status"] for i in result.get("items", [])]
+    items = result.get("items", [])
+    statuses = [i["status"] for i in items]
     if engine.FAIL in statuses:
         return False
     needs_manual = (
@@ -37,6 +42,8 @@ def can_manual_complete(module, result):
     if not needs_manual:
         # 自動判定だけで完結する Module は「確認する」でそのまま Clear になる
         return False
+    if engine.degraded_items(result):
+        return True
     return bool(
         module.get("allow_manual_completion", False)
         or has_manual_conditions(module)

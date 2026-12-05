@@ -26,32 +26,70 @@ Lesson / Module の手順をガイドしながら、実際の操作結果を判�
    満たしていない場合は、未達成の条件だけが表示されます。
 4. 本人確認（MANUAL）の条件がある Module は、自動条件を満たしたあとに
    「手動で完了にする」ボタンで Clear を記録します。
+   視覚確認（VISUAL）の条件も、確認項目（チェックリスト）を見ながら
+   本人確認で完了させる方式です。
 5. 「やり直す」で Module を進行中に戻し、手順の最初から再実施できます。
+
+### 練習環境（Practice）
+
+「Lesson / Module」パネル下部の「練習環境」から使います。
+
+- 「練習エリアを作成」: Lesson 専用の Practice Collection
+  （`PL_Practice_<Lesson ID>`）を用意します。練習はこの中だけで行い、
+  既存のシーンやオブジェクトには触れません。
+- 「リセット」: Practice Collection の中身だけを初期状態に戻します。
+  他の Collection と共有されているオブジェクトは削除されず、
+  練習エリア側のリンクだけが解除されます。
+- 「練習用に保存（別名）」: 保存先とファイル名をダイアログで確認してから
+  保存します。既定では既存ファイルと同名にならない名前（連番付き）が
+  提案され、上書きを防ぎます。
 
 進捗（未着手 / 進行中 / Clear、試行回数、Clear 日時）は
 Blender のユーザーフォルダ内の
 `cg_practical_lab/progress.json` に保存され、再起動後も保持されます。
 保存先の確認と進捗のリセットは、アドオン設定（Preferences）から行えます。
 
-## M1（このバージョン）に含まれるもの
+## 収録内容（M4 時点）
 
 - Nパネル一式（ヘッダー / Lesson・Module 一覧 / Module ガイド）
-- Lesson BL-00「Blender導入・初期設定」の実データ
-  （BL-00-01〜07 ＋ Summary、全 Module に目標・解説・手順・ヒント・Clear 条件）
-- 判定エンジン: STATE / PROPERTY の自動判定
-  （シーン内オブジェクト数、保存状態、ワークスペース名、
-  Preferences 値、Blender バージョンなど）
-- MANUAL（本人確認）の手動完了フロー
+- Blender 編 全33 Lessons（BL-00〜BL-32）
+  - 番号付き Module 285件 + Summary 33件
+  - BL-00 / BL-01 は手作業で作成した詳細データ（手順・ヒント・自動判定つき）
+  - BL-02 以降はカリキュラム文書（v3 統合マスター）から一括変換したデータ
+    （変換ツール: パッケージ外の `tools/convert_curriculum.py`）
+- 判定エンジン
+  - STATE / PROPERTY: シーンやファイルの状態、プロパティ値の自動判定
+  - STRUCTURE: Object の存在・種類・名前、Collection 所属、Modifier、
+    親子関係、Material Slot 数などの構造検査
+  - CUSTOM: Lesson 専用 Validator（`validators/custom/` のレジストリ経由。
+    現在はアクティブオブジェクト確認とエリア種別確認を収録）
+  - VISUAL: アドオン内では合否を確定せず、チェックリストつきの
+    本人確認へ自動で切り替える
+  - MANUAL: 本人確認（チェックリスト対応）
+- 練習環境（Practice Collection の作成・リセット）とファイル保護
 - 進捗のローカル JSON 保存と、Preferences からのリセット
 
-## 後続マイルストーンで実装予定（M1 ではスタブ / 未対応）
+### データに関する注意
 
-- M2: Lesson ごとの専用 Validator、STRUCTURE / VISUAL 判定の本実装
-- M3: 練習用 Scene の生成・リセット（Scene Factory）とファイル保護まわり
-- M4: 全 Lesson（BL-01 以降）のデータをカリキュラム文書から一括変換して収録
+- 変換データ（BL-02 以降）の Clear 条件は、文書の判定方式を忠実に
+  表現できる場合にのみ自動判定化し、それ以外は文書の Clear 条件文を
+  そのまま使った本人確認（MANUAL）になっています。各 Module の
+  `source_judgment` に文書側の判定方式が残してあるので、
+  今後 Validator を追加するときの手がかりになります。
+- BL-30〜BL-32 は、元のカリキュラム文書にタイトルしか存在しないため、
+  `data_status: "title_only"` の仮データです（詳細仕様が決まり次第、
+  データを差し替えてください）。
 
-STRUCTURE / VISUAL の条件は、M1 では「未対応」と表示され、
-Module 側で許可されていれば手動完了へ進めるようになっています。
+## テスト
+
+Blender 本体がない環境でも、判定ロジックとデータ整合性を
+スタブで検証できます。
+
+```
+python3 tests/run_tests.py
+```
+
+（実機 Blender でのパネル描画・Operator 登録の確認は別途必要です）
 
 ## フォルダ構成
 
@@ -59,9 +97,12 @@ Module 側で許可されていれば手動完了へ進めるようになって�
 blender_practical_lab/
   __init__.py        エントリポイント（bl_info / register）
   preferences.py     アドオン設定（進捗パス表示・リセット）
-  lessons/           カリキュラムデータ（catalog.json / BL-00.json）
+  lessons/           カリキュラムデータ（catalog.json / BL-00.json 〜 BL-32.json）
   core/              loader（JSON読込）/ progress（進捗保存）/ session（表示状態）
-  validators/        engine（判定）/ manual_check（本人確認）
-  operators/         確認 / やり直す / 次のModule / 手動完了 など
+  validators/        engine（判定）/ structure（構造検査）/ manual_check（本人確認）
+    custom/          Lesson 専用 Validator（レジストリ + ui_state）
+  operators/         actions（確認 / やり直す / 次のModule / 手動完了）
+                     scene_factory（練習エリア / リセット / 別名保存）
   ui/                sidebar / lesson_panel / guide_panel
+  tests/             bpy スタブと検証テスト（Blender 不要）
 ```
