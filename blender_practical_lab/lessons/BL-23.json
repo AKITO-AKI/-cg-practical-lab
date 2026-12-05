@@ -5,7 +5,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "指定時点の値/ポーズが成立し、再生時に意図した時間変化が確認できる。",
+          "checklist": [
+            "タイムラインを表示した",
+            "プレイヘッドをドラッグで動かした",
+            "終了フレームが250であることを確認した"
+          ],
+          "description": "タイムラインを開き、プレイヘッドをスクラブで動かす操作と、終了フレーム250という作業範囲を確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -13,19 +18,39 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": "アニメーションとは、「時間（フレーム）ごとにプロパティの値が変わる」仕組みです。Blenderは、代表点（キーフレーム）の値を記録し、その間を自動で補間して連続した動きを作ります。まずは、時間の物差しであるタイムラインに慣れることから始めます。",
       "id": "BL-23-01",
       "lesson_id": "BL-23",
-      "notes": "既存キーや時間範囲を不用意に移動/削除せず、静止フレームだけでClearにしない。",
+      "notes": "映画は1秒24枚の絵の連続です。Blenderのフレームも同じ考え方で、「フレーム＝コマ」と捉えると理解が速くなります。",
       "objective": "「アニメーションの仕組み」を時間軸上で制御し、変化の過程を説明できる。",
       "prerequisites": [],
       "retry_policy": "FAILED_ITEMS_ONLY",
       "source_judgment": "PROPERTY / VISUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "現在フレーム、キーの有無、対象チャンネル、補間を順に確認する。",
-          "instruction": "タイムラインで対象とフレーム位置を確認し「アニメーションの仕組み」を設定。開始・中間・終端をスクラブ/再生して必要箇所を調整する。"
+          "expected_action": "OPEN_TIMELINE",
+          "hint": "数字はフレーム番号です。アニメーション作業の主戦場はこの帯の上になります。",
+          "instruction": "画面下部のエディターがタイムラインでない場合は、左上のエディタータイプアイコンから「タイムライン」を選びます。横軸に数字（1、10、20…）が並ぶ帯が表示されることを確認します。",
+          "location": "タイムライン"
+        },
+        {
+          "expected_action": "SCRUB_PLAYHEAD",
+          "hint": "スクラブは動きの確認の基本動作です。今は何も記録されていないので、Cubeが動かないのが正解です。",
+          "instruction": "帯の上をマウスでドラッグ（スクラブ）し、青い縦線（現在のフレーム／プレイヘッド）が指に付いて動くことを確認します。3DビューポートのCubeはまだ動きません。",
+          "location": "タイムライン"
+        },
+        {
+          "expected_action": "CHECK_END_FRAME",
+          "hint": "1〜250フレームが今の作業範囲です。範囲の変更はBL-23-05で扱います。",
+          "instruction": "ヘッダーの「終了（End）」が250になっていることを確認します。これが初期状態のアニメーションの長さ（250フレーム）です。",
+          "location": "タイムライン"
+        },
+        {
+          "expected_action": "BACK_TO_FRAME1",
+          "hint": "作業の開始点は常にフレーム1です。「まず1に戻る」を習慣にしてください。",
+          "instruction": "フレーム1をクリックしてプレイヘッドを先頭に戻して終えます。",
+          "location": "タイムライン"
         }
       ],
       "title": "アニメーションの仕組み"
@@ -34,7 +59,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "指定時点の値/ポーズが成立し、再生時に意図した時間変化が確認できる。",
+          "checklist": [
+            "フレーム1で位置キーを打った",
+            "フレーム50へ移動してCubeを動かした",
+            "フレーム50でも位置キーを打った",
+            "スクラブで移動を確認した"
+          ],
+          "description": "フレーム1とフレーム50に位置のキーフレームを打ち、スクラブでCubeが補間されて移動することを確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -42,10 +73,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 10,
+      "explanation": "キーフレーム（Keyframe）は、「このフレームではこの値」という記録点です。2つ以上のキーフレームがあると、その間の値は自動で補間され、動きが生まれます。アニメーション制作の実作業は、このキーフレームを置くことの繰り返しです。",
       "id": "BL-23-02",
       "lesson_id": "BL-23",
-      "notes": "既存キーや時間範囲を不用意に移動/削除せず、静止フレームだけでClearにしない。",
+      "notes": "キーフレームを打つことを「キーを打つ／キーを入れる」と言います。対象は位置・回転・スケールなど、ほぼ全てのプロパティです。",
       "objective": "「Keyframe」を時間軸上で制御し、変化の過程を説明できる。",
       "prerequisites": [
         "BL-23-01"
@@ -54,9 +86,32 @@
       "source_judgment": "PROPERTY / VISUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "現在フレーム、キーの有無、対象チャンネル、補間を順に確認する。",
-          "instruction": "タイムラインで対象とフレーム位置を確認し「Keyframe」を設定。開始・中間・終端をスクラブ/再生して必要箇所を調整する。"
+          "expected_action": "INSERT_KEY_LOCATION_1",
+          "focus": {
+            "kind": "object",
+            "name": "Cube"
+          },
+          "hint": "Iキーがキーフレーム挿入です。どのプロパティに打つかをメニューで選ぶのが基本形です。",
+          "instruction": "タイムラインでフレーム1を選び、3DビューポートでCubeを選択します。Iキーを押してキーフレーム挿入メニューを出し、「位置（Location）」を選びます。タイムラインのフレーム1に黄色い印（キーフレーム）が付くことを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "MOVE_CUBE_FRAME50",
+          "hint": "フレームを変えてから値を変える、この順序がアニメーション作りの型です。",
+          "instruction": "タイムラインでフレーム50をクリックして移動し、3DビューポートでCubeをGキー→Xキーで右へ3mほど動かします。",
+          "location": "タイムライン"
+        },
+        {
+          "expected_action": "INSERT_KEY_LOCATION_50",
+          "hint": "動かしただけでは記録されません。必ずキーを打って確定させます。",
+          "instruction": "その場でIキー > 位置（Location）を選び、フレーム50にもキーフレームを打ちます。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "SCRUB_ANIMATION",
+          "hint": "2点の記録から連続運動が生まれました。これが補間（インターポレーション）です。",
+          "instruction": "フレーム1に戻してから帯をゆっくりスクラブし、Cubeがフレームの進行に合わせて右へ移動することを確認します。最後にフレーム1へ戻して終えます。",
+          "location": "タイムライン"
         }
       ],
       "title": "Keyframe"
@@ -65,7 +120,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "指定時点の値/ポーズが成立し、再生時に意図した時間変化が確認できる。",
+          "checklist": [
+            "開始/終了の数値欄を確認した",
+            "再生ボタンでループ再生を確認した",
+            "キーフレームの印の位置を確認した",
+            "時間軸を拡大縮小した"
+          ],
+          "description": "タイムラインの主要部品（範囲欄・再生ボタン・キーフレームの印）を操作し、再生がループすることと表示倍率の変更を確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -73,10 +134,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "タイムラインは、アニメーションの再生・範囲設定・キーフレーム表示を担う基本エディターです。部品は「プレイヘッド（現在のフレーム）」「開始/終了フレーム」「再生コントロール」「キーフレームの印」の4つが中心です。各部の名前と役割を押さえると、以降の編集エディターも理解しやすくなります。",
       "id": "BL-23-03",
       "lesson_id": "BL-23",
-      "notes": "既存キーや時間範囲を不用意に移動/削除せず、静止フレームだけでClearにしない。",
+      "notes": "タイムラインは「簡易版」エディターです。キーフレームの本格的な編集はドープシート（BL-24）で行います。",
       "objective": "「Timeline」を時間軸上で制御し、変化の過程を説明できる。",
       "prerequisites": [
         "BL-23-02"
@@ -85,9 +147,28 @@
       "source_judgment": "PROPERTY / VISUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "現在フレーム、キーの有無、対象チャンネル、補間を順に確認する。",
-          "instruction": "タイムラインで対象とフレーム位置を確認し「Timeline」を設定。開始・中間・終端をスクラブ/再生して必要箇所を調整する。"
+          "expected_action": "CHECK_RANGE_FIELDS",
+          "hint": "数値欄のドラッグ変更はBlender全般の共通操作です。間違えたらCtrl+Zで戻せます。",
+          "instruction": "タイムラインのヘッダーで、開始（Start）=1、終了（End）=250の数値欄を確認します。数値欄はドラッグでも変更できることを、開始欄を左右に小さくドラッグして試し、1に戻します。",
+          "location": "タイムライン"
+        },
+        {
+          "expected_action": "PLAY_WITH_BUTTON",
+          "hint": "再生はループします。「終わったら止まる」のではなく繰り返すのがBlenderの再生仕様です。",
+          "instruction": "ヘッダー中央の再生ボタン（▶）を押します。プレイヘッドが進み、Cubeが動き、終了フレームで先頭に戻って繰り返すことを確認します。停止ボタン（■）で止めます。",
+          "location": "タイムライン"
+        },
+        {
+          "expected_action": "CHECK_KEY_MARKERS",
+          "hint": "菱形＝キーフレームあり、の合図です。この見方はドープシートでも共通です。",
+          "instruction": "フレーム1とフレーム50の位置に、黄色い縦線状の印（キーフレームマーカー）が表示されていることを確認します。サマリー行の菱形がキーフレームの位置を示します。",
+          "location": "タイムライン"
+        },
+        {
+          "expected_action": "ZOOM_TIMELINE",
+          "hint": "拡大縮小は全エディター共通の重要操作です。細かい編集の前にまず見やすく整えます。",
+          "instruction": "帯の上でCtrl+マウスホイールを転がし、時間軸の表示倍率が変わることを確認します。見やすい倍率に戻して終えます。",
+          "location": "タイムライン"
         }
       ],
       "title": "Timeline"
@@ -96,7 +177,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "checklist": [
+            "出力プロパティで24 fpsを確認した",
+            "12 fpsに変えて再生の違いを見た",
+            "24 fpsに戻した"
+          ],
+          "description": "フレームレートの設定場所を確認し、24fpsと12fpsで同じアニメーションの再生時間と印象が変わることを体験できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -104,10 +190,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 8,
+      "explanation": "FPS（Frames Per Second）は、1秒間に何フレーム進むかという再生速度の単位です。同じ60フレームのアニメーションでも、24fpsなら2.5秒、12fpsなら5秒の映像になります。フレーム数（コマの量）とFPS（進む速さ）は別の概念だという区別が重要です。",
       "id": "BL-23-04",
       "lesson_id": "BL-23",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "映画は24fps、テレビ・配信は30fpsや60fpsが一般的です。用途で決めるもので、大きいほど「良い」わけではありません。",
       "objective": "「FPS」の概念・用途を理解し、対応機能を操作して結果を確かめる。",
       "prerequisites": [
         "BL-23-03"
@@ -116,9 +203,32 @@
       "source_judgment": "PROPERTY / VISUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "機能/パネルを特定し、小さな検証データで「FPS」を実施。設定値・対象・結果を記録して再実行する。"
+          "expected_action": "CHECK_FPS_24",
+          "focus": {
+            "context": "OUTPUT",
+            "kind": "properties"
+          },
+          "hint": "FPSはシーン全体の設定です。オブジェクトごとの設定ではありません。",
+          "instruction": "プロパティエディター > 出力プロパティ > 形式（Format）パネルを開き、「フレームレート」が24 fpsであることを確認します。",
+          "location": "プロパティエディター > 出力プロパティ"
+        },
+        {
+          "expected_action": "PLAY_AT_24FPS",
+          "hint": "時間の感覚とフレーム数を結びつけるのが狙いです。「24フレームで1秒」が換算の基準です。",
+          "instruction": "BL-23-02で作ったCubeの動きを再生し、フレーム50までの移動におよそ2秒かかることを体感します（50フレーム÷24fps≒2秒）。",
+          "location": "タイムライン"
+        },
+        {
+          "expected_action": "PLAY_AT_12FPS",
+          "hint": "コマの内容は同じでも、進む速さが変わると映像の長さと印象が変わります。",
+          "instruction": "フレームレートを12 fpsに変更して再生します。同じキーフレームなのに、動きがゆっくり（2倍の時間）になることを確認します。",
+          "location": "プロパティエディター > 出力プロパティ"
+        },
+        {
+          "expected_action": "RESTORE_FPS",
+          "hint": "このプロジェクトの基準は24fpsです。以降のModuleの「○フレーム」は全て24fps前提の時間感覚で書かれています。",
+          "instruction": "フレームレートを24 fpsに戻して終えます。",
+          "location": "プロパティエディター > 出力プロパティ"
         }
       ],
       "title": "FPS"
@@ -127,7 +237,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "checklist": [
+            "終了を60に設定した",
+            "短いループで再生した",
+            "開始を変えて途中再生を試した"
+          ],
+          "description": "開始/終了フレームを変更して再生範囲を絞り、範囲外のキーフレームが消えないことを確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -135,10 +250,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": "開始フレームと終了フレームは、再生とレンダリングの対象範囲を決める境界です。作業中のアニメーションの長さに合わせて範囲を絞ると、再生の待ち時間が減り、確認の効率が上がります。範囲外のキーフレームは消えず、範囲の外に置かれるだけです。",
       "id": "BL-23-05",
       "lesson_id": "BL-23",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "「範囲を短くしたせいでキーが消えた」という事故は起きません。範囲はあくまで「今見る区間」の指定です。",
       "objective": "「Start・End Frame」の概念・用途を理解し、対応機能を操作して結果を確かめる。",
       "prerequisites": [
         "BL-23-04"
@@ -147,9 +263,28 @@
       "source_judgment": "PROPERTY / VISUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "機能/パネルを特定し、小さな検証データで「Start・End Frame」を実施。設定値・対象・結果を記録して再実行する。"
+          "expected_action": "SET_END_60",
+          "hint": "今のアニメーションは50フレームで終わるので、60で十分な範囲です。",
+          "instruction": "タイムラインのヘッダーで、終了（End）を60に変更します。再生範囲が1〜60フレームに絞られることを確認します。",
+          "location": "タイムライン"
+        },
+        {
+          "expected_action": "PLAY_SHORT_LOOP",
+          "hint": "ループが短いと確認のテンポが上がります。短い動きほど範囲を絞る効果が大きいです。",
+          "instruction": "再生ボタンで再生し、60フレームで先頭に戻る短いループになることを確認します。停止します。",
+          "location": "タイムライン"
+        },
+        {
+          "expected_action": "TEST_START_FRAME",
+          "hint": "開始フレームは「途中から見たい」ときに使います。キーフレーム自体は1にも残っています。",
+          "instruction": "開始（Start）を20に変更して再生すると、20フレームから再生が始まることを確認します。確認したら開始を1に戻します。",
+          "location": "タイムライン"
+        },
+        {
+          "expected_action": "FINISH_RANGE",
+          "hint": "範囲設定は好みで調整して構いません。ただし最終出力の前には、必要な区間を全て含む範囲に戻すのを忘れずに。",
+          "instruction": "終了を250に戻すかは任意として、作業しやすい範囲（今回は終了60のまま）にしておき、フレーム1に戻って終えます。",
+          "location": "タイムライン"
         }
       ],
       "title": "Start・End Frame"
@@ -158,7 +293,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "指定時点の値/ポーズが成立し、再生時に意図した時間変化が確認できる。",
+          "checklist": [
+            "フレーム25に位置キーを追加した",
+            "ドープシートで菱形を選んで削除した",
+            "Ctrl+Zで復活させた"
+          ],
+          "description": "途中のフレームにキーフレームを追加し、ドープシートで選択して削除する操作と、Ctrl+Zでの復活を確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -166,10 +306,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 9,
+      "explanation": "キーフレームの追加と削除は、アニメーション編集の最も基本的な2操作です。追加はIキー、削除は「選んでXキー」が基本形です。削除は取り返しがつかない操作に見えますが、Ctrl+Zで戻せるので、恐れずに練習して感覚を掴むことが大切です。",
       "id": "BL-23-06",
       "lesson_id": "BL-23",
-      "notes": "既存キーや時間範囲を不用意に移動/削除せず、静止フレームだけでClearにしない。",
+      "notes": "キーの削除には「現在のフレームのキーを消す」方法と「エディター上で選んで消す」方法があります。ここでは後者の基本形を覚えます。",
       "objective": "「キーの追加・削除」を時間軸上で制御し、変化の過程を説明できる。",
       "prerequisites": [
         "BL-23-05"
@@ -178,9 +319,32 @@
       "source_judgment": "STATE / PROPERTY",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "現在フレーム、キーの有無、対象チャンネル、補間を順に確認する。",
-          "instruction": "タイムラインで対象とフレーム位置を確認し「キーの追加・削除」を設定。開始・中間・終端をスクラブ/再生して必要箇所を調整する。"
+          "expected_action": "ADD_MIDDLE_KEY",
+          "focus": {
+            "kind": "object",
+            "name": "Cube"
+          },
+          "hint": "途中の経由点を増やすのが「キーを足す」操作の意味です。動きの軌跡が変わります。",
+          "instruction": "フレーム25を選び、CubeをGキー→Yキーで手前に1m動かし、Iキー > 位置（Location）でキーフレームを追加します。1→25→50と経由する動きになることをスクラブで確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "OPEN_DOPESHEET",
+          "hint": "ドープシートはキーフレーム一覧のエディターです。詳細はBL-24で扱いますが、削除はここが確実です。",
+          "instruction": "エディタータイプをドープシートに切り替えます。フレーム25の行に新しい菱形（キーフレーム）が増えていることを確認します。",
+          "location": "ドープシート"
+        },
+        {
+          "expected_action": "DELETE_KEY",
+          "hint": "選択→Xキーが削除の型です。削除確認のメニューが出るので、項目を選んで確定します。",
+          "instruction": "フレーム25の菱形をクリックして選択し、Xキー > キーフレームを削除（Delete Keyframes）を選びます。菱形が消え、動きが元の直線的な補間に戻ることをスクラブで確認します。",
+          "location": "ドープシート"
+        },
+        {
+          "expected_action": "UNDO_DELETE",
+          "hint": "「削除しても戻せる」ことの確認までがこのModuleです。安心して編集できる土台になります。",
+          "instruction": "Ctrl+Zで削除を取り消し、フレーム25のキーが復活することを確認します。エディターをタイムラインに戻し、フレーム1に戻って終えます。",
+          "location": "タイムライン"
         }
       ],
       "title": "キーの追加・削除"
@@ -189,7 +353,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "checklist": [
+            "Spaceキーで再生/停止した",
+            "矢印キーでコマ送りした",
+            "Shift+矢印で両端へジャンプした",
+            "スクラブで等速の動きを確認した"
+          ],
+          "description": "再生/停止、コマ送り、範囲端へのジャンプ、スクラブという4つの確認方法を使い分けできている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -197,10 +367,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 7,
+      "explanation": "動きの確認には、再生（Play）だけでなく、1コマずつ送るフレームステップと、スクラブ（手動でプレイヘッドをなぞる）を場面で使い分けます。速い動きの確認はステップ、全体の流れは再生、特定の瞬間はスクラブ、という分担が効率的です。",
       "id": "BL-23-07",
       "lesson_id": "BL-23",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "プロのアニメーターも、再生よりスクラブとコマ送りで確認している時間の方が長いと言われます。確認の道具を使い分けることが上達の近道です。",
       "objective": "「再生・確認」の概念・用途を理解し、対応機能を操作して結果を確かめる。",
       "prerequisites": [
         "BL-23-06"
@@ -209,9 +380,32 @@
       "source_judgment": "PROPERTY / VISUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "機能/パネルを特定し、小さな検証データで「再生・確認」を実施。設定値・対象・結果を記録して再実行する。"
+          "expected_action": "PLAY_WITH_SPACE",
+          "focus": {
+            "kind": "object",
+            "name": "Cube"
+          },
+          "hint": "Spaceキーは再生/停止のトグルです。ビューポート上でも使えるのが便利な点です。",
+          "instruction": "3Dビューポートにマウスを置き、Spaceキーを押して再生します。もう一度Spaceキーで停止します。停止したフレームにプレイヘッドが残ることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "FRAME_STEP",
+          "hint": "コマ送りは、接地や接触のような「瞬間」の確認に使います。",
+          "instruction": "右矢印キー（→）を押して1フレーム進め、左矢印キー（←）で1フレーム戻します。フレーム表示が1ずつ変わることを確認します。",
+          "location": "タイムライン"
+        },
+        {
+          "expected_action": "JUMP_START_END",
+          "hint": "Shift+矢印は範囲の両端への移動です。長いアニメーションほど重宝します。",
+          "instruction": "Shift+左矢印キーで開始フレームへジャンプし、Shift+右矢印キーで終了フレームへジャンプします。",
+          "location": "タイムライン"
+        },
+        {
+          "expected_action": "CHECK_CONSTANT_SPEED",
+          "hint": "今の補間は等速に近い動きです。「速さに緩急がない」ことを目で覚えておくと、次のLessonの対比が効きます。",
+          "instruction": "フレーム40付近をスクラブで往復し、Cubeの動きの速さが一定（等速）であることを確認して終えます。速さの変化の付け方はBL-24で扱います。",
+          "location": "タイムライン"
         }
       ],
       "title": "再生・確認"
@@ -220,7 +414,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "checklist": [
+            "既存キーを消して範囲を60に設定した",
+            "フレーム1/30/60に位置と回転のキーを打った",
+            "再生で往復の動きを確認した"
+          ],
+          "description": "3つのキーフレームで移動と回転を組み合わせた往復アニメーションを作り、範囲設定と再生確認まで通せている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -228,10 +427,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 13,
+      "explanation": "総仕上げとして、Cubeに「右へ移動→回転しながら戻る」という2区間の動きを付けます。キーフレームの配置、範囲設定、再生確認という、BL-23の全要素を通して使うことが目標です。",
       "id": "BL-23-SUMMARY",
       "lesson_id": "BL-23",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "数値（フレーム位置や移動量）は目安です。大切なのは「フレームを選ぶ→値を変える→キーを打つ」の型が崩れないことです。",
       "objective": "",
       "prerequisites": [
         "BL-23-01",
@@ -246,9 +446,38 @@
       "source_judgment": "PROPERTY / VISUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "機能/パネルを特定し、小さな検証データで「再生・確認」を実施。設定値・対象・結果を記録して再実行する。"
+          "expected_action": "CLEAR_AND_SET_RANGE",
+          "hint": "白紙から作るのがSummaryのルールです。範囲は60フレーム（2.5秒）に設定します。",
+          "instruction": "既存のキーを整理するため、ドープシートでCubeの全キーフレームをAキーで選択し、Xキーで削除します。タイムラインの終了（End）を60に設定します。",
+          "location": "ドープシート"
+        },
+        {
+          "expected_action": "KEY_START_POSE",
+          "focus": {
+            "kind": "object",
+            "name": "Cube"
+          },
+          "hint": "「位置と回転」を選ぶと、両方のプロパティに同時にキーが打てます。",
+          "instruction": "フレーム1で、Cubeが原点にある状態でIキー > 位置と回転（Location & Rotation）を選び、キーを打ちます。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "KEY_MIDDLE_POSE",
+          "hint": "移動と回転を同じフレームに記録すると、動きながら回るアニメーションになります。",
+          "instruction": "フレーム30で、CubeをGキー→Xキーで右へ4m動かし、Rキー→Zキーで90度回転させ、Iキー > 位置と回転 でキーを打ちます。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "KEY_END_POSE",
+          "hint": "Alt+G / Alt+Rは「初期値に戻す」操作です。手で数値を合わせるより確実です。",
+          "instruction": "フレーム60で、Cubeを原点の位置に戻し（Alt+Gで位置リセット、Alt+Rで回転リセット）、Iキー > 位置と回転 でキーを打ちます。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "PLAY_SUMMARY",
+          "hint": "往復の動きができたらBL-23の基礎は合格です。緩急の付け方は次のBL-24で学びます。",
+          "instruction": "フレーム1から再生し、「右へ移動しながら回転し、戻ってくる」一連の動きが2.5秒で完結することを確認して終えます。",
+          "location": "タイムライン"
         }
       ],
       "title": "Summary｜オブジェクトに基本的な動きをつける"

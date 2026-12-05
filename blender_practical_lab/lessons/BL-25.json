@@ -5,7 +5,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "checklist": [
+            "フレーム1/20/40にキーポーズを打った",
+            "ポーズ同士をはっきり違う形にした",
+            "再生で補間のつながりを確認した"
+          ],
+          "description": "3つの異なるキーポーズを先に並べ、補間でつながって動きになることを確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -13,19 +18,43 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 9,
+      "explanation": "ポーズ・トゥ・ポーズ（Pose to Pose）は、先に重要なポーズ（キーポーズ）だけを決めて並べ、間の動きは後から整える作り方です。最初から順に作るストレートアヘッドと対になる手法で、タイミングと全体構成を先に固められるのが強みです。商業制作では主にこちらが使われます。",
       "id": "BL-25-01",
       "lesson_id": "BL-25",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "「全体の設計図を先に引く」のがポーズ・トゥ・ポーズです。途中のコマは、設計が決まってから埋めればよくなります。",
       "objective": "「Pose to Pose」の概念・用途を理解し、対応機能を操作して結果を確かめる。",
       "prerequisites": [],
       "retry_policy": "FAILED_ITEMS_ONLY",
       "source_judgment": "PROPERTY / VISUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "機能/パネルを特定し、小さな検証データで「Pose to Pose」を実施。設定値・対象・結果を記録して再実行する。"
+          "expected_action": "KEY_POSE_1",
+          "focus": {
+            "kind": "object",
+            "name": "Armature"
+          },
+          "hint": "キーポーズの記録は「全ボーン選択→LocRot」が型です。打ち漏らしたボーンは後でずれる原因になります。",
+          "instruction": "BL-20で作った3本チェーンのアーマチュアを使います。ポーズモード（Pose Mode）でフレーム1に立ちポーズ（まっすぐな初期状態）を作り、全ボーンを選択（Aキー）してIキー > 位置と回転（LocRot）でキーを打ちます。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "KEY_POSE_20",
+          "hint": "間の動きはまだ考えません。「この瞬間にこの形」だけを決めるのがキーポーズ作りです。",
+          "instruction": "フレーム20へ移動し、中間のボーンを大きく曲げた「かがみポーズ」を作り、全ボーンにキーを打ちます。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "KEY_POSE_40",
+          "hint": "キーポーズ同士ははっきり違う形にします。違いが小さいと動きが読み取れません。",
+          "instruction": "フレーム40へ移動し、逆側へ反らした「のけぞりポーズ」を作り、全ボーンにキーを打ちます。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "PLAY_POSE_TO_POSE",
+          "hint": "ポーズだけ決めても動きが成立する——これがポーズ・トゥ・ポーズの威力です。間の調整は後の工程です。",
+          "instruction": "再生し、3つのポーズの間を補間がつないで一連の動きになることを確認して終えます。",
+          "location": "3Dビューポート"
         }
       ],
       "title": "Pose to Pose"
@@ -34,7 +63,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "指定時点の値/ポーズが成立し、再生時に意図した時間変化が確認できる。",
+          "checklist": [
+            "Hipsを用意した",
+            "左脚を作って.L名を付けた",
+            "対称化で右脚を生成した",
+            "構えのキーポーズを作った"
+          ],
+          "description": "二足アーマチュア（Hips＋左右の脚）を構築し、シルエットで意味が伝わるキーポーズを作れている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -42,10 +77,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 12,
+      "explanation": "キーポーズは、動きの「意味が伝わる瞬間」のポーズです。良いキーポーズの条件は、シルエットだけで何をしているか分かることです。このModuleではポージングの題材として、脚を持つ最小の二足アーマチュアを用意し、最初のキーポーズを作ります。",
       "id": "BL-25-02",
       "lesson_id": "BL-25",
-      "notes": "既存キーや時間範囲を不用意に移動/削除せず、静止フレームだけでClearにしない。",
+      "notes": "シルエットチェックは古典的な検証法です。真っ黒に塗りつぶしても伝わるポーズが、良いポーズです。",
       "objective": "「キーポーズ」を時間軸上で制御し、変化の過程を説明できる。",
       "prerequisites": [
         "BL-25-01"
@@ -54,9 +90,32 @@
       "source_judgment": "PROPERTY / VISUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "現在フレーム、キーの有無、対象チャンネル、補間を順に確認する。",
-          "instruction": "タイムラインで対象とフレーム位置を確認し「キーポーズ」を設定。開始・中間・終端をスクラブ/再生して必要箇所を調整する。"
+          "expected_action": "BUILD_HIPS",
+          "focus": {
+            "kind": "object",
+            "name": "Armature"
+          },
+          "hint": "腰（Hips）が二足キャラクターの root です。ここが全身の土台になります。",
+          "instruction": "オブジェクトモードでShift+A > アーマチュア > 単一ボーン を追加します（既存のチェーンとは別の新しいアーマチュアです）。編集モード（Edit Mode）でボーン全体をGキー→Zキーで0.9m持ち上げ、名前を「Hips」に改名します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "BUILD_LEG_L",
+          "hint": "数値は目安です。脚の長さの比率（太もも：すね≒1：1）が合っていれば成立します。",
+          "instruction": "Shift+右クリックで、Hipsの下端の少し横（X方向に0.1mほど外側）に3Dカーソルを置き、Shift+Aで新しいボーンを追加します。先端をGキーで膝の高さ（地面から0.45mほど）まで下ろし、名前を「Thigh.L」にします。Eキーで押し出してすねを作り、先端を足首の高さ（0.1mほど）まで下ろして「Shin.L」と名付けます。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "SYMMETRIZE_LEGS",
+          "hint": ".Lの名前が付いているからこそ対称化が働きます。命名規則が機能と直結する好例です。",
+          "instruction": "脚の2本（Thigh.L / Shin.L）を選択し、ヘッダーのアーマチュアメニュー > 対称化（Symmetrize）を実行します。反対側にThigh.R / Shin.Rが自動生成されることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "MAKE_KEY_POSE",
+          "hint": "膝の曲げと重心の下げが「構え」の正体です。小さな角度でもシルエットは大きく変わります。",
+          "instruction": "ポーズモード（Pose Mode）で、両膝を少し曲げ、Hipsを少し下げた「構え」のキーポーズを作ります。テンキー1の正面ビューで、シルエットが「立っているだけ」から「構えている」に変わったことを確認して終えます。",
+          "location": "3Dビューポート"
         }
       ],
       "title": "キーポーズ"
@@ -65,7 +124,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "checklist": [
+            "COGの目印を置いた",
+            "上面ビューで重心の位置を確認した",
+            "重心が外れると倒れそうに見えることを確認した",
+            "足幅で安定が変わることを見た"
+          ],
+          "description": "重心の目印を用意し、重心の真下が支持範囲（両足の間）にあるかどうかでポーズの安定が決まることを確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -73,10 +138,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 10,
+      "explanation": "重心（Center of Gravity）は、身体の重さの中心点です。立っている限り、重心の真下（地面への投影）が「支持基底面（両足で囲まれた範囲）」の中にないと、姿勢は物理的に保てません。ポーズの説得力は、この重心と支持の関係で決まります。",
       "id": "BL-25-03",
       "lesson_id": "BL-25",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "人間は無意識に重心を足の上に保っています。アニメーションでも同じで、重心が外れたポーズは「今にも倒れそう」に見えます（それを意図する場面を除き）。",
       "objective": "「重心」の概念・用途を理解し、対応機能を操作して結果を確かめる。",
       "prerequisites": [
         "BL-25-02"
@@ -85,9 +151,32 @@
       "source_judgment": "PROPERTY / VISUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "機能/パネルを特定し、小さな検証データで「重心」を実施。設定値・対象・結果を記録して再実行する。"
+          "expected_action": "ADD_COG_MARKER",
+          "hint": "重心は目に見えない概念なので、目印を置いて可視化します。腰の中心あたりが人体のおおよその重心位置です。",
+          "instruction": "オブジェクトモードでShift+A > エンプティ > 十字（Plain Axes）を追加し、名前を「COG」にします。これを重心の目印とします。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "PLACE_COG_BETWEEN_FEET",
+          "focus": {
+            "kind": "object",
+            "name": "Armature"
+          },
+          "hint": "上面ビューで「重心の真下が足の範囲内か」を見るのが、バランス確認の実務的な方法です。",
+          "instruction": "COGをGキーで動かし、Hipsの中心付近（両脚の間、腰の高さ）に置きます。テンキー7の上面ビューで、COGが両足を結ぶ範囲の内側にあることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "LEAN_OUT_OF_BALANCE",
+          "hint": "目印は手動の置物なので連動しません。「腰の中心の真下」を自分で読み取る訓練です。",
+          "instruction": "ポーズモード（Pose Mode）でHipsを横に0.2mほど移動させたポーズを作ります。上面ビューでCOG（目印は連動しないので、腰の中心の真下を目で追います）が足の範囲から外れかけ、倒れそうな印象になることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "WIDEN_STANCE",
+          "hint": "足幅を広げる＝支持基底面を広げる、です。格闘技の構えが安定して見える理由がこれです。",
+          "instruction": "Hipsを元の位置に戻し、代わりに両足の開きを広げる（脚ボーンを回転させる）と支持範囲が広がり、横移動しても安定して見えることを確認して終えます。",
+          "location": "3Dビューポート"
         }
       ],
       "title": "重心"
@@ -96,7 +185,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "checklist": [
+            "片足を浮かせたポーズを作った",
+            "正面ビューで重心のずれを確認した",
+            "Hipsを支え足の真上へ移動させた",
+            "カウンターバランスで整えた"
+          ],
+          "description": "片足立ちのポーズで、重心を支え足の真上へ移動させる調整を行い、バランスの取れたポーズにできている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -104,10 +199,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 10,
+      "explanation": "バランスの応用として、片足立ちのポーズを作ります。片足立ちでは支持範囲が片足だけになるため、重心をその足の真上に正確に寄せる必要があります。「寄せないと倒れる」ことを体感すると、歩行やダンスのポーズ作りの精度が上がります。",
       "id": "BL-25-04",
       "lesson_id": "BL-25",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "片足立ちは、重心制御の最も分かりやすい実験です。歩行も実は「片足立ちの連続」なので、この理解はBL-26に直結します。",
       "objective": "「バランス」の概念・用途を理解し、対応機能を操作して結果を確かめる。",
       "prerequisites": [
         "BL-25-03"
@@ -116,9 +212,32 @@
       "source_judgment": "PROPERTY / VISUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "機能/パネルを特定し、小さな検証データで「バランス」を実施。設定値・対象・結果を記録して再実行する。"
+          "expected_action": "LIFT_ONE_LEG",
+          "focus": {
+            "kind": "object",
+            "name": "Armature"
+          },
+          "hint": "まず形から作ります。左足が地面から離れていることが条件です。",
+          "instruction": "ポーズモード（Pose Mode）で、左脚（Thigh.L）を後ろへ回転させて地面から浮かせ、右脚だけで立つポーズの形を作ります。この時点ではまだバランスは見ません。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "CHECK_BALANCE_FRONT",
+          "hint": "立たせた直後のポーズは大抵バランスが崩れています。ここからが調整です。",
+          "instruction": "テンキー1の正面ビューで、Hipsの位置を確認します。このままでは重心が両足の間の空間にあり、浮かせた分だけ倒れる側に寄っているはずです。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "SHIFT_WEIGHT_ONTO_FOOT",
+          "hint": "体重移動の正体は、この「腰を支え足の真上に運ぶ」操作です。",
+          "instruction": "HipsをGキー→Xキーで右脚側へ移動させ、腰の中心が右足の真上に来るよう調整します。正面ビューで「立っていられる」印象に変わることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "ADD_COUNTER_BALANCE",
+          "hint": "身体は各部でバランスを取り合います。全身で釣り合わせる感覚がポージングの要です。",
+          "instruction": "浮かせた左脚の膝を少し曲げ、上半身代わりのHipsをわずかに左へ傾けてカウンターバランスを付けます。自然な片足立ちになったことを確認して終えます。",
+          "location": "3Dビューポート"
         }
       ],
       "title": "バランス"
@@ -127,7 +246,12 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "checklist": [
+            "球に落下のキーを打った",
+            "10フレームの落下を再生した",
+            "30フレームに伸ばして印象の変化を見た"
+          ],
+          "description": "同じ落下を10フレームと30フレームで作り比べ、タイミングが重さの印象を決めることを確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -135,10 +259,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 9,
+      "explanation": "タイミング（Timing）は、「何フレームかけて起きるか」です。同じ落下でも、10フレームなら重い金属球、30フレームなら風船のように見えます。タイミングは物体の重さ・速さ・感情まで伝えてしまう、アニメーションの最重要要素の1つです。",
       "id": "BL-25-05",
       "lesson_id": "BL-25",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "タイミングの判断は「フレーム数＝時間」です。24fpsでは12フレームが0.5秒、6フレームが0.25秒と換算して考えます。",
       "objective": "「Timing」の概念・用途を理解し、対応機能を操作して結果を確かめる。",
       "prerequisites": [
         "BL-25-04"
@@ -147,9 +272,32 @@
       "source_judgment": "PROPERTY / VISUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "機能/パネルを特定し、小さな検証データで「Timing」を実施。設定値・対象・結果を記録して再実行する。"
+          "expected_action": "SET_BALL_TOP",
+          "focus": {
+            "kind": "object",
+            "name": "Sphere"
+          },
+          "hint": "UV球の半径は1mなので、中心がZ=1のときに地面に接します。落下の終点はZ=1です。",
+          "instruction": "オブジェクトモードでShift+A > メッシュ > UV球（Sphere）を追加し、Gキー→Zキーで高さ6mの位置へ上げます。フレーム1でIキー > 位置（Location）のキーを打ちます。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "DROP_IN_10_FRAMES",
+          "hint": "実際の自由落下も速いものです。「重い・速い」の印象はこの短さから生まれます。",
+          "instruction": "フレーム11へ移動し、球をZ=1まで下げてキーを打ちます。再生し、10フレーム（約0.4秒）でストンと落ちる、重い球の印象を確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "DROP_IN_30_FRAMES",
+          "hint": "距離も形も同じで、時間だけが違います。タイミングが質量感を決めることの証明です。",
+          "instruction": "ドープシートで2つ目のキーをフレーム31へ移動します。再生し、30フレーム（1.25秒）かけてゆっくり落ちる、軽く浮いたような印象に変わることを確認します。",
+          "location": "ドープシート"
+        },
+        {
+          "expected_action": "RESTORE_TIMING",
+          "hint": "「重い＝速く落ちる」と言語化できれば、このModuleの理解は完了です。",
+          "instruction": "キーをフレーム11に戻して終えます。どちらの印象が「金属の球」として正しいか、言葉で説明できることを確認します。",
+          "location": "ドープシート"
         }
       ],
       "title": "Timing"
@@ -158,7 +306,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "checklist": [
+            "キーを打ち直した",
+            "加速型の配置でキーを打った",
+            "再生で加速感を確認した",
+            "グラフで放物線を確認した"
+          ],
+          "description": "落下のキーを間隔と移動量が広がる配置で打ち、加速する落下と放物線状のFカーブを確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -166,10 +320,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 10,
+      "explanation": "スペーシング（Spacing）は、連続するフレーム間での移動量の分布です。落下する物体は重力で加速するため、スペーシングは下へ行くほど広くなります。この「間隔の広がり方」こそが、加速感の正体です。",
       "id": "BL-25-06",
       "lesson_id": "BL-25",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "等間隔＝等速、間隔が広がる＝加速、間隔が縮む＝減速。スペーシングの読み方は全ての動きに共通します。",
       "objective": "「Spacing」の概念・用途を理解し、対応機能を操作して結果を確かめる。",
       "prerequisites": [
         "BL-25-05"
@@ -178,9 +333,32 @@
       "source_judgment": "PROPERTY / VISUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "機能/パネルを特定し、小さな検証データで「Spacing」を実施。設定値・対象・結果を記録して再実行する。"
+          "expected_action": "RESET_BALL_KEYS",
+          "hint": "今度は補間に頼らず、自分でスペーシングを設計して打ちます。",
+          "instruction": "球（Sphere）の既存キーをドープシートで全て削除します。フレーム1でZ=6の位置にキーを打ち直します。",
+          "location": "ドープシート"
+        },
+        {
+          "expected_action": "KEY_ACCELERATING_SPACING",
+          "focus": {
+            "kind": "object",
+            "name": "Sphere"
+          },
+          "hint": "フレーム間隔（2,3,4,5）と移動量（0.5,1,1.5,2）の両方が広がるのが加速の形です。数値は目安で構いません。",
+          "instruction": "フレーム3でZ=5.5、フレーム6でZ=4.5、フレーム10でZ=3、フレーム15でZ=1へ、それぞれ移動してキーを打ちます。落下するほど1区間の移動量が大きくなる配置です。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "PLAY_ACCELERATING",
+          "hint": "BL-25-05のベジエ補間まかせの落下と比べ、加速の付き方が設計通りになっています。",
+          "instruction": "再生し、最初はゆっくり、地面に近づくほど速くなる落下になることを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "CHECK_CURVE_PARABOLA",
+          "hint": "落下の曲線は放物線です。グラフの形とスペーシングが一致していることを目で結びつけてください。",
+          "instruction": "グラフエディターで位置Zの曲線を開き、曲線が下へ行くほど傾きが急になる（放物線状）ことを確認して終えます。",
+          "location": "グラフエディター"
         }
       ],
       "title": "Spacing"
@@ -189,7 +367,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "checklist": [
+            "予備動作なしのジャンプを作った",
+            "屈伸ポーズを前に追加した",
+            "再生で力強さの違いを見た",
+            "溜めの長さを変えて印象の変化を見た"
+          ],
+          "description": "予備動作のないジャンプと、屈伸の予備動作を入れたジャンプを作り比べ、効果と長さの影響を確認できている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -197,10 +381,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 10,
+      "explanation": "アンティシペーション（Anticipation：予備動作）は、大きな動きの直前に逆方向の小さな動きを入れる原則です。ジャンプ前の屈伸、投げる前の振りかぶりが典型例で、観客に「これから何かが起きる」と予告し、動きを読みやすく・力強くします。",
       "id": "BL-25-07",
       "lesson_id": "BL-25",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "予備動作は「力の溜め」の可視化です。溜めがない動きは、弱く・唐突に見えます。",
       "objective": "「Anticipation」の概念・用途を理解し、対応機能を操作して結果を確かめる。",
       "prerequisites": [
         "BL-25-06"
@@ -209,9 +394,32 @@
       "source_judgment": "PROPERTY / VISUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "機能/パネルを特定し、小さな検証データで「Anticipation」を実施。設定値・対象・結果を記録して再実行する。"
+          "expected_action": "JUMP_WITHOUT_ANTICIPATION",
+          "focus": {
+            "kind": "object",
+            "name": "Armature"
+          },
+          "hint": "まず「予備動作なし」の頼りないジャンプを作るのが、このModuleの実験手順です。",
+          "instruction": "二足アーマチュアを使います。タイムラインの終了を48に設定し、フレーム20で「まっすぐ立った」ポーズ、フレーム26で「空中（脚をたたみ、Hipsを高く）」のポーズにキーを打ちます。再生すると、予告なく突然跳ぶ動きになります。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "ADD_CROUCH_POSE",
+          "hint": "溜めは「本動作と逆方向」です。跳ぶ（上）なら、溜めは下。方向の逆転が原則です。",
+          "instruction": "フレーム8に移動し、膝を深く曲げHipsを大きく下げた「屈伸（溜め）」のポーズを作り、全ボーンにキーを打ちます。フレーム1にも同じ立ちポーズのキーを置きます。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "PLAY_WITH_ANTICIPATION",
+          "hint": "同じジャンプでも、溜めの有無で印象が激変します。これが予備動作の効果です。",
+          "instruction": "再生し、屈伸→ジャンプの流れで、動きに力強さと分かりやすさが出たことを確認します。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "ADJUST_ANTICIPATION_LENGTH",
+          "hint": "溜めの長さも演出です。長いほど大きな動作の予感、短いほど軽快な印象になります。",
+          "instruction": "屈伸ポーズのキーをフレーム14へ移動（溜めを短く）して再生し、印象がせわしなくなることを確認します。フレーム8に戻して終えます。",
+          "location": "ドープシート"
         }
       ],
       "title": "Anticipation"
@@ -220,7 +428,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "checklist": [
+            "Tailボーンを追加した",
+            "遅れのキーを打った",
+            "行き過ぎと収まりのキーを打った",
+            "再生で遅れの波打ちを確認した"
+          ],
+          "description": "尻尾ボーンを追加し、本体に遅れるキーと行き過ぎのキーを打って、フォロースルーの揺れを作れている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -228,10 +442,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 10,
+      "explanation": "フォロースルー（Follow Through）は、身体の付属部分（髪・尻尾・布など）が、本体の動きに遅れて付いてきて、本体が止まった後も揺れ続ける原則です。「遅れ」と「行き過ぎ（オーバーシュート）」が、柔らかさと重さの表現になります。",
       "id": "BL-25-08",
       "lesson_id": "BL-25",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "付属部分は「本体に引っ張られる物」です。自ら動くのではなく、遅れて・行き過ぎて・収まる、という受動的な動きが原則です。",
       "objective": "「Follow Through」の概念・用途を理解し、対応機能を操作して結果を確かめる。",
       "prerequisites": [
         "BL-25-07"
@@ -240,9 +455,32 @@
       "source_judgment": "PROPERTY / VISUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "機能/パネルを特定し、小さな検証データで「Follow Through」を実施。設定値・対象・結果を記録して再実行する。"
+          "expected_action": "ADD_TAIL_BONES",
+          "focus": {
+            "kind": "object",
+            "name": "Armature"
+          },
+          "hint": "尻尾はフォロースルーの練習に最適な付属部分です。髪やマントも同じ考え方です。",
+          "instruction": "二足アーマチュアの編集モード（Edit Mode）で、Hipsの後方へ3Dカーソルを置き、Shift+Aで新しいボーンを追加して後ろへ倒し、「Tail」と名付けます。Eキーで1本押し出して2本の尻尾にします。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "KEY_TAIL_LAG",
+          "hint": "本体が上に跳んでも、尻尾は慣性で下に残ろうとします。この「残り」が遅れの表現です。",
+          "instruction": "BL-25-07のジャンプ（フレーム26で空中）を使います。ポーズモードで、フレーム20（跳ぶ直前）のTailは下がり気味、フレーム26（空中）ではさらに下へ遅れた形にキーを打ちます。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "KEY_TAIL_OVERSHOOT",
+          "hint": "止まった直後に行き過ぎて、それから収まる。この「揺り戻し」が柔らかさの正体です。",
+          "instruction": "フレーム34（着地後）に、Tailが上へ振り上がった形（行き過ぎ）のキーを打ち、フレーム42で元の垂れ下がりに戻るキーを打ちます。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "PLAY_FOLLOW_THROUGH",
+          "hint": "本体と付属部分の時間差が、生き物らしい柔らかさを作っています。",
+          "instruction": "再生し、尻尾が本体に遅れて波打つように動くことを確認して終えます。",
+          "location": "3Dビューポート"
         }
       ],
       "title": "Follow Through"
@@ -251,7 +489,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "checklist": [
+            "同時キーの状態を用意した",
+            "中間のキーを3フレームずらした",
+            "先端のキーをさらに3フレームずらした",
+            "再生で伝播を確認した"
+          ],
+          "description": "中間と先端のキーを段階的に後ろへずらし、動きが波のように伝播するオーバーラッピングを作れている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -259,10 +503,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 10,
+      "explanation": "オーバーラッピングアクション（Overlapping Action）は、身体の各部分が「同時にではなく、わずかにずれて」動く原則です。根元が先に動き、先端が遅れ、止まるときも先端が遅れて止まる。この時間差の重なりが、生物の動きの滑らかさを生みます。",
       "id": "BL-25-09",
       "lesson_id": "BL-25",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "フォロースルーが「付属部分」の話なのに対し、オーバーラッピングは「本体の部位同士」の時間差の話です。似ていますが対象が違います。",
       "objective": "「Overlapping Action」の概念・用途を理解し、対応機能を操作して結果を確かめる。",
       "prerequisites": [
         "BL-25-08"
@@ -271,9 +516,32 @@
       "source_judgment": "PROPERTY / VISUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "機能/パネルを特定し、小さな検証データで「Overlapping Action」を実施。設定値・対象・結果を記録して再実行する。"
+          "expected_action": "PREP_SIMULTANEOUS_KEYS",
+          "hint": "まず「全て同時」の硬い動きを用意するのが実験の手順です。",
+          "instruction": "3本チェーンのアーマチュア（BL-25-01の題材）を使います。フレーム1とフレーム20に、全部のボーンが同時に動くポーズのキーが打たれている状態にします（BL-25-01のデータで構いません）。",
+          "location": "ドープシート"
+        },
+        {
+          "expected_action": "OFFSET_MIDDLE_KEYS",
+          "hint": "ずらすのは「終わりのキー」です。開始をそろえて終わりをずらすと、波のような伝播が生まれます。",
+          "instruction": "ドープシートで中間のボーン（Chest）のフレーム20のキーを選択し、Gキーで3フレーム後ろ（フレーム23）へずらします。",
+          "location": "ドープシート"
+        },
+        {
+          "expected_action": "OFFSET_TIP_KEYS",
+          "hint": "根元→中間→先端と、到着時刻が階段状に遅れる配置がオーバーラッピングの形です。",
+          "instruction": "先端のボーン（Head）のフレーム20のキーを、さらに3フレーム後ろ（フレーム26）へずらします。",
+          "location": "ドープシート"
+        },
+        {
+          "expected_action": "PLAY_OVERLAPPING",
+          "focus": {
+            "kind": "object",
+            "name": "Armature"
+          },
+          "hint": "同時の動きと比べ、明らかに生物らしくなります。ずらしたのは数フレームだけです。",
+          "instruction": "再生し、動きが根元から先端へ波のように伝わる、柔らかい動きになったことを確認して終えます。",
+          "location": "3Dビューポート"
         }
       ],
       "title": "Overlapping Action"
@@ -282,7 +550,13 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "正しい対象に操作が適用され、期待結果を再現できる。目的と結果を自分の言葉で説明できる。",
+          "checklist": [
+            "キーポーズで全体を設計した",
+            "予備動作を入れた",
+            "Tailの遅れと行き過ぎを付けた",
+            "曲線を点検して再生で確認した"
+          ],
+          "description": "予備動作つきジャンプをポーズ・トゥ・ポーズで設計し、尻尾のフォロースルーと曲線の点検まで通して完成させている",
           "operator": "==",
           "property": "confirmation",
           "target": "self",
@@ -290,10 +564,11 @@
           "value": true
         }
       ],
-      "explanation": "",
+      "estimated_minutes": 18,
+      "explanation": "総仕上げとして、二足アーマチュアで「予備動作つきジャンプ＋尻尾のフォロースルー」のアニメーションを通して作ります。原則を個別に学んだ状態から、1本の動きの中で組み合わせて使うことが目標です。",
       "id": "BL-25-SUMMARY",
       "lesson_id": "BL-25",
-      "notes": "名称を知っているだけで完了とせず、実データの適用結果と副作用を確認する。",
+      "notes": "原則は重ねて使うものです。「今のは予備動作」「ここはフォロースルー」と、自分の作業を原則の言葉で説明できれば合格です。",
       "objective": "",
       "prerequisites": [
         "BL-25-01",
@@ -310,9 +585,38 @@
       "source_judgment": "PROPERTY / VISUAL",
       "steps": [
         {
-          "expected_action": "",
-          "hint": "対象→目的→入力/設定→結果の順で分解し、条件を一度に一つだけ変える。",
-          "instruction": "機能/パネルを特定し、小さな検証データで「Overlapping Action」を実施。設定値・対象・結果を記録して再実行する。"
+          "expected_action": "SETUP_JUMP_ANIM",
+          "focus": {
+            "kind": "object",
+            "name": "Armature"
+          },
+          "hint": "題材はBL-25-07/08の続きでも、新規でも構いません。流れを通すことが目的です。",
+          "instruction": "タイムラインの終了を48に設定し、既存のキーを整理します。フレーム1に立ちポーズのキーを全ボーンに打ちます。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "KEY_JUMP_PHASES",
+          "hint": "ポーズ・トゥ・ポーズで全体を先に設計します。フレーム配置は目安です。",
+          "instruction": "フレーム10に深い屈伸（予備動作）、フレーム16に跳躍開始、フレーム24に空中、フレーム32に着地、フレーム40に立ち戻りのキーポーズを順に打ちます。",
+          "location": "3Dビューポート"
+        },
+        {
+          "expected_action": "ADD_TAIL_FOLLOW",
+          "hint": "フォロースルーは「後から重ねる」工程です。本体の設計が済んでから付けるのが順序です。",
+          "instruction": "Tailボーンのキーを、本体のキーより3〜4フレーム遅らせて打ち直し、着地後に行き過ぎて収まるキーも加えます。",
+          "location": "ドープシート"
+        },
+        {
+          "expected_action": "CHECK_JUMP_CURVE",
+          "hint": "ジャンプの上下動は放物線です。曲線の形が物理の形と一致しているか、最後に点検します。",
+          "instruction": "グラフエディターでHipsの位置Zの曲線を確認し、跳躍の頂点付近がなめらかな弧になっていることを確認します。尖っている場合はハンドルを調整します。",
+          "location": "グラフエディター"
+        },
+        {
+          "expected_action": "PLAY_FINAL_JUMP",
+          "hint": "原則が組み合わさって初めて「演技」になります。流れで見て判断してください。",
+          "instruction": "フレーム1から再生し、予備動作→跳躍→着地→尻尾の揺れ収まりまで、一連の流れとして読めることを確認して終えます。",
+          "location": "3Dビューポート"
         }
       ],
       "title": "Summary｜複数のポーズをつないで簡単な動作を制作"

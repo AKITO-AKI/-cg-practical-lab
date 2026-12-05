@@ -1,6 +1,6 @@
 {
  "course_id": "cg_practical_lab",
- "generated_at": "2026-12-05T06:11:26.591355+00:00",
+ "generated_at": "2026-12-05T06:58:29.097018+00:00",
  "totals": {
   "lessons": 99,
   "numbered": 789,
@@ -2587,8 +2587,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 7,
        "source_judgment": "MANUAL / VISUAL"
       },
       {
@@ -2599,8 +2599,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 8,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -2611,8 +2611,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 8,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -2623,8 +2623,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 8,
        "source_judgment": "STATE / PROPERTY"
       },
       {
@@ -2635,8 +2635,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 9,
        "source_judgment": "STRUCTURE"
       },
       {
@@ -2647,8 +2647,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 5,
+       "estimated_minutes": 10,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -2659,8 +2659,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 9,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -2671,8 +2671,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 8,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -2683,8 +2683,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 5,
+       "estimated_minutes": 15,
        "source_judgment": "PROPERTY / VISUAL"
       }
      ]
@@ -2703,8 +2703,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 9,
        "source_judgment": "MANUAL / VISUAL"
       },
       {
@@ -2715,8 +2715,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 10,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -2727,8 +2727,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 9,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -2739,8 +2739,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 8,
        "source_judgment": "STRUCTURE"
       },
       {
@@ -2751,8 +2751,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 5,
+       "estimated_minutes": 10,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -2763,8 +2763,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 8,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -2775,8 +2775,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 10,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -2787,8 +2787,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 9,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -2799,8 +2799,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 5,
+       "estimated_minutes": 15,
        "source_judgment": "PROPERTY / VISUAL"
       }
      ]
@@ -2819,8 +2819,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 9,
        "source_judgment": "MANUAL / VISUAL"
       },
       {
@@ -2831,8 +2831,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 10,
        "source_judgment": "STRUCTURE"
       },
       {
@@ -2843,8 +2843,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 10,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -2855,8 +2855,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 8,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -2867,8 +2867,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 8,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -2879,8 +2879,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 10,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -2891,8 +2891,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 9,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -2903,8 +2903,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 8,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -2915,8 +2915,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 5,
+       "estimated_minutes": 15,
        "source_judgment": "STRUCTURE"
       }
      ]
@@ -2935,8 +2935,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 7,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -2947,8 +2947,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 10,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -2959,8 +2959,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 8,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -2971,8 +2971,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 8,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -2983,8 +2983,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 7,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -2995,8 +2995,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 9,
        "source_judgment": "STATE / PROPERTY"
       },
       {
@@ -3007,8 +3007,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 7,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3019,8 +3019,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 5,
+       "estimated_minutes": 13,
        "source_judgment": "PROPERTY / VISUAL"
       }
      ]
@@ -3039,8 +3039,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 8,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3051,8 +3051,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 9,
        "source_judgment": "STATE / PROPERTY"
       },
       {
@@ -3063,8 +3063,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 10,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3075,8 +3075,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 9,
        "source_judgment": "STATE / PROPERTY"
       },
       {
@@ -3087,8 +3087,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 9,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3099,8 +3099,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 10,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3111,8 +3111,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 9,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3123,8 +3123,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 10,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3135,8 +3135,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 5,
+       "estimated_minutes": 15,
        "source_judgment": "PROPERTY / VISUAL"
       }
      ]
@@ -3155,8 +3155,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 9,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3167,8 +3167,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 12,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3179,8 +3179,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 10,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3191,8 +3191,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 10,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3203,8 +3203,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 9,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3215,8 +3215,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 10,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3227,8 +3227,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 10,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3239,8 +3239,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 10,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3251,8 +3251,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 10,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3263,8 +3263,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 5,
+       "estimated_minutes": 18,
        "source_judgment": "PROPERTY / VISUAL"
       }
      ]
@@ -3283,8 +3283,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 9,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3295,8 +3295,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 10,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3307,8 +3307,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 9,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3319,8 +3319,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 13,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3331,8 +3331,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 12,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3343,8 +3343,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 11,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3355,8 +3355,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 13,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3367,8 +3367,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 13,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3379,8 +3379,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 8,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3391,8 +3391,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 5,
+       "estimated_minutes": 18,
        "source_judgment": "PROPERTY / VISUAL"
       }
      ]
@@ -3411,8 +3411,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 10,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3423,8 +3423,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 10,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3435,8 +3435,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 10,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3447,8 +3447,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 11,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3459,8 +3459,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 10,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3471,8 +3471,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 9,
        "source_judgment": "STATE / PROPERTY"
       },
       {
@@ -3483,8 +3483,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 10,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3495,8 +3495,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 11,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3507,8 +3507,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 5,
+       "estimated_minutes": 20,
        "source_judgment": "PROPERTY / VISUAL"
       }
      ]
@@ -3527,8 +3527,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 8,
        "source_judgment": "STRUCTURE"
       },
       {
@@ -3539,8 +3539,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 8,
        "source_judgment": "STRUCTURE"
       },
       {
@@ -3551,8 +3551,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 8,
        "source_judgment": "STRUCTURE"
       },
       {
@@ -3563,8 +3563,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 10,
        "source_judgment": "STRUCTURE"
       },
       {
@@ -3575,8 +3575,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 8,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3587,8 +3587,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 9,
        "source_judgment": "STRUCTURE"
       },
       {
@@ -3599,8 +3599,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 11,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3611,8 +3611,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 10,
        "source_judgment": "STRUCTURE"
       },
       {
@@ -3623,8 +3623,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 5,
+       "estimated_minutes": 15,
        "source_judgment": "PROPERTY / VISUAL"
       }
      ]
@@ -3643,8 +3643,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 9,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3655,8 +3655,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 11,
        "source_judgment": "STRUCTURE"
       },
       {
@@ -3667,8 +3667,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 3,
+       "estimated_minutes": 8,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3679,8 +3679,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 10,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3691,8 +3691,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 11,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3703,8 +3703,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 11,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3715,8 +3715,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 12,
        "source_judgment": "STATE / PROPERTY"
       },
       {
@@ -3727,8 +3727,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 4,
+       "estimated_minutes": 11,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -3739,8 +3739,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 1,
-       "estimated_minutes": null,
+       "steps": 5,
+       "estimated_minutes": 18,
        "source_judgment": "PROPERTY / VISUAL"
       }
      ]
