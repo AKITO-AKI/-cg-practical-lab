@@ -1,0 +1,285 @@
+{
+  "lesson_id": "AE-12",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Matte対象と参照Layerを識別できる",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-12-01",
+      "lesson_id": "AE-12",
+      "notes": "新しいバージョンでは列表示・選択UIが異なる",
+      "objective": "別LayerのAlpha/Lumaを参照する仕組みを理解する",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "TimelineのTrkMat/Track Matte列を表示"
+        },
+        {
+          "expected_action": "",
+          "hint": "参照用Shape/Textを対象Layerの近くに置く",
+          "instruction": "対象LayerとMatte Layerの位置関係を確認"
+        }
+      ],
+      "title": "Track Matteとは"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Matte形状の不透明領域だけ映像が見える",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-12-02",
+      "lesson_id": "AE-12",
+      "notes": "Alphaは明るさではなく透明度情報を参照",
+      "objective": "不透明度形状で下の映像を切り抜く",
+      "prerequisites": [
+        "AE-12-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Matte用Shape/Text Layerを作成"
+        },
+        {
+          "expected_action": "",
+          "hint": "白い図形・文字を使ってテスト",
+          "instruction": "映像LayerのTrack MatteでAlpha Matteを指定"
+        }
+      ],
+      "title": "Alpha Matte"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "明るい/暗い領域に応じて表示が変わる",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-12-03",
+      "lesson_id": "AE-12",
+      "notes": "Alpha Matteとの違いを素材のAlpha有無で確認",
+      "objective": "明暗情報で映像を切り抜く",
+      "prerequisites": [
+        "AE-12-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "グレースケールの明暗Shape/素材を上段に配置"
+        },
+        {
+          "expected_action": "",
+          "hint": "白黒グラデーションをMatte素材にする",
+          "instruction": "Track MatteをLuma Matteへ切替"
+        }
+      ],
+      "title": "Luma Matte"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "通常Matteと反転Matteで可視領域が逆になる",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-12-04",
+      "lesson_id": "AE-12",
+      "notes": "反転設定が別列やメニューにある場合は対象Layerの欄を確認",
+      "objective": "Matteの表示領域を反転する",
+      "prerequisites": [
+        "AE-12-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Track MatteのInvert/逆Alpha・逆Lumaオプションを有効化"
+        },
+        {
+          "expected_action": "",
+          "hint": "同じMatteでON/OFF比較",
+          "instruction": "結果を比較"
+        }
+      ],
+      "title": "Matteの反転"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "文字形状の内部に動画が見える",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-12-05",
+      "lesson_id": "AE-12",
+      "notes": "文字Layerの塗り・透明度がMatte結果を左右する",
+      "objective": "TextをMatteとして動画を文字形状に切り抜く",
+      "prerequisites": [
+        "AE-12-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Text Layerにタイトル入力"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "映像Layerを配置"
+        },
+        {
+          "expected_action": "",
+          "hint": "太めのフォントで短い語を使う",
+          "instruction": "映像のTrack MatteをText Alphaに指定"
+        }
+      ],
+      "title": "文字の中に映像を入れる"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "図形の形で映像が切り抜かれる",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-12-06",
+      "lesson_id": "AE-12",
+      "notes": "Matte Layerを非表示にしても参照が維持される仕様を確認",
+      "objective": "図形形状で映像を見せる",
+      "prerequisites": [
+        "AE-12-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Shape Layerで円/矩形作成"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "映像LayerにAlpha Matteを設定"
+        },
+        {
+          "expected_action": "",
+          "hint": "円形窓から試す",
+          "instruction": "形状を位置調整"
+        }
+      ],
+      "title": "図形を使った切り抜き"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "自LayerのMaskと外部Layer参照Matteの違いを説明できる",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-12-07",
+      "lesson_id": "AE-12",
+      "notes": "目的により適切な方式を選び、無理に一方へ統一しない",
+      "objective": "MaskとTrack Matteを使い分ける",
+      "prerequisites": [
+        "AE-12-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "同じ映像でMask切り抜きと別Layer Matte切り抜きをそれぞれ作成"
+        },
+        {
+          "expected_action": "",
+          "hint": "簡単な比較コンポを保存する",
+          "instruction": "構造と結果を比較"
+        }
+      ],
+      "title": "Maskとの違い"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "映像が文字/図形領域内に正しく見え、Matteと対象Layerの関係を説明できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-12-SUMMARY",
+      "lesson_id": "AE-12",
+      "notes": "操作完了だけでなく、再生結果・Layer構造・意図した見た目を検証する",
+      "objective": "Track Matteの基礎操作を再現し、Lesson技術を小作品へ統合する",
+      "prerequisites": [
+        "AE-12-01",
+        "AE-12-02",
+        "AE-12-03",
+        "AE-12-04",
+        "AE-12-05",
+        "AE-12-06",
+        "AE-12-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL / STRUCTURE / MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "作業前にCompositionを複製し、最小構成を完成してから追加要素を盛る",
+          "instruction": "短いタイトルTextまたはShapeをMatteにし、映像LayerへAlpha Matteを適用。反転を比較して最終表示を整える。"
+        }
+      ],
+      "title": "Summary｜Track Matteによる文字・図形合成"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "Track Matte"
+}

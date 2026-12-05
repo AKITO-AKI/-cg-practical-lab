@@ -25,6 +25,12 @@
 - **U2 拡張機能本体** ✅：UPMパッケージ（unity_practical_lab/com.cg-practical-lab.unity）。EditorWindow（Window > PRACTICAL LAB）、AssetDatabase経由のLesson JSON読み込み、判定エンジン（STATE／PROPERTY／STRUCTURE／MANUAL／VISUAL→本人確認への縮退）、進捗のローカルJSON保存（Library/CgPracticalLab/progress.json）、練習エリア（PL_Practice配下のLesson専用エリア）の作成・リセット
 - **U3 実機検証** ⬜：Unity実機でのコンパイル・動作確認は未実施（作成環境にUnity本体とC#コンパイラが無いため）。括弧バランス等の機械的チェックと手動整合性確認まで実施済み（記録: unity_practical_lab/tests/README.md）。実機確認はデモプレイ工程で最初に行う
 
+## After Effects パネルのマイルストーン
+
+- **A1 データ量産** ✅：変換ツール（tools/convert_ae.py）でAE-00〜AE-28全29 Lessonsを生成（番号付き224件＋Summary 29件を検証済み）。文書には全Lesson分の詳細仕様があったため title_only は0件。AE-00は手作りの詳細データ（自動判定はプロジェクト保存状態）。自動判定はプロジェクト保存・Project内アイテム存在・Composition存在・Keyframe 2件以上・Camera Layer存在・Effect存在・Pre-comp Layer化・Shape Group存在・3D Layer化など、ExtendScriptで忠実に評価できる中核のみ（定性的な条件文はMANUAL併記）。全Lessonの条件内訳は MANUAL 150件・VISUAL 100件・STATE 22件・STRUCTURE 8件・PROPERTY 1件
+- **A2 パネル本体** ✅：ExtendScript（JSX）ScriptUIドッキング可能パネル（aftereffects_practical_lab/panel/CG_Practical_Lab.jsx、単一ファイル）。CEPを使わない標準スクリプトパネル方式。Lesson JSON読み込み（スクリプト隣のLessons/）、判定エンジン（STATE／PROPERTY／STRUCTURE／MANUAL／VISUAL→本人確認への縮退）、進捗のローカルJSON保存（Documents/CG_Practical_Lab/progress.json）、練習環境（Projectパネル内 PL_Practice フォルダへの隔離とリセット）。JSONポリフィルを内蔵
+- **A3 実機検証** ⬜：After Effects実機での描画・動作確認は未実施（作成環境にAE本体が無いため）。検証はNode.js上で実施：ディレクティブ行を除去したJSXの構文チェック＋オブジェクトモデルスタブによるロジック検証27項目すべてパス（記録: aftereffects_practical_lab/tests/README.md）。実機確認はデモプレイ工程で最初に行う
+
 ## カリキュラム確定値（2026-12-05）
 
 - 99 Lessons（Blender 33 / Unity 37 / After Effects 29）

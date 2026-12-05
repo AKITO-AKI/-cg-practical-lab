@@ -1,0 +1,424 @@
+{
+  "lesson_id": "AE-28",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "15〜30秒映像の企画を最終作品に反映し、再生確認で成立していることを示せる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-28-01",
+      "lesson_id": "AE-28",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "15〜30秒映像の企画の基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "15〜30秒の企画と構成を決め、素材を整理する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "指定Module要素を使ってカット・文字・動き・合成・色・音を実装する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "書き出したファイルを先頭から末尾まで再生し、修正後に最終確認する。"
+        }
+      ],
+      "title": "15〜30秒映像の企画"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "素材の選定を最終作品に反映し、再生確認で成立していることを示せる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-28-02",
+      "lesson_id": "AE-28",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "素材の選定の基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-28-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "15〜30秒の企画と構成を決め、素材を整理する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "指定Module要素を使ってカット・文字・動き・合成・色・音を実装する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "書き出したファイルを先頭から末尾まで再生し、修正後に最終確認する。"
+        }
+      ],
+      "title": "素材の選定"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Composition構成を最終作品に反映し、再生確認で成立していることを示せる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-28-03",
+      "lesson_id": "AE-28",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "Composition構成の基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-28-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "15〜30秒の企画と構成を決め、素材を整理する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "指定Module要素を使ってカット・文字・動き・合成・色・音を実装する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "書き出したファイルを先頭から末尾まで再生し、修正後に最終確認する。"
+        }
+      ],
+      "title": "Composition構成"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "テキストと図形を最終作品に反映し、再生確認で成立していることを示せる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-28-04",
+      "lesson_id": "AE-28",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "テキストと図形の基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-28-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "15〜30秒の企画と構成を決め、素材を整理する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "指定Module要素を使ってカット・文字・動き・合成・色・音を実装する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "書き出したファイルを先頭から末尾まで再生し、修正後に最終確認する。"
+        }
+      ],
+      "title": "テキストと図形"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "モーション演出を最終作品に反映し、再生確認で成立していることを示せる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-28-05",
+      "lesson_id": "AE-28",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "モーション演出の基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-28-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "15〜30秒の企画と構成を決め、素材を整理する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "指定Module要素を使ってカット・文字・動き・合成・色・音を実装する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "書き出したファイルを先頭から末尾まで再生し、修正後に最終確認する。"
+        }
+      ],
+      "title": "モーション演出"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "エフェクト・合成を最終作品に反映し、再生確認で成立していることを示せる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-28-06",
+      "lesson_id": "AE-28",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "エフェクト・合成の基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-28-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "15〜30秒の企画と構成を決め、素材を整理する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "指定Module要素を使ってカット・文字・動き・合成・色・音を実装する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "書き出したファイルを先頭から末尾まで再生し、修正後に最終確認する。"
+        }
+      ],
+      "title": "エフェクト・合成"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "カラーグレーディングを最終作品に反映し、再生確認で成立していることを示せる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-28-07",
+      "lesson_id": "AE-28",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "カラーグレーディングの基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-28-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "15〜30秒の企画と構成を決め、素材を整理する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "指定Module要素を使ってカット・文字・動き・合成・色・音を実装する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "書き出したファイルを先頭から末尾まで再生し、修正後に最終確認する。"
+        }
+      ],
+      "title": "カラーグレーディング"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "音声との同期を最終作品に反映し、再生確認で成立していることを示せる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-28-08",
+      "lesson_id": "AE-28",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "音声との同期の基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-28-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "15〜30秒の企画と構成を決め、素材を整理する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "指定Module要素を使ってカット・文字・動き・合成・色・音を実装する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "書き出したファイルを先頭から末尾まで再生し、修正後に最終確認する。"
+        }
+      ],
+      "title": "音声との同期"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "書き出し・完成確認を最終作品に反映し、再生確認で成立していることを示せる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-28-09",
+      "lesson_id": "AE-28",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "書き出し・完成確認の基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-28-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "15〜30秒の企画と構成を決め、素材を整理する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "指定Module要素を使ってカット・文字・動き・合成・色・音を実装する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "書き出したファイルを先頭から末尾まで再生し、修正後に最終確認する。"
+        }
+      ],
+      "title": "書き出し・完成確認"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "15〜30秒の企画映像を構成・演出・合成・色・音でまとめ、書き出し後に全編を確認する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-28-SUMMARY",
+      "lesson_id": "AE-28",
+      "notes": "完成条件を満たす前に演出を増やしすぎない。",
+      "objective": "企画から書き出しまで一連の映像制作を実践",
+      "prerequisites": [
+        "AE-28-01",
+        "AE-28-02",
+        "AE-28-03",
+        "AE-28-04",
+        "AE-28-05",
+        "AE-28-06",
+        "AE-28-07",
+        "AE-28-08",
+        "AE-28-09"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "課題の尺・目的を決め、必要な素材とレイヤーを整理する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "本Lessonで扱った機能を選び、作業順に実装する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "途中で迷ったら、まず最小構成で成立させてから装飾を追加する。",
+          "instruction": "全体をプレビューし、破綻・不足を修正して提出状態にする。"
+        }
+      ],
+      "title": "Summary｜企画から書き出しまで一連の映像制作を実践"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "最終映像制作"
+}

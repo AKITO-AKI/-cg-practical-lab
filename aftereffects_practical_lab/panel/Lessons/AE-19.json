@@ -1,0 +1,344 @@
+{
+  "lesson_id": "AE-19",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "各素材の役割と合成目的を説明できる",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-19-01",
+      "lesson_id": "AE-19",
+      "notes": "単に重ねるだけでなく色・境界・視線を整える",
+      "objective": "複数素材を一つの画面として統合する目的を理解する",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "背景・前景・文字等の素材をProjectへ読み込み"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Compositionで配置"
+        },
+        {
+          "expected_action": "",
+          "hint": "背景/主役/アクセントの3層構成",
+          "instruction": "合成前後を比較"
+        }
+      ],
+      "title": "Compositingとは"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "重なり順と透明度で意図した画面になる",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-19-02",
+      "lesson_id": "AE-19",
+      "notes": "Layer順が見た目に直結する",
+      "objective": "Layer順と透明度で画面を組み立てる",
+      "prerequisites": [
+        "AE-19-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "複数LayerをTimelineへ配置"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "順序変更"
+        },
+        {
+          "expected_action": "",
+          "hint": "背景から順に積み上げる",
+          "instruction": "Opacityを調整"
+        }
+      ],
+      "title": "Layerの合成"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "選択Modeの合成差を確認し適切なものを選ぶ",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-19-03",
+      "lesson_id": "AE-19",
+      "notes": "素材の明るさ/Alphaにより効果が変わる",
+      "objective": "Blend Modeで素材の合成方法を変える",
+      "prerequisites": [
+        "AE-19-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "TimelineのMode列を表示"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "NormalからScreen/Multiply等へ切替"
+        },
+        {
+          "expected_action": "",
+          "hint": "光素材はScreen、影素材はMultiplyを試す",
+          "instruction": "結果比較"
+        }
+      ],
+      "title": "Blending Mode"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "透明部分が意図どおり抜け、境界に不要な背景がない",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-19-04",
+      "lesson_id": "AE-19",
+      "notes": "Straight/Premultiplied Alphaで縁色が変わることがある",
+      "objective": "透明情報を確認し素材を重ねる",
+      "prerequisites": [
+        "AE-19-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "FootageのAlpha/Transparency表示を確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Checkerboard表示やInterpret Footageを利用"
+        },
+        {
+          "expected_action": "",
+          "hint": "透明PNGをテスト素材に使う",
+          "instruction": "背景との合成確認"
+        }
+      ],
+      "title": "Alpha Channel"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "切り抜き境界が自然で合成対象が明確",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-19-05",
+      "lesson_id": "AE-19",
+      "notes": "動く対象はMask Animation/Trackingが必要になる場合",
+      "objective": "Maskを使い前景/背景の表示範囲を整える",
+      "prerequisites": [
+        "AE-19-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象LayerにMask作成"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Feather/Expansion/Mode調整"
+        },
+        {
+          "expected_action": "",
+          "hint": "静止フレームから輪郭を整える",
+          "instruction": "背景Layerと比較"
+        }
+      ],
+      "title": "Maskと合成"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Matte領域内に素材が表示される",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-19-06",
+      "lesson_id": "AE-19",
+      "notes": "Matte Layerと対象Layerの紐付けを再確認",
+      "objective": "別LayerのMatteで映像/文字形状を合成する",
+      "prerequisites": [
+        "AE-19-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Matte Layerを作成"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象LayerへAlpha/Luma Matte指定"
+        },
+        {
+          "expected_action": "",
+          "hint": "文字Matteで映像を見せる",
+          "instruction": "位置・サイズ調整"
+        }
+      ],
+      "title": "Track Matteと合成"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "素材間の境界・サイズ・重なりが自然に見える",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-19-07",
+      "lesson_id": "AE-19",
+      "notes": "視線誘導と露出差に注意",
+      "objective": "複数映像を破綻なく一画面へ統合する",
+      "prerequisites": [
+        "AE-19-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "背景映像と前景映像を配置"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "必要に応じMask/Matte/Blend Mode"
+        },
+        {
+          "expected_action": "",
+          "hint": "画面内の主役を一つ決める",
+          "instruction": "位置・スケール調整"
+        }
+      ],
+      "title": "複数映像の重ね合わせ"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "複数素材が同一画面に馴染み、破綻点が目立たない",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-19-08",
+      "lesson_id": "AE-19",
+      "notes": "Effectを増やす前に素材配置と色差を解決",
+      "objective": "色・明るさ・境界・効果を調整し完成度を上げる",
+      "prerequisites": [
+        "AE-19-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "各Layerの色補正/Opacity/Mask Featherを微調整"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Previewで全体確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "調整前後を交互に確認",
+          "instruction": "必要ならEffect順整理"
+        }
+      ],
+      "title": "合成結果の調整"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "複数素材が自然に統合され主役が判別でき、Alpha/Matte処理に破綻がない。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-19-SUMMARY",
+      "lesson_id": "AE-19",
+      "notes": "操作完了だけでなく、再生結果・Layer構造・意図した見た目を検証する",
+      "objective": "Compositingの基礎操作を再現し、Lesson技術を小作品へ統合する",
+      "prerequisites": [
+        "AE-19-01",
+        "AE-19-02",
+        "AE-19-03",
+        "AE-19-04",
+        "AE-19-05",
+        "AE-19-06",
+        "AE-19-07",
+        "AE-19-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL / STRUCTURE / MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "作業前にCompositionを複製し、最小構成を完成してから追加要素を盛る",
+          "instruction": "背景・前景・文字など3素材以上を重ね、Blend Mode/Alpha/Mask/Matteを選び、色と境界を整える。"
+        }
+      ],
+      "title": "Summary｜複数素材を組み合わせた簡単な合成映像を制作"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "Compositing"
+}

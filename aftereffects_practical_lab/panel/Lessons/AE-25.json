@@ -1,0 +1,340 @@
+{
+  "lesson_id": "AE-25",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Expressionとはの設定を適用し、Expressionによる自動変化を確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-25-01",
+      "lesson_id": "AE-25",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "Expressionとはの基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象レイヤーとプロパティを選択し、Expressionを有効にする。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "小さな式を入力または用意された式を適用し、構文・参照先を確認する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "値の変化をプレビューし、式を無効化して通常値との違いも確認する。"
+        }
+      ],
+      "title": "Expressionとは"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Expressionの有効化の設定を適用し、Expressionによる自動変化を確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-25-02",
+      "lesson_id": "AE-25",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "Expressionの有効化の基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-25-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象レイヤーとプロパティを選択し、Expressionを有効にする。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "小さな式を入力または用意された式を適用し、構文・参照先を確認する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "値の変化をプレビューし、式を無効化して通常値との違いも確認する。"
+        }
+      ],
+      "title": "Expressionの有効化"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "数値とプロパティの設定を適用し、Expressionによる自動変化を確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-25-03",
+      "lesson_id": "AE-25",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "数値とプロパティの基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-25-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象レイヤーとプロパティを選択し、Expressionを有効にする。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "小さな式を入力または用意された式を適用し、構文・参照先を確認する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "値の変化をプレビューし、式を無効化して通常値との違いも確認する。"
+        }
+      ],
+      "title": "数値とプロパティ"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Timeの設定を適用し、Expressionによる自動変化を確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-25-04",
+      "lesson_id": "AE-25",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "Timeの基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-25-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象レイヤーとプロパティを選択し、Expressionを有効にする。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "小さな式を入力または用意された式を適用し、構文・参照先を確認する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "値の変化をプレビューし、式を無効化して通常値との違いも確認する。"
+        }
+      ],
+      "title": "Time"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Loop系Expressionの設定を適用し、Expressionによる自動変化を確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-25-05",
+      "lesson_id": "AE-25",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "Loop系Expressionの基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-25-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象レイヤーとプロパティを選択し、Expressionを有効にする。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "小さな式を入力または用意された式を適用し、構文・参照先を確認する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "値の変化をプレビューし、式を無効化して通常値との違いも確認する。"
+        }
+      ],
+      "title": "Loop系Expression"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Wiggleの設定を適用し、Expressionによる自動変化を確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-25-06",
+      "lesson_id": "AE-25",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "Wiggleの基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-25-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象レイヤーとプロパティを選択し、Expressionを有効にする。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "小さな式を入力または用意された式を適用し、構文・参照先を確認する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "値の変化をプレビューし、式を無効化して通常値との違いも確認する。"
+        }
+      ],
+      "title": "Wiggle"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "複数プロパティの連動の設定を適用し、Expressionによる自動変化を確認できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-25-07",
+      "lesson_id": "AE-25",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "複数プロパティの連動の基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-25-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象レイヤーとプロパティを選択し、Expressionを有効にする。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "小さな式を入力または用意された式を適用し、構文・参照先を確認する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "値の変化をプレビューし、式を無効化して通常値との違いも確認する。"
+        }
+      ],
+      "title": "複数プロパティの連動"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "少なくとも1つのExpressionを適用し、式の値や時間変化によってプロパティが自動変化することを示す。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-25-SUMMARY",
+      "lesson_id": "AE-25",
+      "notes": "完成条件を満たす前に演出を増やしすぎない。",
+      "objective": "簡単なExpressionを使って動きを自動化",
+      "prerequisites": [
+        "AE-25-01",
+        "AE-25-02",
+        "AE-25-03",
+        "AE-25-04",
+        "AE-25-05",
+        "AE-25-06",
+        "AE-25-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "課題の尺・目的を決め、必要な素材とレイヤーを整理する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "本Lessonで扱った機能を選び、作業順に実装する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "途中で迷ったら、まず最小構成で成立させてから装飾を追加する。",
+          "instruction": "全体をプレビューし、破綻・不足を修正して提出状態にする。"
+        }
+      ],
+      "title": "Summary｜簡単なExpressionを使って動きを自動化"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "Expressions基礎"
+}

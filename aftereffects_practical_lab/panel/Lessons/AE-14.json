@@ -1,0 +1,359 @@
+{
+  "lesson_id": "AE-14",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Effectカテゴリと役割を把握できる",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-14-01",
+      "lesson_id": "AE-14",
+      "notes": "Effectは元素材を直接破壊編集するのではなく処理として積む",
+      "objective": "EffectがLayerの見た目を処理する機能と理解する",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "素材Layerを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Effectメニューを開きカテゴリを閲覧"
+        },
+        {
+          "expected_action": "",
+          "hint": "最初はBlur/Colorなど分かりやすい例",
+          "instruction": "適用前後の用途を確認"
+        }
+      ],
+      "title": "Effectとは"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "検索結果から目的Effectを見つけられる",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-14-02",
+      "lesson_id": "AE-14",
+      "notes": "同名・類似効果の用途を確認",
+      "objective": "検索パネルからEffectを探す",
+      "prerequisites": [
+        "AE-14-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Window"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Effects & Presets"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "検索語入力"
+        },
+        {
+          "expected_action": "",
+          "hint": "英語の効果名で検索する場合もある",
+          "instruction": "候補を選択"
+        }
+      ],
+      "title": "Effects & Presets"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "変更がCompositionに反映される",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-14-03",
+      "lesson_id": "AE-14",
+      "notes": "対象Layerが選択されているか確認",
+      "objective": "適用Effectのパラメータを調整する",
+      "prerequisites": [
+        "AE-14-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "EffectをLayerへ適用"
+        },
+        {
+          "expected_action": "",
+          "hint": "値を少しずつ動かして差を観察",
+          "instruction": "Effect Controlsで数値/スライダーを変更"
+        }
+      ],
+      "title": "Effect Controls"
+    },
+    {
+      "allow_manual_completion": false,
+      "clear_conditions": [
+        {
+          "check": "effect_exists",
+          "description": "Effect Controlsに項目が追加される",
+          "operator": ">=",
+          "type": "STATE",
+          "value": 1
+        }
+      ],
+      "explanation": "",
+      "id": "AE-14-04",
+      "lesson_id": "AE-14",
+      "notes": "適用先を誤ると別Layerに入る",
+      "objective": "Effectを選択Layerへ追加する",
+      "prerequisites": [
+        "AE-14-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Layer選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "単一Effectから練習",
+          "instruction": "Effects & PresetsからEffectをドラッグ、またはダブルクリック"
+        }
+      ],
+      "title": "エフェクトの適用"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "不要Effectが消え、画面が元の状態へ戻る",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-14-05",
+      "lesson_id": "AE-14",
+      "notes": "Effect自体の削除とプロパティ値のリセットは異なる",
+      "objective": "不要Effectを外し値を初期化/変更する",
+      "prerequisites": [
+        "AE-14-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Effect ControlsでEffect名選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Delete、または設定値を戻す"
+        },
+        {
+          "expected_action": "",
+          "hint": "削除前後をPreviewで比較",
+          "instruction": "比較"
+        }
+      ],
+      "title": "エフェクトの削除・調整"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "順序変更で処理結果が変わる/変わらない条件を観察",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-14-06",
+      "lesson_id": "AE-14",
+      "notes": "順序依存性はEffect種類によって異なる",
+      "objective": "Effect stack順が結果へ与える影響を確認する",
+      "prerequisites": [
+        "AE-14-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "同じLayerに2つのEffect"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Effect Controlsで順序を上下変更"
+        },
+        {
+          "expected_action": "",
+          "hint": "BlurとColor系など差が見えやすい組み合わせ",
+          "instruction": "結果比較"
+        }
+      ],
+      "title": "エフェクトの順序"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "意図した加工が得られ、過剰な破綻がない",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-14-07",
+      "lesson_id": "AE-14",
+      "notes": "処理負荷と見た目の過剰加工に注意",
+      "objective": "複数Effectを目的に沿って重ねる",
+      "prerequisites": [
+        "AE-14-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "色調系EffectとBlur等を順に適用"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "各値を調整"
+        },
+        {
+          "expected_action": "",
+          "hint": "一度に一項目ずつ調整",
+          "instruction": "Preview比較"
+        }
+      ],
+      "title": "複数エフェクトの組み合わせ"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "PresetがLayerに適用され、関連プロパティが確認できる",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-14-08",
+      "lesson_id": "AE-14",
+      "notes": "Presetが既存Keyframeや設定を追加・変更する場合がある",
+      "objective": "Animation Presetを適用して確認する",
+      "prerequisites": [
+        "AE-14-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Effects & PresetsでAnimation Presetを検索"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Layer選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Presetを適用"
+        },
+        {
+          "expected_action": "",
+          "hint": "複製Layerに試す",
+          "instruction": "結果をPreview"
+        }
+      ],
+      "title": "Preset"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "効果が適用され、調整前後の差を説明でき、過剰加工を避けた結果になる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-14-SUMMARY",
+      "lesson_id": "AE-14",
+      "notes": "操作完了だけでなく、再生結果・Layer構造・意図した見た目を検証する",
+      "objective": "Effects & Presetsの基礎操作を再現し、Lesson技術を小作品へ統合する",
+      "prerequisites": [
+        "AE-14-01",
+        "AE-14-02",
+        "AE-14-03",
+        "AE-14-04",
+        "AE-14-05",
+        "AE-14-06",
+        "AE-14-07",
+        "AE-14-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL / STRUCTURE / MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "作業前にCompositionを複製し、最小構成を完成してから追加要素を盛る",
+          "instruction": "1素材に2種類以上のEffectを適用し、Effect Controlsで値・順序を調整。Presetも試して比較する。"
+        }
+      ],
+      "title": "Summary｜複数のエフェクトを適用・調整"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "Effects & Presets"
+}

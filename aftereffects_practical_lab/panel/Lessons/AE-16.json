@@ -1,0 +1,344 @@
+{
+  "lesson_id": "AE-16",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "発光対象と背景の明暗差が明確",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-16-01",
+      "lesson_id": "AE-16",
+      "notes": "Glowは画面全体を明るくする目的ではない",
+      "objective": "発光素材と光の見え方を把握する",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "暗めの背景と明るいShape/Textを用意"
+        },
+        {
+          "expected_action": "",
+          "hint": "白い文字/図形を光源役にする",
+          "instruction": "Glow前後を比較するためEffect適用前の状態を保存"
+        }
+      ],
+      "title": "光演出の基本"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "明るい部分に光のにじみが出る",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-16-02",
+      "lesson_id": "AE-16",
+      "notes": "暗い素材全体がぼやける場合は閾値を調整",
+      "objective": "Glowを適用し発光を作る",
+      "prerequisites": [
+        "AE-16-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象Layer選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Effect"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Stylize"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Glow（検索でも可）"
+        },
+        {
+          "expected_action": "",
+          "hint": "Effects & Presets検索でGlowを探す",
+          "instruction": "Glow Threshold等を確認"
+        }
+      ],
+      "title": "Glow"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Threshold調整で発光範囲が狭まる/広がる",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-16-03",
+      "lesson_id": "AE-16",
+      "notes": "Thresholdを下げすぎると画面全体が発光",
+      "objective": "Glow対象となる明るさ範囲を制御する",
+      "prerequisites": [
+        "AE-16-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Glow Thresholdを上下"
+        },
+        {
+          "expected_action": "",
+          "hint": "明るい点だけ残す方向から試す",
+          "instruction": "発光する画素範囲の変化を比較"
+        }
+      ],
+      "title": "Threshold"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "光の拡散幅と強さを別々に調整できる",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-16-04",
+      "lesson_id": "AE-16",
+      "notes": "強度過多は輪郭・色を失わせる",
+      "objective": "光の広がりと強度を調整する",
+      "prerequisites": [
+        "AE-16-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Glow Radiusを変更"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Glow Intensityを変更"
+        },
+        {
+          "expected_action": "",
+          "hint": "RadiusとIntensityを一方ずつ変える",
+          "instruction": "個別に前後比較"
+        }
+      ],
+      "title": "Radius・Intensity"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "芯と広がりを持つ発光が表現できる",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-16-05",
+      "lesson_id": "AE-16",
+      "notes": "重ねすぎると白飛びと処理負荷",
+      "objective": "複数Glowや光素材を重ねる",
+      "prerequisites": [
+        "AE-16-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Layerを複製またはEffectを追加"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "片方は小Radius、片方は大Radius"
+        },
+        {
+          "expected_action": "",
+          "hint": "弱いGlowを複数段に分ける",
+          "instruction": "合成結果比較"
+        }
+      ],
+      "title": "光の重ね合わせ"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "発光対象が背景から読み取れ、過剰なハローがない",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-16-06",
+      "lesson_id": "AE-16",
+      "notes": "Glowだけで実光源や照明反射を完全再現できない",
+      "objective": "文字/図形/素材に意図した発光を作る",
+      "prerequisites": [
+        "AE-16-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "発光対象の明るさを整える"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Glow設定"
+        },
+        {
+          "expected_action": "",
+          "hint": "暗背景・高輝度対象で試す",
+          "instruction": "背景とのコントラストを調整"
+        }
+      ],
+      "title": "発光表現"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "発光が時間に沿って増減する",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-16-07",
+      "lesson_id": "AE-16",
+      "notes": "急変すると点滅に見える",
+      "objective": "Glow値を時間変化させる",
+      "prerequisites": [
+        "AE-16-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Glow IntensityまたはRadiusにKeyframe"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "時間を進め値を変更"
+        },
+        {
+          "expected_action": "",
+          "hint": "Intensityの緩やかなPulseを作る",
+          "instruction": "Preview"
+        }
+      ],
+      "title": "光のアニメーション"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "追加光演出を一つ選び、目的に沿って画面へ馴染ませる",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-16-08",
+      "lesson_id": "AE-16",
+      "notes": "第三者Plugin前提にせず標準機能範囲を確認",
+      "objective": "光筋/レンズ風表現などを安全に試す",
+      "prerequisites": [
+        "AE-16-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "利用可能なLight/Glow系Effectを検索"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "複製Layerに適用"
+        },
+        {
+          "expected_action": "",
+          "hint": "Presetや標準Effectから試す",
+          "instruction": "控えめに調整"
+        }
+      ],
+      "title": "その他の基本光演出"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "発光芯と周辺Glowが視認でき、白飛びを抑えた3秒以上の発光演出が完成。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-16-SUMMARY",
+      "lesson_id": "AE-16",
+      "notes": "操作完了だけでなく、再生結果・Layer構造・意図した見た目を検証する",
+      "objective": "Glow・光演出の基礎操作を再現し、Lesson技術を小作品へ統合する",
+      "prerequisites": [
+        "AE-16-01",
+        "AE-16-02",
+        "AE-16-03",
+        "AE-16-04",
+        "AE-16-05",
+        "AE-16-06",
+        "AE-16-07",
+        "AE-16-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL / STRUCTURE / MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "作業前にCompositionを複製し、最小構成を完成してから追加要素を盛る",
+          "instruction": "文字または図形を発光対象にし、Glow Threshold/Radius/Intensityを調整。Intensityを時間変化させる。"
+        }
+      ],
+      "title": "Summary｜Glowを使った発光表現を制作"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "Glow・光演出"
+}

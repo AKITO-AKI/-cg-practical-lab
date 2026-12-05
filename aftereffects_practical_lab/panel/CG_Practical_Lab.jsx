@@ -1,0 +1,1433 @@
+﻿#target aftereffects
+#targetengine "cg_practical_lab"
+//
+// CG PRACTICAL LAB — After Effects パネル（ScriptUI）
+//
+// 初心者向けCG教材システム CG PRACTICAL LAB の After Effects 編。
+// Blender 編（Blender アドオン）/ Unity 編（Unity Editor 拡張）と
+// 同一の Lesson JSON スキーマを使い、同一の判定セマンティクス
+// （STATE / PROPERTY / STRUCTURE / VISUAL / MANUAL）で動作する。
+//
+// 使い方:
+//   1. このファイルと Lessons フォルダを、After Effects の
+//      Scripts/ScriptUI Panels フォルダへコピーする。
+//   2. After Effects を再起動し、ウィンドウ メニューから
+//      「CG_Practical_Lab.jsx」を開く（ドッキング可能なパネル）。
+//
+// データの置き場所:
+//   - Lesson JSON: このスクリプトと同じフォルダの Lessons/
+//     （見つからない場合は Documents/CG_Practical_Lab/Lessons/、
+//       それも無ければフォルダ選択ダイアログで指定する）
+//   - 進捗 JSON: Documents/CG_Practical_Lab/progress.json
+//     （スクリプトを入れ直しても進捗が残るようにするため）
+//
+// 対応バージョン想定: After Effects 2024 / 2025
+// （ExtendScript / ScriptUI の範囲で実装。CEP は使わない）
+//
+
+(function (thisObj) {
+
+    // ------------------------------------------------------------------
+    // JSON ポリフィル
+    // ExtendScript には JSON オブジェクトが無いため、Lesson JSON の
+    // 読み込みと進捗 JSON の保存に必要な parse / stringify を自前で持つ。
+    // （再帰降下パーサ。入力は本教材のデータファイルのみを想定する）
+    // ------------------------------------------------------------------
+    var CPL_JSON = (function () {
+        function parse(text) {
+            var pos = 0;
+            var len = text.length;
+
+            function error(msg) {
+                throw new Error("JSON parse error at " + pos + ": " + msg);
+            }
+            function skipWs() {
+                while (pos < len) {
+                    var c = text.charAt(pos);
+                    if (c === " " || c === "\t" || c === "\n" || c === "\r") {
+                        pos++;
+                    } else {
+                        break;
+                    }
+                }
+            }
+            function parseValue() {
+                skipWs();
+                if (pos >= len) { error("unexpected end"); }
+                var c = text.charAt(pos);
+                if (c === "{") { return parseObject(); }
+                if (c === "[") { return parseArray(); }
+                if (c === "\"") { return parseString(); }
+                if (c === "t") { expect("true"); return true; }
+                if (c === "f") { expect("false"); return false; }
+                if (c === "n") { expect("null"); return null; }
+                return parseNumber();
+            }
+            function expect(word) {
+                if (text.substr(pos, word.length) !== word) {
+                    error("expected " + word);
+                }
+                pos += word.length;
+            }
+            function parseObject() {
+                var obj = {};
+                pos++; // {
+                skipWs();
+                if (text.charAt(pos) === "}") { pos++; return obj; }
+                while (true) {
+                    skipWs();
+                    var key = parseString();
+                    skipWs();
+                    if (text.charAt(pos) !== ":") { error("expected ':'"); }
+                    pos++;
+                    obj[key] = parseValue();
+                    skipWs();
+                    var c = text.charAt(pos);
+                    if (c === ",") { pos++; continue; }
+                    if (c === "}") { pos++; return obj; }
+                    error("expected ',' or '}'");
+                }
+            }
+            function parseArray() {
+                var arr = [];
+                pos++; // [
+                skipWs();
+                if (text.charAt(pos) === "]") { pos++; return arr; }
+                while (true) {
+                    arr.push(parseValue());
+                    skipWs();
+                    var c = text.charAt(pos);
+                    if (c === ",") { pos++; continue; }
+                    if (c === "]") { pos++; return arr; }
+                    error("expected ',' or ']'");
+                }
+            }
+            function parseString() {
+                if (text.charAt(pos) !== "\"") { error("expected string"); }
+                pos++;
+                var out = "";
+                while (pos < len) {
+                    var c = text.charAt(pos);
+                    if (c === "\"") { pos++; return out; }
+                    if (c === "\\") {
+                        pos++;
+                        var e = text.charAt(pos);
+                        if (e === "n") { out += "\n"; }
+                        else if (e === "t") { out += "\t"; }
+                        else if (e === "r") { out += "\r"; }
+                        else if (e === "b") { out += "\b"; }
+                        else if (e === "f") { out += "\f"; }
+                        else if (e === "u") {
+                            var hex = text.substr(pos + 1, 4);
+                            out += String.fromCharCode(parseInt(hex, 16));
+                            pos += 4;
+                        } else {
+                            out += e;
+                        }
+                        pos++;
+                        continue;
+                    }
+                    out += c;
+                    pos++;
+                }
+                error("unterminated string");
+            }
+            function parseNumber() {
+                var start = pos;
+                while (pos < len) {
+                    var c = text.charAt(pos);
+                    if ((c >= "0" && c <= "9") || c === "-" || c === "+" ||
+                        c === "." || c === "e" || c === "E") {
+                        pos++;
+                    } else {
+                        break;
+                    }
+                }
+                if (start === pos) { error("invalid number"); }
+                return parseFloat(text.substr(start, pos - start));
+            }
+            var result = parseValue();
+            skipWs();
+            return result;
+        }
+
+        function stringify(value, indent) {
+            var pad = (typeof indent === "number") ? indent : 0;
+            function spaces(n) {
+                var s = "";
+                for (var i = 0; i < n; i++) { s += " "; }
+                return s;
+            }
+            function quote(s) {
+                var out = "\"";
+                for (var i = 0; i < s.length; i++) {
+                    var c = s.charAt(i);
+                    var code = s.charCodeAt(i);
+                    if (c === "\"") { out += "\\\""; }
+                    else if (c === "\\") { out += "\\\\"; }
+                    else if (c === "\n") { out += "\\n"; }
+                    else if (c === "\r") { out += "\\r"; }
+                    else if (c === "\t") { out += "\\t"; }
+                    else if (code < 0x20) {
+                        var hex = code.toString(16);
+                        while (hex.length < 4) { hex = "0" + hex; }
+                        out += "\\u" + hex;
+                    } else {
+                        out += c;
+                    }
+                }
+                return out + "\"";
+            }
+            function dump(v, level) {
+                if (v === null || v === undefined) { return "null"; }
+                if (typeof v === "number") {
+                    return isFinite(v) ? String(v) : "null";
+                }
+                if (typeof v === "boolean") { return v ? "true" : "false"; }
+                if (typeof v === "string") { return quote(v); }
+                var i, parts = [];
+                if (v instanceof Array) {
+                    if (v.length === 0) { return "[]"; }
+                    for (i = 0; i < v.length; i++) {
+                        parts.push(dump(v[i], level + 1));
+                    }
+                    if (pad > 0) {
+                        return "[\n" + spaces(pad * (level + 1)) +
+                            parts.join(",\n" + spaces(pad * (level + 1))) +
+                            "\n" + spaces(pad * level) + "]";
+                    }
+                    return "[" + parts.join(",") + "]";
+                }
+                var keys = [];
+                for (var k in v) {
+                    if (v.hasOwnProperty(k) && typeof v[k] !== "function" &&
+                        v[k] !== undefined) {
+                        keys.push(k);
+                    }
+                }
+                keys.sort();
+                if (keys.length === 0) { return "{}"; }
+                for (i = 0; i < keys.length; i++) {
+                    parts.push(quote(keys[i]) + (pad > 0 ? ": " : ":") +
+                        dump(v[keys[i]], level + 1));
+                }
+                if (pad > 0) {
+                    return "{\n" + spaces(pad * (level + 1)) +
+                        parts.join(",\n" + spaces(pad * (level + 1))) +
+                        "\n" + spaces(pad * level) + "}";
+                }
+                return "{" + parts.join(",") + "}";
+            }
+            return dump(value, 0);
+        }
+
+        return { parse: parse, stringify: stringify };
+    })();
+
+    // ------------------------------------------------------------------
+    // 小物ユーティリティ
+    // ------------------------------------------------------------------
+    function compareValues(actual, operator, expected) {
+        if (typeof actual === "number" && typeof expected === "number") {
+            var diff = Math.abs(actual - expected);
+            var tol = 0.001 + Math.abs(expected) * 0.0001;
+            switch (operator) {
+                case "==": return diff <= tol;
+                case "!=": return diff > tol;
+                case ">=": return actual >= expected - tol;
+                case "<=": return actual <= expected + tol;
+                case ">": return actual > expected + tol;
+                case "<": return actual < expected - tol;
+            }
+            return false;
+        }
+        switch (operator) {
+            case "==": return actual === expected;
+            case "!=": return actual !== expected;
+            case ">=": return actual >= expected;
+            case "<=": return actual <= expected;
+            case ">": return actual > expected;
+            case "<": return actual < expected;
+        }
+        return false;
+    }
+
+    function readTextFile(file) {
+        if (!file || !file.exists) { return null; }
+        file.encoding = "UTF-8";
+        if (!file.open("r")) { return null; }
+        var text = file.read();
+        file.close();
+        // BOM が残る環境向けに先頭の BOM を除去する
+        if (text.length > 0 && text.charCodeAt(0) === 0xFEFF) {
+            text = text.substr(1);
+        }
+        return text;
+    }
+
+    function writeTextFile(file, text) {
+        var parent = file.parent;
+        if (parent && !parent.exists) { parent.create(); }
+        file.encoding = "UTF-8";
+        if (!file.open("w")) { return false; }
+        file.write(text);
+        file.close();
+        return true;
+    }
+
+    function nowIso() {
+        var d = new Date();
+        function p2(n) { return (n < 10 ? "0" : "") + n; }
+        function p3(n) {
+            return (n < 10 ? "00" : (n < 100 ? "0" : "")) + n;
+        }
+        return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" +
+            p2(d.getDate()) + "T" + p2(d.getHours()) + ":" +
+            p2(d.getMinutes()) + ":" + p2(d.getSeconds()) + "." +
+            p3(d.getMilliseconds());
+    }
+
+    // ------------------------------------------------------------------
+    // データ配置の解決
+    // ------------------------------------------------------------------
+    var DATA_FOLDER_NAME = "CG_Practical_Lab";
+    var PRACTICE_FOLDER_NAME = "PL_Practice";
+
+    function scriptFolder() {
+        try {
+            var f = new File($.fileName);
+            return f.parent;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function dataRootFolder() {
+        return new Folder(Folder.userDocuments.fsName + "/" +
+            DATA_FOLDER_NAME);
+    }
+
+    var _lessonsFolderCache = null;
+    function lessonsFolder() {
+        if (_lessonsFolderCache && _lessonsFolderCache.exists) {
+            return _lessonsFolderCache;
+        }
+        var candidates = [];
+        var sf = scriptFolder();
+        if (sf) { candidates.push(new Folder(sf.fsName + "/Lessons")); }
+        candidates.push(new Folder(
+            dataRootFolder().fsName + "/Lessons"));
+        for (var i = 0; i < candidates.length; i++) {
+            var cat = new File(candidates[i].fsName + "/catalog.json");
+            if (candidates[i].exists && cat.exists) {
+                _lessonsFolderCache = candidates[i];
+                return _lessonsFolderCache;
+            }
+        }
+        // 最後の手段: ユーザーに Lessons フォルダを選んでもらう
+        var picked = Folder.selectDialog(
+            "CG PRACTICAL LAB の Lessons フォルダを選んでください");
+        if (picked) {
+            _lessonsFolderCache = picked;
+            return picked;
+        }
+        return candidates.length > 0 ? candidates[0] : null;
+    }
+
+    function progressFile() {
+        return new File(dataRootFolder().fsName + "/progress.json");
+    }
+
+    // ------------------------------------------------------------------
+    // カリキュラム読み込み
+    // ------------------------------------------------------------------
+    var Catalog = null;          // catalog.json の内容
+    var LessonCache = {};        // lesson_id -> lesson データ
+
+    function loadCatalog() {
+        var folder = lessonsFolder();
+        if (!folder) { return null; }
+        var text = readTextFile(new File(folder.fsName + "/catalog.json"));
+        if (!text) { return null; }
+        try {
+            return CPL_JSON.parse(text);
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function loadLesson(lessonId) {
+        if (LessonCache[lessonId]) { return LessonCache[lessonId]; }
+        var folder = lessonsFolder();
+        if (!folder) { return null; }
+        var text = readTextFile(
+            new File(folder.fsName + "/" + lessonId + ".json"));
+        if (!text) { return null; }
+        try {
+            var data = CPL_JSON.parse(text);
+            LessonCache[lessonId] = data;
+            return data;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function findModule(lessonId, moduleId) {
+        var lesson = loadLesson(lessonId);
+        if (!lesson) { return null; }
+        for (var i = 0; i < lesson.modules.length; i++) {
+            if (lesson.modules[i].id === moduleId) {
+                return lesson.modules[i];
+            }
+        }
+        return null;
+    }
+
+    // ------------------------------------------------------------------
+    // 進捗の保存・読み込み
+    // 形式: {version, updated_at, modules: {moduleId:
+    //         {status, attempts, cleared_at, manual}}}
+    // status は NOT_STARTED / IN_PROGRESS / CLEARED
+    // ------------------------------------------------------------------
+    var Progress = { version: 1, updated_at: null, modules: {} };
+
+    function loadProgress() {
+        var text = readTextFile(progressFile());
+        if (text) {
+            try {
+                var data = CPL_JSON.parse(text);
+                if (data && data.modules) {
+                    Progress = data;
+                    return;
+                }
+            } catch (e) { /* 壊れていたら初期状態で続行 */ }
+        }
+        Progress = { version: 1, updated_at: null, modules: {} };
+    }
+
+    function saveProgress() {
+        Progress.updated_at = nowIso();
+        writeTextFile(progressFile(), CPL_JSON.stringify(Progress, 2));
+    }
+
+    function moduleEntry(moduleId) {
+        if (!Progress.modules[moduleId]) {
+            Progress.modules[moduleId] = {
+                status: "NOT_STARTED", attempts: 0,
+                cleared_at: null, manual: false
+            };
+        }
+        return Progress.modules[moduleId];
+    }
+
+    function moduleStatus(moduleId) {
+        var entry = Progress.modules[moduleId];
+        return entry ? entry.status : "NOT_STARTED";
+    }
+
+    function isUnlocked(moduleData) {
+        var prereqs = moduleData.prerequisites || [];
+        for (var i = 0; i < prereqs.length; i++) {
+            if (moduleStatus(prereqs[i]) !== "CLEARED") { return false; }
+        }
+        return true;
+    }
+
+    function overallProgress() {
+        var total = 0, cleared = 0;
+        if (!Catalog) { return { total: 0, cleared: 0, ratio: 0 }; }
+        for (var i = 0; i < Catalog.lessons.length; i++) {
+            var lesson = loadLesson(Catalog.lessons[i].id);
+            if (!lesson) { continue; }
+            for (var j = 0; j < lesson.modules.length; j++) {
+                total++;
+                if (moduleStatus(lesson.modules[j].id) === "CLEARED") {
+                    cleared++;
+                }
+            }
+        }
+        return {
+            total: total, cleared: cleared,
+            ratio: total > 0 ? cleared / total : 0
+        };
+    }
+
+    // ------------------------------------------------------------------
+    // Validator（判定エンジン）
+    // 戻り値: {status, message, degraded_from}
+    //   status: "PASS" / "FAIL" / "MANUAL_PENDING" / "NOT_IMPLEMENTED"
+    // Blender 編 / Unity 編と同じセマンティクス:
+    //   - MANUAL は本人確認待ち（MANUAL_PENDING）
+    //   - VISUAL は合否を確定せず、チェックリスト付き本人確認へ縮退
+    //   - 自動条件は app.project に対して忠実に評価できるものだけ
+    // ------------------------------------------------------------------
+    function resultPass(message) {
+        return { status: "PASS", message: message, degraded_from: null };
+    }
+    function resultFail(message) {
+        return { status: "FAIL", message: message, degraded_from: null };
+    }
+    function resultManual(message, checklist, degradedFrom) {
+        return {
+            status: "MANUAL_PENDING", message: message,
+            checklist: checklist || [], degraded_from: degradedFrom || null
+        };
+    }
+    function resultNotImplemented(message) {
+        return {
+            status: "NOT_IMPLEMENTED", message: message,
+            degraded_from: null
+        };
+    }
+
+    function activeComp() {
+        if (typeof app === "undefined" || !app.project) { return null; }
+        var item = app.project.activeItem;
+        if (item && item instanceof CompItem) { return item; }
+        return null;
+    }
+
+    function targetComp(cond) {
+        if (cond.comp_name) {
+            for (var i = 1; i <= app.project.numItems; i++) {
+                var item = app.project.item(i);
+                if (item instanceof CompItem && item.name === cond.comp_name) {
+                    return item;
+                }
+            }
+            return null;
+        }
+        return activeComp();
+    }
+
+    function countProjectItems(itemType) {
+        var count = 0;
+        for (var i = 1; i <= app.project.numItems; i++) {
+            var item = app.project.item(i);
+            if (!itemType) { count++; }
+            else if (itemType === "comp" && item instanceof CompItem) { count++; }
+            else if (itemType === "footage" && item instanceof FootageItem) { count++; }
+            else if (itemType === "folder" && item instanceof FolderItem) { count++; }
+        }
+        return count;
+    }
+
+    function layerKindMatches(layer, kind) {
+        if (!kind) { return true; }
+        if (kind === "camera") { return layer instanceof CameraLayer; }
+        if (kind === "light") { return layer instanceof LightLayer; }
+        if (kind === "text") { return layer instanceof TextLayer; }
+        if (kind === "shape") { return layer instanceof ShapeLayer; }
+        if (kind === "comp") {
+            return (layer instanceof AVLayer) &&
+                (layer.source instanceof CompItem);
+        }
+        if (kind === "footage") {
+            return (layer instanceof AVLayer) &&
+                (layer.source instanceof FootageItem);
+        }
+        if (kind === "null") {
+            // Null オブジェクトは source を持たない AVLayer として判定する
+            return (layer instanceof AVLayer) &&
+                !(layer instanceof CameraLayer) &&
+                !(layer instanceof LightLayer) &&
+                (layer.source === null || layer.source === undefined);
+        }
+        return false;
+    }
+
+    function layersOf(comp) {
+        var layers = [];
+        if (!comp) { return layers; }
+        for (var i = 1; i <= comp.numLayers; i++) {
+            layers.push(comp.layer(i));
+        }
+        return layers;
+    }
+
+    function countLayers(comp, cond) {
+        var layers = layersOf(comp);
+        var count = 0;
+        for (var i = 0; i < layers.length; i++) {
+            if (cond.layer_name && layers[i].name !== cond.layer_name) {
+                continue;
+            }
+            if (!layerKindMatches(layers[i], cond.layer_kind)) { continue; }
+            count++;
+        }
+        return count;
+    }
+
+    function countEffects(comp, cond) {
+        var layers = layersOf(comp);
+        var total = 0;
+        for (var i = 0; i < layers.length; i++) {
+            var layer = layers[i];
+            if (cond.layer_name && layer.name !== cond.layer_name) { continue; }
+            if (!layerKindMatches(layer, cond.layer_kind)) { continue; }
+            var parade = null;
+            try {
+                parade = layer.property("ADBE Effect Parade");
+            } catch (e) { parade = null; }
+            if (!parade) { continue; }
+            for (var j = 1; j <= parade.numProperties; j++) {
+                var effect = parade.property(j);
+                if (cond.effect_match_name &&
+                    effect.matchName !== cond.effect_match_name) {
+                    continue;
+                }
+                if (cond.effect_name_contains &&
+                    effect.name.indexOf(cond.effect_name_contains) < 0) {
+                    continue;
+                }
+                total++;
+            }
+        }
+        return total;
+    }
+
+    // プロパティツリーを走査し、Keyframe 数の最大値を返す（早期終了あり）
+    function scanMaxKeys(prop, depth, limit, state) {
+        if (state.max >= limit || depth > 8) { return; }
+        var numProps = 0;
+        try {
+            if (prop.propertyType === PropertyType.PROPERTY) {
+                if (prop.numKeys && prop.numKeys > state.max) {
+                    state.max = prop.numKeys;
+                }
+                return;
+            }
+            numProps = prop.numProperties || 0;
+        } catch (e) {
+            return;
+        }
+        for (var i = 1; i <= numProps; i++) {
+            if (state.max >= limit) { return; }
+            var child = null;
+            try { child = prop.property(i); } catch (e2) { child = null; }
+            if (child) { scanMaxKeys(child, depth + 1, limit, state); }
+        }
+    }
+
+    function maxKeyframesInComp(comp) {
+        var state = { max: 0 };
+        var layers = layersOf(comp);
+        for (var i = 0; i < layers.length; i++) {
+            scanMaxKeys(layers[i], 0, 9999, state);
+        }
+        return state.max;
+    }
+
+    function hasShapeGroup(comp) {
+        var layers = layersOf(comp);
+        for (var i = 0; i < layers.length; i++) {
+            if (!(layers[i] instanceof ShapeLayer)) { continue; }
+            var root = null;
+            try {
+                root = layers[i].property("ADBE Root Vectors Group");
+            } catch (e) { root = null; }
+            if (!root) { continue; }
+            for (var j = 1; j <= root.numProperties; j++) {
+                var child = root.property(j);
+                if (child.matchName === "ADBE Vector Group") { return true; }
+            }
+        }
+        return false;
+    }
+
+    function evaluateCondition(cond) {
+        var type = cond.type;
+        var desc = cond.description || "";
+
+        if (type === "MANUAL") {
+            return resultManual(desc, cond.checklist || null, null);
+        }
+        if (type === "VISUAL") {
+            // VISUAL は見た目の確認であり、スクリプトでは合否を確定
+            // できない。チェックリスト付き本人確認へ縮退する。
+            var list = cond.checklist || [desc];
+            return resultManual(desc, list, "VISUAL");
+        }
+        if (typeof app === "undefined" || !app.project) {
+            return resultFail("After Effects のプロジェクトが開かれていません");
+        }
+
+        var check = cond.check || "";
+        var op = cond.operator || "==";
+        var expected = cond.value;
+
+        try {
+            if (check === "project_saved") {
+                var saved = !!(app.project.file !== null &&
+                    app.project.file !== undefined);
+                return compareValues(saved ? 1 : 0, op, expected ? 1 : 0) ||
+                    saved === expected
+                    ? resultPass(desc)
+                    : resultFail(desc + "（未保存です）");
+            }
+            if (check === "project_items_count") {
+                var nItems = countProjectItems(cond.item_type || null);
+                return compareValues(nItems, op, expected)
+                    ? resultPass(desc + "（現在 " + nItems + " 件）")
+                    : resultFail(desc + "（現在 " + nItems + " 件）");
+            }
+            if (check === "comps_count") {
+                var nComps = countProjectItems("comp");
+                return compareValues(nComps, op, expected)
+                    ? resultPass(desc + "（現在 " + nComps + " 件）")
+                    : resultFail(desc + "（現在 " + nComps + " 件）");
+            }
+            if (check === "active_comp_exists") {
+                var has = activeComp() ? 1 : 0;
+                return compareValues(has, op, expected)
+                    ? resultPass(desc)
+                    : resultFail(desc + "（Compositionがアクティブではありません）");
+            }
+            if (check === "comp_exists") {
+                var comp = targetComp(cond);
+                var compCount = 0;
+                if (cond.comp_name) {
+                    compCount = comp ? 1 : 0;
+                } else {
+                    compCount = countProjectItems("comp");
+                }
+                return compareValues(compCount, op,
+                        expected === undefined ? 1 : expected)
+                    ? resultPass(desc)
+                    : resultFail(desc + "（対象のCompositionがありません）");
+            }
+            if (check === "layer_exists" || check === "layer_kind_exists") {
+                var tComp = targetComp(cond);
+                if (!tComp) {
+                    return resultFail(desc +
+                        "（対象のCompositionが開かれていません）");
+                }
+                var nLayers = countLayers(tComp, cond);
+                return compareValues(nLayers, op,
+                        expected === undefined ? 1 : expected)
+                    ? resultPass(desc + "（現在 " + nLayers + " 件）")
+                    : resultFail(desc + "（現在 " + nLayers + " 件）");
+            }
+            if (check === "effect_exists") {
+                var eComp = targetComp(cond);
+                if (!eComp) {
+                    return resultFail(desc +
+                        "（対象のCompositionが開かれていません）");
+                }
+                var nEffects = countEffects(eComp, cond);
+                return compareValues(nEffects, op,
+                        expected === undefined ? 1 : expected)
+                    ? resultPass(desc + "（現在 " + nEffects + " 件）")
+                    : resultFail(desc + "（現在 " + nEffects + " 件）");
+            }
+            if (check === "keyframe_exists") {
+                var kComp = targetComp(cond);
+                if (!kComp) {
+                    return resultFail(desc +
+                        "（対象のCompositionが開かれていません）");
+                }
+                var minKeys = cond.min_keys || expected || 2;
+                var found = maxKeyframesInComp(kComp);
+                return found >= minKeys
+                    ? resultPass(desc + "（最大 " + found + " キー）")
+                    : resultFail(desc + "（最大 " + found + " キー）");
+            }
+            if (check === "shape_group_exists") {
+                var sComp = targetComp(cond);
+                if (!sComp) {
+                    return resultFail(desc +
+                        "（対象のCompositionが開かれていません）");
+                }
+                return hasShapeGroup(sComp)
+                    ? resultPass(desc)
+                    : resultFail(desc + "（Groupが見つかりません）");
+            }
+            if (check === "comp_property") {
+                var pComp = targetComp(cond);
+                if (!pComp) {
+                    return resultFail(desc +
+                        "（対象のCompositionが開かれていません）");
+                }
+                var compValue = pComp[cond.property];
+                return compareValues(compValue, op, expected)
+                    ? resultPass(desc + "（現在 " + compValue + "）")
+                    : resultFail(desc + "（現在 " + compValue + "）");
+            }
+            if (check === "layer_property_exists") {
+                var lComp = targetComp(cond);
+                if (!lComp) {
+                    return resultFail(desc +
+                        "（対象のCompositionが開かれていません）");
+                }
+                var layers = layersOf(lComp);
+                var matched = 0;
+                for (var li = 0; li < layers.length; li++) {
+                    var lv = null;
+                    try { lv = layers[li][cond.property]; }
+                    catch (e3) { lv = null; }
+                    if (lv !== null && lv !== undefined &&
+                        compareValues(lv, op, expected)) {
+                        matched++;
+                    }
+                }
+                return matched >= 1
+                    ? resultPass(desc)
+                    : resultFail(desc + "（条件を満たすLayerがありません）");
+            }
+            if (check === "layer_property") {
+                var vComp = targetComp(cond);
+                if (!vComp) {
+                    return resultFail(desc +
+                        "（対象のCompositionが開かれていません）");
+                }
+                var vLayers = layersOf(vComp);
+                for (var vi = 0; vi < vLayers.length; vi++) {
+                    var layer = vLayers[vi];
+                    if (cond.layer_name && layer.name !== cond.layer_name) {
+                        continue;
+                    }
+                    if (!layerKindMatches(layer, cond.layer_kind)) {
+                        continue;
+                    }
+                    var prop = null;
+                    try {
+                        prop = cond.match_name
+                            ? layer.property(cond.match_name)
+                            : layer.property(cond.property);
+                    } catch (e4) { prop = null; }
+                    if (!prop || !prop.valueAtTime) { continue; }
+                    var value = prop.valueAtTime(vComp.time, false);
+                    if (value instanceof Array) {
+                        var allOk = value.length === expected.length;
+                        for (var ai = 0; ai < value.length && allOk; ai++) {
+                            if (!compareValues(value[ai], op,
+                                    expected[ai])) {
+                                allOk = false;
+                            }
+                        }
+                        if (allOk) { return resultPass(desc); }
+                    } else if (compareValues(value, op, expected)) {
+                        return resultPass(desc);
+                    }
+                }
+                return resultFail(desc + "（条件を満たす値がありません）");
+            }
+        } catch (e) {
+            return resultFail(desc + "（判定中にエラー: " + e.toString() + "）");
+        }
+
+        return resultNotImplemented(
+            desc + "（この条件は AE パネルでは未実装のため本人確認が必要です）");
+    }
+
+    function evaluateModule(moduleData) {
+        var results = [];
+        var conditions = moduleData.clear_conditions || [];
+        for (var i = 0; i < conditions.length; i++) {
+            results.push(evaluateCondition(conditions[i]));
+        }
+        return results;
+    }
+
+    function summarizeResults(results) {
+        var hasFail = false, hasManual = false, hasNotImpl = false;
+        for (var i = 0; i < results.length; i++) {
+            if (results[i].status === "FAIL") { hasFail = true; }
+            else if (results[i].status === "MANUAL_PENDING") { hasManual = true; }
+            else if (results[i].status === "NOT_IMPLEMENTED") { hasNotImpl = true; }
+        }
+        if (hasFail) { return "FAIL"; }
+        if (hasManual || hasNotImpl) { return "MANUAL_PENDING"; }
+        return "PASS";
+    }
+
+    // ------------------------------------------------------------------
+    // 練習環境（Project パネル内の専用フォルダに隔離する）
+    // リセットは PL_Practice フォルダ内のアイテムだけを削除し、
+    // ユーザーの素材・Composition には一切触れない。
+    // ------------------------------------------------------------------
+    function findPracticeFolder() {
+        if (typeof app === "undefined" || !app.project) { return null; }
+        for (var i = 1; i <= app.project.numItems; i++) {
+            var item = app.project.item(i);
+            if (item instanceof FolderItem &&
+                item.name === PRACTICE_FOLDER_NAME &&
+                item.parentFolder === app.project.rootFolder) {
+                return item;
+            }
+        }
+        return null;
+    }
+
+    function ensurePracticeFolder() {
+        var folder = findPracticeFolder();
+        if (folder) { return folder; }
+        return app.project.items.addFolder(PRACTICE_FOLDER_NAME);
+    }
+
+    function createPracticeComp(lessonId) {
+        var folder = ensurePracticeFolder();
+        var name = "PL_" + lessonId;
+        for (var i = 1; i <= app.project.numItems; i++) {
+            var item = app.project.item(i);
+            if (item instanceof CompItem && item.name === name) {
+                item.openInViewer();
+                return item;
+            }
+        }
+        var comp = app.project.items.addComp(name, 1920, 1080, 1.0, 10.0, 30);
+        comp.parentFolder = folder;
+        comp.openInViewer();
+        return comp;
+    }
+
+    function isInPractice(item, folder) {
+        var parent = item.parentFolder;
+        while (parent) {
+            if (parent === folder) { return true; }
+            if (parent === app.project.rootFolder) { return false; }
+            parent = parent.parentFolder;
+        }
+        return false;
+    }
+
+    function resetPractice() {
+        var folder = findPracticeFolder();
+        if (!folder) { return 0; }
+        var targets = [];
+        for (var i = 1; i <= app.project.numItems; i++) {
+            var item = app.project.item(i);
+            if (item !== folder && isInPractice(item, folder)) {
+                targets.push(item);
+            }
+        }
+        for (var j = targets.length - 1; j >= 0; j--) {
+            targets[j].remove();
+        }
+        return targets.length;
+    }
+
+    // ------------------------------------------------------------------
+    // Module の実施フロー
+    // ------------------------------------------------------------------
+    var Session = {
+        lessonId: null,
+        moduleId: null,
+        stepIndex: 0,
+        lastResults: null,
+        lastSummary: null
+    };
+
+    function checkCurrentModule() {
+        var moduleData = findModule(Session.lessonId, Session.moduleId);
+        if (!moduleData) { return null; }
+        var entry = moduleEntry(Session.moduleId);
+        entry.attempts += 1;
+        if (entry.status === "NOT_STARTED") {
+            entry.status = "IN_PROGRESS";
+        }
+        var results = evaluateModule(moduleData);
+        var summary = summarizeResults(results);
+        Session.lastResults = results;
+        Session.lastSummary = summary;
+        if (summary === "PASS") {
+            entry.status = "CLEARED";
+            entry.manual = false;
+            entry.cleared_at = nowIso();
+        }
+        saveProgress();
+        return { results: results, summary: summary };
+    }
+
+    function manualCompleteCurrentModule() {
+        var moduleData = findModule(Session.lessonId, Session.moduleId);
+        if (!moduleData) { return { ok: false, reason: "no_module" }; }
+        if (!moduleData.allow_manual_completion) {
+            return { ok: false, reason: "not_allowed" };
+        }
+        // 自動条件が FAIL のまま手動完了はさせない
+        var results = evaluateModule(moduleData);
+        Session.lastResults = results;
+        Session.lastSummary = summarizeResults(results);
+        for (var i = 0; i < results.length; i++) {
+            if (results[i].status === "FAIL") {
+                saveProgress();
+                return { ok: false, reason: "auto_fail", results: results };
+            }
+        }
+        var entry = moduleEntry(Session.moduleId);
+        entry.attempts += 1;
+        entry.status = "CLEARED";
+        entry.manual = true;
+        entry.cleared_at = nowIso();
+        saveProgress();
+        return { ok: true, results: results };
+    }
+
+    function retryCurrentModule() {
+        var entry = moduleEntry(Session.moduleId);
+        entry.status = "NOT_STARTED";
+        entry.manual = false;
+        entry.cleared_at = null;
+        Session.lastResults = null;
+        Session.lastSummary = null;
+        Session.stepIndex = 0;
+        saveProgress();
+    }
+
+// ------------------------------------------------------------------
+// UI（ScriptUI ドッキング可能パネル）
+// 表示順は Blender 編 / Unity 編と同じ:
+// 目標 → 解説 → 操作手順（1件ずつ）→ ヒント → Clear条件 → 確認結果
+// ------------------------------------------------------------------
+var UI = {};
+
+function statusMark(moduleData) {
+var status = moduleStatus(moduleData.id);
+if (status === "CLEARED") { return "[済]";}
+if (!isUnlocked(moduleData)) { return "[鍵]";}
+if (status === "IN_PROGRESS") { return "[進]";}
+return "[　]";
+}
+
+function currentLessonData() {
+return Session.lessonId? loadLesson(Session.lessonId): null;
+}
+
+function currentModuleData() {
+if (!Session.lessonId ||!Session.moduleId) { return null;}
+return findModule(Session.lessonId, Session.moduleId);
+}
+
+function refreshHeader() {
+if (!UI.progressText) { return;}
+var p = overallProgress();
+UI.progressText.text = "全体進捗: " + p.cleared + " / " + p.total +
+" Module (" + Math.round(p.ratio * 100) + "%)";
+UI.progressBar.value = Math.round(p.ratio * 100);
+var moduleData = currentModuleData();
+UI.currentText.text = moduleData
+? ("現在: " + Session.lessonId + " / " + moduleData.id + " " +
+moduleData.title)
+: "現在: （未選択）";
+}
+
+function refreshModuleList() {
+if (!UI.moduleList) { return;}
+var lesson = currentLessonData();
+UI.moduleList.removeAll();
+if (!lesson) { return;}
+var selectIndex = -1;
+for (var i = 0; i < lesson.modules.length; i++) {
+var m = lesson.modules[i];
+var item = UI.moduleList.add(
+"item", statusMark(m) + " " + m.id + " " + m.title);
+item.moduleId = m.id;
+if (m.id === Session.moduleId) { selectIndex = i;}
+}
+if (selectIndex >= 0) {
+UI.moduleList.selection = selectIndex;
+}
+}
+
+function conditionsText(moduleData) {
+var lines = [];
+var conditions = moduleData.clear_conditions || [];
+for (var i = 0; i < conditions.length; i++) {
+var c = conditions[i];
+var tag = c.type;
+if (c.type === "VISUAL") { tag = "VISUAL（本人確認）";}
+lines.push("・[" + tag + "] " + (c.description || ""));
+if (c.checklist) {
+for (var j = 0; j < c.checklist.length; j++) {
+lines.push("　　- " + c.checklist[j]);
+}
+}
+}
+return lines.length > 0? lines.join("\n"): "（条件なし）";
+}
+
+function resultsText() {
+if (!Session.lastResults) {
+return "まだ確認していません。「確認する」を押してください。";
+}
+var marks = {
+PASS: "○", FAIL: "×", MANUAL_PENDING: "△",
+NOT_IMPLEMENTED: "△"
+};
+var lines = [];
+for (var i = 0; i < Session.lastResults.length; i++) {
+var r = Session.lastResults[i];
+var line = (marks[r.status] || "?") + " " + r.message;
+if (r.degraded_from === "VISUAL") {
+line += "（VISUAL判定は本人確認に読み替えます）";
+}
+lines.push(line);
+if (r.checklist && r.checklist.length > 0) {
+lines.push("　確認項目:");
+for (var j = 0; j < r.checklist.length; j++) {
+lines.push("　　- " + r.checklist[j]);
+}
+}
+}
+if (Session.lastSummary === "PASS") {
+lines.push("→ Clearしました！「次のModule」へ進めます。");
+} else if (Session.lastSummary === "MANUAL_PENDING") {
+lines.push("→ 自動判定は通過しました。確認項目を自分の目で" +
+"確かめたら「手動で完了」を押してください。");
+} else {
+lines.push("→ まだ条件を満たしていません。× の項目を直して" +
+"もう一度「確認する」を押してください。");
+}
+return lines.join("\n");
+}
+
+function refreshGuide() {
+var moduleData = currentModuleData();
+if (!UI.moduleTitle) { return;}
+if (!moduleData) {
+UI.moduleTitle.text = "Module が選択されていません";
+UI.objectiveText.text = "";
+UI.explanationText.text = "";
+UI.stepText.text = "";
+UI.stepCountText.text = "";
+UI.hintText.text = "";
+UI.conditionsText.text = "";
+UI.resultText.text = "";
+return;
+}
+var entry = moduleEntry(moduleData.id);
+UI.moduleTitle.text = moduleData.id + " " + moduleData.title +
+"（試行 " + entry.attempts + " 回）";
+UI.objectiveText.text = moduleData.objective || "";
+UI.explanationText.text = moduleData.explanation || "";
+var steps = moduleData.steps || [];
+if (Session.stepIndex >= steps.length) {
+Session.stepIndex = Math.max(0, steps.length - 1);
+}
+if (steps.length > 0) {
+UI.stepText.text = steps[Session.stepIndex].instruction || "";
+UI.stepCountText.text = "手順 " + (Session.stepIndex + 1) +
+" / " + steps.length;
+var hint = steps[Session.stepIndex].hint || "";
+UI.hintText.text = UI._hintVisible? hint: "";
+UI.hintBtn.enabled = hint.length > 0;
+} else {
+UI.stepText.text = "（手順の記載がありません）";
+UI.stepCountText.text = "手順 0 / 0";
+UI.hintText.text = "";
+UI.hintBtn.enabled = false;
+}
+UI.prevStepBtn.enabled = Session.stepIndex > 0;
+UI.nextStepBtn.enabled = Session.stepIndex < steps.length - 1;
+UI.conditionsText.text = conditionsText(moduleData);
+UI.resultText.text = resultsText();
+var status = moduleStatus(moduleData.id);
+UI.checkBtn.enabled = status!== "CLEARED";
+UI.manualBtn.enabled = status!== "CLEARED" &&
+!!moduleData.allow_manual_completion;
+UI.retryBtn.enabled = status!== "NOT_STARTED";
+// 次のModule: 現在が CLEARED で、次が存在するときだけ
+var lesson = currentLessonData();
+var idx = -1;
+if (lesson) {
+for (var i = 0; i < lesson.modules.length; i++) {
+if (lesson.modules[i].id === moduleData.id) { idx = i;}
+}
+}
+UI.nextModuleBtn.enabled = status === "CLEARED" && lesson &&
+idx >= 0 && idx < lesson.modules.length - 1;
+}
+
+function refreshAll() {
+refreshHeader();
+refreshModuleList();
+refreshGuide();
+}
+
+function selectLesson(lessonId) {
+Session.lessonId = lessonId;
+var lesson = loadLesson(lessonId);
+Session.moduleId = null;
+Session.stepIndex = 0;
+Session.lastResults = null;
+Session.lastSummary = null;
+if (lesson && lesson.modules.length > 0) {
+// 最初の未Clear（無ければ先頭）を選ぶ
+var pick = lesson.modules[0];
+for (var i = 0; i < lesson.modules.length; i++) {
+if (moduleStatus(lesson.modules[i].id)!== "CLEARED") {
+pick = lesson.modules[i];
+break;
+}
+}
+Session.moduleId = pick.id;
+}
+refreshAll();
+}
+
+function selectModule(moduleId) {
+var moduleData = findModule(Session.lessonId, moduleId);
+if (!moduleData) { return;}
+if (!isUnlocked(moduleData)) {
+UI.resultText.text =
+"この Module はまだ解放されていません。" +
+"前の Module を Clear してください。";
+refreshModuleList();
+return;
+}
+Session.moduleId = moduleId;
+Session.stepIndex = 0;
+Session.lastResults = null;
+Session.lastSummary = null;
+var entry = moduleEntry(moduleId);
+if (entry.status === "NOT_STARTED") {
+entry.status = "IN_PROGRESS";
+saveProgress();
+}
+refreshAll();
+}
+
+function gotoNextModule() {
+var lesson = currentLessonData();
+if (!lesson) { return;}
+for (var i = 0; i < lesson.modules.length - 1; i++) {
+if (lesson.modules[i].id === Session.moduleId) {
+selectModule(lesson.modules[i + 1].id);
+return;
+}
+}
+}
+
+function makeText(parent, text, height, bold) {
+var t = parent.add("edittext", undefined, text, { multiline: true});
+t.alignment = ["fill", "top"];
+t.preferredSize = [-1, height];
+return t;
+}
+
+function makeLabel(parent, text) {
+var t = parent.add("statictext", undefined, text);
+t.alignment = ["fill", "top"];
+return t;
+}
+
+function buildUI(thisObj) {
+var panel = (thisObj instanceof Panel)
+? thisObj
+: new Window("palette", "CG PRACTICAL LAB", undefined,
+{ resizeable: true});
+panel.orientation = "column";
+panel.alignChildren = ["fill", "top"];
+panel.spacing = 6;
+panel.margins = 8;
+
+makeLabel(panel, "CG PRACTICAL LAB — After Effects 編");
+UI.progressBar = panel.add("progressbar", undefined, 0, 100);
+UI.progressBar.alignment = ["fill", "top"];
+UI.progressText = makeLabel(panel, "全体進捗: -");
+UI.currentText = makeLabel(panel, "現在: （未選択）");
+
+makeLabel(panel, "Lesson");
+UI.lessonDropdown = panel.add("dropdownlist", undefined, []);
+UI.lessonDropdown.alignment = ["fill", "top"];
+UI.lessonDropdown.onChange = function () {
+if (this.selection) {
+selectLesson(this.selection.lessonId);
+}
+};
+
+makeLabel(panel, "Module 一覧");
+UI.moduleList = panel.add("listbox", undefined, [],
+{ multiselect: false});
+UI.moduleList.alignment = ["fill", "top"];
+UI.moduleList.preferredSize = [-1, 120];
+UI.moduleList.onChange = function () {
+if (this.selection && this.selection.moduleId &&
+this.selection.moduleId!== Session.moduleId) {
+selectModule(this.selection.moduleId);
+}
+};
+
+UI.moduleTitle = makeLabel(panel, "Module");
+makeLabel(panel, "");
+UI.objectiveText = makeText(panel, "", 36);
+makeLabel(panel, "");
+UI.explanationText = makeText(panel, "", 52);
+makeLabel(panel, "");
+UI.stepText = makeText(panel, "", 52);
+var stepNav = panel.add("group");
+stepNav.orientation = "row";
+stepNav.alignChildren = ["left", "center"];
+UI.prevStepBtn = stepNav.add("button", undefined, "前の手順");
+UI.nextStepBtn = stepNav.add("button", undefined, "次の手順");
+UI.stepCountText = stepNav.add("statictext", undefined, "手順 0 / 0");
+UI.prevStepBtn.onClick = function () {
+if (Session.stepIndex > 0) {
+Session.stepIndex--;
+UI._hintVisible = false;
+refreshGuide();
+}
+};
+UI.nextStepBtn.onClick = function () {
+Session.stepIndex++;
+UI._hintVisible = false;
+refreshGuide();
+};
+UI.hintBtn = panel.add("button", undefined, "ヒントを表示");
+UI.hintBtn.alignment = ["fill", "top"];
+UI.hintBtn.onClick = function () {
+UI._hintVisible =!UI._hintVisible;
+this.text = UI._hintVisible? "ヒントを隠す": "ヒントを表示";
+refreshGuide();
+};
+UI.hintText = makeText(panel, "", 36);
+
+makeLabel(panel, "");
+UI.conditionsText = makeText(panel, "", 52);
+makeLabel(panel, "");
+UI.resultText = makeText(panel, "", 68);
+
+var actions = panel.add("group");
+actions.orientation = "row";
+actions.alignChildren = ["fill", "center"];
+UI.checkBtn = actions.add("button", undefined, "確認する");
+UI.manualBtn = actions.add("button", undefined, "手動で完了");
+UI.retryBtn = actions.add("button", undefined, "やり直す");
+UI.nextModuleBtn = actions.add("button", undefined, "次のModule");
+UI.checkBtn.onClick = function () {
+checkCurrentModule();
+refreshAll();
+};
+UI.manualBtn.onClick = function () {
+var res = manualCompleteCurrentModule();
+if (!res.ok && res.reason === "not_allowed") {
+UI.resultText.text =
+"この Module は自動判定のみで、手動完了はできません。";
+return;
+}
+if (!res.ok && res.reason === "auto_fail") {
+refreshAll();
+UI.resultText.text = resultsText() +
+"\n→ 自動判定で × があるため、手動で完了できません。";
+return;
+}
+refreshAll();
+};
+UI.retryBtn.onClick = function () {
+retryCurrentModule();
+refreshAll();
+};
+UI.nextModuleBtn.onClick = function () {
+gotoNextModule();
+};
+
+makeLabel(panel, "PL_Practice フォルダ内に隔離されます");
+var practice = panel.add("group");
+practice.orientation = "row";
+practice.alignChildren = ["fill", "center"];
+var folderBtn = practice.add("button", undefined, "練習フォルダ準備");
+var compBtn = practice.add("button", undefined, "練習コンポ作成");
+var resetBtn = practice.add("button", undefined, "練習リセット");
+folderBtn.onClick = function () {
+ensurePracticeFolder();
+UI.resultText.text =
+"練習フォルダ PL_Practice を用意しました。";
+};
+compBtn.onClick = function () {
+if (Session.lessonId) {
+createPracticeComp(Session.lessonId);
+UI.resultText.text = "練習コンポ PL_" + Session.lessonId +
+" を作成（または開き）ました。";
+}
+};
+resetBtn.onClick = function () {
+if (confirm("PL_Practice フォルダの中身だけを削除します。" +
+"フォルダ外の素材には触れません。続けますか？")) {
+var removed = resetPractice();
+UI.resultText.text = "練習環境をリセットしました（" +
+removed + " 件を削除）。";
+}
+};
+
+panel.onResizing = panel.onResize = function () {
+this.layout.resize();
+};
+return panel;
+}
+
+function initData() {
+Catalog = loadCatalog();
+loadProgress();
+}
+
+function populateLessons(panel) {
+UI.lessonDropdown.removeAll();
+if (!Catalog) {
+var item = UI.lessonDropdown.add(
+"item", "（catalog.json が見つかりません）");
+item.lessonId = null;
+return;
+}
+for (var i = 0; i < Catalog.lessons.length; i++) {
+var entry = Catalog.lessons[i];
+var it = UI.lessonDropdown.add(
+"item", entry.id + " " + (entry.title || ""));
+it.lessonId = entry.id;
+}
+if (Catalog.lessons.length > 0) {
+UI.lessonDropdown.selection = 0;
+selectLesson(Catalog.lessons[0].id);
+}
+}
+
+// ------------------------------------------------------------------
+// 起動
+// ------------------------------------------------------------------
+var API = {
+JSON: CPL_JSON,
+compareValues: compareValues,
+evaluateCondition: evaluateCondition,
+evaluateModule: evaluateModule,
+summarizeResults: summarizeResults,
+loadCatalog: loadCatalog,
+loadLesson: loadLesson,
+moduleStatus: moduleStatus,
+isUnlocked: isUnlocked,
+_setLessonsFolder: function (folder) {
+_lessonsFolderCache = folder;
+},
+_setProgress: function (p) { Progress = p;},
+_getProgress: function () { return Progress;}
+};
+if (typeof $!== "undefined" && $.global) {
+$.global.CGPL = API;
+}
+
+var noUi = false;
+try {
+noUi = (typeof $!== "undefined" && $.global &&
+$.global.CGPL_NO_UI === true);
+} catch (e) { noUi = false;}
+
+if (!noUi) {
+try {
+if (thisObj instanceof Panel) {
+initData();
+var builtPanel = buildUI(thisObj);
+populateLessons(builtPanel);
+builtPanel.layout.resize();
+} else if (typeof Window!== "undefined" &&
+typeof app!== "undefined") {
+initData();
+var palette = buildUI(thisObj);
+populateLessons(palette);
+palette.center();
+palette.show();
+}
+} catch (e) {
+// パネル外環境（テスト等）では UI を起動しない
+}
+}
+
+})(this);

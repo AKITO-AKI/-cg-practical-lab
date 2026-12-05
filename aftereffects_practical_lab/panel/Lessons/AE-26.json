@@ -1,0 +1,350 @@
+{
+  "lesson_id": "AE-26",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "モーショングラフィックスとはを作品内に反映し、全体再生で意図が伝わることを確認できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-26-01",
+      "lesson_id": "AE-26",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "モーショングラフィックスとはの基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "目的・伝えたい情報を一文で決め、素材と要素を用意する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象要素（配置・文字・連動・尺・遷移・強弱・統一）を調整する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "全体を通して再生し、視線誘導とテンポを確認する。"
+        }
+      ],
+      "title": "モーショングラフィックスとは"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "情報配置と視線誘導を作品内に反映し、全体再生で意図が伝わることを確認できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-26-02",
+      "lesson_id": "AE-26",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "情報配置と視線誘導の基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-26-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "目的・伝えたい情報を一文で決め、素材と要素を用意する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象要素（配置・文字・連動・尺・遷移・強弱・統一）を調整する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "全体を通して再生し、視線誘導とテンポを確認する。"
+        }
+      ],
+      "title": "情報配置と視線誘導"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "タイポグラフィを作品内に反映し、全体再生で意図が伝わることを確認できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-26-03",
+      "lesson_id": "AE-26",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "タイポグラフィの基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-26-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "目的・伝えたい情報を一文で決め、素材と要素を用意する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象要素（配置・文字・連動・尺・遷移・強弱・統一）を調整する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "全体を通して再生し、視線誘導とテンポを確認する。"
+        }
+      ],
+      "title": "タイポグラフィ"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "文字と図形の連動を作品内に反映し、全体再生で意図が伝わることを確認できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-26-04",
+      "lesson_id": "AE-26",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "文字と図形の連動の基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-26-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "目的・伝えたい情報を一文で決め、素材と要素を用意する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象要素（配置・文字・連動・尺・遷移・強弱・統一）を調整する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "全体を通して再生し、視線誘導とテンポを確認する。"
+        }
+      ],
+      "title": "文字と図形の連動"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "カットの長さを作品内に反映し、全体再生で意図が伝わることを確認できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-26-05",
+      "lesson_id": "AE-26",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "カットの長さの基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-26-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "目的・伝えたい情報を一文で決め、素材と要素を用意する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象要素（配置・文字・連動・尺・遷移・強弱・統一）を調整する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "全体を通して再生し、視線誘導とテンポを確認する。"
+        }
+      ],
+      "title": "カットの長さ"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "トランジションを作品内に反映し、全体再生で意図が伝わることを確認できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-26-06",
+      "lesson_id": "AE-26",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "トランジションの基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-26-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "目的・伝えたい情報を一文で決め、素材と要素を用意する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象要素（配置・文字・連動・尺・遷移・強弱・統一）を調整する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "全体を通して再生し、視線誘導とテンポを確認する。"
+        }
+      ],
+      "title": "トランジション"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "モーションの強弱を作品内に反映し、全体再生で意図が伝わることを確認できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-26-07",
+      "lesson_id": "AE-26",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "モーションの強弱の基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-26-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "目的・伝えたい情報を一文で決め、素材と要素を用意する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象要素（配置・文字・連動・尺・遷移・強弱・統一）を調整する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "全体を通して再生し、視線誘導とテンポを確認する。"
+        }
+      ],
+      "title": "モーションの強弱"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "複数カットの統一を作品内に反映し、全体再生で意図が伝わることを確認できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-26-08",
+      "lesson_id": "AE-26",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "複数カットの統一の基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-26-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "目的・伝えたい情報を一文で決め、素材と要素を用意する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象要素（配置・文字・連動・尺・遷移・強弱・統一）を調整する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "全体を通して再生し、視線誘導とテンポを確認する。"
+        }
+      ],
+      "title": "複数カットの統一"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "情報の優先順位が明確な複数要素・複数カットを作り、動きとトランジションを統一する。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-26-SUMMARY",
+      "lesson_id": "AE-26",
+      "notes": "完成条件を満たす前に演出を増やしすぎない。",
+      "objective": "短いモーショングラフィックスを制作",
+      "prerequisites": [
+        "AE-26-01",
+        "AE-26-02",
+        "AE-26-03",
+        "AE-26-04",
+        "AE-26-05",
+        "AE-26-06",
+        "AE-26-07",
+        "AE-26-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "課題の尺・目的を決め、必要な素材とレイヤーを整理する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "本Lessonで扱った機能を選び、作業順に実装する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "途中で迷ったら、まず最小構成で成立させてから装飾を追加する。",
+          "instruction": "全体をプレビューし、破綻・不足を修正して提出状態にする。"
+        }
+      ],
+      "title": "Summary｜短いモーショングラフィックスを制作"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "Motion Graphics・映像構成"
+}

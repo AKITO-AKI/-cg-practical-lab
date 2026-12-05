@@ -1,0 +1,312 @@
+{
+  "lesson_id": "AE-23",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "3D文字の基本を立体文字へ適用し、見た目の変化を画面で確認できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-23-01",
+      "lesson_id": "AE-23",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "3D文字の基本の基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "テキストレイヤーを作成し、対応Rendererを選択する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象項目（Extrusion/Bevel/Material等）を表示して調整する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "プレビューで立体感・表面・光の当たり方を確認する。"
+        }
+      ],
+      "title": "3D文字の基本"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "3D対応Rendererを立体文字へ適用し、見た目の変化を画面で確認できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-23-02",
+      "lesson_id": "AE-23",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "3D対応Rendererの基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-23-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "テキストレイヤーを作成し、対応Rendererを選択する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象項目（Extrusion/Bevel/Material等）を表示して調整する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "プレビューで立体感・表面・光の当たり方を確認する。"
+        }
+      ],
+      "title": "3D対応Renderer"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Extrusionを立体文字へ適用し、見た目の変化を画面で確認できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-23-03",
+      "lesson_id": "AE-23",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "Extrusionの基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-23-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "テキストレイヤーを作成し、対応Rendererを選択する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象項目（Extrusion/Bevel/Material等）を表示して調整する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "プレビューで立体感・表面・光の当たり方を確認する。"
+        }
+      ],
+      "title": "Extrusion"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Bevelを立体文字へ適用し、見た目の変化を画面で確認できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-23-04",
+      "lesson_id": "AE-23",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "Bevelの基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-23-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "テキストレイヤーを作成し、対応Rendererを選択する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象項目（Extrusion/Bevel/Material等）を表示して調整する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "プレビューで立体感・表面・光の当たり方を確認する。"
+        }
+      ],
+      "title": "Bevel"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "3D TextのMaterialを立体文字へ適用し、見た目の変化を画面で確認できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-23-05",
+      "lesson_id": "AE-23",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "3D TextのMaterialの基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-23-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "テキストレイヤーを作成し、対応Rendererを選択する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象項目（Extrusion/Bevel/Material等）を表示して調整する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "プレビューで立体感・表面・光の当たり方を確認する。"
+        }
+      ],
+      "title": "3D TextのMaterial"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Lightとの組み合わせを立体文字へ適用し、見た目の変化を画面で確認できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-23-06",
+      "lesson_id": "AE-23",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "Lightとの組み合わせの基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-23-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "テキストレイヤーを作成し、対応Rendererを選択する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象項目（Extrusion/Bevel/Material等）を表示して調整する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "プレビューで立体感・表面・光の当たり方を確認する。"
+        }
+      ],
+      "title": "Lightとの組み合わせ"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "立体文字のカメラ演出を立体文字へ適用し、見た目の変化を画面で確認できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-23-07",
+      "lesson_id": "AE-23",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "立体文字のカメラ演出の基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-23-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "テキストレイヤーを作成し、対応Rendererを選択する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "対象項目（Extrusion/Bevel/Material等）を表示して調整する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "プレビューで立体感・表面・光の当たり方を確認する。"
+        }
+      ],
+      "title": "立体文字のカメラ演出"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "ExtrusionとBevel、Material、ライト、カメラを組み合わせた立体タイトルを完成させる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-23-SUMMARY",
+      "lesson_id": "AE-23",
+      "notes": "完成条件を満たす前に演出を増やしすぎない。",
+      "objective": "立体的なタイトルロゴを制作",
+      "prerequisites": [
+        "AE-23-01",
+        "AE-23-02",
+        "AE-23-03",
+        "AE-23-04",
+        "AE-23-05",
+        "AE-23-06",
+        "AE-23-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "課題の尺・目的を決め、必要な素材とレイヤーを整理する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "本Lessonで扱った機能を選び、作業順に実装する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "途中で迷ったら、まず最小構成で成立させてから装飾を追加する。",
+          "instruction": "全体をプレビューし、破綻・不足を修正して提出状態にする。"
+        }
+      ],
+      "title": "Summary｜立体的なタイトルロゴを制作"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "3D Text・Extrusion"
+}

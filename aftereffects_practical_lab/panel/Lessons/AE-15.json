@@ -1,0 +1,342 @@
+{
+  "lesson_id": "AE-15",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "基準フレームと補正目的を説明できる",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-15-01",
+      "lesson_id": "AE-15",
+      "notes": "まず自然な見た目を目標にし、強い色演出は後段",
+      "objective": "補正とスタイライズの違いを知る",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "素材をCompositionへ配置"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "EffectメニューのColor Correctionカテゴリを確認"
+        },
+        {
+          "expected_action": "",
+          "hint": "露出・コントラスト・色偏りの順で見る",
+          "instruction": "補正前フレームを記録"
+        }
+      ],
+      "title": "色調補正の基本"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "暗部/明部と全体コントラストが意図的に変わる",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-15-02",
+      "lesson_id": "AE-15",
+      "notes": "白飛び・黒つぶれを避ける",
+      "objective": "明るさとコントラストを調整する",
+      "prerequisites": [
+        "AE-15-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Effect"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Color Correction"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Brightness & Contrast"
+        },
+        {
+          "expected_action": "",
+          "hint": "値を極端にせず前後比較",
+          "instruction": "Brightness/Contrastを小幅変更"
+        }
+      ],
+      "title": "Brightness・Contrast"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "階調範囲と中間調を制御できる",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-15-03",
+      "lesson_id": "AE-15",
+      "notes": "クリップを詰めすぎると階調が失われる",
+      "objective": "入力/出力レベルを調整する",
+      "prerequisites": [
+        "AE-15-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Levelsを適用"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Input Black/WhiteやGammaを調整"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず黒点・白点をわずかに動かす",
+          "instruction": "Histogram/画面を比較"
+        }
+      ],
+      "title": "Levels"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "カーブ変更の影響が画面に反映される",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-15-04",
+      "lesson_id": "AE-15",
+      "notes": "点を増やしすぎると調整意図が不明瞭",
+      "objective": "カーブで明暗・色を微調整する",
+      "prerequisites": [
+        "AE-15-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Curves適用"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "RGB/個別チャンネルを選択"
+        },
+        {
+          "expected_action": "",
+          "hint": "小さなS字から始める",
+          "instruction": "曲線に点を追加し緩やかに調整"
+        }
+      ],
+      "title": "Curves"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "彩度/色相の変化を視覚比較できる",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-15-05",
+      "lesson_id": "AE-15",
+      "notes": "過飽和で色が破綻しやすい",
+      "objective": "彩度や色相を調整する",
+      "prerequisites": [
+        "AE-15-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Hue/Saturation適用"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "Master Saturationを調整"
+        },
+        {
+          "expected_action": "",
+          "hint": "彩度を下げる/上げる両方試す",
+          "instruction": "必要なら色相を微調整"
+        }
+      ],
+      "title": "Hue/Saturation"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "不自然な色かぶりが弱まり意図した白/灰色が近づく",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-15-06",
+      "lesson_id": "AE-15",
+      "notes": "Effect名・項目はAE版により異なる",
+      "objective": "暖色/寒色やTint偏りを補正する",
+      "prerequisites": [
+        "AE-15-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "中立色を基準に確認",
+          "instruction": "利用可能な色補正EffectでTemperature/Tint相当を調整、またはColor Balance系を使い画面を比較"
+        }
+      ],
+      "title": "色温度・色かぶり"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "カット間で明暗/色の差が目立ちにくくなる",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-15-07",
+      "lesson_id": "AE-15",
+      "notes": "素材の照明差を完全に消すことはできない",
+      "objective": "複数素材の色を揃える",
+      "prerequisites": [
+        "AE-15-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "2素材を並べる"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "各素材に補正を適用"
+        },
+        {
+          "expected_action": "",
+          "hint": "代表フレームを並べて比較",
+          "instruction": "明るさ・彩度・色相を見比べて調整"
+        }
+      ],
+      "title": "色味の統一"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "複数カットに共通する色調があり、情報が潰れていない",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-15-08",
+      "lesson_id": "AE-15",
+      "notes": "一つのカットだけ強く加工しない",
+      "objective": "補正後に一貫した雰囲気を付ける",
+      "prerequisites": [
+        "AE-15-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "補正を整えた後、色味/コントラストを控えめに調整"
+        },
+        {
+          "expected_action": "",
+          "hint": "補正と演出のEffectを分けて管理",
+          "instruction": "Before/Afterを切替"
+        }
+      ],
+      "title": "基本的なカラーグレーディング"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "カット間の明るさ/色偏りが軽減し、階調や色が大きく破綻していない。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-15-SUMMARY",
+      "lesson_id": "AE-15",
+      "notes": "操作完了だけでなく、再生結果・Layer構造・意図した見た目を検証する",
+      "objective": "Color Correctionの基礎操作を再現し、Lesson技術を小作品へ統合する",
+      "prerequisites": [
+        "AE-15-01",
+        "AE-15-02",
+        "AE-15-03",
+        "AE-15-04",
+        "AE-15-05",
+        "AE-15-06",
+        "AE-15-07",
+        "AE-15-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL / STRUCTURE / MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "作業前にCompositionを複製し、最小構成を完成してから追加要素を盛る",
+          "instruction": "2カットを用意し、Brightness/Contrast、Levels、Curves、Hue/Saturation等で明暗・色味を合わせる。"
+        }
+      ],
+      "title": "Summary｜映像の色味を調整して統一"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "Color Correction"
+}

@@ -1,0 +1,350 @@
+{
+  "lesson_id": "AE-22",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "AE Lightを設定し、照明結果の変化をプレビューで確認できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-22-01",
+      "lesson_id": "AE-22",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "AE Lightの基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "3Dレイヤーを用意し、対象ライトまたはLight設定を選択する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "該当項目（種類・色・強度・影など）を変更する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "変更前後をプレビューで比較し、必要なら値を戻す。"
+        }
+      ],
+      "title": "AE Light"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Parallel Lightを設定し、照明結果の変化をプレビューで確認できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-22-02",
+      "lesson_id": "AE-22",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "Parallel Lightの基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-22-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "3Dレイヤーを用意し、対象ライトまたはLight設定を選択する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "該当項目（種類・色・強度・影など）を変更する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "変更前後をプレビューで比較し、必要なら値を戻す。"
+        }
+      ],
+      "title": "Parallel Light"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Spot Lightを設定し、照明結果の変化をプレビューで確認できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-22-03",
+      "lesson_id": "AE-22",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "Spot Lightの基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-22-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "3Dレイヤーを用意し、対象ライトまたはLight設定を選択する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "該当項目（種類・色・強度・影など）を変更する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "変更前後をプレビューで比較し、必要なら値を戻す。"
+        }
+      ],
+      "title": "Spot Light"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Point Lightを設定し、照明結果の変化をプレビューで確認できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-22-04",
+      "lesson_id": "AE-22",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "Point Lightの基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-22-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "3Dレイヤーを用意し、対象ライトまたはLight設定を選択する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "該当項目（種類・色・強度・影など）を変更する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "変更前後をプレビューで比較し、必要なら値を戻す。"
+        }
+      ],
+      "title": "Point Light"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Ambient Lightを設定し、照明結果の変化をプレビューで確認できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-22-05",
+      "lesson_id": "AE-22",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "Ambient Lightの基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-22-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "3Dレイヤーを用意し、対象ライトまたはLight設定を選択する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "該当項目（種類・色・強度・影など）を変更する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "変更前後をプレビューで比較し、必要なら値を戻す。"
+        }
+      ],
+      "title": "Ambient Light"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Lightの色・強度を設定し、照明結果の変化をプレビューで確認できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-22-06",
+      "lesson_id": "AE-22",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "Lightの色・強度の基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-22-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "3Dレイヤーを用意し、対象ライトまたはLight設定を選択する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "該当項目（種類・色・強度・影など）を変更する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "変更前後をプレビューで比較し、必要なら値を戻す。"
+        }
+      ],
+      "title": "Lightの色・強度"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "Shadowを設定し、照明結果の変化をプレビューで確認できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-22-07",
+      "lesson_id": "AE-22",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "Shadowの基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-22-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "3Dレイヤーを用意し、対象ライトまたはLight設定を選択する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "該当項目（種類・色・強度・影など）を変更する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "変更前後をプレビューで比較し、必要なら値を戻す。"
+        }
+      ],
+      "title": "Shadow"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "3D Layerの照明を設定し、照明結果の変化をプレビューで確認できる。",
+          "type": "VISUAL"
+        }
+      ],
+      "explanation": "",
+      "id": "AE-22-08",
+      "lesson_id": "AE-22",
+      "notes": "UI名や項目位置はバージョン・Renderer・選択対象で異なる場合がある。対象レイヤーとCompositionを確認し、未対応機能を無理に使わない。",
+      "objective": "3D Layerの照明の基本操作と役割を理解し、After Effects上で実際に適用・確認できる。",
+      "prerequisites": [
+        "AE-22-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "3Dレイヤーを用意し、対象ライトまたはLight設定を選択する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "該当項目（種類・色・強度・影など）を変更する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "まず初期値・既定設定で動作を確認し、調整は小さな変更から始める。",
+          "instruction": "変更前後をプレビューで比較し、必要なら値を戻す。"
+        }
+      ],
+      "title": "3D Layerの照明"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "3Dレイヤーにライトを当て、ライト種別・色・強度・影の差を比較できる。",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "explanation": "",
+      "id": "AE-22-SUMMARY",
+      "lesson_id": "AE-22",
+      "notes": "完成条件を満たす前に演出を増やしすぎない。",
+      "objective": "3D空間をLightで照明",
+      "prerequisites": [
+        "AE-22-01",
+        "AE-22-02",
+        "AE-22-03",
+        "AE-22-04",
+        "AE-22-05",
+        "AE-22-06",
+        "AE-22-07",
+        "AE-22-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "課題の尺・目的を決め、必要な素材とレイヤーを整理する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "",
+          "instruction": "本Lessonで扱った機能を選び、作業順に実装する。"
+        },
+        {
+          "expected_action": "",
+          "hint": "途中で迷ったら、まず最小構成で成立させてから装飾を追加する。",
+          "instruction": "全体をプレビューし、破綻・不足を修正して提出状態にする。"
+        }
+      ],
+      "title": "Summary｜3D空間をLightで照明"
+    }
+  ],
+  "objective": "",
+  "prerequisites": [],
+  "title": "Light・Shadow"
+}
