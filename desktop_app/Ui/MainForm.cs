@@ -14,6 +14,7 @@ namespace CgPracticalLab
     public sealed class MainForm : Form
     {
         private readonly AppState _state;
+        private readonly SetupTab _setupTab;
         private readonly DashboardTab _dashboardTab;
         private readonly List<NavButton> _navButtons = new List<NavButton>();
         private readonly Dictionary<NavButton, Control> _pages =
@@ -23,7 +24,7 @@ namespace CgPracticalLab
         {
             _state = AppState.Load();
 
-            Text = "CG PRACTICAL LAB";
+            Text = "CG PRACTICAL LAB " + AppVersion.Display;
             Font = Theme.BaseFont;
             BackColor = Theme.Background;
             ForeColor = Theme.Text;
@@ -60,12 +61,12 @@ namespace CgPracticalLab
             };
             root.Controls.Add(content, 0, 2);
 
-            var setupTab = new SetupTab(_state);
+            _setupTab = new SetupTab(_state);
             _dashboardTab = new DashboardTab(_state);
             var curriculumTab = new CurriculumTab(_state);
             var introTab = new IntroTab();
 
-            AddPage(content, "セットアップ", setupTab);
+            AddPage(content, "セットアップ", _setupTab);
             AddPage(content, "ダッシュボード", _dashboardTab);
             AddPage(content, "カリキュラム", curriculumTab);
             AddPage(content, "はじめに", introTab);
@@ -105,7 +106,7 @@ namespace CgPracticalLab
             titleBlock.Controls.Add(title, 0, 0);
             var subtitle = new Label
             {
-                Text = "初心者向けCG教材 ― Blender / Unity / After Effects",
+                Text = "初心者向けCG教材 ― Blender / Unity / After Effects（" + AppVersion.Display + "）",
                 Font = Theme.SmallFont,
                 ForeColor = Theme.TextMuted,
                 AutoSize = true,
@@ -173,6 +174,13 @@ namespace CgPracticalLab
         {
             base.OnLoad(e);
             _dashboardTab.RefreshData();
+            // exe 単体コピー・zip 未展開起動の検出（v0.1.2）。
+            // 教材なしでも閲覧はできるため、起動自体は止めない。
+            if (_state.Payload.IsPayloadMissing)
+            {
+                PayloadMissingDialog.ShowIfMissing(this, _state);
+                _setupTab.RefreshStatus();
+            }
         }
     }
 }

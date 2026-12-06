@@ -30,7 +30,8 @@ namespace CgPracticalLab.Core
     }
 
     /// <summary>
-    /// 3ホストの progress.json の読み込みと統合。
+    /// 3ホストの進捗ファイル（progress.json / Unity は progress_unity.json）の
+    /// 読み込みと統合。
     /// 形式は2種類ある（統合アプリ hub_app と同じ扱い）:
     ///   (A) Blender / Unity / AE 現行: { lessons: { &lt;lessonId&gt;: { modules:
     ///       { &lt;moduleId&gt;: { status, attempts, cleared_at, manual } } } } }
@@ -64,6 +65,8 @@ namespace CgPracticalLab.Core
             public bool Found;
             public DateTime? LastWriteTime;
             public string Error;
+            /// <summary>フォールバック読み込み等の補足（表示用。無ければ null）。</summary>
+            public string Note;
         }
 
         public ProgressStore(CurriculumIndex index)
@@ -97,15 +100,94 @@ namespace CgPracticalLab.Core
                 return;
             }
             record.Found = true;
-            try
+            string error;
+            if (!TryLoadInto(path, out error))
+            {
+                record.Error = error;
+            }
+            else
             {
                 record.LastWriteTime = File.GetLastWriteTime(path);
+            }
+        }
+
+        /// <summary>
+        /// 新保存先を優先し、無い（または壊れている）場合は旧保存先を読む。
+        /// Unity 進捗の保存先移行（Library 配下 → ドキュメント配下）への対応。
+        /// どちらも無い場合は新保存先を Found=false で記録する。
+        /// </summary>
+        public void LoadFileWithFallback(
+            string domainKey, string primaryPath, string fallbackPath)
+        {
+            var record = new LoadedFile { DomainKey = domainKey, Path = primaryPath };
+            LoadedFiles.Add(record);
+            bool primaryExists = !string.IsNullOrEmpty(primaryPath)
+                && File.Exists(primaryPath);
+            bool fallbackExists = !string.IsNullOrEmpty(fallbackPath)
+                && File.Exists(fallbackPath);
+            if (primaryExists)
+            {
+                record.Found = true;
+                string error;
+                if (TryLoadInto(primaryPath, out error))
+                {
+                    record.LastWriteTime = File.GetLastWriteTime(primaryPath);
+                    return;
+                }
+                if (!fallbackExists)
+                {
+                    record.Error = error;
+                    return;
+                }
+                // 新保存先が壊れている場合は旧保存先で表示を続ける
+                // （Unity 側が次回起動時にバックアップから復旧する）
+                string fallbackError;
+                if (TryLoadInto(fallbackPath, out fallbackError))
+                {
+                    record.Path = fallbackPath;
+                    record.LastWriteTime = File.GetLastWriteTime(fallbackPath);
+                    record.Note =
+                        "新しい保存先の進捗が読めなかったため、旧保存先を表示しています";
+                    return;
+                }
+                record.Error = error;
+                return;
+            }
+            if (fallbackExists)
+            {
+                record.Found = true;
+                record.Path = fallbackPath;
+                string error;
+                if (TryLoadInto(fallbackPath, out error))
+                {
+                    record.LastWriteTime = File.GetLastWriteTime(fallbackPath);
+                    record.Note =
+                        "旧保存先（Library）から読み込みました"
+                        + "（Unity を開くと新しい保存先へ移行されます）";
+                }
+                else
+                {
+                    record.Error = error;
+                }
+                return;
+            }
+            record.Found = false;
+        }
+
+        /// <summary>ファイルを読んで統合する。成功したら true。</summary>
+        private bool TryLoadInto(string path, out string error)
+        {
+            error = null;
+            try
+            {
                 string json = File.ReadAllText(path);
                 MergeJson(json);
+                return true;
             }
             catch (Exception ex)
             {
-                record.Error = ex.Message;
+                error = ex.Message;
+                return false;
             }
         }
 

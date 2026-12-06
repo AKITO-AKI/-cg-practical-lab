@@ -206,16 +206,32 @@ namespace CgPracticalLab
                     string when = file.LastWriteTime.HasValue
                         ? file.LastWriteTime.Value.ToString("yyyy/MM/dd HH:mm")
                         : "-";
-                    lines.Add("・" + domainName + ": " + file.Path + "（更新: " + when + "）");
+                    string line = "・" + domainName + ": " + file.Path
+                        + "（更新: " + when + "）";
+                    if (!string.IsNullOrEmpty(file.Note))
+                    {
+                        line += " ※" + file.Note;
+                    }
+                    lines.Add(line);
                 }
                 else
                 {
                     lines.Add("・" + domainName + ": まだありません（" + file.Path + "）");
                 }
             }
-            if (string.IsNullOrEmpty(_state.Settings.UnityProjectPath))
+            bool unityFound = false;
+            foreach (var file in store.LoadedFiles)
             {
-                lines.Add("※ Unity の進捗は、セットアップタブでプロジェクトを選ぶと表示されます。");
+                if (file.DomainKey == "unity" && file.Found)
+                {
+                    unityFound = true;
+                }
+            }
+            if (!unityFound)
+            {
+                lines.Add("※ Unity の進捗はドキュメント内 CG_Practical_Lab\\progress_unity.json を読みます。"
+                    + "旧保存先（プロジェクト内 Library）の進捗しか無い場合は、"
+                    + "セットアップタブでプロジェクトを選ぶと読み込めます。");
             }
             _filesLabel.Text = string.Join(Environment.NewLine, lines.ToArray());
         }

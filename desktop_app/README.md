@@ -18,6 +18,26 @@
 3ホストのガイドと同じ言葉（「いまやること」「達成条件」「確認する」）で
 案内する。
 
+## v0.1.2（2026-12-06、外部レビュー対応）
+
+- **ペイロード不在ダイアログ**: exe 単体コピー・zip 未展開起動で
+  教材ファイル（01_Blender 等）が見つからない場合、起動時と
+  セットアップ実行時に専用ダイアログで
+  「zipファイルを展開してから、そのフォルダ内のアプリを起動してください。
+  exeだけをコピーしても動きません」と案内し、
+  「展開済みフォルダを選ぶ」からリリースルートを指定して救済できる。
+  選んだフォルダは設定（`releaseRootOverride`）に保存され、
+  次回起動時も優先される。AE の管理者昇格コピー（--ae-copy）へも
+  `--payload-root` で引き継ぐ。不在判定は自己修復ルート
+  （ソースからの ZIP 生成・リポジトリ側フォールバック）も
+  「見つかっている」扱いにし、代替経路では誤警告しない。
+  セットアップタブにも警告バナー＋同じ導線を表示する。
+  教材なしでもカリキュラム閲覧・進捗表示は使えるため、
+  起動自体は止めない。
+- **バージョン統一**: 表示・アセンブリとも v0.1.2
+  （タイトルバー・ヘッダー副題・はじめにタブに表示。
+  正本は csproj の Version、表示は `Ui/AppVersion.cs` 経由）。
+
 ## セットアップの堅牢化（2026-12-06、デモプレイ第2回対応）
 
 Unity プロジェクトが OneDrive 配下にある環境でセットアップが毎回
@@ -115,6 +135,8 @@ desktop_app/
 ├── Ui/
 │   ├── MainForm.cs / AppState.cs / SetupTab.cs / DashboardTab.cs
 │   ├── CurriculumTab.cs / IntroTab.cs
+│   ├── PayloadMissingDialog.cs  ペイロード不在案内（v0.1.2）
+│   ├── AppVersion.cs            表示バージョン（csproj が正本）
 │   ├── Theme.cs              配色・フォントの共通設定
 │   └── Controls.cs           カード・進捗バー・ステップカード等の自前描画部品
 └── Tests/                    Core ロジックの検証ハーネス（下記）
@@ -144,8 +166,8 @@ exe には埋め込まず、**exe の隣のリリースフォルダ構成**か�
 
 | ホスト | 場所 |
 |---|---|
-| Blender | `%APPDATA%\Blender Foundation\Blender\<バージョン>\config\cg_practical_lab\progress.json`（全バージョン分を統合） |
-| Unity | 選択したプロジェクトの `Library\CgPracticalLab\progress.json` |
+| Blender | ドキュメント `CG_Practical_Lab\progress_blender.json`（v0.1.2以降。旧保存先 `%APPDATA%\Blender Foundation\Blender\<バージョン>\config\cg_practical_lab\progress.json` の全バージョン分も互換のため統合して読む） |
+| Unity | ドキュメント `CG_Practical_Lab\progress_unity.json`（無い場合は旧保存先の選択プロジェクト内 `Library\CgPracticalLab\progress.json` をフォールバックで読む） |
 | After Effects | ドキュメント `CG_Practical_Lab\progress.json` |
 
 Blender の場所は `bpy.utils.user_resource("CONFIG")` の実フォルダに

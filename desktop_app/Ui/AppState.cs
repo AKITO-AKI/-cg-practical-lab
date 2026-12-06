@@ -45,23 +45,49 @@ namespace CgPracticalLab
             }
             string appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
             state.Settings = AppSettings.Load(appData);
-            state.Payload = new PayloadResolver(AppContext.BaseDirectory);
+            // 前回ユーザーが選んだ展開済みフォルダがあれば優先する
+            // （無効になっていれば exe の場所からの自動探索へ戻る）
+            state.Payload = new PayloadResolver(
+                AppContext.BaseDirectory, state.Settings.ReleaseRootOverride);
             return state;
+        }
+
+        /// <summary>
+        /// ペイロード不在案内で選ばれたフォルダをリリースルートとして
+        /// 受け付け、設定に保存する。受け付けられなければ false。
+        /// </summary>
+        public bool ApplyReleaseRootPick(string candidate)
+        {
+            if (!Payload.TrySetReleaseRoot(candidate))
+            {
+                return false;
+            }
+            Settings.ReleaseRootOverride = Payload.ReleaseRoot;
+            Settings.Save();
+            return true;
         }
 
         /// <summary>3ホストの進捗ファイルを読み込んだ ProgressStore を作る。</summary>
         public ProgressStore LoadProgress()
         {
             var store = new ProgressStore(Curriculum);
+            // Blender: 新保存先（ドキュメント内 progress_blender.json）を読み、
+            // 旧保存先（Blender設定フォルダ配下）も互換のためマージする
+            string blenderNewPath = ProgressLocations.BlenderProgressPath(MyDocuments);
+            if (blenderNewPath != null)
+            {
+                store.LoadFile("blender", blenderNewPath);
+            }
             foreach (var path in ProgressLocations.BlenderProgressCandidates(RoamingAppData))
             {
                 store.LoadFile("blender", path);
             }
-            string unityPath = ProgressLocations.UnityProgressPath(Settings.UnityProjectPath);
-            if (unityPath != null)
-            {
-                store.LoadFile("unity", unityPath);
-            }
+            // Unity: 新保存先（ドキュメント内 progress_unity.json）を優先し、
+            // 無い場合は旧保存先（プロジェクト内 Library 配下）を読む
+            store.LoadFileWithFallback(
+                "unity",
+                ProgressLocations.UnityProgressPath(MyDocuments),
+                ProgressLocations.UnityLegacyProgressPath(Settings.UnityProjectPath));
             string aePath = ProgressLocations.AeProgressPath(MyDocuments);
             if (aePath != null)
             {

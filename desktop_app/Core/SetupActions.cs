@@ -143,22 +143,31 @@ namespace CgPracticalLab
     /// <summary>
     /// 管理者に昇格した子プロセスとして起動されたときの AE コピー専用モード。
     /// 使い方: CGPracticalLab.exe --ae-copy --result &lt;結果ファイルのパス&gt;
+    ///         [--payload-root &lt;リリースルート&gt;]
     /// 結果ファイルには1行目に OK / ERROR、2行目以降にメッセージを書く。
+    /// --payload-root は、ペイロード不在案内でユーザーが選んだ
+    /// 展開済みフォルダを昇格先へ引き継ぐためのもの（v0.1.2）。
+    /// 省略時は設定ファイルの保存値、それも無ければ exe の場所から探す。
     /// </summary>
     public static class AeCopyMode
     {
         public static int Run(string[] args)
         {
             string resultPath = null;
+            string payloadRoot = null;
             for (int i = 0; i + 1 < args.Length; i++)
             {
                 if (args[i] == "--result")
                 {
                     resultPath = args[i + 1];
                 }
+                else if (args[i] == "--payload-root")
+                {
+                    payloadRoot = args[i + 1];
+                }
             }
             string message;
-            bool ok = TryCopy(out message);
+            bool ok = TryCopy(payloadRoot, out message);
             if (!string.IsNullOrEmpty(resultPath))
             {
                 try
@@ -176,7 +185,7 @@ namespace CgPracticalLab
             return ok ? 0 : 1;
         }
 
-        private static bool TryCopy(out string message)
+        private static bool TryCopy(string payloadRootArg, out string message)
         {
             try
             {
@@ -187,7 +196,8 @@ namespace CgPracticalLab
                     message = "After Effects が見つかりませんでした。";
                     return false;
                 }
-                var payload = new PayloadResolver(AppContext.BaseDirectory);
+                var payload = new PayloadResolver(
+                    AppContext.BaseDirectory, ResolvePayloadRootArg(payloadRootArg));
                 if (!payload.HasAePayload)
                 {
                     message = "AE パネルの教材ファイルが見つかりませんでした: " + payload.AePayloadDir;
@@ -209,21 +219,49 @@ namespace CgPracticalLab
         }
 
         /// <summary>
+        /// --payload-root 引数が無ければ、設定ファイルに保存された
+        /// 展開済みフォルダを使う（どちらも無ければ null＝自動探索）。
+        /// </summary>
+        private static string ResolvePayloadRootArg(string payloadRootArg)
+        {
+            if (!string.IsNullOrEmpty(payloadRootArg))
+            {
+                return payloadRootArg;
+            }
+            try
+            {
+                string appData = Environment.GetFolderPath(
+                    Environment.SpecialFolder.ApplicationData);
+                return AppSettings.Load(appData).ReleaseRootOverride;
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
         /// 親プロセス側: 自分自身を管理者に昇格して --ae-copy で起動し、
         /// 終了を待って結果メッセージを返す。UAC でキャンセルされた場合は
-        /// cancelled=true。
+        /// cancelled=true。payloadRoot は現在のリリースルート
+        /// （ユーザーが選んだ展開済みフォルダを含む）を子へ引き継ぐ。
         /// </summary>
-        public static bool RunElevated(out string message, out bool cancelled)
+        public static bool RunElevated(out string message, out bool cancelled, string payloadRoot = null)
         {
             cancelled = false;
             string resultPath = Path.Combine(
                 Path.GetTempPath(), "cgpl_ae_result_" + Guid.NewGuid().ToString("N") + ".txt");
             try
             {
+                string arguments = "--ae-copy --result \"" + resultPath + "\"";
+                if (!string.IsNullOrEmpty(payloadRoot))
+                {
+                    arguments += " --payload-root \"" + payloadRoot + "\"";
+                }
                 var startInfo = new ProcessStartInfo
                 {
                     FileName = Environment.ProcessPath,
-                    Arguments = "--ae-copy --result \"" + resultPath + "\"",
+                    Arguments = arguments,
                     Verb = "runas",
                     UseShellExecute = true,
                     WindowStyle = ProcessWindowStyle.Hidden,

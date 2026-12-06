@@ -16,15 +16,43 @@ namespace CgPracticalLab.Core
     /// Blender アドオンはインストーラー（windows_setup.ps1）と同じ
     /// 自己修復ルール: 配布 ZIP があればそれを使い、無ければ
     /// ソースフォルダから一時 ZIP を自動生成する。
+    ///
+    /// v0.1.2: exe 単体コピー・zip 未展開起動への対応として、
+    /// ペイロード不在の検出（IsPayloadMissing）と、ユーザーが選んだ
+    /// 展開済みフォルダへの差し替え（TrySetReleaseRoot）を追加した。
+    /// 不在判定は自己修復ルート（ソースからの ZIP 生成・リポジトリ側
+    /// フォールバック）も「見つかっている」として扱うため、
+    /// GitHub ZIP からの実行のような代替経路では誤って警告しない。
     /// </summary>
     public sealed class PayloadResolver
     {
         /// <summary>リリースルート（01_Blender 等を含むフォルダ）。</summary>
         public string ReleaseRoot { get; private set; }
 
+        /// <summary>exe の置き場所（不在案内で「探した場所」を示すため保持）。</summary>
+        public string ExeDirectory { get; private set; }
+
         public PayloadResolver(string exeDirectory)
+            : this(exeDirectory, null)
         {
-            ReleaseRoot = FindReleaseRoot(exeDirectory);
+        }
+
+        /// <summary>
+        /// explicitReleaseRoot（前回ユーザーが選んだ展開済みフォルダ等）が
+        /// 有効なリリースルートならそれを優先し、無効なら exe の場所から探す。
+        /// </summary>
+        public PayloadResolver(string exeDirectory, string explicitReleaseRoot)
+        {
+            ExeDirectory = exeDirectory;
+            string normalized;
+            if (TryNormalizeReleaseRoot(explicitReleaseRoot, out normalized))
+            {
+                ReleaseRoot = normalized;
+            }
+            else
+            {
+                ReleaseRoot = FindReleaseRoot(exeDirectory);
+            }
         }
 
         public static string FindReleaseRoot(string exeDirectory)
@@ -33,23 +61,150 @@ namespace CgPracticalLab.Core
             {
                 return exeDirectory;
             }
-            if (LooksLikeReleaseRoot(exeDirectory))
+            string normalized;
+            if (TryNormalizeReleaseRoot(exeDirectory, out normalized))
             {
-                return exeDirectory;
-            }
-            string parent = Path.GetDirectoryName(exeDirectory.TrimEnd(
-                Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
-            if (!string.IsNullOrEmpty(parent) && LooksLikeReleaseRoot(parent))
-            {
-                return parent;
+                return normalized;
             }
             return exeDirectory;
         }
 
-        private static bool LooksLikeReleaseRoot(string dir)
+        /// <summary>
+        /// フォルダがリリースルートらしいか
+        /// （01_Blender または 03_AfterEffects を直下に持つか）。
+        /// </summary>
+        public static bool IsReleaseRoot(string dir)
         {
+            if (string.IsNullOrEmpty(dir))
+            {
+                return false;
+            }
             return Directory.Exists(Path.Combine(dir, "01_Blender"))
                 || Directory.Exists(Path.Combine(dir, "03_AfterEffects"));
+        }
+
+        /// <summary>
+        /// ユーザーが選んだフォルダをリリースルートへ正規化する。
+        /// 次のどれでも受け付ける:
+        /// ①フォルダ自体がリリースルート（CG_PRACTICAL_LAB_v0.1 等）
+        /// ②リリース内のサブフォルダ（05_DesktopApp 等。親がルート）
+        /// ③リリースフォルダを含む親フォルダ（直下の子がルート）
+        /// どれでもなければ false（normalized は null）。
+        /// </summary>
+        public static bool TryNormalizeReleaseRoot(string candidate, out string normalized)
+        {
+            normalized = null;
+            if (string.IsNullOrEmpty(candidate))
+            {
+                return false;
+            }
+            string dir = candidate.TrimEnd(
+                Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+            if (string.IsNullOrEmpty(dir))
+            {
+                dir = candidate;
+            }
+            if (IsReleaseRoot(dir))
+            {
+                normalized = dir;
+                return true;
+            }
+            string parent = Path.GetDirectoryName(dir);
+            if (!string.IsNullOrEmpty(parent) && IsReleaseRoot(parent))
+            {
+                normalized = parent;
+                return true;
+            }
+            // 展開先の親フォルダを選んだ場合: 直下の子フォルダを探す
+            try
+            {
+                if (Directory.Exists(dir))
+                {
+                    string[] children = Directory.GetDirectories(dir);
+                    Array.Sort(children, StringComparer.OrdinalIgnoreCase);
+                    foreach (var child in children)
+                    {
+                        if (IsReleaseRoot(child))
+                        {
+                            normalized = child;
+                            return true;
+                        }
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                // 列挙できないフォルダは「ルートではない」として扱う
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// 展開済みフォルダの指定を受けてリリースルートを差し替える。
+        /// 正規化できなければ現在の解決は変えずに false を返す。
+        /// </summary>
+        public bool TrySetReleaseRoot(string candidate)
+        {
+            string normalized;
+            if (!TryNormalizeReleaseRoot(candidate, out normalized))
+            {
+                return false;
+            }
+            ReleaseRoot = normalized;
+            return true;
+        }
+
+        /// <summary>
+        /// Blender のペイロードが使える状態か。
+        /// 配布 ZIP があるか、自己修復（ソースからの ZIP 生成）が
+        /// 効く場合は true。
+        /// </summary>
+        public bool HasBlenderPayload
+        {
+            get { return AddonZipPath != null || FindAddonSourceDir() != null; }
+        }
+
+        /// <summary>Unity のペイロードが使える状態か（リポジトリ側フォールバック含む）。</summary>
+        public bool HasUnityPayload
+        {
+            get { return FindUnityPackageDir() != null; }
+        }
+
+        /// <summary>どれか1つでもペイロードが解決できるか。</summary>
+        public bool HasAnyPayload
+        {
+            get { return HasBlenderPayload || HasAePayload || HasUnityPayload; }
+        }
+
+        /// <summary>
+        /// ペイロード不在か（exe 単体コピー・zip 未展開起動の検出）。
+        /// 自己修復ルートで解決できる場合は不在とみなさない。
+        /// </summary>
+        public bool IsPayloadMissing
+        {
+            get { return !HasAnyPayload; }
+        }
+
+        /// <summary>
+        /// 見つかっていないペイロードの説明（不在案内ダイアログ用）。
+        /// 例: "Blender（01_Blender）"。
+        /// </summary>
+        public string[] MissingPayloadDescriptions()
+        {
+            var missing = new System.Collections.Generic.List<string>();
+            if (!HasBlenderPayload)
+            {
+                missing.Add("Blender（01_Blender）");
+            }
+            if (!HasAePayload)
+            {
+                missing.Add("After Effects（03_AfterEffects）");
+            }
+            if (!HasUnityPayload)
+            {
+                missing.Add("Unity（02_Unity）");
+            }
+            return missing.ToArray();
         }
 
         /// <summary>リポジトリ直下（リリースの2つ上）。GitHub 配置での代替探索用。</summary>

@@ -195,6 +195,22 @@ namespace CgPracticalLab.Core
             return result;
         }
 
+        /// <summary>
+        /// Blender（v0.1.2 以降）: ドキュメント\CG_Practical_Lab\progress_blender.json
+        /// （Unity・AEとフォルダを統一し、ファイル名でホストが分かる形。
+        ///   Blender設定フォルダ配下だった旧保存先はBlender更新で
+        ///   進捗が消えたように見えるため移した。旧保存先は
+        ///   BlenderProgressCandidates で互換読み込みする）
+        /// </summary>
+        public static string BlenderProgressPath(string myDocumentsDir)
+        {
+            if (string.IsNullOrEmpty(myDocumentsDir))
+            {
+                return null;
+            }
+            return Path.Combine(myDocumentsDir, "CG_Practical_Lab", "progress_blender.json");
+        }
+
         /// <summary>After Effects: ドキュメント\CG_Practical_Lab\progress.json</summary>
         public static string AeProgressPath(string myDocumentsDir)
         {
@@ -205,8 +221,26 @@ namespace CgPracticalLab.Core
             return Path.Combine(myDocumentsDir, "CG_Practical_Lab", "progress.json");
         }
 
-        /// <summary>Unity: &lt;プロジェクト&gt;\Library\CgPracticalLab\progress.json</summary>
-        public static string UnityProgressPath(string projectDir)
+        /// <summary>
+        /// Unity（v0.1.2 以降）: ドキュメント\CG_Practical_Lab\progress_unity.json
+        /// （After Effects とフォルダを統一し、ファイル名でホストが分かる形。
+        ///   Library 配下だった旧保存先は Library 削除で消えるため移した）
+        /// </summary>
+        public static string UnityProgressPath(string myDocumentsDir)
+        {
+            if (string.IsNullOrEmpty(myDocumentsDir))
+            {
+                return null;
+            }
+            return Path.Combine(myDocumentsDir, "CG_Practical_Lab", "progress_unity.json");
+        }
+
+        /// <summary>
+        /// Unity の旧保存先（v0.1.1 以前）:
+        /// &lt;プロジェクト&gt;\Library\CgPracticalLab\progress.json
+        /// 新保存先が無い場合のフォールバック読み込みに使う。
+        /// </summary>
+        public static string UnityLegacyProgressPath(string projectDir)
         {
             if (string.IsNullOrEmpty(projectDir))
             {

@@ -14,6 +14,13 @@ namespace CgPracticalLab.Core
         [JsonPropertyName("unityProjectPath")]
         public string UnityProjectPath { get; set; }
 
+        /// <summary>
+        /// ペイロード不在案内でユーザーが選んだ展開済みフォルダ
+        /// （リリースルート）。次回起動時もこの場所を優先して探す。
+        /// </summary>
+        [JsonPropertyName("releaseRootOverride")]
+        public string ReleaseRootOverride { get; set; }
+
         [JsonIgnore]
         public string FilePath { get; private set; }
 
@@ -35,6 +42,7 @@ namespace CgPracticalLab.Core
                     if (loaded != null)
                     {
                         settings.UnityProjectPath = loaded.UnityProjectPath;
+                        settings.ReleaseRootOverride = loaded.ReleaseRootOverride;
                     }
                 }
             }

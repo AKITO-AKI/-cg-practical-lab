@@ -30,8 +30,12 @@ namespace CgPracticalLab
             Controls.Add(_flow);
 
             var title = UiFactory.Title("CG PRACTICAL LAB へようこそ");
-            title.Margin = new Padding(0, 0, 0, 12);
+            title.Margin = new Padding(0, 0, 0, 2);
             _flow.Controls.Add(title);
+
+            var version = UiFactory.SmallMuted("バージョン " + AppVersion.Display);
+            version.Margin = new Padding(0, 0, 0, 12);
+            _flow.Controls.Add(version);
 
             _flow.Controls.Add(BuildCard(
                 "これは何？",
@@ -68,12 +72,18 @@ namespace CgPracticalLab
 
             _flow.Controls.Add(BuildCard(
                 "進捗ファイルの場所",
-                "- Blender: Blender のユーザーフォルダ内 config\\cg_practical_lab\\progress.json" + Environment.NewLine +
-                "- Unity: プロジェクト内 Library\\CgPracticalLab\\progress.json" + Environment.NewLine +
+                "- Blender: ドキュメントフォルダ内 CG_Practical_Lab\\progress_blender.json"
+                + "（旧バージョンの進捗が Blender のユーザーフォルダ内にある場合は、Blender を開いたときに自動で移行されます）" + Environment.NewLine +
+                "- Unity: ドキュメントフォルダ内 CG_Practical_Lab\\progress_unity.json"
+                + "（旧バージョンの進捗がプロジェクト内 Library にある場合は、Unity を開いたときに自動で移行されます）" + Environment.NewLine +
                 "- After Effects: ドキュメントフォルダ内 CG_Practical_Lab\\progress.json"));
 
             _flow.Controls.Add(BuildCard(
                 "困ったときは",
+                "- 「教材ファイルが見つかりません」と出たら、zipファイルを展開してから、そのフォルダ内の" +
+                "アプリを起動してください（exeだけをコピーしても動きません）。" +
+                "展開済みの場合は、案内ダイアログやセットアップタブの「展開済みフォルダを選ぶ」から" +
+                "展開したフォルダを指定できます。" + Environment.NewLine +
                 "- セットアップが失敗したら、まず対象のソフト（Unity / After Effects / Blender）を閉じて、" +
                 "もう一度実行してください。Unity のプロジェクトが OneDrive の中にある場合は、" +
                 "OneDrive の同期を一時停止するか、プロジェクトを OneDrive の外へ移すと安定します。" + Environment.NewLine +

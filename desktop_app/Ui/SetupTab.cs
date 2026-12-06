@@ -18,6 +18,8 @@ namespace CgPracticalLab
     {
         private readonly AppState _state;
 
+        private Panel _payloadWarning;
+        private Label _payloadWarningText;
         private StepCard _blenderCard;
         private StepCard _aeCard;
         private StepCard _unityCard;
@@ -75,10 +77,11 @@ namespace CgPracticalLab
             {
                 Dock = DockStyle.Fill,
                 ColumnCount = 1,
-                RowCount = 5,
+                RowCount = 6,
                 Padding = new Padding(18, 14, 18, 14),
                 BackColor = Theme.Background,
             };
+            root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
@@ -97,6 +100,44 @@ namespace CgPracticalLab
             intro.Margin = new Padding(0, 0, 0, 12);
             root.Controls.Add(intro, 0, 1);
             root.Resize += (sender, e) => UiFactory.WrapTo(intro, root, 36);
+
+            // ---- ペイロード不在の警告（v0.1.2） ----
+            _payloadWarning = new Panel
+            {
+                Dock = DockStyle.Top,
+                AutoSize = true,
+                BackColor = Theme.Surface,
+                BorderStyle = BorderStyle.FixedSingle,
+                Padding = new Padding(12, 10, 12, 10),
+                Margin = new Padding(0, 0, 0, 12),
+                Visible = false,
+            };
+            var warningTable = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 2,
+                RowCount = 1,
+                AutoSize = true,
+                BackColor = Theme.Surface,
+            };
+            warningTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+            warningTable.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            _payloadWarningText = new Label
+            {
+                Font = Theme.BaseFont,
+                ForeColor = Theme.Warn,
+                AutoSize = true,
+                Margin = new Padding(0, 4, 12, 0),
+            };
+            warningTable.Controls.Add(_payloadWarningText, 0, 0);
+            var pickPayloadButton = UiFactory.SecondaryButton("展開済みフォルダを選ぶ");
+            pickPayloadButton.Click += OnPickPayloadFolder;
+            warningTable.Controls.Add(pickPayloadButton, 1, 0);
+            _payloadWarning.Controls.Add(warningTable);
+            root.Controls.Add(_payloadWarning, 0, 2);
+            root.Resize += (sender, e) =>
+                _payloadWarningText.MaximumSize = new Size(
+                    Math.Max(60, root.ClientSize.Width - 36 - 24 - 190), 0);
 
             // ---- 3ステップの状態カード ----
             var steps = new TableLayoutPanel
@@ -119,7 +160,7 @@ namespace CgPracticalLab
             steps.Controls.Add(_blenderCard, 0, 0);
             steps.Controls.Add(_aeCard, 1, 0);
             steps.Controls.Add(_unityCard, 2, 0);
-            root.Controls.Add(steps, 0, 2);
+            root.Controls.Add(steps, 0, 3);
 
             // ---- 実行カード（Unity プロジェクト選択＋実行ボタン） ----
             var actionCard = new CardPanel
@@ -183,7 +224,7 @@ namespace CgPracticalLab
             _runButton.Click += OnRunSetup;
             actionTable.Controls.Add(_runButton, 0, 3);
             actionTable.SetColumnSpan(_runButton, 3);
-            root.Controls.Add(actionCard, 0, 3);
+            root.Controls.Add(actionCard, 0, 4);
 
             // ---- ログカード ----
             var logCard = new CardPanel
@@ -215,12 +256,13 @@ namespace CgPracticalLab
             };
             logTable.Controls.Add(_logBox, 0, 1);
             logCard.Controls.Add(logTable);
-            root.Controls.Add(logCard, 0, 4);
+            root.Controls.Add(logCard, 0, 5);
         }
 
         /// <summary>検出状態をステップカードの補足へ反映する（実行結果は消さない）。</summary>
         public void RefreshStatus()
         {
+            RefreshPayloadWarning();
             string programFiles = _state.ProgramFiles;
 
             string blenderExe = HostDetection.FindBlender(programFiles);
@@ -272,6 +314,34 @@ namespace CgPracticalLab
             }
 
             RefreshProjectHint();
+        }
+
+        /// <summary>
+        /// ペイロード不在の警告バナーを更新する（v0.1.2）。
+        /// 不在のときだけ表示し、「展開済みフォルダを選ぶ」への導線を出す。
+        /// </summary>
+        private void RefreshPayloadWarning()
+        {
+            bool missing = _state.Payload.IsPayloadMissing;
+            _payloadWarning.Visible = missing;
+            if (missing)
+            {
+                _payloadWarningText.Text =
+                    "教材ファイルが見つかりません。zipファイルを展開してから、そのフォルダ内のアプリを" +
+                    "起動してください（exeだけをコピーしても動きません）。" +
+                    "展開済みの場合は右のボタンからフォルダを選んでください。";
+            }
+        }
+
+        private void OnPickPayloadFolder(object sender, EventArgs e)
+        {
+            bool resolved = PayloadMissingDialog.ShowIfMissing(this, _state);
+            RefreshStatus();
+            if (resolved)
+            {
+                Log("教材フォルダを指定しました: " + _state.Payload.ReleaseRoot);
+                Log("「セットアップを実行」を押してください。");
+            }
         }
 
         /// <summary>Unity プロジェクトに関する事前注意（OneDrive／起動中）を表示する。</summary>
@@ -329,6 +399,20 @@ namespace CgPracticalLab
 
         private async void OnRunSetup(object sender, EventArgs e)
         {
+            // ペイロード不在なら、失敗ログを並べる前に案内ダイアログで救済する
+            if (_state.Payload.IsPayloadMissing)
+            {
+                bool resolved = PayloadMissingDialog.ShowIfMissing(this, _state);
+                RefreshStatus();
+                if (!resolved)
+                {
+                    Log("教材ファイルが見つからないため、セットアップを開始できませんでした。");
+                    Log("zipファイルを展開して、そのフォルダ内のアプリを起動するか、");
+                    Log("上の「展開済みフォルダを選ぶ」から展開したフォルダを指定してください。");
+                    return;
+                }
+                Log("教材フォルダを指定しました: " + _state.Payload.ReleaseRoot);
+            }
             _runButton.Enabled = false;
             _browseButton.Enabled = false;
             try
@@ -408,7 +492,7 @@ namespace CgPracticalLab
                 if (zipPath == null)
                 {
                     Log("アドオンの ZIP もソースフォルダも見つかりませんでした。");
-                    Log("配布しているリリース ZIP 一式を展開したフォルダから実行してください。");
+                    Log("配布しているリリース ZIP 一式を展開したフォルダから実行するか、上の「展開済みフォルダを選ぶ」から展開したフォルダを指定してください。");
                     return StepOutcome.Failed("教材ファイルが見つかりませんでした", "アドオンが見つかりません");
                 }
                 if (builtFromSource)
@@ -475,7 +559,7 @@ namespace CgPracticalLab
             if (!_state.Payload.HasAePayload)
             {
                 Log("AE パネルの教材ファイルが見つかりませんでした: " + _state.Payload.AePayloadDir);
-                Log("配布しているリリース ZIP 一式を展開したフォルダから実行してください。");
+                Log("配布しているリリース ZIP 一式を展開したフォルダから実行するか、上の「展開済みフォルダを選ぶ」から展開したフォルダを指定してください。");
                 return StepOutcome.Failed("教材ファイルが見つかりませんでした", "教材ファイルが見つかりません");
             }
             if (SetupActions.IsAdmin())
@@ -507,7 +591,9 @@ namespace CgPracticalLab
             Log("（キャンセルしても、After Effects 以外はそのままセットアップできます）");
             string message = "";
             bool cancelled = false;
-            bool ok = await Task.Run(() => AeCopyMode.RunElevated(out message, out cancelled));
+            string payloadRoot = _state.Payload.ReleaseRoot;
+            bool ok = await Task.Run(() =>
+                AeCopyMode.RunElevated(out message, out cancelled, payloadRoot));
             if (ok)
             {
                 foreach (var line in (message ?? "").Split(new[] { "\r\n", "\n" }, StringSplitOptions.None))
@@ -577,7 +663,7 @@ namespace CgPracticalLab
             if (packageDir == null)
             {
                 Log("Unity パッケージが見つかりませんでした。");
-                Log("配布しているリリース ZIP 一式を展開したフォルダから実行してください。");
+                Log("配布しているリリース ZIP 一式を展開したフォルダから実行するか、上の「展開済みフォルダを選ぶ」から展開したフォルダを指定してください。");
                 return StepOutcome.Failed("教材パッケージが見つかりませんでした", "パッケージが見つかりません");
             }
             try

@@ -35,6 +35,7 @@ namespace CgPracticalLab.CoreTests
             TestCurriculumTotals(index);
             TestMergeRules(index);
             TestProgressLocations();
+            TestUnityProgressFallback(index);
             TestDetection();
             TestAddonZipBuild();
             TestFileOps();
@@ -42,6 +43,7 @@ namespace CgPracticalLab.CoreTests
             TestRetryAndAttributes();
             TestSetupChecks();
             TestFriendlyErrors();
+            TestPayloadResolution();
             TestSettingsRoundtrip();
 
             Console.WriteLine();
@@ -179,16 +181,119 @@ namespace CgPracticalLab.CoreTests
                     "blender progress candidates == 2 versions (actual " + candidates.Count + ")");
                 Check(candidates.Exists(c => c.Contains("5.3")), "candidates include 5.3");
 
+                string blenderNew = ProgressLocations.BlenderProgressPath(Path.Combine(root, "Docs"));
+                Check(blenderNew != null && blenderNew.EndsWith(
+                        Path.Combine("CG_Practical_Lab", "progress_blender.json")),
+                    "blender progress path shape (documents/progress_blender.json)");
+                Check(ProgressLocations.BlenderProgressPath("") == null,
+                    "blender progress path is null without documents dir");
+
                 string ae = ProgressLocations.AeProgressPath(Path.Combine(root, "Docs"));
                 Check(ae != null && ae.EndsWith(Path.Combine("CG_Practical_Lab", "progress.json")),
                     "ae progress path shape");
 
-                string unity = ProgressLocations.UnityProgressPath(Path.Combine(root, "Proj"));
+                string unity = ProgressLocations.UnityProgressPath(Path.Combine(root, "Docs"));
                 Check(unity != null && unity.EndsWith(
-                        Path.Combine("Library", "CgPracticalLab", "progress.json")),
-                    "unity progress path shape");
+                        Path.Combine("CG_Practical_Lab", "progress_unity.json")),
+                    "unity progress path shape (documents/progress_unity.json)");
                 Check(ProgressLocations.UnityProgressPath("") == null,
-                    "unity progress path is null without project");
+                    "unity progress path is null without documents dir");
+
+                string unityLegacy = ProgressLocations.UnityLegacyProgressPath(
+                    Path.Combine(root, "Proj"));
+                Check(unityLegacy != null && unityLegacy.EndsWith(
+                        Path.Combine("Library", "CgPracticalLab", "progress.json")),
+                    "unity legacy progress path shape (Library)");
+                Check(ProgressLocations.UnityLegacyProgressPath("") == null,
+                    "unity legacy progress path is null without project");
+            }
+            finally
+            {
+                Directory.Delete(root, true);
+            }
+        }
+
+        // ---------------- Unity 進捗の新保存先と旧保存先フォールバック ----------------
+
+        private static string UnityProgressJson(
+            string moduleId, string status, int attempts, bool withSchemaVersion)
+        {
+            string schema = withSchemaVersion
+                ? "\"schema_version\":1,\"host\":\"unity\",\"lab_version\":\"v0.1.2\","
+                : "";
+            return "{" + schema + "\"course_id\":\"cg_practical_lab\",\"lessons\":{"
+                + "\"UN-00\":{\"status\":\"IN_PROGRESS\",\"modules\":{"
+                + "\"" + moduleId + "\":{\"status\":\"" + status
+                + "\",\"attempts\":" + attempts
+                + ",\"cleared_at\":\"2026-01-03T00:00:00Z\",\"manual\":false}}}}}";
+        }
+
+        private static void TestUnityProgressFallback(CurriculumIndex index)
+        {
+            string root = NewTempDir();
+            try
+            {
+                string docs = Path.Combine(root, "Docs");
+                string project = Path.Combine(root, "Proj");
+                string primary = ProgressLocations.UnityProgressPath(docs);
+                string legacy = ProgressLocations.UnityLegacyProgressPath(project);
+
+                // (a) 旧保存先しか無い場合は旧保存先を読む
+                Touch(legacy);
+                File.WriteAllText(legacy,
+                    UnityProgressJson("UN-00-01", "CLEARED", 2, false));
+                var storeA = new ProgressStore(index);
+                storeA.LoadFileWithFallback("unity", primary, legacy);
+                Check(storeA.StatusOf("UN-00-01") == "CLEARED",
+                    "unity fallback: legacy-only progress is loaded");
+                var recordA = storeA.LoadedFiles[0];
+                Check(recordA.Found && recordA.Path == legacy
+                        && recordA.Error == null && recordA.Note != null,
+                    "unity fallback: legacy record carries path and note");
+
+                // (b) 両方ある場合は新保存先を優先し、旧保存先は読まない
+                Touch(primary);
+                File.WriteAllText(primary,
+                    UnityProgressJson("UN-00-02", "CLEARED", 1, true));
+                var storeB = new ProgressStore(index);
+                storeB.LoadFileWithFallback("unity", primary, legacy);
+                Check(storeB.StatusOf("UN-00-02") == "CLEARED",
+                    "unity fallback: primary progress is loaded");
+                Check(storeB.StatusOf("UN-00-01") == "NOT_STARTED",
+                    "unity fallback: legacy is not merged when primary exists");
+                var recordB = storeB.LoadedFiles[0];
+                Check(recordB.Found && recordB.Path == primary
+                        && recordB.Error == null && recordB.Note == null,
+                    "unity fallback: primary record has no fallback note");
+
+                // (c) 新保存先が壊れている場合は旧保存先で表示を続ける
+                File.WriteAllText(primary, "{\"lessons\": {\"UN-00\": ");
+                var storeC = new ProgressStore(index);
+                storeC.LoadFileWithFallback("unity", primary, legacy);
+                Check(storeC.StatusOf("UN-00-01") == "CLEARED",
+                    "unity fallback: corrupt primary falls back to legacy");
+                var recordC = storeC.LoadedFiles[0];
+                Check(recordC.Found && recordC.Path == legacy
+                        && recordC.Error == null && recordC.Note != null,
+                    "unity fallback: corrupt primary record points at legacy");
+
+                // (d) どちらも無い場合は新保存先を未発見として記録する
+                File.Delete(primary);
+                File.Delete(legacy);
+                var storeD = new ProgressStore(index);
+                storeD.LoadFileWithFallback("unity", primary, legacy);
+                var recordD = storeD.LoadedFiles[0];
+                Check(!recordD.Found && recordD.Path == primary
+                        && recordD.Error == null,
+                    "unity fallback: missing files record primary as not found");
+
+                // (e) schema_version の有無によらず進捗形式として読める
+                var storeE = new ProgressStore(index);
+                storeE.MergeJson(UnityProgressJson("UN-00-03", "IN_PROGRESS", 1, true));
+                storeE.MergeJson(UnityProgressJson("UN-00-04", "CLEARED", 1, false));
+                Check(storeE.StatusOf("UN-00-03") == "IN_PROGRESS"
+                        && storeE.StatusOf("UN-00-04") == "CLEARED",
+                    "unity fallback: progress parses with and without schema_version");
             }
             finally
             {
@@ -527,6 +632,122 @@ namespace CgPracticalLab.CoreTests
                 "friendly: detail keeps exception type and message for log");
         }
 
+        // ---------------- ペイロード解決・不在検出（v0.1.2） ----------------
+
+        private static void TestPayloadResolution()
+        {
+            string root = NewTempDir();
+            try
+            {
+                // 正常なリリース配置: <release>/05_DesktopApp/CGPracticalLab.exe
+                string release = Path.Combine(root, "CG_PRACTICAL_LAB_v0.1");
+                string exeDir = Path.Combine(release, "05_DesktopApp");
+                Touch(Path.Combine(release, "01_Blender", "blender_practical_lab.zip"));
+                Touch(Path.Combine(release, "03_AfterEffects", "CG_Practical_Lab.jsx"));
+                Touch(Path.Combine(release, "02_Unity", "com.cg-practical-lab.unity", "package.json"));
+                Directory.CreateDirectory(exeDir);
+
+                var ok = new PayloadResolver(exeDir);
+                Check(ok.ReleaseRoot == release,
+                    "payload: release root found from 05_DesktopApp (actual " + ok.ReleaseRoot + ")");
+                Check(!ok.IsPayloadMissing && ok.HasAnyPayload,
+                    "payload: full release is not missing");
+                Check(ok.HasBlenderPayload && ok.HasAePayload && ok.HasUnityPayload,
+                    "payload: all three payloads detected");
+                Check(ok.MissingPayloadDescriptions().Length == 0,
+                    "payload: no missing descriptions for full release");
+
+                // exe をリリース直下に置いた配置
+                var atRoot = new PayloadResolver(release);
+                Check(atRoot.ReleaseRoot == release && !atRoot.IsPayloadMissing,
+                    "payload: exe at release root resolves");
+
+                // exe 単体コピー（兄弟フォルダ無し）→ 不在検出
+                string lone = Path.Combine(root, "Desktop");
+                Directory.CreateDirectory(lone);
+                var missing = new PayloadResolver(lone);
+                Check(missing.IsPayloadMissing,
+                    "payload: lone exe copy is detected as missing");
+                Check(missing.MissingPayloadDescriptions().Length == 3,
+                    "payload: lone exe reports all 3 payloads missing (actual " +
+                    missing.MissingPayloadDescriptions().Length + ")");
+
+                // フォルダ選択による救済: ルート自体を選ぶ
+                Check(missing.TrySetReleaseRoot(release) && !missing.IsPayloadMissing,
+                    "payload: picking the release root resolves the payload");
+                Check(missing.ReleaseRoot == release,
+                    "payload: release root updated after pick");
+
+                // 救済: 05_DesktopApp を選んでも親へ正規化される
+                var viaSub = new PayloadResolver(lone);
+                Check(viaSub.TrySetReleaseRoot(exeDir) && viaSub.ReleaseRoot == release,
+                    "payload: picking 05_DesktopApp normalizes to its parent root");
+
+                // 救済: 展開先の親フォルダを選んでも子のルートへ正規化される
+                var viaParent = new PayloadResolver(lone);
+                Check(viaParent.TrySetReleaseRoot(root) && viaParent.ReleaseRoot == release,
+                    "payload: picking the parent folder finds the child release root");
+
+                // 無関係なフォルダは受け付けず、解決は変わらない
+                string unrelated = Path.Combine(root, "unrelated");
+                Directory.CreateDirectory(unrelated);
+                var rejected = new PayloadResolver(lone);
+                Check(!rejected.TrySetReleaseRoot(unrelated) && rejected.IsPayloadMissing,
+                    "payload: unrelated folder is rejected and stays missing");
+                Check(!rejected.TrySetReleaseRoot(null) && !rejected.TrySetReleaseRoot(""),
+                    "payload: null/empty folder is rejected");
+
+                // 明示ルート（前回選択の復元）: 有効なら優先、無効なら自動探索へ戻る
+                var restored = new PayloadResolver(lone, release);
+                Check(restored.ReleaseRoot == release && !restored.IsPayloadMissing,
+                    "payload: explicit release root (saved pick) is honored");
+                var staleOverride = new PayloadResolver(exeDir, unrelated);
+                Check(staleOverride.ReleaseRoot == release && !staleOverride.IsPayloadMissing,
+                    "payload: stale explicit root falls back to auto-detection");
+
+                // 自己修復ルート: 配布 ZIP が無くてもソースフォルダがあれば
+                // Blender ペイロードは「見つかっている」扱い（不在案内を出さない）
+                string srcRelease = Path.Combine(root, "src-release");
+                Touch(Path.Combine(srcRelease, "01_Blender", "blender_practical_lab", "__init__.py"));
+                string srcExe = Path.Combine(srcRelease, "05_DesktopApp");
+                Directory.CreateDirectory(srcExe);
+                var selfHeal = new PayloadResolver(srcExe);
+                Check(selfHeal.HasBlenderPayload,
+                    "payload: source folder counts as blender payload (self-heal)");
+                Check(!selfHeal.IsPayloadMissing,
+                    "payload: self-heal route suppresses the missing dialog");
+                Check(selfHeal.MissingPayloadDescriptions().Length == 2,
+                    "payload: self-heal release still reports AE/Unity missing (actual " +
+                    selfHeal.MissingPayloadDescriptions().Length + ")");
+
+                // フォルダだけあって中身が空の壊れた展開 → 不在として検出
+                string emptyRelease = Path.Combine(root, "empty-release");
+                Directory.CreateDirectory(Path.Combine(emptyRelease, "01_Blender"));
+                Directory.CreateDirectory(Path.Combine(emptyRelease, "03_AfterEffects"));
+                string emptyExe = Path.Combine(emptyRelease, "05_DesktopApp");
+                Directory.CreateDirectory(emptyExe);
+                var empty = new PayloadResolver(emptyExe);
+                Check(empty.ReleaseRoot == emptyRelease && empty.IsPayloadMissing,
+                    "payload: empty payload folders count as missing (broken extract)");
+
+                // IsReleaseRoot / TryNormalizeReleaseRoot の直接検証
+                Check(PayloadResolver.IsReleaseRoot(release), "payload: IsReleaseRoot true for release");
+                Check(!PayloadResolver.IsReleaseRoot(lone), "payload: IsReleaseRoot false for lone dir");
+                Check(!PayloadResolver.IsReleaseRoot(null), "payload: IsReleaseRoot false for null");
+                string normalized;
+                Check(PayloadResolver.TryNormalizeReleaseRoot(exeDir, out normalized) &&
+                      normalized == release,
+                    "payload: TryNormalizeReleaseRoot maps 05_DesktopApp to root");
+                Check(!PayloadResolver.TryNormalizeReleaseRoot(unrelated, out normalized) &&
+                      normalized == null,
+                    "payload: TryNormalizeReleaseRoot rejects unrelated folder");
+            }
+            finally
+            {
+                FileOps.TryDeleteDirectory(root);
+            }
+        }
+
         // ---------------- 設定の往復 ----------------
 
         private static void TestSettingsRoundtrip()
@@ -536,10 +757,13 @@ namespace CgPracticalLab.CoreTests
             {
                 var settings = AppSettings.Load(root);
                 settings.UnityProjectPath = Path.Combine(root, "MyProject");
+                settings.ReleaseRootOverride = Path.Combine(root, "CG_PRACTICAL_LAB_v0.1");
                 settings.Save();
                 var loaded = AppSettings.Load(root);
                 Check(loaded.UnityProjectPath == settings.UnityProjectPath,
                     "settings roundtrip (unityProjectPath)");
+                Check(loaded.ReleaseRootOverride == settings.ReleaseRootOverride,
+                    "settings roundtrip (releaseRootOverride)");
                 Check(File.Exists(Path.Combine(
                         root, "CGPracticalLab", "settings.json")),
                     "settings file at %APPDATA%/CGPracticalLab/settings.json");
