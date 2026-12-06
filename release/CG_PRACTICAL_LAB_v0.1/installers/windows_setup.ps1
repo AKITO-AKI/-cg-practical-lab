@@ -437,22 +437,54 @@ function Step-Unity {
             return
         }
     }
+    # 事前チェック：Unity 起動中・OneDrive 配下
+    if (Test-Path -LiteralPath (Join-Path $project 'Temp\UnityLockfile') -PathType Leaf) {
+        Write-Log 'Unity Editor がこのプロジェクトを開いているようです。' 'Yellow'
+        Write-Log 'Unity を閉じてから、もう一度実行してください。'
+        $script:ResultUnity = 'スキップ（Unity起動中）'
+        return
+    }
+    if ($project -match '\\OneDrive\\') {
+        Write-Log '注意: プロジェクトが OneDrive 配下にあります。' 'Yellow'
+        Write-Log '同期中はコピーが失敗しやすいので、OneDrive の同期を'
+        Write-Log '一時停止するか、プロジェクトを OneDrive 外へ移すのがおすすめです。'
+    }
+    # ステージング＋入れ替え方式：失敗しても既存パッケージを壊さない
+    $staging = Join-Path $packagesDir 'com.cg-practical-lab.unity.cgpl-staging'
+    $backup  = Join-Path $packagesDir 'com.cg-practical-lab.unity.cgpl-backup'
     try {
         if (-not (Test-Path -LiteralPath $packagesDir -PathType Container)) {
             New-Item -ItemType Directory -Path $packagesDir -Force | Out-Null
         }
-        if (Test-Path -LiteralPath $dest) {
-            # 消すのは自分がコピーした先だけ
-            Remove-Item -LiteralPath $dest -Recurse -Force -ErrorAction Stop
+        foreach ($tmpDir in @($staging, $backup)) {
+            if (Test-Path -LiteralPath $tmpDir) {
+                Remove-Item -LiteralPath $tmpDir -Recurse -Force -ErrorAction SilentlyContinue
+            }
         }
-        Copy-Item -LiteralPath $src -Destination $dest -Recurse -Force -ErrorAction Stop
+        Copy-Item -LiteralPath $src -Destination $staging -Recurse -Force -ErrorAction Stop
+        if (Test-Path -LiteralPath $dest) {
+            Rename-Item -LiteralPath $dest -NewName 'com.cg-practical-lab.unity.cgpl-backup' -ErrorAction Stop
+        }
+        try {
+            Rename-Item -LiteralPath $staging -NewName 'com.cg-practical-lab.unity' -ErrorAction Stop
+        } catch {
+            # 入れ替えに失敗したら旧パッケージを戻す
+            if (Test-Path -LiteralPath $backup) {
+                Rename-Item -LiteralPath $backup -NewName 'com.cg-practical-lab.unity' -ErrorAction SilentlyContinue
+            }
+            throw
+        }
+        if (Test-Path -LiteralPath $backup) {
+            Remove-Item -LiteralPath $backup -Recurse -Force -ErrorAction SilentlyContinue
+        }
         Write-Log ('完了しました: ' + $dest) 'Green'
         Write-Log 'Unity Editor でプロジェクトを開き、メニュー'
         Write-Log '「Window > PRACTICAL LAB」からウィンドウを開いてください。'
         $script:ResultUnity = '完了'
     } catch {
         Write-Log ('コピーに失敗しました: ' + $_.Exception.Message) 'Red'
-        Write-Log 'お手数ですが 00_はじめに.md の'
+        Write-Log 'Unity を閉じているか、OneDrive の同期が止まっているか確認して、'
+        Write-Log 'もう一度実行してください。それでも駄目な場合は 00_はじめに.md の'
         Write-Log '「手動で入れる場合（Unity）」の3ステップをお試しください。'
         $script:ResultUnity = '失敗（手動手順をご覧ください）'
     }

@@ -236,14 +236,34 @@ step_unity() {
       return 0
     fi
   fi
+  # 事前チェック：Unity 起動中
+  if [ -f "$project/Temp/UnityLockfile" ]; then
+    echo "Unity Editor がこのプロジェクトを開いているようです。"
+    echo "Unity を閉じてから、もう一度実行してください。"
+    RESULT_UNITY="スキップ（Unity起動中）"
+    return 0
+  fi
+  # ステージング＋入れ替え方式：失敗しても既存パッケージを壊さない
   mkdir -p "$project/Packages"
-  rm -rf "$dest"
-  if cp -R "$unity_src" "$dest"; then
-    echo "完了しました: $dest"
-    echo "Unity Editor でプロジェクトを開き、メニュー"
-    echo "「Window > PRACTICAL LAB」からウィンドウを開いてください。"
-    RESULT_UNITY="完了"
+  local staging="$project/Packages/com.cg-practical-lab.unity.cgpl-staging"
+  local backup="$project/Packages/com.cg-practical-lab.unity.cgpl-backup"
+  rm -rf "$staging" "$backup"
+  if cp -R "$unity_src" "$staging"; then
+    if [ -d "$dest" ]; then mv "$dest" "$backup"; fi
+    if mv "$staging" "$dest"; then
+      rm -rf "$backup"
+      echo "完了しました: $dest"
+      echo "Unity Editor でプロジェクトを開き、メニュー"
+      echo "「Window > PRACTICAL LAB」からウィンドウを開いてください。"
+      RESULT_UNITY="完了"
+    else
+      if [ -d "$backup" ]; then mv "$backup" "$dest"; fi
+      echo "コピーに失敗しました。Unity を閉じているか確認して再実行するか、"
+      echo "00_はじめに.md の「手動で入れる場合（Unity）」をお試しください。"
+      RESULT_UNITY="失敗（手動手順をご覧ください）"
+    fi
   else
+    rm -rf "$staging"
     echo "コピーに失敗しました。お手数ですが 00_はじめに.md の"
     echo "「手動で入れる場合（Unity）」の3ステップをお試しください。"
     RESULT_UNITY="失敗（手動手順をご覧ください）"
