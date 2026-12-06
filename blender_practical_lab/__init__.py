@@ -1,8 +1,8 @@
 bl_info = {
     "name": "CG PRACTICAL LAB",
     "author": "CG PRACTICAL LAB Project",
-    "version": (0, 1, 0),
-    "blender": (4, 5, 0),
+    "version": (0, 1, 2),
+    "blender": (5, 3, 0),
     "location": "3D Viewport > Sidebar > PRACTICAL LAB",
     "description": "実操作で学ぶ初心者向けチュートリアル（Guided形式）",
     "category": "3D View",

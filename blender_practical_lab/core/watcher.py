@@ -25,7 +25,7 @@ try:
 except Exception:  # スタブ環境など
     bmesh = None
 
-from . import detection, progress as progress_mod, session as session_mod
+from . import detection, identity, progress as progress_mod, session as session_mod
 
 _POLL_INTERVAL = 0.3
 
@@ -182,12 +182,14 @@ def build_snapshot(context, session=None, module_id=""):
     """現在のシーン状態を detection 用スナップショットへ変換する。"""
     objects = {}
     keyframe_total = 0
+    collections = list(getattr(bpy.data, "collections", []) or [])
     for obj in list(getattr(bpy.data, "objects", []) or []):
         try:
             hidden = False
             hide_get = getattr(obj, "hide_get", None)
             if callable(hide_get):
                 hidden = bool(hide_get())
+            descriptor = identity.descriptor_from_object(obj, collections)
             objects[str(obj.name)] = {
                 "type": str(getattr(obj, "type", "")),
                 "location": _vec(getattr(obj, "location", None)),
@@ -198,6 +200,12 @@ def build_snapshot(context, session=None, module_id=""):
                     for m in (getattr(obj, "modifiers", []) or [])
                 ],
                 "hidden": hidden,
+                # 名前非依存な特定のための記述子情報
+                "verts": descriptor.get("verts"),
+                "faces": descriptor.get("faces"),
+                "light_type": descriptor.get("light_type"),
+                "tag": descriptor.get("tag"),
+                "in_practice": descriptor.get("in_practice"),
             }
             keyframe_total += _count_keyframes(obj)
         except Exception:
@@ -291,6 +299,59 @@ def build_snapshot(context, session=None, module_id=""):
     return snapshot
 
 
+def record_observed_from_snapshot(session, module_id, snapshot, context=None):
+    """遷移条件（observed_transition）用の観測値を履歴へ記録する。
+
+    記録するキー: workspace / active_object / area_signature /
+    filepath / pref_show_tooltips。値が取れないキーは記録しない。
+    変化があった場合に True。
+    """
+    if session is None or not module_id:
+        return False
+    changed = False
+    workspace = str(snapshot.get("workspace") or "")
+    if workspace:
+        changed |= session_mod.record_observed(
+            session, module_id, "workspace", workspace
+        )
+    active = snapshot.get("active")
+    if active:
+        info = (snapshot.get("objects") or {}).get(active, {})
+        descriptor = {
+            "name": str(active),
+            "type": info.get("type", ""),
+            "light_type": info.get("light_type"),
+            "verts": info.get("verts"),
+            "faces": info.get("faces"),
+            "tag": info.get("tag"),
+        }
+        changed |= session_mod.record_observed(
+            session, module_id, "active_object", descriptor
+        )
+    area_types = snapshot.get("area_types") or []
+    if area_types:
+        signature = ",".join(sorted(str(t) for t in area_types))
+        changed |= session_mod.record_observed(
+            session, module_id, "area_signature", signature
+        )
+    changed |= session_mod.record_observed(
+        session, module_id, "filepath", str(snapshot.get("filepath") or "")
+    )
+    try:
+        prefs = getattr(context, "preferences", None) if context else None
+        view = getattr(prefs, "view", None) if prefs else None
+        if view is not None and hasattr(view, "show_tooltips"):
+            changed |= session_mod.record_observed(
+                session,
+                module_id,
+                "pref_show_tooltips",
+                bool(view.show_tooltips),
+            )
+    except Exception:
+        pass
+    return changed
+
+
 # ---------------------------------------------------------------------------
 # ポーリング本体
 # ---------------------------------------------------------------------------
@@ -331,17 +392,36 @@ def _poll_inner():
 
     snapshot = build_snapshot(context, session, module_id)
 
-    # 選択履歴の蓄積（選択中＋アクティブ）
+    # 選択履歴の蓄積（選択中＋アクティブ。記述子で保持し、
+    # 名前ではなく型・形状・タグで照合できるようにする）
     history_names = list(snapshot["selected"])
     if snapshot["active"] and snapshot["active"] not in history_names:
         history_names.append(snapshot["active"])
+    history_entries = []
+    for name in history_names:
+        info = snapshot["objects"].get(name, {})
+        history_entries.append(
+            {
+                "name": name,
+                "type": info.get("type", ""),
+                "light_type": info.get("light_type"),
+                "verts": info.get("verts"),
+                "faces": info.get("faces"),
+                "tag": info.get("tag"),
+            }
+        )
     history_changed = session_mod.add_selection_history(
-        session, module_id, history_names
+        session, module_id, history_entries
     )
     if history_changed:
         snapshot["selection_history"] = session_mod.get_selection_history(
             session, module_id
         )
+
+    # 遷移条件（切り替えて戻す）用の観測履歴
+    observed_changed = record_observed_from_snapshot(
+        session, module_id, snapshot, context
+    )
 
     key = (module_id, step_index)
     if _state["key"] != key:
@@ -350,7 +430,7 @@ def _poll_inner():
     baseline = _state["snapshot"]
 
     done = session_mod.get_done_steps(session, module_id)
-    changed = history_changed
+    changed = history_changed or observed_changed
     if step_index not in done:
         result = detection.detect_step(step, baseline, snapshot)
         if result is True:

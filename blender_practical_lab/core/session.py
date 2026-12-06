@@ -10,7 +10,7 @@ import bpy
 from bpy.props import BoolProperty, IntProperty, StringProperty
 from bpy.types import PropertyGroup
 
-from . import loader, progress as progress_mod
+from . import identity, loader, progress as progress_mod
 
 
 class PL_SessionState(PropertyGroup):
@@ -39,14 +39,26 @@ class PL_SessionState(PropertyGroup):
     # done_module_id が現在の Module と一致するときだけ有効。
     done_steps: StringProperty(name="完了した手順(JSON)", default="")
     done_module_id: StringProperty(name="完了手順の対象Module", default="")
-    # この Module の実施中に一度でも選択したオブジェクト名（BL-00-01 の
-    # 「実際に選択した」判定に使う）。history_module_id で対象を区別する。
+    # この Module の実施中に一度でも選択したオブジェクトの記述子
+    # （BL-00-01 の「実際に選択した」判定に使う。名前ではなく
+    # 型・形状・タグで照合するため記述子で保持する）。
+    # history_module_id で対象を区別する。
     selection_history: StringProperty(name="選択履歴(JSON)", default="")
     history_module_id: StringProperty(name="選択履歴の対象Module", default="")
+    # この Module の実施中に観測した状態値の履歴（キーごとに値の列）。
+    # 「切り替えて戻す」系の条件（observed_transition）が、初期状態で
+    # 既に満たされているだけなのか、実際に操作したのかを区別する。
+    # observed_module_id で対象を区別する。
+    observed_states: StringProperty(name="観測状態履歴(JSON)", default="")
+    observed_module_id: StringProperty(name="観測履歴の対象Module", default="")
     # 「確認する」を押した Module ID（押す体験そのものの判定に使う）
     check_pressed_for: StringProperty(name="確認ボタンを押したModule", default="")
     # ガイドパネルの「詳しく」（目標・解説・ヒント・注意事項）の展開状態
     show_details: BoolProperty(name="詳しくを表示", default=False)
+    # UI言語の案内（日本語UI等）を閉じたかどうか（セッション内のみ）
+    locale_notice_dismissed: BoolProperty(
+        name="UI言語の案内を閉じた", default=False
+    )
 
 
 def get_session(context):
@@ -202,8 +214,56 @@ def reset_module_state(session):
         session.selection_history = ""
         session.history_module_id = ""
         session.check_pressed_for = ""
+        session.observed_states = ""
+        session.observed_module_id = ""
     except Exception:
         pass
+
+
+# ---------------------------------------------------------------------------
+# 観測状態履歴（「切り替えて戻す」系条件の遷移検知用）
+# ---------------------------------------------------------------------------
+
+_OBSERVED_CAP = 16
+
+
+def _load_observed(session, module_id):
+    if getattr(session, "observed_module_id", "") != module_id:
+        return {}
+    try:
+        parsed = json.loads(getattr(session, "observed_states", "") or "{}")
+    except Exception:
+        return {}
+    return parsed if isinstance(parsed, dict) else {}
+
+
+def get_observed(session, module_id, key):
+    """この Module の実施中に観測した key の値列を返す（古い順）。"""
+    values = _load_observed(session, module_id).get(key)
+    return list(values) if isinstance(values, list) else []
+
+
+def record_observed(session, module_id, key, value):
+    """観測値を履歴へ追加する（直前と同値なら追加しない）。変化があれば True。"""
+    if not module_id or not key or value is None:
+        return False
+    data = _load_observed(session, module_id)
+    values = data.get(key)
+    if not isinstance(values, list):
+        values = []
+    if values and values[-1] == value:
+        return False
+    values.append(value)
+    if len(values) > _OBSERVED_CAP:
+        # 先頭（初期状態）と直近を残す
+        values = values[:1] + values[-(_OBSERVED_CAP - 1):]
+    data[key] = values
+    try:
+        session.observed_module_id = module_id
+        session.observed_states = json.dumps(data)
+    except Exception:
+        return False
+    return True
 
 
 def get_done_steps(session, module_id):
@@ -237,30 +297,61 @@ def mark_step_done(session, module_id, step_index):
     return True
 
 
+def _normalize_history_entry(entry):
+    """履歴エントリを記述子へ正規化する（旧形式の名前文字列も可）。"""
+    if isinstance(entry, dict):
+        return {
+            "name": str(entry.get("name") or ""),
+            "type": str(entry.get("type") or ""),
+            "light_type": entry.get("light_type"),
+            "verts": entry.get("verts"),
+            "faces": entry.get("faces"),
+            "primitive": entry.get("primitive"),
+            "tag": entry.get("tag"),
+        }
+    if entry:
+        return {"name": str(entry), "type": ""}
+    return None
+
+
+def _history_key(entry):
+    return (
+        str(entry.get("name") or ""),
+        str(entry.get("type") or ""),
+        str(entry.get("tag") or ""),
+    )
+
+
 def get_selection_history(session, module_id=None):
-    """この Module の実施中に選択したオブジェクト名のリストを返す。
+    """この Module の実施中に選択したオブジェクトの記述子リストを返す。
 
     module_id を指定し、履歴の対象 Module と一致しない場合は空リスト。
     """
     if module_id is not None:
         if getattr(session, "history_module_id", "") != module_id:
             return []
-    return [
-        str(name)
-        for name in _load_json_list(getattr(session, "selection_history", ""))
-    ]
+    result = []
+    for entry in _load_json_list(getattr(session, "selection_history", "")):
+        normalized = _normalize_history_entry(entry)
+        if normalized and normalized.get("name"):
+            result.append(normalized)
+    return result
 
 
-def add_selection_history(session, module_id, names):
-    """選択履歴へ名前を追加する。変化があった場合に True。"""
-    if not module_id or not names:
+def add_selection_history(session, module_id, entries):
+    """選択履歴へ記述子（または名前）を追加する。変化があった場合に True。"""
+    if not module_id or not entries:
         return False
     history = get_selection_history(session, module_id)
+    keys = {_history_key(e) for e in history}
     changed = False
-    for name in names:
-        name = str(name or "")
-        if name and name not in history:
-            history.append(name)
+    for entry in entries:
+        normalized = _normalize_history_entry(entry)
+        if not normalized or not normalized.get("name"):
+            continue
+        if _history_key(normalized) not in keys:
+            history.append(normalized)
+            keys.add(_history_key(normalized))
             changed = True
     if changed:
         try:
@@ -271,16 +362,25 @@ def add_selection_history(session, module_id, names):
     return changed
 
 
-def history_satisfies(session, module_id, required_names):
-    """選択履歴が required_names をすべて含むかどうか（連番名も一致扱い）。"""
+def history_satisfies(session, module_id, required, candidates=None):
+    """選択履歴が required（仕様または既定名）をすべて満たすかどうか。
+
+    照合は identity.spec_matches（型・形状・タグ）で行う。
+    candidates には現在の全オブジェクト記述子を渡すと
+    「候補が1つだけ」の規則も効く。
+    """
     history = get_selection_history(session, module_id)
-    for required in required_names or []:
-        required = str(required or "")
-        if not required:
+    pool = list(history) + list(candidates or ())
+    for item in required or []:
+        if isinstance(item, dict):
+            spec = identity.normalize_spec(item)
+        elif item:
+            spec = identity.spec_from_name(str(item))
+        else:
             continue
         if not any(
-            name == required or name.startswith(required + ".")
-            for name in history
+            identity.spec_matches(spec, entry, candidates=pool)
+            for entry in history
         ):
             return False
     return True
@@ -338,12 +438,22 @@ def _live_session_pass(session, module, condition):
     module_id = module.get("id") if isinstance(module, dict) else ""
     if validator == "selection_history_includes":
         params = condition.get("params", {}) or {}
-        names = params.get("names") or []
-        return bool(names) and history_satisfies(session, module_id, names)
+        specs = identity.specs_from_params(params)
+        return bool(specs) and history_satisfies(session, module_id, specs)
     if validator == "check_button_pressed":
         return bool(module_id) and (
             getattr(session, "check_pressed_for", "") == module_id
         )
+    if validator == "observed_transition":
+        # 観測履歴の末尾＝直近の現在値。遷移が観測された時点で
+        # 即時合格マーカーを出してよい（単調なラッチ）。
+        params = condition.get("params", {}) or {}
+        key = str(params.get("key") or "")
+        if not key or not module_id:
+            return False
+        values = get_observed(session, module_id, key)
+        passed, _reason = identity.transition_satisfied(key, values, params)
+        return bool(passed)
     return False
 
 

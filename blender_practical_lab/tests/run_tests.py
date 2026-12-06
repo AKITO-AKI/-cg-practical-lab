@@ -54,6 +54,10 @@ progress = importlib.import_module("blender_practical_lab.core.progress")
 session_mod = importlib.import_module("blender_practical_lab.core.session")
 focus_mod = importlib.import_module("blender_practical_lab.core.focus")
 detection_mod = importlib.import_module("blender_practical_lab.core.detection")
+identity_mod = importlib.import_module("blender_practical_lab.core.identity")
+locale_mod = importlib.import_module("blender_practical_lab.core.locale_check")
+reset_plan_mod = importlib.import_module("blender_practical_lab.core.reset_plan")
+version_mod = importlib.import_module("blender_practical_lab.core.version")
 engine = importlib.import_module("blender_practical_lab.validators.engine")
 manual_check = importlib.import_module(
     "blender_practical_lab.validators.manual_check"
@@ -91,11 +95,23 @@ def test_m1_regression():
         str(result["status"]),
     )
     m04 = loader.get_module(bl00, "BL-00-04")
+    # 遷移条件: 切り替えを経ていない Layout は未達成（pre_pass 解消）
     result = engine.evaluate_module(m04)
-    check("BL-00-04 は Layout で PASS", result["status"] == engine.RESULT_PASS)
+    check("BL-00-04 は未切替の Layout では FAIL",
+          result["status"] == engine.RESULT_FAIL, str(result["status"]))
+    fake = types.SimpleNamespace(
+        module_id="BL-00-04", observed_states="", observed_module_id="",
+        selection_history="", history_module_id="",
+        check_pressed_for="")
+    bpy_stub.state()["context"].window_manager.pl_session = fake
+    session_mod.record_observed(fake, "BL-00-04", "workspace", "Modeling")
+    result = engine.evaluate_module(m04)
+    check("BL-00-04 は切替を経た Layout で PASS",
+          result["status"] == engine.RESULT_PASS, str(result["status"]))
     bpy_stub.state()["context"].workspace.name = "Modeling"
     result = engine.evaluate_module(m04)
     check("BL-00-04 は Modeling で FAIL", result["status"] == engine.RESULT_FAIL)
+    del bpy_stub.state()["context"].window_manager.pl_session
     bpy_stub.reset()
 
 
@@ -175,6 +191,12 @@ def test_structure():
     }
     r = engine.evaluate_condition(cond)
     check("STRUCTURE material_slots PASS", r["status"] == engine.PASS, r["message"])
+    # 空スロット（Material 未割当）は数えない
+    cube.material_slots.append(bpy_stub.FakeSlot(None))
+    cond = dict(cond, value=2)
+    r = engine.evaluate_condition(cond)
+    check("STRUCTURE material_slots 空スロットは数えない",
+          r["status"] == engine.FAIL, r["message"])
     cond = {
         "type": "STRUCTURE", "check": "material_assigned",
         "material_name": "Mat_Red", "operator": ">=", "value": 1,
@@ -571,10 +593,22 @@ def test_focus_logic():
           == "3Dビューポート")
     check("location 未定義は空文字列",
           focus_mod.step_location({}) == "")
-    check("object focus が解決できる",
-          focus_mod.resolve_focus(
-              {"focus": {"kind": "object", "name": "Cube"}})
-          == {"kind": "object", "name": "Cube"})
+    resolved = focus_mod.resolve_focus(
+        {"focus": {"kind": "object", "name": "Cube"}})
+    check("object focus が解決できる（旧形式の名前から仕様へ）",
+          resolved is not None
+          and resolved["kind"] == "object"
+          and resolved["name"] == "Cube"
+          and resolved["spec"]["object_type"] == "MESH"
+          and resolved["spec"]["primitive"] == "cube")
+    resolved = focus_mod.resolve_focus(
+        {"focus": {"kind": "object", "object_type": "MESH",
+                   "primitive": "uv_sphere", "name": "Sphere.001",
+                   "ordinal": 2}})
+    check("object focus が解決できる（新形式の仕様）",
+          resolved is not None
+          and resolved["spec"]["primitive"] == "uv_sphere"
+          and resolved["spec"]["ordinal"] == 2)
     check("object focus は名前が無ければ None",
           focus_mod.resolve_focus({"focus": {"kind": "object"}}) is None)
     check("properties focus が解決できる（小文字も正規化）",
@@ -958,13 +992,21 @@ def test_start_screen_and_latches():
           not session_mod.mark_step_done(s, "BL-00-01", 1))
     check("別Moduleの完了ラッチは流用しない",
           session_mod.get_done_steps(s, "BL-00-02") == set())
-    check("選択履歴を追加できる",
+    check("選択履歴を追加できる（記述子で保持）",
           session_mod.add_selection_history(s, "BL-00-01", ["Cube", "Cube"])
-          and session_mod.get_selection_history(s, "BL-00-01") == ["Cube"])
+          and [d["name"] for d in
+               session_mod.get_selection_history(s, "BL-00-01")] == ["Cube"])
     check("選択履歴の充足判定（連番名も一致）",
           session_mod.add_selection_history(s, "BL-00-01", ["Camera.001"])
           and session_mod.history_satisfies(s, "BL-00-01", ["Cube", "Camera"])
           and not session_mod.history_satisfies(s, "BL-00-01", ["Light"]))
+    check("選択履歴の充足判定（日本語名の記述子でも仕様で一致）",
+          session_mod.add_selection_history(
+              s, "BL-00-01",
+              [{"name": "ライト", "type": "LIGHT", "light_type": "POINT"}])
+          and session_mod.history_satisfies(
+              s, "BL-00-01",
+              [{"object_type": "LIGHT", "name": "Light"}]))
     session_mod.reset_module_state(s)
     check("リセットでラッチと履歴が消える",
           session_mod.get_done_steps(s, "BL-00-01") == set()
@@ -1058,6 +1100,635 @@ def test_bl0001_remake():
     bpy_stub.reset()
 
 
+# ---------------------------------------------------------------------------
+# v0.1.2: 名前非依存な識別（core/identity.py）
+# ---------------------------------------------------------------------------
+
+def test_identity_logic():
+    check("立方体のフィンガープリントが cube になる",
+          identity_mod.primitive_of(
+              {"name": "立方体", "type": "MESH", "verts": 8, "faces": 6})
+          == "cube")
+    check("UV球のフィンガープリントが uv_sphere になる",
+          identity_mod.primitive_of(
+              {"name": "球", "type": "MESH", "verts": 482, "faces": 512})
+          == "uv_sphere")
+    check("円柱のフィンガープリントが cylinder になる",
+          identity_mod.primitive_of(
+              {"name": "円柱", "type": "MESH", "verts": 64, "faces": 34})
+          == "cylinder")
+    check("未知の形状はプリミティブなし",
+          identity_mod.primitive_of(
+              {"name": "Ball", "type": "MESH", "verts": 12, "faces": 10})
+          is None)
+    spec = identity_mod.spec_from_name("Cube.001")
+    check("連番名から仕様と序数が作れる",
+          spec["object_type"] == "MESH" and spec["primitive"] == "cube"
+          and spec["ordinal"] == 2)
+    check("日本語名エイリアスが一致する",
+          identity_mod.name_alias_match("立方体.001", "Cube")
+          and identity_mod.name_alias_match("マテリアル", "Material")
+          and not identity_mod.name_alias_match("球", "Cube"))
+    cube_spec = identity_mod.spec_from_name("Cube")
+    ja_cube = {"name": "立方体", "type": "MESH", "verts": 8, "faces": 6}
+    ja_sphere = {"name": "球", "type": "MESH", "verts": 482, "faces": 512}
+    check("日本語名の立方体が cube 仕様に一致する",
+          identity_mod.spec_matches(cube_spec, ja_cube))
+    check("球は cube 仕様に一致しない（候補に立方体がある場合）",
+          not identity_mod.spec_matches(
+              cube_spec, ja_sphere, candidates=[ja_cube, ja_sphere]))
+    edited = {"name": "Ball", "type": "MESH", "verts": 12, "faces": 10}
+    check("編集済みでも唯一のメッシュなら cube として扱う",
+          identity_mod.spec_matches(cube_spec, edited, candidates=[edited]))
+    check("タグ一致は最優先で一致する",
+          identity_mod.spec_matches(
+              {"tag": "initial_cube", "object_type": "MESH"},
+              {"name": "何か", "type": "MESH", "tag": "initial_cube"}))
+    found = identity_mod.resolve_object(
+        identity_mod.spec_from_name("Cube.001"),
+        [ja_cube, {"name": "立方体.001", "type": "MESH",
+                   "verts": 8, "faces": 6}],
+    )
+    check("序数で2つ目の立方体（立方体.001）が選ばれる",
+          found is not None and found["name"] == "立方体.001")
+    check("ワークスペース名は日英どちらでも一致する",
+          identity_mod.workspace_matches("レイアウト", "Layout")
+          and identity_mod.workspace_matches("Layout", "Layout")
+          and not identity_mod.workspace_matches("モデリング", "Layout"))
+    check("表示ラベルが日英併記になる",
+          identity_mod.display_label(cube_spec) == "Cube（立方体）")
+
+
+# ---------------------------------------------------------------------------
+# v0.1.2: 日本語UIでも判定が通ること（スタブ上での実証）
+# ---------------------------------------------------------------------------
+
+def _rename_to_japanese():
+    """初期シーンのオブジェクト名を日本語UI相当へ変える。"""
+    for obj, ja in (("Cube", "立方体"), ("Camera", "カメラ"),
+                    ("Light", "ライト")):
+        found = find_obj(obj)
+        found.name = ja
+        if getattr(found, "data", None) is not None:
+            found.data.name = ja
+
+
+def test_japanese_ui_passes():
+    bpy_stub.reset()
+    _rename_to_japanese()
+    cube = find_obj("立方体")
+    cube.select_set(True)
+
+    # BL-01-02 全体が日本語名でも PASS する
+    bl01 = loader.load_lesson("BL-01")
+    m02 = loader.get_module(bl01, "BL-01-02")
+    result = engine.evaluate_module(m02)
+    check("BL-01-02 は日本語名（立方体）でも PASS",
+          result["status"] == engine.RESULT_PASS, str(result["status"]))
+    m04 = loader.get_module(bl01, "BL-01-04")
+    fake = types.SimpleNamespace(
+        module_id="BL-01-04", observed_states="", observed_module_id="",
+        selection_history="", history_module_id="",
+        check_pressed_for="")
+    bpy_stub.state()["context"].window_manager.pl_session = fake
+    session_mod.record_observed(
+        fake, "BL-01-04", "active_object",
+        {"name": "カメラ", "type": "CAMERA"})
+    result = engine.evaluate_module(m04)
+    check("BL-01-04 は日本語名（立方体）でも PASS",
+          result["status"] == engine.RESULT_PASS, str(result["status"]))
+
+    # 旧来の名前一致では落ちることの対照（名前依存の危険の実証）
+    cond = {
+        "type": "STRUCTURE", "check": "object_exists",
+        "object_type": "MESH", "name_pattern": "^Cube",
+        "operator": ">=", "value": 1,
+    }
+    r = engine.evaluate_condition(cond)
+    check("旧来の名前一致（^Cube）は日本語名で FAIL する（対照）",
+          r["status"] == engine.FAIL)
+    cond = {
+        "type": "STRUCTURE", "check": "object_exists",
+        "object_type": "MESH", "primitive": "cube",
+        "operator": ">=", "value": 1,
+    }
+    r = engine.evaluate_condition(cond)
+    check("型・形状の判定は日本語名で PASS する",
+          r["status"] == engine.PASS, r["message"])
+
+    # ワークスペースの日本語名でも BL-00-04 が PASS する
+    bpy_stub.state()["context"].workspace.name = "レイアウト"
+    bl00 = loader.load_lesson("BL-00")
+    m04w = loader.get_module(bl00, "BL-00-04")
+    fake.module_id = "BL-00-04"
+    session_mod.record_observed(fake, "BL-00-04", "workspace", "モデリング")
+    result = engine.evaluate_module(m04w)
+    check("BL-00-04 はワークスペース名レイアウトでも PASS",
+          result["status"] == engine.RESULT_PASS, str(result["status"]))
+    bpy_stub.state()["context"].workspace.name = "モデリング"
+    result = engine.evaluate_module(m04w)
+    check("BL-00-04 はモデリングでは FAIL",
+          result["status"] == engine.RESULT_FAIL)
+
+    # BL-00-01: 日本語名の選択履歴で通る
+    bpy_stub.reset()
+    _rename_to_japanese()
+    bl00 = loader.load_lesson("BL-00")
+    m01 = loader.get_module(bl00, "BL-00-01")
+    fake = _fake_session_full()
+    fake.module_id = "BL-00-01"
+    bpy_stub.state()["context"].window_manager.pl_session = fake
+    descriptors = identity_mod.descriptors_from_objects(
+        list(bpy_stub.state()["data"].objects),
+        list(bpy_stub.state()["data"].collections),
+    )
+    session_mod.add_selection_history(fake, "BL-00-01", descriptors)
+    fake.check_pressed_for = "BL-00-01"
+    result = engine.evaluate_module(m01)
+    check("BL-00-01 は日本語名の選択履歴で MANUAL_PENDING まで進む",
+          result["status"] == engine.RESULT_MANUAL_PENDING,
+          str(result["status"]))
+    del bpy_stub.state()["context"].window_manager.pl_session
+
+    # 練習コレクションはマーカーで特定できる（名前が変わっても）
+    bpy_stub.reset()
+    data = bpy_stub.state()["data"]
+    col = bpy_stub.FakeCollection("練習エリア")
+    col["pl_practice_lesson"] = "BL-32"
+    col.objects.link(find_obj("Cube"))
+    data.collections.append(col)
+    cond = {
+        "type": "STRUCTURE", "check": "object_in_collection",
+        "collection_lesson": "BL-32", "object_type": "MESH",
+        "operator": ">=", "value": 1,
+    }
+    r = engine.evaluate_condition(cond)
+    check("練習コレクションはマーカーで特定できる",
+          r["status"] == engine.PASS, r["message"])
+
+    # マテリアルの既定名は日本語表記でも一致する
+    cube = find_obj("Cube")
+    mat = bpy_stub.FakeMaterial("マテリアル")
+    cube.material_slots.append(bpy_stub.FakeSlot(mat))
+    cond = {
+        "type": "STRUCTURE", "check": "material_assigned",
+        "material_name": "Material", "operator": ">=", "value": 1,
+    }
+    r = engine.evaluate_condition(cond)
+    check("Material の日本語名（マテリアル）でも一致する",
+          r["status"] == engine.PASS, r["message"])
+    bpy_stub.reset()
+
+
+# ---------------------------------------------------------------------------
+# v0.1.2: UI言語・翻訳設定の検出（core/locale_check.py）
+# ---------------------------------------------------------------------------
+
+def test_locale_detection():
+    ja_on = locale_mod.assess_locale({
+        "language": "ja_JP", "use_translate_interface": True,
+        "use_translate_new_dataname": True,
+    })
+    check("日本語UI＋新規データ翻訳ONは警告案内になる",
+          ja_on["notice_level"] == locale_mod.NOTICE_WARN
+          and ja_on["is_japanese_ui"])
+    check("案内文に「種類で見る」旨が含まれる",
+          any("種類" in line for line in ja_on["lines"]))
+    check("案内文に日英併記の例が含まれる",
+          any("Add（追加）" in line for line in ja_on["lines"]))
+    ja_off = locale_mod.assess_locale({
+        "language": "ja_JP", "use_translate_interface": True,
+        "use_translate_new_dataname": False,
+    })
+    check("日本語UI＋翻訳OFFは情報案内になる",
+          ja_off["notice_level"] == locale_mod.NOTICE_INFO)
+    en = locale_mod.assess_locale({
+        "language": "en_US", "use_translate_interface": True,
+        "use_translate_new_dataname": True,
+    })
+    check("英語UIでは案内を出さない",
+          en["notice_level"] == locale_mod.NOTICE_NONE)
+    default_ja = locale_mod.assess_locale({
+        "language": "DEFAULT", "locale": "ja_JP",
+        "use_translate_interface": True,
+        "use_translate_new_dataname": True,
+    })
+    check("DEFAULT はロケールから日本語と判定される",
+          default_ja["notice_level"] == locale_mod.NOTICE_WARN
+          and default_ja["language"] == "ja_JP")
+    de = locale_mod.assess_locale({
+        "language": "de_DE", "use_translate_interface": True,
+        "use_translate_new_dataname": True,
+    })
+    check("英語・日本語以外のUIでも情報案内になる",
+          de["notice_level"] == locale_mod.NOTICE_INFO)
+    prefs = locale_mod.view_preferences_dict(
+        bpy_stub.state()["context"].preferences.view, "ja_JP")
+    check("スタブ設定から案内判定まで通る",
+          locale_mod.assess_locale(prefs)["notice_level"]
+          == locale_mod.NOTICE_WARN)
+
+
+# ---------------------------------------------------------------------------
+# v0.1.2: 自動検知の日本語名対応
+# ---------------------------------------------------------------------------
+
+def test_detection_japanese():
+    d = detection_mod.detect_step
+    ja_objects = {
+        "立方体": {"type": "MESH", "location": [0, 0, 0],
+                   "rotation": [0, 0, 0], "scale": [1, 1, 1],
+                   "modifiers": [], "hidden": False,
+                   "verts": 8, "faces": 6},
+        "カメラ": {"type": "CAMERA", "location": [7, -7, 5],
+                   "rotation": [0, 0, 0], "scale": [1, 1, 1],
+                   "modifiers": [], "hidden": False},
+        "ライト": {"type": "LIGHT", "location": [4, 1, 6],
+                   "rotation": [0, 0, 0], "scale": [1, 1, 1],
+                   "modifiers": [], "hidden": False,
+                   "light_type": "POINT"},
+    }
+    base = _snap(objects=ja_objects, workspace="レイアウト")
+    check("SELECT_CUBE は立方体の選択で True",
+          d(_step("SELECT_CUBE"), base,
+            _snap(objects=ja_objects, selected=["立方体"],
+                  active="立方体")) is True)
+    check("SELECT_CAMERA はカメラの選択で True",
+          d(_step("SELECT_CAMERA"), base,
+            _snap(objects=ja_objects, selected=["カメラ"],
+                  active="カメラ")) is True)
+    check("SELECT_LIGHT はライトの選択で True",
+          d(_step("SELECT_LIGHT"), base,
+            _snap(objects=ja_objects, selected=["ライト"],
+                  active="ライト")) is True)
+    check("SELECT_CUBE はカメラ選択では False",
+          d(_step("SELECT_CUBE"), base,
+            _snap(objects=ja_objects, selected=["カメラ"],
+                  active="カメラ")) is False)
+    check("ワークスペース レイアウト は Layout として True",
+          d(_step("SWITCH_BACK_TO_LAYOUT"),
+            _snap(objects=ja_objects, workspace="モデリング"),
+            base) is True)
+    check("NEW_FILE は日本語名の初期3点セットで True",
+          d(_step("NEW_FILE"),
+            _snap(filepath="old.blend", is_saved=True), base) is True)
+    moved = _snap(objects={k: dict(v) for k, v in ja_objects.items()})
+    moved["objects"]["立方体"]["location"] = [1, 0, 0]
+    check("RESET_LOCATION は立方体（focus仕様）で True",
+          d(_step("RESET_LOCATION",
+                  focus={"kind": "object", "object_type": "MESH",
+                         "primitive": "cube", "name": "Cube"}),
+            moved,
+            _snap(objects=ja_objects, active="立方体",
+                  selected=["立方体"])) is True)
+    check("見分け方に日英併記ラベルが含まれる",
+          "Cube（立方体）" in detection_mod.detection_hint(
+              _step("SELECT_CUBE")))
+
+
+# ---------------------------------------------------------------------------
+# v0.1.2: Moduleリセットの対象特定と再構築
+# ---------------------------------------------------------------------------
+
+def test_reset_plan_and_rebuild():
+    practice = "PL_Practice_BL-05"
+    descriptors = [
+        {"name": "練習立方体", "type": "MESH", "verts": 8, "faces": 6,
+         "collections": [practice], "in_practice": True},
+        {"name": "共有球", "type": "MESH", "verts": 482, "faces": 512,
+         "collections": [practice, "UserCollection"], "in_practice": True},
+        {"name": "自分のカメラ", "type": "CAMERA",
+         "collections": ["Scene Collection"], "in_practice": False},
+    ]
+    plan = reset_plan_mod.build_reset_plan(descriptors, practice)
+    check("練習内だけのオブジェクトは削除対象",
+          plan["remove"] == ["練習立方体"], str(plan))
+    check("共有オブジェクトはリンク解除のみ",
+          plan["unlink"] == ["共有球"], str(plan))
+    check("練習外のオブジェクトは対象外として数える",
+          plan["outside_count"] == 1)
+    check("削除後に残らない立方体とライトが作り直し対象になる",
+          plan["recreate"] == ["cube", "light"], str(plan))
+    sphere_only = [
+        {"name": "球", "type": "MESH", "verts": 482, "faces": 512,
+         "collections": ["Scene Collection"], "in_practice": False},
+        {"name": "カメラ", "type": "CAMERA",
+         "collections": ["Scene Collection"], "in_practice": False},
+        {"name": "ライト", "type": "LIGHT",
+         "collections": ["Scene Collection"], "in_practice": False},
+    ]
+    plan = reset_plan_mod.build_reset_plan(sphere_only, practice)
+    check("球しか無ければ立方体を作り直す",
+          plan["recreate"] == ["cube"], str(plan))
+    edited_cube = [
+        {"name": "立方体", "type": "MESH", "verts": 12, "faces": 10,
+         "collections": ["Scene Collection"], "in_practice": False},
+        {"name": "カメラ", "type": "CAMERA",
+         "collections": ["Scene Collection"], "in_practice": False},
+        {"name": "ライト", "type": "LIGHT",
+         "collections": ["Scene Collection"], "in_practice": False},
+    ]
+    plan = reset_plan_mod.build_reset_plan(edited_cube, practice)
+    check("編集済みの立方体があれば作り直さない",
+          plan["recreate"] == [], str(plan))
+    lines = reset_plan_mod.plan_summary_lines(plan, practice)
+    check("確認ダイアログ文に進捗を消さない旨が含まれる",
+          any("進捗" in line and "消えません" in line for line in lines))
+
+    # 再構築（スタブ上）: ライトを消してから戻す
+    bpy_stub.reset()
+    data = bpy_stub.state()["data"]
+    light = find_obj("Light")
+    data.objects.remove(light)
+    col = scene_factory.ensure_practice_collection("BL-05")
+    own = bpy_stub.FakeObject("練習用", "MESH")
+    data.objects.append(own)
+    col.objects.link(own)
+    result = scene_factory.rebuild_module_practice("BL-05")
+    check("再構築で不足したライトが作り直される",
+          result["recreated"] == ["light"], str(result))
+    new_light = find_obj("Light")
+    check("作り直されたライトは練習コレクション内・タグ付き",
+          new_light is not None
+          and new_light in list(col.objects)
+          and new_light.get("pl_tag") == "initial_light")
+    check("練習内の既存オブジェクトは削除される",
+          own not in list(data.objects))
+    check("練習外の初期オブジェクトは無事",
+          find_obj("Cube") is not None and find_obj("Camera") is not None)
+    bpy_stub.reset()
+
+
+# ---------------------------------------------------------------------------
+# v0.1.2: 進捗の移行・バックアップ・復旧
+# ---------------------------------------------------------------------------
+
+def test_progress_migration():
+    import json as _json
+    import os as _os
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as tmp:
+        _os.environ["CG_PRACTICAL_LAB_PROGRESS_DIR"] = tmp
+        progress._cache = None
+        try:
+            # 旧保存先（CONFIG配下）に v1 形式の進捗を置く
+            legacy_dir = _os.path.join(
+                bpy_stub.config_dir(), "cg_practical_lab")
+            _os.makedirs(legacy_dir, exist_ok=True)
+            legacy_path = _os.path.join(legacy_dir, "progress.json")
+            legacy = {
+                "schema_version": 1, "course_id": "cg_practical_lab",
+                "lessons": {"BL-00": {"status": "IN_PROGRESS", "modules": {
+                    "BL-00-01": {"status": "CLEARED", "attempts": 2,
+                                 "cleared_at": "2026-12-01T00:00:00+00:00",
+                                 "manual": True},
+                }}},
+            }
+            with open(legacy_path, "w", encoding="utf-8") as f:
+                _json.dump(legacy, f)
+
+            data = progress.load_progress()
+            new_path = _os.path.join(tmp, "progress_blender.json")
+            check("旧保存先から新保存先へ移行される",
+                  _os.path.exists(new_path))
+            check("移行後も Clear 状態が保たれる",
+                  progress.get_module_status(data, "BL-00", "BL-00-01")
+                  == progress.CLEARED)
+            check("移行後の schema_version は 2",
+                  data.get("schema_version") == 2)
+            check("旧ファイルは消されない", _os.path.exists(legacy_path))
+
+            # 世代バックアップ
+            progress.record_attempt(data, "BL-00", "BL-00-02",
+                                    cleared=False)
+            progress.record_attempt(data, "BL-00", "BL-00-02",
+                                    cleared=True)
+            check("世代バックアップ（.bak1）が作られる",
+                  _os.path.exists(new_path + ".bak1"))
+            ok, bak = progress._read_json(new_path + ".bak1")
+            check("バックアップは1世代前の内容",
+                  ok and bak["lessons"]["BL-00"]["modules"]["BL-00-02"]
+                  ["attempts"] == 1)
+
+            # 破損時の復旧
+            with open(new_path, "w", encoding="utf-8") as f:
+                f.write("{broken json")
+            progress._cache = None
+            recovered = progress.load_progress()
+            check("破損時はバックアップから復旧する",
+                  progress.get_module_status(
+                      recovered, "BL-00", "BL-00-01") == progress.CLEARED)
+            check("壊れたファイルは .corrupt へ退避される",
+                  _os.path.exists(new_path + ".corrupt"))
+
+            # 統合ルール（進んでいる方を優先）
+            a = {"lessons": {"BL-01": {"modules": {
+                "BL-01-01": {"status": "IN_PROGRESS", "attempts": 5,
+                             "cleared_at": None}}}}}
+            b = {"lessons": {"BL-01": {"modules": {
+                "BL-01-01": {"status": "CLEARED", "attempts": 1,
+                             "cleared_at": "2026-12-02T00:00:00+00:00"}}}}}
+            merged = progress.merge_progress(a, b)
+            check("統合では CLEARED が優先される",
+                  merged["lessons"]["BL-01"]["modules"]["BL-01-01"]
+                  ["status"] == "CLEARED")
+        finally:
+            progress._cache = None
+            _os.environ.pop("CG_PRACTICAL_LAB_PROGRESS_DIR", None)
+            try:
+                _os.remove(legacy_path)
+            except OSError:
+                pass
+
+
+# ---------------------------------------------------------------------------
+# v0.1.2: バージョン表示と入口レッスンの日英併記
+# ---------------------------------------------------------------------------
+
+def test_version_and_bilingual():
+    init_text = open(
+        _os_path_join(_PACKAGE_DIR, "__init__.py"), encoding="utf-8").read()
+    check("bl_info version が 0.1.2",
+          '"version": (0, 1, 2)' in init_text)
+    check("bl_info blender が 5.3.0",
+          '"blender": (5, 3, 0)' in init_text)
+    check("バージョン文字列が v0.1.2",
+          version_mod.VERSION_TEXT == "v0.1.2"
+          and version_mod.VERSION_TUPLE == (0, 1, 2))
+    sidebar_text = open(
+        _os_path_join(_PACKAGE_DIR, "ui", "sidebar.py"),
+        encoding="utf-8").read()
+    check("ヘッダーパネルにバージョン表示がある",
+          "VERSION_TEXT" in sidebar_text)
+    guide_text = open(
+        _os_path_join(_PACKAGE_DIR, "ui", "guide_panel.py"),
+        encoding="utf-8").read()
+    check("ガイドに初期状態に戻すボタンがある",
+          "reset_module_scene" in guide_text)
+    check("ガイドにUI言語の案内がある",
+          "_draw_locale_notice" in guide_text)
+
+    # 入口レッスン（BL-00/01）の全手順に場所・ヒント・見分け方がある
+    problems = []
+    for lid in ("BL-00", "BL-01"):
+        data = loader.load_lesson(lid)
+        for module in loader.get_modules(data):
+            for step in module.get("steps", []):
+                if not focus_mod.step_location(step):
+                    problems.append(f"{module['id']}: location が空")
+                if not (step.get("hint") or "").strip():
+                    problems.append(f"{module['id']}: hint が空")
+                if not (step.get("expected_result") or "").strip():
+                    problems.append(f"{module['id']}: expected_result が空")
+    check("BL-00/01 の全手順に場所・ヒント・見分け方がある",
+          not problems, "; ".join(problems[:5]))
+
+    def instruction(lid, mid, idx):
+        data = loader.load_lesson(lid)
+        return loader.get_module(data, mid)["steps"][idx]["instruction"]
+
+    check("BL-00-05 に Edit/Preferences の日英併記がある",
+          "Edit（編集）" in instruction("BL-00", "BL-00-05", 0)
+          and "Preferences（プリファレンス）" in instruction(
+              "BL-00", "BL-00-05", 0))
+    check("BL-00-04 に Layout の日英併記がある",
+          "Layout（レイアウト）" in instruction("BL-00", "BL-00-04", 0))
+    check("BL-00-06 に Save As の日英併記がある",
+          "Save As（名前を付けて保存）" in instruction(
+              "BL-00", "BL-00-06", 1))
+    check("BL-00-02 のバージョン確認が 5.3 系になっている",
+          "5.3" in instruction("BL-00", "BL-00-02", 1))
+    check("BL-01-01 にエリア名の日英併記がある",
+          "Outliner（アウトライナー" in instruction("BL-01", "BL-01-01", 1)
+          and "Timeline（タイムライン" in instruction(
+              "BL-01", "BL-01-01", 1))
+    check("BL-04-02 に Add 経路の日英併記と日本語名の注記がある",
+          "Mesh（メッシュ）> Cube（立方体）" in instruction(
+              "BL-04", "BL-04-02", 0)
+          and "立方体.001" in instruction("BL-04", "BL-04-02", 0))
+    check("BL-05-08 に Set Origin の日英併記がある",
+          "Set Origin（原点を設定）" in instruction("BL-05", "BL-05-08", 1))
+    import json as _json
+    for lid in ("BL-00", "BL-01", "BL-02", "BL-03", "BL-04", "BL-05"):
+        raw = _json.dumps(loader.load_lesson(lid), ensure_ascii=False)
+        check(f"{lid} に旧バージョン表記 4.5 が残っていない",
+              "4.5" not in raw)
+
+
+def _os_path_join(*parts):
+    import os as _os
+
+    return _os.path.join(*parts)
+
+
+def test_observed_transition():
+    # 純粋関数: 遷移判定
+    ts = identity_mod.transition_satisfied
+    check("遷移: ワークスペース切替→復帰で合格",
+          ts("workspace", ["Layout", "Modeling", "Layout"],
+             {"workspace": "Layout"}) == (True, "ok"))
+    check("遷移: ワークスペース未切替は no_transition",
+          ts("workspace", ["Layout", "Layout"],
+             {"workspace": "Layout"}) == (False, "no_transition"))
+    check("遷移: 目標でない状態で終わると not_at_target",
+          ts("workspace", ["Layout", "Modeling"],
+             {"workspace": "Layout"}) == (False, "not_at_target"))
+    check("遷移: 日本語ワークスペース名でも合格",
+          ts("workspace", ["レイアウト", "モデリング", "レイアウト"],
+             {"workspace": "Layout"}) == (True, "ok"))
+    check("遷移: Tooltips OFF→ON で合格",
+          ts("pref_show_tooltips", [True, False, True], {})
+          == (True, "ok"))
+    check("遷移: Tooltips ずっとONは no_transition",
+          ts("pref_show_tooltips", [True], {})
+          == (False, "no_transition"))
+    check("遷移: エリア署名が変わって戻れば合格",
+          ts("area_signature",
+             ["OUTLINER,VIEW_3D", "IMAGE_EDITOR,OUTLINER",
+              "OUTLINER,VIEW_3D"],
+             {"area_type": "VIEW_3D"}) == (True, "ok"))
+    check("遷移: エリア署名が不変なら no_transition",
+          ts("area_signature", ["OUTLINER,VIEW_3D"],
+             {"area_type": "VIEW_3D"}) == (False, "no_transition"))
+    check("遷移: 別名保存で filepath が変われば合格",
+          ts("filepath",
+             ["/p/BL00_practice.blend", "/p/BL00_practice_v02.blend"],
+             {"suffix": "BL00_practice_v02.blend"}) == (True, "ok"))
+    check("遷移: filepath が目標名でなければ not_at_target",
+          ts("filepath", ["/p/BL00_practice.blend"],
+             {"suffix": "BL00_practice_v02.blend"})
+          == (False, "not_at_target"))
+    cube = {"name": "立方体", "type": "MESH", "verts": 8, "faces": 6}
+    cam = {"name": "カメラ", "type": "CAMERA"}
+    spec = {"object_type": "MESH", "primitive": "cube", "name": "Cube"}
+    check("遷移: アクティブ切替→Cube復帰で合格（日本語名）",
+          ts("active_object", [cube, cam, cube], spec) == (True, "ok"))
+    check("遷移: アクティブがずっとCubeは no_transition",
+          ts("active_object", [cube], spec) == (False, "no_transition"))
+
+    # セッションの観測履歴
+    fake = types.SimpleNamespace(
+        observed_states="", observed_module_id="")
+    check("観測履歴: 初回記録で True",
+          session_mod.record_observed(fake, "BL-00-04", "workspace",
+                                      "Layout") is True)
+    check("観測履歴: 同値の再記録は False",
+          session_mod.record_observed(fake, "BL-00-04", "workspace",
+                                      "Layout") is False)
+    session_mod.record_observed(fake, "BL-00-04", "workspace", "Modeling")
+    session_mod.record_observed(fake, "BL-00-04", "workspace", "Layout")
+    check("観測履歴: 値列が古い順に取れる",
+          session_mod.get_observed(fake, "BL-00-04", "workspace")
+          == ["Layout", "Modeling", "Layout"])
+    check("観測履歴: 別Moduleでは空",
+          session_mod.get_observed(fake, "BL-00-05", "workspace") == [])
+
+    # Validator 経由（スタブ環境）
+    bpy_stub.reset()
+    session = types.SimpleNamespace(
+        module_id="BL-00-04", observed_states="", observed_module_id="",
+        selection_history="", history_module_id="",
+        check_pressed_for="", done_steps="", done_module_id="",
+        last_result_module_id="", last_condition_results="")
+    bpy_stub.state()["context"].window_manager.pl_session = session
+    cond = {"type": "CUSTOM", "validator": "observed_transition",
+            "params": {"key": "workspace", "workspace": "Layout"},
+            "description": "切り替えて戻した"}
+    from blender_practical_lab.validators.custom import ui_state
+    passed, _msg, _cur = ui_state.observed_transition(cond)
+    check("Validator: 未切替のLayoutは未達成", passed is False)
+    session_mod.record_observed(session, "BL-00-04", "workspace",
+                                "Modeling")
+    session_mod.record_observed(session, "BL-00-04", "workspace",
+                                "Layout")
+    passed, _msg, _cur = ui_state.observed_transition(cond)
+    check("Validator: 切替を経てLayoutなら合格", passed is True)
+    check("ライブマーカー: 遷移観測で即時合格",
+          session_mod._live_session_pass(
+              session, {"id": "BL-00-04"}, cond) is True)
+
+    # レッスンデータ側: pre_pass 解消対象が遷移条件になっている
+    bl00 = loader.load_lesson("BL-00")
+    by_id = {m["id"]: m for m in bl00["modules"]}
+    for mid in ("BL-00-04", "BL-00-05", "BL-00-07", "BL-00-SUMMARY"):
+        validators = [c.get("validator")
+                      for c in by_id[mid]["clear_conditions"]]
+        check(f"{mid} は observed_transition を使う",
+              "observed_transition" in validators)
+    validators = [c.get("validator")
+                  for c in by_id["BL-00-03"]["clear_conditions"]]
+    check("BL-00-03 は選択履歴条件を使う",
+          validators.count("selection_history_includes") == 3)
+    bl01 = loader.load_lesson("BL-01")
+    by_id = {m["id"]: m for m in bl01["modules"]}
+    for mid in ("BL-01-04", "BL-01-08", "BL-01-SUMMARY"):
+        validators = [c.get("validator")
+                      for c in by_id[mid]["clear_conditions"]]
+        check(f"{mid} は observed_transition を使う",
+              "observed_transition" in validators)
+
+
 def main():
     test_m1_regression()
     test_structure()
@@ -1071,6 +1742,14 @@ def main():
     test_detection_logic()
     test_start_screen_and_latches()
     test_bl0001_remake()
+    test_identity_logic()
+    test_japanese_ui_passes()
+    test_locale_detection()
+    test_detection_japanese()
+    test_reset_plan_and_rebuild()
+    test_progress_migration()
+    test_version_and_bilingual()
+    test_observed_transition()
     failed = [r for r in RESULTS if not r[1]]
     print()
     print(f"合計 {len(RESULTS)} 件 / PASS {len(RESULTS) - len(failed)} / FAIL {len(failed)}")

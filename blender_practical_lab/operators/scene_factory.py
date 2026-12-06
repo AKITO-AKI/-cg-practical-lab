@@ -20,10 +20,12 @@ import bpy
 from bpy.props import StringProperty
 from bpy.types import Operator
 
-from ..core import session as session_mod
+from ..core import identity, reset_plan, session as session_mod
 
 PRACTICE_PREFIX = "PL_Practice_"
 _MARKER_KEY = "pl_practice_lesson"
+_TAG_KEY = "pl_tag"
+_MANAGED_KEY = "pl_managed"
 
 
 # ---------------------------------------------------------------------------
@@ -35,11 +37,23 @@ def practice_collection_name(lesson_id):
 
 
 def get_practice_collection(lesson_id):
-    """Lesson 用の Practice Collection を返す。無ければ None。"""
+    """Lesson 用の Practice Collection を返す。無ければ None。
+
+    名前（アドオンが付けた PL_Practice_<Lesson ID>）に加え、
+    マーカー（カスタムプロパティ）でも特定する。
+    """
     name = practice_collection_name(lesson_id)
     for col in bpy.data.collections:
         if col.name == name:
             return col
+    for col in bpy.data.collections:
+        getter = getattr(col, "get", None)
+        if callable(getter):
+            try:
+                if getter(_MARKER_KEY) == lesson_id:
+                    return col
+            except Exception:
+                pass
     return None
 
 
@@ -169,6 +183,103 @@ def reset_practice_collection(lesson_id):
 
 
 # ---------------------------------------------------------------------------
+# Module の初期状態への再構築（練習コレクション内だけに触る）
+# ---------------------------------------------------------------------------
+
+def _tag_object(obj, tag):
+    try:
+        obj[_TAG_KEY] = tag
+        obj[_MANAGED_KEY] = True
+    except Exception:
+        pass
+
+
+def _create_cube(name):
+    mesh = bpy.data.meshes.new(name)
+    verts = [
+        (-1, -1, -1), (1, -1, -1), (1, 1, -1), (-1, 1, -1),
+        (-1, -1, 1), (1, -1, 1), (1, 1, 1), (-1, 1, 1),
+    ]
+    faces = [
+        (0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1),
+        (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0),
+    ]
+    mesh.from_pydata(verts, [], faces)
+    mesh.update()
+    return bpy.data.objects.new(name, mesh)
+
+
+def _create_camera(name):
+    data = bpy.data.cameras.new(name)
+    obj = bpy.data.objects.new(name, data)
+    obj.location = (7.35889, -6.92579, 4.95831)
+    obj.rotation_euler = (1.10932, 0.0, 0.814928)
+    return obj
+
+
+def _create_light(name):
+    data = bpy.data.lights.new(name, type="POINT")
+    obj = bpy.data.objects.new(name, data)
+    obj.location = (4.07625, 1.00545, 5.90386)
+    return obj
+
+
+_CREATORS = {
+    "cube": (_create_cube, "Cube", "initial_cube"),
+    "camera": (_create_camera, "Camera", "initial_camera"),
+    "light": (_create_light, "Light", "initial_light"),
+}
+
+
+def _descriptors_with_collections():
+    collections = list(bpy.data.collections)
+    return identity.descriptors_from_objects(
+        list(bpy.data.objects), collections
+    )
+
+
+def plan_module_reset(lesson_id):
+    """Module リセットの計画（確認ダイアログ表示用）を返す。"""
+    return reset_plan.build_reset_plan(
+        _descriptors_with_collections(),
+        practice_collection_name(lesson_id),
+    )
+
+
+def rebuild_module_practice(lesson_id):
+    """練習コレクションを Module の初期状態へ再構築する。
+
+    - 練習コレクション内だけにある Object は削除する。
+    - 共有されている Object はリンク解除のみ（削除しない）。
+    - 初期オブジェクト（立方体・カメラ・ライト）が不足していれば
+      練習コレクション内へタグ付きで作り直す。
+    - 練習コレクション外の Object には触らない。進捗にも触らない。
+
+    戻り値: {"removed_objects": n, "unlinked_objects": n,
+            "recreated": [kind...], "collection": 名前}
+    """
+    col = ensure_practice_collection(lesson_id)
+    plan = plan_module_reset(lesson_id)
+
+    result = reset_practice_collection(lesson_id)
+
+    recreated = []
+    for kind in plan.get("recreate", []):
+        creator, base_name, tag = _CREATORS[kind]
+        obj = creator(base_name)
+        _tag_object(obj, tag)
+        col.objects.link(obj)
+        recreated.append(kind)
+
+    return {
+        "removed_objects": result["removed_objects"],
+        "unlinked_objects": result["unlinked_objects"],
+        "recreated": recreated,
+        "collection": col.name,
+    }
+
+
+# ---------------------------------------------------------------------------
 # 保存先の提案（ファイル保護）
 # ---------------------------------------------------------------------------
 
@@ -177,8 +288,9 @@ def practice_dir():
     filepath = getattr(bpy.data, "filepath", "") or ""
     if filepath:
         return os.path.dirname(os.path.abspath(filepath))
-    base = bpy.utils.user_resource("CONFIG")
-    directory = os.path.join(base, "cg_practical_lab", "practice")
+    from ..core import progress as progress_mod
+
+    directory = os.path.join(progress_mod.progress_dir(), "practice")
     os.makedirs(directory, exist_ok=True)
     return directory
 
@@ -280,6 +392,75 @@ class PL_OT_ResetPractice(Operator):
         return {"FINISHED"}
 
 
+class PL_OT_ResetModuleScene(Operator):
+    """「初期状態に戻す」: 現在の Module の練習環境を再構築する。
+
+    練習コレクションの中身だけを初期状態へ戻し、不足している
+    初期オブジェクトを作り直す。進捗（Clear記録）は消さない。
+    実行前に確認ダイアログで内容を明示する。
+    """
+
+    bl_idname = "practical_lab.reset_module_scene"
+    bl_label = "初期状態に戻す"
+    bl_options = {"REGISTER"}
+
+    lesson_id: StringProperty()
+    module_id: StringProperty()
+
+    def invoke(self, context, event):
+        lesson_id = _current_lesson_id(context, self.lesson_id)
+        if not lesson_id:
+            self.report({"ERROR"}, "Lessonが選択されていません。")
+            return {"CANCELLED"}
+        self.lesson_id = lesson_id
+        module = session_mod.current_module(context)
+        self.module_id = module.get("id", "") if module else ""
+        self._plan = plan_module_reset(lesson_id)
+        return context.window_manager.invoke_props_dialog(self)
+
+    def draw(self, context):
+        layout = self.layout
+        if self.module_id:
+            layout.label(
+                text=f"Module {self.module_id} を初期状態に戻します。",
+                icon="FILE_REFRESH",
+            )
+        plan = getattr(self, "_plan", None) or plan_module_reset(self.lesson_id)
+        for line in reset_plan.plan_summary_lines(
+            plan, practice_collection_name(self.lesson_id)
+        ):
+            layout.label(text=line)
+
+    def execute(self, context):
+        lesson_id = _current_lesson_id(context, self.lesson_id)
+        if not lesson_id:
+            self.report({"ERROR"}, "Lessonが選択されていません。")
+            return {"CANCELLED"}
+        result = rebuild_module_practice(lesson_id)
+        # 手順表示だけを最初へ戻す（進捗ファイルには触らない）
+        session = session_mod.get_session(context)
+        session.step_index = 0
+        session.hint_level = 0
+        session_mod.reset_result(session)
+        session_mod.reset_module_state(session)
+        recreated = result["recreated"]
+        recreated_text = (
+            "・".join(reset_plan.RECREATE_LABELS.get(k, k) for k in recreated)
+            if recreated
+            else "なし"
+        )
+        self.report(
+            {"INFO"},
+            "初期状態に戻しました"
+            f"（削除: {result['removed_objects']}、"
+            f"リンク解除: {result['unlinked_objects']}、"
+            f"作り直し: {recreated_text}）。"
+            "進捗はそのままです。",
+        )
+        _tag_redraw(context)
+        return {"FINISHED"}
+
+
 class PL_OT_SavePractice(Operator):
     """練習用に別名保存する。保存先は実行前にダイアログで明示する。"""
 
@@ -335,6 +516,7 @@ class PL_OT_SavePractice(Operator):
 classes = (
     PL_OT_StartPractice,
     PL_OT_ResetPractice,
+    PL_OT_ResetModuleScene,
     PL_OT_SavePractice,
 )
 

@@ -6,12 +6,12 @@
       "clear_conditions": [
         {
           "checklist": [
-            "3D Viewportの場所と役割（立体の表示・操作）を言える",
-            "Outlinerの場所と役割（シーン内オブジェクトの一覧）を言える",
-            "Propertiesの場所と役割（各種設定）を言える",
-            "Timelineの場所と役割（フレームと再生位置）を言える"
+            "3D Viewport（3Dビューポート）の場所と役割（立体の表示・操作）を言える",
+            "Outliner（アウトライナー）の場所と役割（シーン内オブジェクトの一覧）を言える",
+            "Properties（プロパティ）の場所と役割（各種設定）を言える",
+            "Timeline（タイムライン）の場所と役割（フレームと再生位置）を言える"
           ],
-          "description": "Viewport・Timeline・Outliner・Propertiesをそれぞれ確認済みにできる",
+          "description": "Viewport・Timeline（タイムライン）・Outliner（アウトライナー）・Properties（プロパティ）をそれぞれ確認済みにできる",
           "operator": "==",
           "property": "understanding",
           "target": "self",
@@ -20,7 +20,7 @@
         }
       ],
       "estimated_minutes": 5,
-      "explanation": "Blenderの画面は1枚の固定画面ではなく、エリア（Editor）の組み合わせでできています。Layoutワークスペースでは、3D Viewport（立体を表示・操作）、Outliner（シーン内の一覧）、Properties（設定）、Timeline（時間軸）が基本の顔ぶれです。まず「どこに何があるか」を掴むのが第一歩です。",
+      "explanation": "Blenderの画面は1枚の固定画面ではなく、エリア（Editor）の組み合わせでできています。Layout（レイアウト）ワークスペースでは、3D Viewport（立体を表示・操作）、Outliner（シーン内の一覧）、Properties（設定）、Timeline（時間軸）が基本の顔ぶれです。まず「どこに何があるか」を掴むのが第一歩です。",
       "id": "BL-01-01",
       "lesson_id": "BL-01",
       "notes": "名称を覚えること自体が目的ではありません。この後のModuleで各エリアを実際に触ります。",
@@ -30,13 +30,17 @@
       "steps": [
         {
           "expected_action": "OBSERVE_MAIN_SCREEN",
-          "hint": "各エリアの左上にはEditor Typeを選ぶアイコンがあります。エリアの種類はそこから分かります。",
-          "instruction": "画面全体を眺め、大きなエリアが複数に分かれていることを確認します。"
+          "expected_result": "エリアの境界が見分けられればOKです。",
+          "hint": "各エリアの左上にはEditor Type（エディタータイプ）を選ぶアイコンがあります。エリアの種類はそこから分かります。",
+          "instruction": "画面全体を眺め、大きなエリアが複数に分かれていることを確認します。",
+          "location": "画面全体"
         },
         {
           "expected_action": "IDENTIFY_FOUR_AREAS",
-          "hint": "見つからないエリアは、Layoutワークスペースに戻っているか確認してください（画面上部のタブ）。",
-          "instruction": "3D Viewport（中央の立体表示エリア）、Outliner（右上の一覧）、Properties（右側の設定欄）、Timeline（下部の時間軸）を順に指さして確認します。"
+          "expected_result": "4つのエリアを指さして言えればOKです。",
+          "hint": "見つからないエリアは、Layout（レイアウト）ワークスペースに戻っているか確認してください（画面上部のタブ）。",
+          "instruction": "3D Viewport（3Dビューポート、中央の立体表示エリア）、Outliner（アウトライナー、右上の一覧）、Properties（プロパティ、右側の設定欄）、Timeline（タイムライン、下部の時間軸）を順に指さして確認します。",
+          "location": "画面全体"
         }
       ],
       "title": "メイン画面の構成"
@@ -46,29 +50,31 @@
       "clear_conditions": [
         {
           "check": "object_exists",
-          "description": "シーンにCube（メッシュ）がある",
-          "name_pattern": "^Cube",
+          "description": "シーンにCube（立方体、メッシュ）がある",
           "object_type": "MESH",
           "operator": ">=",
+          "primitive": "cube",
           "type": "STRUCTURE",
           "value": 1
         },
         {
-          "description": "Cubeが選択され、アクティブオブジェクトになっている",
+          "description": "Cube（立方体）が選択され、アクティブオブジェクトになっている",
           "params": {
             "name": "Cube",
+            "object_type": "MESH",
+            "primitive": "cube",
             "require_selected": true
           },
           "type": "CUSTOM",
-          "validator": "active_object_named"
+          "validator": "active_object_is"
         }
       ],
       "estimated_minutes": 5,
-      "explanation": "3D Viewportは、オブジェクトを見て、選んで、動かす中心の作業エリアです。「選択されているオブジェクト」はオレンジの輪郭で表示され、そのうち最後に選んだものが「アクティブオブジェクト」として多くの操作の基準になります。",
+      "explanation": "3D Viewport（3Dビューポート）は、オブジェクトを見て、選んで、動かす中心の作業エリアです。「選択されているオブジェクト」はオレンジの輪郭で表示され、そのうち最後に選んだものが「アクティブオブジェクト」として多くの操作の基準になります。",
       "id": "BL-01-02",
       "lesson_id": "BL-01",
       "notes": "",
-      "objective": "3D Viewportがオブジェクトを表示・操作する中心領域だと理解する。",
+      "objective": "3D Viewport（3Dビューポート）がオブジェクトを表示・操作する中心領域だと理解する。",
       "prerequisites": [
         "BL-01-01"
       ],
@@ -76,21 +82,39 @@
       "steps": [
         {
           "expected_action": "SELECT_CUBE_IN_VIEWPORT",
-          "hint": "選択中のオブジェクトはオレンジ色の輪郭になります。Outlinerで名前がハイライトされることでも確認できます。",
-          "instruction": "3D Viewport内でCubeをクリックして選択します。"
+          "expected_result": "Cube（立方体）がオレンジ色の輪郭で選ばれればOKです。",
+          "focus": {
+            "kind": "object",
+            "name": "Cube",
+            "object_type": "MESH",
+            "primitive": "cube"
+          },
+          "hint": "選択中のオブジェクトはオレンジ色の輪郭になります。Outliner（アウトライナー）で名前がハイライトされることでも確認できます。",
+          "instruction": "3D Viewport（3Dビューポート）内でCube（立方体）をクリックして選択します。",
+          "location": "3D Viewport（3Dビューポート）"
         },
         {
           "expected_action": "ORBIT_VIEW",
-          "hint": "回転できない場合は、3D Viewport内にマウスカーソルがあるか確認してください。",
-          "instruction": "中マウスボタンをドラッグして、視点を少し回転させます。"
+          "expected_result": "視点が回ってCube（立方体）の見え方が変わればOKです。",
+          "hint": "回転できない場合は、3D Viewport（3Dビューポート）内にマウスカーソルがあるか確認してください。",
+          "instruction": "中マウスボタンをドラッグして、視点を少し回転させます。",
+          "location": "3D Viewport（3Dビューポート）"
         },
         {
           "expected_action": "KEEP_CUBE_SELECTED",
+          "expected_result": "Cube（立方体）が選ばれたままならOKです。「確認する」を押してください。",
+          "focus": {
+            "kind": "object",
+            "name": "Cube",
+            "object_type": "MESH",
+            "primitive": "cube"
+          },
           "hint": "確認の直前に別の場所をクリックすると選択が外れることがあります。",
-          "instruction": "Cubeが選択されたままの状態で、このModuleの「確認する」を押せる状態にします。"
+          "instruction": "Cube（立方体）が選択されたままの状態で、このModuleの「確認する」を押せる状態にします。",
+          "location": "3D Viewport（3Dビューポート）"
         }
       ],
-      "title": "3D Viewport"
+      "title": "3D Viewport（3Dビューポート）"
     },
     {
       "allow_manual_completion": true,
@@ -109,11 +133,11 @@
         }
       ],
       "estimated_minutes": 5,
-      "explanation": "Timelineはアニメーションの時間軸です。青い縦線が現在のフレーム（再生ヘッド）で、Start / End の欄で再生範囲を決めます。今はアニメーションを作らなくても、「時間を扱う場所」がここだと分かれば十分です。",
+      "explanation": "Timeline（タイムライン）はアニメーションの時間軸です。青い縦線が現在のフレーム（再生ヘッド）で、Start / End の欄で再生範囲を決めます。今はアニメーションを作らなくても、「時間を扱う場所」がここだと分かれば十分です。",
       "id": "BL-01-03",
       "lesson_id": "BL-01",
       "notes": "カリキュラム文書では「現在フレームが指定値になっている」ことがClear条件ですが、指定値そのものは文書に明記されていないため、このModuleは本人確認で判定します。",
-      "objective": "Timelineがフレームと再生位置を扱う領域だと理解する。",
+      "objective": "Timeline（タイムライン）がフレームと再生位置を扱う領域だと理解する。",
       "prerequisites": [
         "BL-01-02"
       ],
@@ -121,52 +145,69 @@
       "steps": [
         {
           "expected_action": "MOVE_CURRENT_FRAME",
-          "hint": "3D Viewport上部のヘッダーにも現在のフレーム番号が表示され、連動して変わります。",
-          "instruction": "Timeline上で現在フレームの位置（青いマーカー）をクリックやドラッグで移動します。"
+          "expected_result": "現在フレームのマーカーが動けばOKです。",
+          "hint": "3D Viewport（3Dビューポート）上部のHeader（ヘッダー）にも現在のフレーム番号が表示され、連動して変わります。",
+          "instruction": "Timeline（タイムライン）上で現在フレームの位置（青いマーカー）をクリックやドラッグで移動します。",
+          "location": "Timeline（タイムライン）"
         },
         {
           "expected_action": "CHECK_FRAME_RANGE_FIELDS",
-          "hint": "既定では Start 1 / End 250 です。欄が見当たらない場合はTimelineの右側を確認してください。",
-          "instruction": "Timelineの開始フレーム（Start）と終了フレーム（End）の欄の場所を確認します（値は変更しなくて構いません）。"
+          "expected_result": "Start（開始フレーム）とEnd（終了フレーム）の欄が見つかればOKです。",
+          "hint": "既定では Start 1 / End 250 です。欄が見当たらない場合はTimeline（タイムライン）の右側を確認してください。",
+          "instruction": "Timeline（タイムライン）のStart（開始フレーム）とEnd（終了フレーム）の欄の場所を確認します（値は変更しなくて構いません）。",
+          "location": "Timeline（タイムライン）"
         }
       ],
-      "title": "Timeline"
+      "title": "Timeline（タイムライン）"
     },
     {
       "allow_manual_completion": false,
       "clear_conditions": [
         {
-          "description": "アクティブオブジェクトがCubeになっている",
+          "type": "CUSTOM",
+          "validator": "observed_transition",
           "params": {
+            "key": "active_object",
+            "object_type": "MESH",
+            "primitive": "cube",
             "name": "Cube"
           },
-          "type": "CUSTOM",
-          "validator": "active_object_named"
+          "description": "Outliner（アウトライナー）で選択を切り替えて、Cube（立方体）をアクティブにした"
         }
       ],
       "estimated_minutes": 5,
-      "explanation": "Outlinerはシーンの中身の一覧表です。オブジェクトの選択、名前の確認、表示・非表示の切り替えなどがここからできます。3D Viewportで見つけにくいオブジェクトも、Outlinerなら名前で確実に選べます。",
+      "explanation": "Outliner（アウトライナー）はシーンの中身の一覧表です。オブジェクトの選択、名前の確認、表示・非表示の切り替えなどがここからできます。3D Viewport（3Dビューポート）で見つけにくいオブジェクトも、Outliner（アウトライナー）なら名前で確実に選べます。",
       "id": "BL-01-04",
       "lesson_id": "BL-01",
       "notes": "",
-      "objective": "OutlinerでScene内のオブジェクトとCollectionを管理できる。",
+      "objective": "Outliner（アウトライナー）でScene内のオブジェクトとCollection（コレクション）を管理できる。",
       "prerequisites": [
         "BL-01-03"
       ],
       "retry_policy": "FAILED_ITEMS_ONLY",
       "steps": [
         {
-          "expected_action": "SELECT_CUBE_IN_OUTLINER",
-          "hint": "クリックすると3D Viewport側でもCubeがオレンジ色にハイライトされます。",
-          "instruction": "Outlinerで「Cube」の名前をクリックして選択します。"
+          "expected_action": "SELECT_CAMERA_IN_OUTLINER",
+          "expected_result": "Cube（立方体）が選ばれ、3D Viewport（3Dビューポート）でも輪郭が付けばOKです。",
+          "focus": {
+            "kind": "object",
+            "name": "Cube",
+            "object_type": "MESH",
+            "primitive": "cube"
+          },
+          "hint": "クリックすると3D Viewport（3Dビューポート）側でもCube（立方体）がオレンジ色にハイライトされます。",
+          "instruction": "Outliner（アウトライナー）で「Camera（カメラ）」の名前をクリックして選択します（アクティブオブジェクトが切り替わることを確認します）。",
+          "location": "Outliner（アウトライナー）"
         },
         {
           "expected_action": "CHECK_ACTIVE_IN_OUTLINER",
+          "expected_result": "Cube（立方体）の行が明るく表示されていればOKです。",
           "hint": "選択中のオブジェクトと、最後に選んだアクティブオブジェクトは色味が少し異なります。",
-          "instruction": "Cubeがアクティブオブジェクトになっていることを確認します（名前の背景が明るく表示されます）。"
+          "instruction": "Outliner（アウトライナー）で「Cube（立方体）」の名前をクリックして選択し、Cube（立方体）がアクティブオブジェクトになっていることを確認します（名前の背景が明るく表示されます）。",
+          "location": "Outliner（アウトライナー）"
         }
       ],
-      "title": "Outliner"
+      "title": "Outliner（アウトライナー）"
     },
     {
       "allow_manual_completion": true,
@@ -177,7 +218,7 @@
             "Render Propertiesへ切り替えた",
             "Object Propertiesへ戻した"
           ],
-          "description": "指定されたPropertiesコンテキストを表示し、切り替えて戻すことができた",
+          "description": "指定されたProperties（プロパティ）コンテキストを表示し、切り替えて戻すことができた",
           "operator": "==",
           "property": "understanding",
           "target": "self",
@@ -186,11 +227,11 @@
         }
       ],
       "estimated_minutes": 5,
-      "explanation": "Propertiesは、選択中の対象に関する設定を並べたエリアです。左端の縦アイコンが設定の分類（コンテキスト）で、Object Properties（物の設定）とRender Properties（描画設定）など、目的に応じて切り替えます。",
+      "explanation": "Properties（プロパティ）は、選択中の対象に関する設定を並べたエリアです。左端の縦アイコンが設定の分類（コンテキスト）で、Object Properties（物の設定）とRender Properties（描画設定）など、目的に応じて切り替えます。",
       "id": "BL-01-05",
       "lesson_id": "BL-01",
       "notes": "画面に表示中のコンテキストは自動判定が不安定なため、本人確認を併用します（文書の判定方式どおり）。",
-      "objective": "Properties EditorでオブジェクトやSceneの設定を確認する。",
+      "objective": "Properties（プロパティ） EditorでオブジェクトやSceneの設定を確認する。",
       "prerequisites": [
         "BL-01-04"
       ],
@@ -198,21 +239,39 @@
       "steps": [
         {
           "expected_action": "OPEN_OBJECT_PROPERTIES",
-          "hint": "アイコンにマウスを乗せると名前がツールチップで表示されます（BL-00-05で確認した設定です）。",
-          "instruction": "Properties左端のアイコン列から、Object Properties（オレンジ色の四角いアイコン）を開きます。"
+          "expected_result": "Object Properties（オブジェクトプロパティ）の内容が表示されればOKです。",
+          "focus": {
+            "context": "OBJECT",
+            "kind": "properties"
+          },
+          "hint": "アイコンにマウスを乗せると名前がTooltips（ツールチップ）で表示されます（BL-00-05で確認した設定です）。",
+          "instruction": "Properties（プロパティ）左端のアイコン列から、Object Properties（オブジェクトプロパティ、オレンジ色の四角いアイコン）を開きます。",
+          "location": "Properties（プロパティ）"
         },
         {
           "expected_action": "OPEN_RENDER_PROPERTIES",
+          "expected_result": "Render Properties（レンダープロパティ）の内容に切り替わればOKです。",
+          "focus": {
+            "context": "RENDER",
+            "kind": "properties"
+          },
           "hint": "切り替えると表示される設定項目が大きく変わります。これがコンテキストの違いです。",
-          "instruction": "Render Properties（モニターのようなアイコン）に切り替えます。"
+          "instruction": "Render Properties（レンダープロパティ、モニターのようなアイコン）に切り替えます。",
+          "location": "Properties（プロパティ）"
         },
         {
           "expected_action": "BACK_TO_OBJECT_PROPERTIES",
+          "expected_result": "Object Properties（オブジェクトプロパティ）に戻ればOKです。",
+          "focus": {
+            "context": "OBJECT",
+            "kind": "properties"
+          },
           "hint": "戻すことで「切り替えて元に戻す」操作が身につきます。",
-          "instruction": "もう一度Object Propertiesへ戻します。"
+          "instruction": "もう一度Object Propertiesへ戻します。",
+          "location": "Properties（プロパティ）"
         }
       ],
-      "title": "Properties Editor"
+      "title": "Properties（プロパティ） Editor"
     },
     {
       "allow_manual_completion": true,
@@ -223,16 +282,16 @@
             "Sidebar（右端のパネル）が表示されている",
             "TキーとNキーで表示・非表示を切り替えることができた"
           ],
-          "description": "ToolbarとSidebarが両方とも表示された状態に戻っている",
+          "description": "Toolbar（ツールバー）とSidebar（サイドバー）が両方とも表示された状態に戻っている",
           "type": "VISUAL"
         }
       ],
       "estimated_minutes": 5,
-      "explanation": "3D Viewportの左端がToolbar（道具の一覧）、右端がSidebar（Nパネル、このアドオンの表示場所）です。どちらもショートカットで表示・非表示を切り替えられます。作業領域を広げたいときに使う基本操作です。",
+      "explanation": "3D Viewport（3Dビューポート）の左端がToolbar（道具の一覧）、右端がSidebar（Nパネル、このアドオンの表示場所）です。どちらもショートカットで表示・非表示を切り替えられます。作業領域を広げたいときに使う基本操作です。",
       "id": "BL-01-06",
       "lesson_id": "BL-01",
       "notes": "UIの表示状態は自動判定が不安定なため、視覚確認（本人確認）で判定します（文書の判定方式どおり）。",
-      "objective": "ToolbarとSidebarを表示・非表示にできる。",
+      "objective": "Toolbar（ツールバー）とSidebar（サイドバー）を表示・非表示にできる。",
       "prerequisites": [
         "BL-01-05"
       ],
@@ -240,21 +299,27 @@
       "steps": [
         {
           "expected_action": "TOGGLE_TOOLBAR",
-          "hint": "キーが効かない場合は、3D Viewport内を一度クリックしてから押してください。",
-          "instruction": "3D Viewportにマウスを置き、Tキーを押してToolbarを非表示にし、もう一度Tキーで表示に戻します。"
+          "expected_result": "Toolbar（ツールバー）が消えて、もう一度押すと戻ればOKです。",
+          "hint": "キーが効かない場合は、3D Viewport（3Dビューポート）内を一度クリックしてから押してください。",
+          "instruction": "3D Viewport（3Dビューポート）にマウスを置き、Tキーを押してToolbar（ツールバー）を非表示にし、もう一度Tキーで表示に戻します。",
+          "location": "3D Viewport（3Dビューポート）"
         },
         {
           "expected_action": "TOGGLE_SIDEBAR",
-          "hint": "このアドオンのパネル自体もSidebarの中にあります。非表示にしてもう一度表示すれば元に戻ります。",
-          "instruction": "NキーでSidebar（Nパネル）を非表示にし、もう一度Nキーで表示に戻します。"
+          "expected_result": "Sidebar（サイドバー）が消えて、もう一度押すと戻ればOKです。",
+          "hint": "このアドオンのパネル自体もSidebar（サイドバー）の中にあります。非表示にしてもう一度表示すれば元に戻ります。",
+          "instruction": "NキーでSidebar（サイドバー、Nパネル）を非表示にし、もう一度Nキーで表示に戻します。",
+          "location": "3D Viewport（3Dビューポート）"
         },
         {
           "expected_action": "RESTORE_BOTH_BARS",
+          "expected_result": "Toolbar（ツールバー）とSidebar（サイドバー）の両方が見えていればOKです。",
           "hint": "確認は「両方見えている状態」で行います。",
-          "instruction": "最後に、ToolbarとSidebarの両方が表示された状態に戻します。"
+          "instruction": "最後に、Toolbar（ツールバー）とSidebar（サイドバー）の両方が表示された状態に戻します。",
+          "location": "3D Viewport（3Dビューポート）"
         }
       ],
-      "title": "ToolbarとSidebar"
+      "title": "Toolbar（ツールバー）とSidebar（サイドバー）"
     },
     {
       "allow_manual_completion": true,
@@ -285,13 +350,17 @@
       "steps": [
         {
           "expected_action": "SPLIT_AREA",
+          "expected_result": "エリアが2つに分かれればOKです。",
           "hint": "エリアの右上の隅を斜めにドラッグすると分割できます。うまくいかない場合はガイド画像の位置を参考にしてください。",
-          "instruction": "エリアの境界（角の部分）をドラッグして、どれか1つのエリアを2つに分割します。"
+          "instruction": "エリアの境界（角の部分）をドラッグして、どれか1つのエリアを2つに分割します。",
+          "location": "エリアの境界（角の部分）"
         },
         {
           "expected_action": "RESTORE_LAYOUT",
+          "expected_result": "元の配置に戻ればOKです。",
           "hint": "Layoutタブを選び直すのが確実な戻し方です。データ自体は画面配置の影響を受けません。",
-          "instruction": "分割したエリアを統合して元に戻すか、画面上部の「Layout」タブを押して既定の配置に戻します。"
+          "instruction": "分割したエリアを統合して元に戻すか、画面上部の「Layout（レイアウト）」タブを押して既定の配置に戻します。",
+          "location": "画面上部のワークスペースタブ"
         }
       ],
       "title": "エリアの分割・統合"
@@ -300,15 +369,16 @@
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "対象エリアが3D Viewportに戻っている",
+          "type": "CUSTOM",
+          "validator": "observed_transition",
           "params": {
+            "key": "area_signature",
             "area_type": "VIEW_3D"
           },
-          "type": "CUSTOM",
-          "validator": "area_type_present"
+          "description": "エリアを別なEditor Type（エディタータイプ）へ切り替えて、3D Viewport（3Dビューポート）へ戻した"
         },
         {
-          "description": "別なEditor Typeへ切り替えてから3D Viewportへ戻す操作を行った",
+          "description": "別なEditor Type（エディタータイプ）へ切り替えてから3D Viewport（3Dビューポート）へ戻す操作を行った",
           "operator": "==",
           "property": "understanding",
           "target": "self",
@@ -317,7 +387,7 @@
         }
       ],
       "estimated_minutes": 8,
-      "explanation": "各エリア左上のアイコン（Editor Typeセレクター）から、そのエリアの種類自体を変更できます。例えば3D ViewportをImage Editorに変える、といった使い方です。画面構成を目的に合わせて作り替える基礎になります。",
+      "explanation": "各エリア左上のアイコン（Editor Type（エディタータイプ）セレクター）から、そのエリアの種類自体を変更できます。例えば3D Viewport（3Dビューポート）をImage Editor（画像エディター）に変える、といった使い方です。画面構成を目的に合わせて作り替える基礎になります。",
       "id": "BL-01-08",
       "lesson_id": "BL-01",
       "notes": "",
@@ -329,37 +399,44 @@
       "steps": [
         {
           "expected_action": "OPEN_EDITOR_TYPE_MENU",
-          "hint": "現在はこのアドオンが入っているSidebarのあるエリア以外で試すと安全です。",
-          "instruction": "どれか1つのエリアのEditor Typeセレクター（左上のアイコン）を開きます。"
+          "expected_result": "Editor Type（エディタータイプ）の一覧が開けばOKです。",
+          "hint": "現在はこのアドオンが入っているSidebar（サイドバー）のあるエリア以外で試すと安全です。",
+          "instruction": "どれか1つのエリアのEditor Type（エディタータイプ）セレクター（左上のアイコン）を開きます。",
+          "location": "各エリアの左上"
         },
         {
           "expected_action": "SWITCH_EDITOR_TYPE",
+          "expected_result": "エリアの内容がImage Editor（画像エディター）などに変わればOKです。",
           "hint": "切り替えるとエリアの中身が丸ごと変わります。データは消えません。",
-          "instruction": "Image EditorまたはGraph Editorへ切り替えます。"
+          "instruction": "Image Editor（画像エディター）またはGraph Editor（グラフエディター）へ切り替えます。",
+          "location": "各エリアの左上"
         },
         {
           "expected_action": "SWITCH_BACK_TO_VIEWPORT",
-          "hint": "Editor Typeセレクターから「3D Viewport」を選びます。",
-          "instruction": "同じエリアを3D Viewportへ戻します。"
+          "expected_result": "3D Viewport（3Dビューポート）に戻ればOKです。",
+          "hint": "Editor Type（エディタータイプ）セレクターから「3D Viewport（3Dビューポート）」を選びます。",
+          "instruction": "同じエリアを3D Viewport（3Dビューポート）へ戻します。",
+          "location": "各エリアの左上"
         }
       ],
-      "title": "Editor Typeの切り替え"
+      "title": "Editor Type（エディタータイプ）の切り替え"
     },
     {
       "allow_manual_completion": true,
       "clear_conditions": [
         {
-          "description": "画面に3D Viewportのエリアがある（元の構成に戻っている）",
+          "type": "CUSTOM",
+          "validator": "observed_transition",
           "params": {
+            "key": "area_signature",
             "area_type": "VIEW_3D"
           },
-          "type": "CUSTOM",
-          "validator": "area_type_present"
+          "description": "エリアを別なEditor Type（エディタータイプ）へ切り替えて、3D Viewport（3Dビューポート）へ戻した"
         },
         {
           "checklist": [
-            "4つのエリア（Viewport / Outliner / Properties / Timeline）の場所と役割を言える",
-            "ToolbarとSidebarが両方表示されている",
+            "4つのエリア（Viewport / Outliner（アウトライナー） / Properties（プロパティ） / Timeline（タイムライン））の場所と役割を言える",
+            "Toolbar（ツールバー）とSidebar（サイドバー）が両方表示されている",
             "不要なエリア分割が残っていない"
           ],
           "description": "各エリアを識別し、操作後に元の画面へ戻っている",
@@ -371,7 +448,7 @@
       "id": "BL-01-SUMMARY",
       "lesson_id": "BL-01",
       "notes": "途中でつまずいた場合は、該当するModule（BL-01-01〜08）に戻って手順を確認してから、もう一度通して実施してください。",
-      "objective": "Layoutを基準に、各エリアを識別し、Toolbar・Sidebar・Editor Typeを操作して元の画面へ戻す。",
+      "objective": "Layoutを基準に、各エリアを識別し、Toolbar（ツールバー）・Sidebar（サイドバー）・Editor Type（エディタータイプ）を操作して元の画面へ戻す。",
       "prerequisites": [
         "BL-01-01",
         "BL-01-02",
@@ -386,18 +463,24 @@
       "steps": [
         {
           "expected_action": "IDENTIFY_AREAS_AGAIN",
+          "expected_result": "4つのエリアを順に確認できればOKです。",
           "hint": "BL-01-01の内容です。場所と役割を声に出して確認すると定着します。",
-          "instruction": "Layoutワークスペースで、Viewport・Outliner・Properties・Timelineの4エリアを順に確認します。"
+          "instruction": "Layout（レイアウト）ワークスペースで、Viewport・Outliner（アウトライナー）・Properties（プロパティ）・Timeline（タイムライン）の4エリアを順に確認します。",
+          "location": "画面全体"
         },
         {
           "expected_action": "TOGGLE_BARS_AGAIN",
+          "expected_result": "Toolbar（ツールバー）とSidebar（サイドバー）の両方が表示されていればOKです。",
           "hint": "BL-01-06の内容です。",
-          "instruction": "TキーでToolbar、NキーでSidebarを切り替え、両方とも表示された状態に戻します。"
+          "instruction": "TキーでToolbar（ツールバー）、NキーでSidebar（サイドバー）を切り替え、両方とも表示された状態に戻します。",
+          "location": "3D Viewport（3Dビューポート）"
         },
         {
           "expected_action": "SWITCH_EDITOR_AGAIN",
+          "expected_result": "3D Viewport（3Dビューポート）に戻せればOKです。",
           "hint": "BL-01-08の内容です。最後に画面全体が元のLayout構成に戻っていることを確認してください。",
-          "instruction": "どれか1つのエリアを別なEditor Typeへ切り替え、3D Viewportへ戻します。"
+          "instruction": "どれか1つのエリアを別なEditor Type（エディタータイプ）へ切り替え、3D Viewport（3Dビューポート）へ戻します。",
+          "location": "各エリアの左上"
         }
       ],
       "title": "Summary｜各エリアの役割を確認し、基本レイアウトを操作"

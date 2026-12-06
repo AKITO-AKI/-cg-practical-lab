@@ -9,6 +9,7 @@ import bpy
 from bpy.types import Panel
 
 from ..core import loader, progress as progress_mod, session as session_mod
+from ..core import version as version_mod
 
 
 class PL_PT_Header(Panel):
@@ -35,7 +36,9 @@ class PL_PT_Header(Panel):
             total_cleared += cleared
             total_modules += total
 
-        layout.label(text="CG PRACTICAL LAB", icon="PRESET")
+        layout.label(
+            text=f"CG PRACTICAL LAB {version_mod.VERSION_TEXT}", icon="PRESET"
+        )
         if total_modules:
             percent = round(100.0 * total_cleared / total_modules)
             layout.label(

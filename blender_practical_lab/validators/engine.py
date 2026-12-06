@@ -21,9 +21,12 @@
   {"type": "STATE", "target": "scene", "property": "armature_count",
    "operator": ">=", "value": 1, "description": "学習者向けの説明文"}
   {"type": "STRUCTURE", "check": "object_exists", "object_type": "MESH",
-   "operator": ">=", "value": 1, "description": "..."}
-  {"type": "CUSTOM", "validator": "active_object_named",
-   "params": {"name": "Cube"}, "description": "..."}
+   "primitive": "cube", "operator": ">=", "value": 1, "description": "..."}
+  {"type": "CUSTOM", "validator": "active_object_is",
+   "params": {"object_type": "MESH", "primitive": "cube", "name": "Cube"},
+   "description": "..."}
+  対象オブジェクトの特定は名前ではなく型・形状・タグで行う
+  （core/identity.py。日本語 UI で名前が「立方体」でも通る）
   {"type": "VISUAL", "description": "...",
    "checklist": ["確認項目1", "確認項目2"]}
 

@@ -25,8 +25,10 @@ from bpy.types import Panel
 
 from ..core import detection as detection_mod
 from ..core import focus as focus_mod
+from ..core import locale_check as locale_mod
 from ..core import progress as progress_mod
 from ..core import session as session_mod
+from ..core import version as version_mod
 
 _WRAP_WIDTH = 34
 
@@ -68,12 +70,53 @@ def _condition_label(condition):
 
 
 # ---------------------------------------------------------------------------
+# UI言語の案内（日本語UI＋翻訳ONでも進められることの明示）
+# ---------------------------------------------------------------------------
+
+def current_locale_assessment():
+    """現在の Blender 設定から UI 言語の案内要否を返す。"""
+    try:
+        view = bpy.context.preferences.view
+        locale = ""
+        translations = getattr(bpy.app, "translations", None)
+        if translations is not None:
+            locale = str(getattr(translations, "locale", "") or "")
+        prefs = locale_mod.view_preferences_dict(view, locale)
+        return locale_mod.assess_locale(prefs)
+    except Exception:
+        return {"notice_level": locale_mod.NOTICE_NONE, "lines": []}
+
+
+def _draw_locale_notice(layout, session):
+    """ガイド上部に UI 言語の案内を出す（閉じたらセッション内は出さない）。"""
+    if bool(getattr(session, "locale_notice_dismissed", False)):
+        return
+    assessment = current_locale_assessment()
+    if assessment.get("notice_level") == locale_mod.NOTICE_NONE:
+        return
+    box = layout.box()
+    icon = "INFO" if assessment["notice_level"] == locale_mod.NOTICE_INFO else "ERROR"
+    box.label(text=f"【{assessment.get('title', 'UI言語について')}】", icon=icon)
+    for line in assessment.get("lines", []):
+        draw_wrapped(box, line)
+    row = box.row(align=True)
+    row.operator(
+        "practical_lab.dismiss_locale_notice", text="分かりました", icon="CHECKMARK"
+    )
+    layout.separator()
+
+
+# ---------------------------------------------------------------------------
 # スタート画面（初回のみ）
 # ---------------------------------------------------------------------------
 
 def _draw_start_screen(layout):
     """進捗が無い初回に出すスタート画面。Module はボタンで開始する。"""
     layout.label(text="CG PRACTICAL LAB へようこそ", icon="PRESET")
+    layout.label(
+        text=f"{version_mod.VERSION_TEXT}（Blender {version_mod.BLENDER_MIN_TEXT} 対応）",
+        icon="INFO",
+    )
     draw_wrapped(
         layout,
         "Blenderを実際に操作しながら学ぶ、初心者向けの教材です。"
@@ -127,6 +170,13 @@ def _draw_now_card(layout, session, module, status):
         )
         row = box.row(align=True)
         row.operator("practical_lab.retry", text="やり直す", icon="LOOP_BACK")
+        row = box.row(align=True)
+        op = row.operator(
+            "practical_lab.reset_module_scene",
+            text="初期状態に戻す",
+            icon="FILE_REFRESH",
+        )
+        op.module_id = module.get("id", "")
         return steps[-1] if steps else None
 
     if not steps:
@@ -191,6 +241,18 @@ def _draw_now_card(layout, session, module, status):
     row.operator("practical_lab.next_module", text="次のModule", icon="PLAY")
     row = box.row(align=True)
     row.operator("practical_lab.retry", text="やり直す", icon="LOOP_BACK")
+    row = box.row(align=True)
+    op = row.operator(
+        "practical_lab.reset_module_scene",
+        text="初期状態に戻す",
+        icon="FILE_REFRESH",
+    )
+    op.module_id = module.get("id", "")
+    draw_wrapped(
+        box,
+        "「初期状態に戻す」は練習エリアだけを最初に戻します"
+        "（進捗は消えません）。",
+    )
     return step
 
 
@@ -298,6 +360,9 @@ class PL_PT_GuidePanel(Panel):
         layout = self.layout
         session = session_mod.get_session(context)
         progress_data = progress_mod.load_progress()
+
+        # --- UI言語の案内（ガイド上部。初回も含む） ---
+        _draw_locale_notice(layout, session)
 
         # --- 初回はスタート画面（自動で開始しない） ---
         if session_mod.is_first_run(progress_data):

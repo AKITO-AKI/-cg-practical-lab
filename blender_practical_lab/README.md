@@ -4,8 +4,14 @@
 3D Viewport のサイドバー（Nパネル）に「PRACTICAL LAB」タブを追加し、
 Lesson / Module の手順をガイドしながら、実際の操作結果を判定します。
 
-- 対象: Blender 4.5 LTS
+- バージョン: v0.1.2
+- 対象: Blender 5.3 以降
 - 学習者の環境にネット接続・AI は不要です（進捗は PC 内にのみ保存）
+- 日本語 UI でもそのまま進められます。判定はオブジェクト名ではなく
+  種類（メッシュ／カメラ／ライト等）と形状で見るため、
+  「新規データ名の翻訳」が ON で名前が「立方体」になっても合格します。
+  手順のメニュー名は日英併記です（例：Add（追加）> Mesh（メッシュ）>
+  Cube（立方体））。ガイド上部にも UI 言語の案内が表示されます。
 
 ## インストール手順
 
@@ -42,6 +48,11 @@ Lesson / Module の手順をガイドしながら、実際の操作結果を判�
    視覚確認（VISUAL）の条件も、確認項目（チェックリスト）を見ながら
    本人確認で完了させる方式です。
 5. 「やり直す」で Module を進行中に戻し、手順の最初から再実施できます。
+6. 「初期状態に戻す」で、現在の Module の練習エリア
+   （`PL_Practice_<Lesson ID>`）だけを初期状態へ再構築できます
+   （確認ダイアログ付き。進捗は消えません。練習エリア外の
+   オブジェクトには触りません。不足した初期オブジェクト
+   （立方体・カメラ・ライト）は練習エリア内に作り直されます）。
 
 ### 練習環境（Practice）
 
@@ -58,9 +69,13 @@ Lesson / Module の手順をガイドしながら、実際の操作結果を判�
   提案され、上書きを防ぎます。
 
 進捗（未着手 / 進行中 / Clear、試行回数、Clear 日時）は
-Blender のユーザーフォルダ内の
-`cg_practical_lab/progress.json` に保存され、再起動後も保持されます。
-保存先の確認と進捗のリセットは、アドオン設定（Preferences）から行えます。
+ドキュメントフォルダ内の
+`CG_Practical_Lab/progress_blender.json` に保存され、再起動後も
+保持されます（世代バックアップ付き。Blender のバージョンを
+更新しても引き継がれます）。旧保存先（Blender のユーザーフォルダ内
+`cg_practical_lab/progress.json`）の進捗は、初回読み込み時に
+自動で移行されます。保存先の確認と進捗のリセットは、
+アドオン設定（Preferences）から行えます。
 
 ## 収録内容（M4 時点）
 
@@ -75,10 +90,12 @@ Blender のユーザーフォルダ内の
     詳細データにそろっています
 - 判定エンジン
   - STATE / PROPERTY: シーンやファイルの状態、プロパティ値の自動判定
-  - STRUCTURE: Object の存在・種類・名前、Collection 所属、Modifier、
+  - STRUCTURE: Object の存在・種類・形状、Collection 所属、Modifier、
     親子関係、Material Slot 数などの構造検査
+    （対象の特定は名前ではなく型・形状・タグ・所属で行う）
   - CUSTOM: Lesson 専用 Validator（`validators/custom/` のレジストリ経由。
-    現在はアクティブオブジェクト確認とエリア種別確認を収録）
+    アクティブオブジェクト確認、選択履歴、エリア種別、ワークスペース、
+    バージョン確認を収録）
   - VISUAL: アドオン内では合否を確定せず、チェックリストつきの
     本人確認へ自動で切り替える
   - MANUAL: 本人確認（チェックリスト対応）
@@ -116,6 +133,9 @@ blender_practical_lab/
   preferences.py     アドオン設定（進捗パス表示・リセット）
   lessons/           カリキュラムデータ（catalog.json / BL-00.json 〜 BL-32.json）
   core/              loader（JSON読込）/ progress（進捗保存）/ session（表示状態）
+                     identity（名前非依存な特定）/ detection（自動検知）
+                     focus（操作補助）/ watcher（監視）/ locale_check（UI言語検出）
+                     reset_plan（初期化計画）/ version（バージョン）
   validators/        engine（判定）/ structure（構造検査）/ manual_check（本人確認）
     custom/          Lesson 専用 Validator（レジストリ + ui_state）
   operators/         actions（確認 / やり直す / 次のModule / 手動完了）

@@ -17,7 +17,10 @@ core/watcher.py が担い、ここは純粋関数だけを持つ。
   active: アクティブオブジェクト名 or None
   objects: {名前: {"type": str, "location": [x,y,z], "rotation": [x,y,z],
                    "scale": [x,y,z], "modifiers": [タイプ...],
-                   "hidden": bool}}
+                   "hidden": bool, "verts": int, "faces": int,
+                   "light_type": str, "tag": str, "in_practice": bool}}
+  オブジェクトの特定は名前ではなく型・形状・タグで行う
+  （core/identity.py）。名前はスナップショット内のキーとしてのみ使う。
   collections: [Collection名...]
   mode: context.mode（"OBJECT" / "EDIT_MESH" / "POSE" など）
   workspace: ワークスペース名
@@ -31,7 +34,8 @@ core/watcher.py が担い、ここは純粋関数だけを持つ。
   is_playing: アニメーション再生中か
   keyframe_total: キーフレーム総数（取得できない環境では 0）
   materials_count: マテリアル総数
-  selection_history: この Module 中に一度でも選択したオブジェクト名
+  selection_history: この Module 中に一度でも選択したオブジェクトの
+    記述子（identity.py の descriptor。旧形式の名前文字列も可）
   check_pressed: この Module で「確認する」を押したか
   mesh_stats: アクティブメッシュの {verts, edges, faces, sel_verts,
     sel_edges, sel_faces, checksum} or None（Edit Mode の検知用）
@@ -40,10 +44,12 @@ core/watcher.py が担い、ここは純粋関数だけを持つ。
 """
 
 from . import focus as focus_mod
+from . import identity
 
 _EPS = 1e-4
 
-# SELECT_<対象> の対象名解決（expected_action 内のキーワード → 名前）
+# SELECT_<対象> の対象解決（expected_action 内のキーワード → 既定名。
+# 既定名は identity.NAME_TO_SPEC で型・形状の仕様へ変換する）
 _SELECT_TARGETS = (
     ("CUBE", "Cube"),
     ("CAMERA", "Camera"),
@@ -187,11 +193,12 @@ def _expected_action(step):
     return str(step.get("expected_action") or "").strip().upper()
 
 
-def _focus_object_name(step):
+def _focus_spec(step):
+    """Step の focus から識別仕様（identity spec）を返す。無ければ None。"""
     spec = focus_mod.resolve_focus(step)
     if spec and spec.get("kind") == "object":
-        return spec.get("name", "")
-    return ""
+        return spec.get("spec")
+    return None
 
 
 def _focus_properties_context(step):
@@ -251,14 +258,18 @@ def _classify_action(ea, step):
             for keyword in ("BONE", "HANDLE", "MATERIAL", "PAINT_GROUP", "CHANNEL")
         ):
             return None
-        target = _focus_object_name(step)
-        if not target:
+        spec = _focus_spec(step)
+        if spec is None:
             for keyword, name in _SELECT_TARGETS:
                 if keyword in ea:
-                    target = name
+                    spec = identity.spec_from_name(name)
                     break
-        if target:
-            return {"kind": "select", "target": target}
+        if spec is not None:
+            return {
+                "kind": "select",
+                "spec": spec,
+                "target": spec.get("name", ""),
+            }
         return {"kind": "select_any"}
 
     # --- モード切替 ---
@@ -515,18 +526,63 @@ def _selected(snapshot):
 
 
 def _name_matches(actual, target):
-    """「Cube」と「Cube.001」のような連番名も同じ対象として扱う。"""
+    """「Cube」と「Cube.001」のような連番名も同じ対象として扱う。
+
+    学習者が自分で付けた名前（リネーム手順の「Ball」等）の照合に使う。
+    既定オブジェクトの特定には使わない（型・形状で見る）。
+    """
     if not actual or not target:
         return False
     return actual == target or actual.startswith(target + ".")
 
 
-def _is_selected_now(snapshot, target):
+def _descriptors(snapshot):
+    """スナップショットの objects を記述子リストへ変換する。"""
+    result = []
+    for name, info in ((snapshot or {}).get("objects", {}) or {}).items():
+        desc = dict(info or {})
+        desc.setdefault("name", name)
+        result.append(desc)
+    return result
+
+
+def _history_descriptors(snapshot):
+    """選択履歴を記述子リストへ正規化する（旧形式の名前文字列も可）。"""
+    result = []
+    objects = (snapshot or {}).get("objects", {}) or {}
+    for entry in (snapshot or {}).get("selection_history", []) or []:
+        if isinstance(entry, dict):
+            result.append(entry)
+        elif entry:
+            info = objects.get(str(entry))
+            if info:
+                desc = dict(info)
+                desc.setdefault("name", str(entry))
+                result.append(desc)
+            else:
+                result.append({"name": str(entry), "type": ""})
+    return result
+
+
+def _history_key(desc):
+    return (
+        str(desc.get("name") or ""),
+        str(desc.get("type") or ""),
+        str(desc.get("tag") or ""),
+    )
+
+
+def _is_selected_now(snapshot, spec):
+    descriptors = _descriptors(snapshot)
     for name in _selected(snapshot):
-        if _name_matches(name, target):
+        desc = identity.find_descriptor(descriptors, name)
+        if identity.spec_matches(spec, desc, candidates=descriptors):
             return True
     active = (snapshot or {}).get("active")
-    return _name_matches(active, target) and bool(_selected(snapshot))
+    if active and _selected(snapshot):
+        desc = identity.find_descriptor(descriptors, active)
+        return identity.spec_matches(spec, desc, candidates=descriptors)
+    return False
 
 
 def _vec_changed(a, b):
@@ -548,13 +604,19 @@ def _vec_near(vec, expected):
 
 
 def _target_object(snapshot, step):
-    """Transform 系判定の対象オブジェクト（focus → active → 選択先頭）。"""
+    """Transform 系判定の対象オブジェクト（focus仕様 → active → 選択先頭）。"""
     objects = (snapshot or {}).get("objects", {})
-    focus_name = _focus_object_name(step)
-    if focus_name:
-        for name in objects:
-            if _name_matches(name, focus_name):
-                return name
+    spec = _focus_spec(step)
+    if spec is not None:
+        descriptors = _descriptors(snapshot)
+        found = identity.resolve_object(
+            spec,
+            descriptors,
+            active_name=(snapshot or {}).get("active"),
+            selected_names=_selected(snapshot),
+        )
+        if found is not None:
+            return found.get("name")
     active = (snapshot or {}).get("active")
     if active in objects:
         return active
@@ -635,15 +697,21 @@ def detect_step(step, baseline, current):
         return bool(current.get("check_pressed"))
 
     if kind == "select":
-        target = spec["target"]
-        if _is_selected_now(current, target):
+        target_spec = spec["spec"]
+        if _is_selected_now(current, target_spec):
             return True
         # 手順の開始後に一度でも選択していれば完了とする
         # （開始前から履歴にあるだけの場合は、もう一度選んでもらう）
-        base_history = set(baseline.get("selection_history", []) or [])
-        cur_history = set(current.get("selection_history", []) or [])
-        for name in cur_history - base_history:
-            if _name_matches(name, target):
+        base_keys = {
+            _history_key(d) for d in _history_descriptors(baseline)
+        }
+        descriptors = _descriptors(current)
+        for desc in _history_descriptors(current):
+            if _history_key(desc) in base_keys:
+                continue
+            if identity.spec_matches(
+                target_spec, desc, candidates=descriptors
+            ):
                 return True
         return False
 
@@ -674,7 +742,9 @@ def detect_step(step, baseline, current):
         return mode.startswith(prefix)
 
     if kind == "workspace":
-        return str(current.get("workspace") or "") == spec["name"]
+        return identity.workspace_matches(
+            current.get("workspace"), spec["name"]
+        )
 
     if kind == "cursor_center":
         return _vec_near(current.get("cursor"), (0.0, 0.0, 0.0))
@@ -884,10 +954,20 @@ def detect_step(step, baseline, current):
     if kind == "new_file":
         if str(current.get("filepath") or ""):
             return False
-        trio = {"Cube", "Camera", "Light"}
-        if _names(current) != trio:
+
+        def _is_initial_trio(snapshot):
+            # 初期シーンは「メッシュ1・カメラ1・ライト1」の型構成で見る
+            # （名前は表示言語で変わるため使わない）
+            types = sorted(
+                str(d.get("type") or "") for d in _descriptors(snapshot)
+            )
+            return types == ["CAMERA", "LIGHT", "MESH"]
+
+        if not _is_initial_trio(current):
             return False
-        return bool(str(baseline.get("filepath") or "")) or _names(baseline) != trio
+        return bool(str(baseline.get("filepath") or "")) or not _is_initial_trio(
+            baseline
+        )
 
     if kind == "scene_changed":
         return _objects_differ(baseline, current)
@@ -949,8 +1029,9 @@ def detection_hint(step):
     if kind == "check_button":
         return "「確認する」を押して、確認結果が表示されればOKです。"
     if kind == "select":
+        label = identity.display_label(spec.get("spec") or spec.get("target"))
         return (
-            f"「{spec['target']}」がオレンジ色の輪郭で選ばれればOKです。"
+            f"「{label}」がオレンジ色の輪郭で選ばれればOKです。"
             "選ぶと自動で✓が付きます。"
         )
     if kind == "select_any":
@@ -974,7 +1055,9 @@ def detection_hint(step):
         label = labels.get(spec["prefix"], spec["prefix"])
         return f"画面左上のモード表示が「{label}」になればOKです。"
     if kind == "workspace":
-        return f"画面上部のタブが「{spec['name']}」になればOKです。"
+        aliases = identity.WORKSPACE_ALIASES.get(spec["name"], ())
+        label = spec["name"] + (f"（{aliases[0]}）" if aliases else "")
+        return f"画面上部のタブが「{label}」になればOKです。"
     if kind == "object_added":
         return "オブジェクトが追加されると自動で✓が付きます。"
     if kind == "object_removed":

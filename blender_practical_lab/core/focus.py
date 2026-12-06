@@ -2,12 +2,15 @@
 
 Lesson データの各 Step は、初心者向けの補助情報を任意で持つ:
 
-- ``location``: 操作場所の表示名（例: "3Dビューポート"、
-  "プロパティエディター > モディファイアープロパティ"）。
+- ``location``: 操作場所の表示名（例: "3D Viewport（3Dビューポート）"、
+  "Properties（プロパティ）> Modifier（モディファイアー）"）。
   パネルの【場所：…】表示とビューポートバナーに使う。
 - ``focus``: 「操作先を表示」ボタンの対象定義。
-    {"kind": "object", "name": "Cube"}
+    {"kind": "object", "object_type": "MESH", "primitive": "cube",
+     "name": "Cube"}
         そのオブジェクトを選択・アクティブ化し、視点を寄せる。
+        対象の特定は名前ではなく型・形状・タグで行う
+        （core/identity.py）。"name" は表示と旧形式互換のため。
     {"kind": "properties", "context": "MODIFIER"}
         プロパティエディターの該当タブへ切り替える。
 
@@ -15,6 +18,8 @@ Lesson データの各 Step は、初心者向けの補助情報を任意で持�
 ここでは「データから何をすべきか決める」ことだけを行い、
 実際の bpy 操作は operators 側が担う。
 """
+
+from . import identity
 
 # プロパティエディターのタブ（SpaceProperties.context の列挙値）
 PROPERTIES_CONTEXTS = frozenset(
@@ -49,7 +54,7 @@ def resolve_focus(step):
 
     対象を決められない場合は None（=「操作先を表示」ボタンを出さない）。
     返り値:
-      {"kind": "object", "name": <オブジェクト名>}
+      {"kind": "object", "name": <表示名>, "spec": <識別仕様>}
       {"kind": "properties", "context": <タブ列挙値>}
     """
     if not isinstance(step, dict):
@@ -59,9 +64,13 @@ def resolve_focus(step):
         return None
     kind = str(focus.get("kind") or "").strip().lower()
     if kind == "object":
-        name = str(focus.get("name") or "").strip()
-        if name:
-            return {"kind": "object", "name": name}
+        spec = identity.normalize_spec(focus)
+        if spec.get("object_type") or spec.get("tag") or spec.get("name"):
+            return {
+                "kind": "object",
+                "name": spec.get("name") or "",
+                "spec": spec,
+            }
         return None
     if kind == "properties":
         context = str(focus.get("context") or "").strip().upper()

@@ -18,6 +18,7 @@ from bpy.types import Operator
 
 from ..core import (
     focus as focus_mod,
+    identity,
     loader,
     progress as progress_mod,
     session as session_mod,
@@ -382,21 +383,39 @@ class PL_OT_FocusTarget(Operator):
         if spec is None:
             return {"CANCELLED"}
         if spec["kind"] == "object":
-            return self._focus_object(context, spec["name"])
+            return self._focus_object(context, spec)
         return self._focus_properties(context, spec["context"])
 
-    def _focus_object(self, context, name):
-        target = bpy.data.objects.get(name)
-        if target is None:
-            # 「Cube.001」のような連番名へのフォールバック
-            for obj in bpy.data.objects:
-                if obj.name.startswith(name + "."):
+    def _focus_object(self, context, focus_spec):
+        # 名前ではなく型・形状・タグで対象を特定する
+        # （日本語 UI で「立方体」という名前でも見つかる）
+        spec = focus_spec.get("spec") or identity.normalize_spec(focus_spec)
+        objects = list(bpy.data.objects)
+        descriptors = identity.descriptors_from_objects(
+            objects, list(bpy.data.collections)
+        )
+        active = getattr(context.view_layer.objects, "active", None)
+        selected = [
+            str(o.name)
+            for o in list(getattr(context, "selected_objects", []) or [])
+        ]
+        found = identity.resolve_object(
+            spec,
+            descriptors,
+            active_name=str(getattr(active, "name", "") or "") or None,
+            selected_names=selected,
+        )
+        target = None
+        if found is not None:
+            for obj in objects:
+                if str(obj.name) == found.get("name"):
                     target = obj
                     break
         if target is None:
+            label = identity.display_label(spec)
             self.report(
                 {"WARNING"},
-                f"対象オブジェクト「{name}」が見つかりません。"
+                f"対象オブジェクト「{label}」が見つかりません。"
                 "先に手順どおり作成してください。",
             )
             return {"CANCELLED"}
@@ -445,6 +464,20 @@ class PL_OT_FocusTarget(Operator):
         return {"FINISHED"}
 
 
+class PL_OT_DismissLocaleNotice(Operator):
+    """UI言語の案内（日本語UI等）を閉じる（セッション内のみ）。"""
+
+    bl_idname = "practical_lab.dismiss_locale_notice"
+    bl_label = "案内を閉じる"
+    bl_options = {"REGISTER"}
+
+    def execute(self, context):
+        session = session_mod.get_session(context)
+        session.locale_notice_dismissed = True
+        _tag_redraw(context)
+        return {"FINISHED"}
+
+
 class PL_OT_ToggleBanner(Operator):
     """ビューポートバナー（現在の手順・場所の常時表示）の ON/OFF。"""
 
@@ -474,6 +507,7 @@ classes = (
     PL_OT_Retry,
     PL_OT_NextModule,
     PL_OT_FocusTarget,
+    PL_OT_DismissLocaleNotice,
     PL_OT_ToggleBanner,
 )
 
