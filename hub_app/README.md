@@ -36,7 +36,7 @@ CG PRACTICAL LAB 全体の「入口」になるローカル Web アプリです�
 | ホスト | 場所 | 構造 |
 |---|---|---|
 | Blender | ユーザーフォルダ内 `cg_practical_lab/progress.json` | `lessons → modules` のネスト形式 |
-| Unity | プロジェクト内 `Library/CgPracticalLab/progress.json` | 同上（ネスト形式） |
+| Unity | `Documents/CG_Practical_Lab/progress_unity.json`（v0.1.2 以降。旧保存先のプロジェクト内 `Library/CgPracticalLab/progress.json` は Unity 起動時に自動移行され、移行前のファイルも読み込める） | 同上（ネスト形式） |
 | After Effects | `Documents/CG_Practical_Lab/progress.json` | 同上（ネスト形式。旧フラット形式は自動移行） |
 
 - 本アプリは後方互換のため、旧フラット形式（トップレベル

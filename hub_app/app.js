@@ -103,7 +103,7 @@ function importProgressData(parsed, fileName) {
   var entries = extractEntries(parsed);
   var ids = Object.keys(entries);
   if (ids.length === 0) {
-    throw new Error("進捗データが見つかりませんでした（対応形式の progress.json ではない可能性があります）");
+    throw new Error("進捗データが見つかりませんでした（対応形式の進捗ファイルではない可能性があります）");
   }
   var touchedDomains = {};
   var accepted = 0;
@@ -394,7 +394,7 @@ document.getElementById("export-button").addEventListener("click", function () {
 });
 
 document.getElementById("reset-button").addEventListener("click", function () {
-  if (!window.confirm("このブラウザに保存した統合進捗を消します。各ソフト側の progress.json は消えません。よろしいですか？")) return;
+  if (!window.confirm("このブラウザに保存した統合進捗を消します。各ソフト側の進捗ファイルは消えません。よろしいですか？")) return;
   state = emptyState();
   saveState();
   renderAll();

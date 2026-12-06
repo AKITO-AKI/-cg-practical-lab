@@ -1,6 +1,6 @@
 {
  "course_id": "cg_practical_lab",
- "generated_at": "2026-12-06T06:51:45.875529+00:00",
+ "generated_at": "2026-12-06T09:10:54.175684+00:00",
  "totals": {
   "lessons": 99,
   "numbered": 789,
@@ -41,10 +41,10 @@
       {
        "id": "BL-00-02",
        "title": "Blenderのインストールと起動",
-       "objective": "Blender 4.5 LTSが正しくインストールされ、起動できることを確認する。",
+       "objective": "Blender 5.3 LTSが正しくインストールされ、起動できることを確認する。",
        "kind": "numbered",
        "judgment": [
-        "PROPERTY",
+        "CUSTOM",
         "MANUAL"
        ],
        "steps": 3,
@@ -53,10 +53,10 @@
       {
        "id": "BL-00-03",
        "title": "初回起動とスタートアップ画面",
-       "objective": "Splash Screen・初期ワークスペース・初期シーンの関係を理解する。",
+       "objective": "Splash Screen（スプラッシュスクリーン）・初期ワークスペース・初期シーンの関係を理解する。",
        "kind": "numbered",
        "judgment": [
-        "STATE",
+        "CUSTOM",
         "MANUAL"
        ],
        "steps": 3,
@@ -68,7 +68,7 @@
        "objective": "ワークスペースが用途別の画面構成であると理解し、切り替えて元に戻せるようになる。",
        "kind": "numbered",
        "judgment": [
-        "PROPERTY"
+        "CUSTOM"
        ],
        "steps": 3,
        "estimated_minutes": 5
@@ -76,10 +76,10 @@
       {
        "id": "BL-00-05",
        "title": "Preferencesの基本設定",
-       "objective": "Preferences（環境設定）を開き、既定キーマップとツールチップ設定を確認する。変更した設定を既定に戻せることも知る。",
+       "objective": "Preferences（環境設定）を開き、既定キーマップとTooltips（ツールチップ）設定を確認する。変更した設定を既定に戻せることも知る。",
        "kind": "numbered",
        "judgment": [
-        "PROPERTY",
+        "CUSTOM",
         "MANUAL"
        ],
        "steps": 4,
@@ -102,6 +102,7 @@
        "objective": "上書き保存と別名保存を使い分け、作業ファイルを保護できるようになる。",
        "kind": "numbered",
        "judgment": [
+        "CUSTOM",
         "STATE",
         "MANUAL"
        ],
@@ -114,7 +115,7 @@
        "objective": "学習用フォルダを作り、Blenderの起動・基本設定・プロジェクト保存・再オープンまでを一続きで実施する。",
        "kind": "summary",
        "judgment": [
-        "PROPERTY",
+        "CUSTOM",
         "STATE",
         "MANUAL"
        ],
@@ -142,8 +143,8 @@
       },
       {
        "id": "BL-01-02",
-       "title": "3D Viewport",
-       "objective": "3D Viewportがオブジェクトを表示・操作する中心領域だと理解する。",
+       "title": "3D Viewport（3Dビューポート）",
+       "objective": "3D Viewport（3Dビューポート）がオブジェクトを表示・操作する中心領域だと理解する。",
        "kind": "numbered",
        "judgment": [
         "STRUCTURE",
@@ -154,8 +155,8 @@
       },
       {
        "id": "BL-01-03",
-       "title": "Timeline",
-       "objective": "Timelineがフレームと再生位置を扱う領域だと理解する。",
+       "title": "Timeline（タイムライン）",
+       "objective": "Timeline（タイムライン）がフレームと再生位置を扱う領域だと理解する。",
        "kind": "numbered",
        "judgment": [
         "MANUAL"
@@ -165,8 +166,8 @@
       },
       {
        "id": "BL-01-04",
-       "title": "Outliner",
-       "objective": "OutlinerでScene内のオブジェクトとCollectionを管理できる。",
+       "title": "Outliner（アウトライナー）",
+       "objective": "Outliner（アウトライナー）でScene内のオブジェクトとCollection（コレクション）を管理できる。",
        "kind": "numbered",
        "judgment": [
         "CUSTOM"
@@ -176,8 +177,8 @@
       },
       {
        "id": "BL-01-05",
-       "title": "Properties Editor",
-       "objective": "Properties EditorでオブジェクトやSceneの設定を確認する。",
+       "title": "Properties（プロパティ） Editor",
+       "objective": "Properties（プロパティ） EditorでオブジェクトやSceneの設定を確認する。",
        "kind": "numbered",
        "judgment": [
         "MANUAL"
@@ -187,8 +188,8 @@
       },
       {
        "id": "BL-01-06",
-       "title": "ToolbarとSidebar",
-       "objective": "ToolbarとSidebarを表示・非表示にできる。",
+       "title": "Toolbar（ツールバー）とSidebar（サイドバー）",
+       "objective": "Toolbar（ツールバー）とSidebar（サイドバー）を表示・非表示にできる。",
        "kind": "numbered",
        "judgment": [
         "VISUAL"
@@ -209,7 +210,7 @@
       },
       {
        "id": "BL-01-08",
-       "title": "Editor Typeの切り替え",
+       "title": "Editor Type（エディタータイプ）の切り替え",
        "objective": "同じエリアを異なるEditorとして利用できる。",
        "kind": "numbered",
        "judgment": [
@@ -222,7 +223,7 @@
       {
        "id": "BL-01-SUMMARY",
        "title": "Summary｜各エリアの役割を確認し、基本レイアウトを操作",
-       "objective": "Layoutを基準に、各エリアを識別し、Toolbar・Sidebar・Editor Typeを操作して元の画面へ戻す。",
+       "objective": "Layoutを基準に、各エリアを識別し、Toolbar（ツールバー）・Sidebar（サイドバー）・Editor Type（エディタータイプ）を操作して元の画面へ戻す。",
        "kind": "summary",
        "judgment": [
         "CUSTOM",
@@ -235,7 +236,7 @@
     },
     {
      "id": "BL-02",
-     "title": "3D Viewportと空間認識",
+     "title": "3D Viewport（3Dビューポート）と空間認識",
      "objective": "",
      "prerequisites": [],
      "modules": [
@@ -265,7 +266,7 @@
       },
       {
        "id": "BL-02-03",
-       "title": "視点の回転（Orbit）",
+       "title": "Orbit（視点の回転）",
        "objective": "視点を回転してオブジェクトを異なる角度から観察できる。",
        "kind": "numbered",
        "judgment": [
@@ -277,7 +278,7 @@
       },
       {
        "id": "BL-02-04",
-       "title": "視点の移動（Pan）",
+       "title": "Pan（視点の移動）",
        "objective": "視点の中心を平行移動できる。",
        "kind": "numbered",
        "judgment": [
@@ -313,8 +314,8 @@
       },
       {
        "id": "BL-02-07",
-       "title": "PerspectiveとOrthographic",
-       "objective": "遠近感のある表示と平行投影表示の違いを理解する。",
+       "title": "Perspective（透視投影）とOrthographic（平行投影）",
+       "objective": "遠近感のある表示とOrthographic（平行投影）表示の違いを理解する。",
        "kind": "numbered",
        "judgment": [
         "MANUAL"
@@ -337,8 +338,8 @@
       },
       {
        "id": "BL-02-09",
-       "title": "3Dカーソル",
-       "objective": "3Dカーソルが追加位置や操作基準に使われることを理解する。",
+       "title": "3D Cursor（3Dカーソル）",
+       "objective": "3D Cursor（3Dカーソル）が追加位置や操作基準に使われることを理解する。",
        "kind": "numbered",
        "judgment": [
         "MANUAL"
@@ -381,7 +382,7 @@
       },
       {
        "id": "BL-03-02",
-       "title": "SaveとSave As",
+       "title": "Save（保存）とSave As",
        "objective": "上書き保存と保存先変更を区別する。",
        "kind": "numbered",
        "judgment": [
@@ -405,7 +406,7 @@
       },
       {
        "id": "BL-03-04",
-       "title": "Auto SaveとRecovery",
+       "title": "Auto Save（保存）とRecovery（復元）",
        "objective": "自動保存・復元機能の場所と目的を理解する。",
        "kind": "numbered",
        "judgment": [
@@ -429,8 +430,8 @@
       },
       {
        "id": "BL-03-06",
-       "title": "AppendとLink",
-       "objective": "データを独立コピーするAppendと、元データ参照を保つLinkの違いを理解する。",
+       "title": "Append（アペンド）とLink（リンク）",
+       "objective": "データを独立コピーするAppend（アペンド）と、元データ参照を保つLink（リンク）の違いを理解する。",
        "kind": "numbered",
        "judgment": [
         "MANUAL"
@@ -473,8 +474,8 @@
      "modules": [
       {
        "id": "BL-04-01",
-       "title": "Object Mode",
-       "objective": "Object Modeがオブジェクト単位の操作を行うモードだと理解する。",
+       "title": "Object Mode（オブジェクトモード）",
+       "objective": "Object Mode（オブジェクトモード）がオブジェクト単位の操作を行うモードだと理解する。",
        "kind": "numbered",
        "judgment": [
         "MANUAL"
@@ -498,7 +499,7 @@
       {
        "id": "BL-04-03",
        "title": "単体選択",
-       "objective": "クリックやOutlinerから単一オブジェクトを選択できる。",
+       "objective": "クリックやOutliner（アウトライナー）から単一オブジェクトを選択できる。",
        "kind": "numbered",
        "judgment": [
         "MANUAL"
@@ -569,8 +570,8 @@
       },
       {
        "id": "BL-04-09",
-       "title": "Collectionによる整理",
-       "objective": "複数オブジェクトをCollectionにまとめられる。",
+       "title": "Collection（コレクション）による整理",
+       "objective": "複数オブジェクトをCollection（コレクション）にまとめられる。",
        "kind": "numbered",
        "judgment": [
         "MANUAL"
@@ -661,7 +662,7 @@
       },
       {
        "id": "BL-05-06",
-       "title": "GlobalとLocal",
+       "title": "Global（グローバル）とLocal（ローカル）",
        "objective": "ワールド軸とオブジェクト自身の軸の違いを理解する。",
        "kind": "numbered",
        "judgment": [
@@ -673,7 +674,7 @@
       },
       {
        "id": "BL-05-07",
-       "title": "Pivot Point",
+       "title": "Pivot Point（ピボットポイント）",
        "objective": "複数オブジェクトの回転・拡大縮小の基準点を変更できる。",
        "kind": "numbered",
        "judgment": [
@@ -1051,8 +1052,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 4,
-       "estimated_minutes": 11,
+       "steps": 5,
+       "estimated_minutes": 12,
        "source_judgment": "自動検査：modifier type/properties"
       },
       {
@@ -1295,8 +1296,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 4,
-       "estimated_minutes": 8,
+       "steps": 5,
+       "estimated_minutes": 9,
        "source_judgment": "DATA：object type/name"
       },
       {
@@ -2659,8 +2660,8 @@
        "judgment": [
         "MANUAL"
        ],
-       "steps": 4,
-       "estimated_minutes": 9,
+       "steps": 6,
+       "estimated_minutes": 12,
        "source_judgment": "PROPERTY / VISUAL"
       },
       {
@@ -8372,7 +8373,7 @@
     {
      "id": "AE-00",
      "title": "After Effects導入",
-     "objective": "After Effectsを起動し、新規プロジェクトを作成して .aep ファイルとして保存できるようになる。",
+     "objective": "After Effectsを起動し、新規プロジェクト（New Project）を作成して .aep ファイル（File）として保存（Save）できるようになる。",
      "prerequisites": [],
      "modules": [
       {
@@ -8402,7 +8403,7 @@
       {
        "id": "AE-00-03",
        "title": "新規プロジェクト",
-       "objective": "新規プロジェクトを作成し、プロジェクトが「素材とCompositionの入れ物」であることを理解する。",
+       "objective": "新規プロジェクト（New Project）を作成し、プロジェクト（Project）が「素材とCompositionの入れ物」であることを理解する。",
        "kind": "numbered",
        "judgment": [
         "MANUAL"
@@ -8414,7 +8415,7 @@
       {
        "id": "AE-00-04",
        "title": "ワークスペース",
-       "objective": "ワークスペースが用途別のパネル配置であることを理解し、切り替えて元に戻せるようになる。",
+       "objective": "ワークスペース（Workspace）が用途別のパネル配置であることを理解し、切り替えて元に戻せるようになる。",
        "kind": "numbered",
        "judgment": [
         "MANUAL"
@@ -8426,19 +8427,19 @@
       {
        "id": "AE-00-05",
        "title": "基本設定",
-       "objective": "環境設定の場所を把握し、学習を進めるうえで必要な基本項目を確認できるようになる。",
+       "objective": "環境設定（Preferences）の場所を把握し、学習を進めるうえで必要な基本項目を確認できるようになる。",
        "kind": "numbered",
        "judgment": [
         "MANUAL"
        ],
-       "steps": 3,
+       "steps": 4,
        "estimated_minutes": 5,
        "source_judgment": "MANUAL"
       },
       {
        "id": "AE-00-06",
        "title": "プロジェクトの保存",
-       "objective": "プロジェクトに名前を付けて .aep ファイルとして保存できるようになる。",
+       "objective": "プロジェクト（Project）に名前（Name）を付けて .aep ファイル（File）として保存（Save）できるようになる。",
        "kind": "numbered",
        "judgment": [
         "STATE"
@@ -8450,7 +8451,7 @@
       {
        "id": "AE-00-SUMMARY",
        "title": "Summary｜起動・新規作成・保存までの一連の操作",
-       "objective": "起動→新規Project→ワークスペース確認→基本設定の確認→.aep保存→保存ファイルを開き直す手順を、補助なしで完了できる。",
+       "objective": "起動→新規Project→ワークスペース（Workspace）確認→基本設定の確認→.aep保存（Save）→保存ファイル（File）を開き直す手順を、補助なしで完了できる。",
        "kind": "summary",
        "judgment": [
         "VISUAL",
@@ -8555,7 +8556,7 @@
       {
        "id": "AE-01-08",
        "title": "ワークスペースの整理",
-       "objective": "「ワークスペースの整理」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+       "objective": "「ワークスペース（Workspace）の整理」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
        "kind": "numbered",
        "judgment": [
         "MANUAL"
@@ -8567,7 +8568,7 @@
       {
        "id": "AE-01-SUMMARY",
        "title": "Summary｜各パネルの役割を確認し、基本レイアウトを操作",
-       "objective": "各パネルの役割を確認し、基本レイアウトを操作。各Moduleで作成した操作結果を一つのプロジェクト内でまとめ、作業ファイルを保存する。",
+       "objective": "各パネルの役割を確認し、基本レイアウトを操作。各Moduleで作成した操作結果を一つのプロジェクト（Project）内でまとめ、作業ファイル（File）を保存（Save）する。",
        "kind": "summary",
        "judgment": [
         "VISUAL",
@@ -8588,7 +8589,7 @@
       {
        "id": "AE-02-01",
        "title": "動画素材の読み込み",
-       "objective": "「動画素材の読み込み」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+       "objective": "「動画素材の読み込み（Import）」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
        "kind": "numbered",
        "judgment": [
         "STATE",
@@ -8601,7 +8602,7 @@
       {
        "id": "AE-02-02",
        "title": "静止画素材の読み込み",
-       "objective": "「静止画素材の読み込み」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+       "objective": "「静止画素材の読み込み（Import）」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
        "kind": "numbered",
        "judgment": [
         "STATE",
@@ -8614,7 +8615,7 @@
       {
        "id": "AE-02-03",
        "title": "音声素材の読み込み",
-       "objective": "「音声素材の読み込み」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+       "objective": "「音声素材の読み込み（Import）」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
        "kind": "numbered",
        "judgment": [
         "STATE",
@@ -8627,7 +8628,7 @@
       {
        "id": "AE-02-04",
        "title": "フッテージの管理",
-       "objective": "「フッテージの管理」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+       "objective": "「フッテージ（Footage）の管理」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
        "kind": "numbered",
        "judgment": [
         "STATE",
@@ -8679,7 +8680,7 @@
       {
        "id": "AE-02-SUMMARY",
        "title": "Summary｜素材を読み込み、整理してCompositionで使用",
-       "objective": "素材を読み込み、整理してCompositionで使用。各Moduleで作成した操作結果を一つのプロジェクト内でまとめ、作業ファイルを保存する。",
+       "objective": "素材を読み込み（Import）、整理してCompositionで使用。各Moduleで作成した操作結果を一つのプロジェクト（Project）内でまとめ、作業ファイル（File）を保存（Save）する。",
        "kind": "summary",
        "judgment": [
         "VISUAL",
@@ -8748,7 +8749,7 @@
       {
        "id": "AE-03-05",
        "title": "デュレーション",
-       "objective": "「デュレーション」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+       "objective": "「デュレーション（Duration）」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
        "kind": "numbered",
        "judgment": [
         "MANUAL"
@@ -8760,7 +8761,7 @@
       {
        "id": "AE-03-06",
        "title": "ピクセルアスペクト比",
-       "objective": "「ピクセルアスペクト比」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+       "objective": "「ピクセルアスペクト比（Pixel Aspect Ratio）」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
        "kind": "numbered",
        "judgment": [
         "MANUAL"
@@ -8796,7 +8797,7 @@
       {
        "id": "AE-03-SUMMARY",
        "title": "Summary｜指定条件でCompositionを作成・設定",
-       "objective": "指定条件でCompositionを作成・設定。各Moduleで作成した操作結果を一つのプロジェクト内でまとめ、作業ファイルを保存する。",
+       "objective": "指定条件でCompositionを作成・設定。各Moduleで作成した操作結果を一つのプロジェクト（Project）内でまとめ、作業ファイル（File）を保存（Save）する。",
        "kind": "summary",
        "judgment": [
         "VISUAL",
@@ -8865,7 +8866,7 @@
       {
        "id": "AE-04-05",
        "title": "Layerのロック",
-       "objective": "「Layerのロック」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+       "objective": "「Layerのロック（Lock）」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
        "kind": "numbered",
        "judgment": [
         "MANUAL"
@@ -8925,7 +8926,7 @@
       {
        "id": "AE-04-SUMMARY",
        "title": "Summary｜複数Layerを配置して簡単な映像構成を作成",
-       "objective": "複数Layerを配置して簡単な映像構成を作成。各Moduleで作成した操作結果を一つのプロジェクト内でまとめ、作業ファイルを保存する。",
+       "objective": "複数Layerを配置して簡単な映像構成を作成。各Moduleで作成した操作結果を一つのプロジェクト（Project）内でまとめ、作業ファイル（File）を保存（Save）する。",
        "kind": "summary",
        "judgment": [
         "VISUAL",
@@ -9006,7 +9007,7 @@
       {
        "id": "AE-05-06",
        "title": "プロパティの表示",
-       "objective": "「プロパティの表示」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
+       "objective": "「プロパティ（Property）の表示」の役割を理解し、After Effects上で対象機能を自分で見つけて基本操作を再現する。",
        "kind": "numbered",
        "judgment": [
         "MANUAL"
@@ -9042,7 +9043,7 @@
       {
        "id": "AE-05-SUMMARY",
        "title": "Summary｜各種Transformを設定してレイヤーを配置",
-       "objective": "各種Transformを設定してレイヤーを配置。各Moduleで作成した操作結果を一つのプロジェクト内でまとめ、作業ファイルを保存する。",
+       "objective": "各種Transformを設定してレイヤー（Layer）を配置。各Moduleで作成した操作結果を一つのプロジェクト（Project）内でまとめ、作業ファイル（File）を保存（Save）する。",
        "kind": "summary",
        "judgment": [
         "VISUAL",
