@@ -24,6 +24,8 @@ import importlib
 _REGISTRY = {
     "active_object_named": ("ui_state", "active_object_named"),
     "area_type_present": ("ui_state", "area_type_present"),
+    "selection_history_includes": ("ui_state", "selection_history_includes"),
+    "check_button_pressed": ("ui_state", "check_button_pressed"),
 }
 
 

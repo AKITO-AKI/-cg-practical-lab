@@ -2,7 +2,9 @@
 
 - practical_lab.select_lesson   : Lesson の切り替え（自由に移動できる）
 - practical_lab.select_module   : Module の選択（逐次解放を満たす場合のみ）
-- practical_lab.step_next/prev  : Guided の手順送り
+- practical_lab.start_first_module : スタート画面から先頭 Module を開始
+- practical_lab.toggle_details  : ガイド「詳しく」の開閉
+- practical_lab.step_next/prev  : Guided の手順送り（次へは完了ラッチ付き）
 - practical_lab.toggle_hint     : ヒントの段階表示（隠す→短いヒント→詳細）
 - practical_lab.check           : 「確認する」Clear条件を判定する
 - practical_lab.manual_complete : 「手動で完了にする」MANUAL の本人確認
@@ -71,16 +73,55 @@ class PL_OT_SelectModule(Operator):
 
 class PL_OT_StepNext(Operator):
     bl_idname = "practical_lab.step_next"
-    bl_label = "次の手順"
+    bl_label = "次の手順へ"
     bl_options = {"REGISTER"}
 
     def execute(self, context):
         session = session_mod.get_session(context)
         module = session_mod.current_module(context)
         if module:
-            last = max(0, len(module.get("steps", [])) - 1)
+            steps = module.get("steps", [])
+            last = max(0, len(steps) - 1)
+            current = max(0, min(session.step_index, last)) if steps else 0
+            # 手動で進んだ手順も完了としてラッチする（✓表示を保つ）
+            if steps:
+                session_mod.mark_step_done(
+                    session, module.get("id", ""), current
+                )
             session.step_index = min(session.step_index + 1, last)
             session.hint_level = 0
+        _tag_redraw(context)
+        return {"FINISHED"}
+
+
+class PL_OT_StartFirstModule(Operator):
+    """スタート画面の「始める」: 先頭 Module を開始する。"""
+
+    bl_idname = "practical_lab.start_first_module"
+    bl_label = "始める"
+    bl_options = {"REGISTER"}
+
+    def execute(self, context):
+        lesson_data, module = session_mod.first_module_ref()
+        if not lesson_data or not module:
+            self.report({"ERROR"}, "開始できるModuleが見つかりません。")
+            return {"CANCELLED"}
+        if session_mod.select_module(context, lesson_data, module.get("id")):
+            _tag_redraw(context)
+            return {"FINISHED"}
+        return {"CANCELLED"}
+
+
+class PL_OT_ToggleDetails(Operator):
+    """ガイドの「詳しく」（目標・解説・ヒント・注意事項）の開閉。"""
+
+    bl_idname = "practical_lab.toggle_details"
+    bl_label = "詳しく"
+    bl_options = {"REGISTER"}
+
+    def execute(self, context):
+        session = session_mod.get_session(context)
+        session.show_details = not bool(getattr(session, "show_details", False))
         _tag_redraw(context)
         return {"FINISHED"}
 
@@ -128,6 +169,14 @@ class PL_OT_Check(Operator):
 
         lesson_id = lesson_data.get("lesson_id")
         module_id = module.get("id")
+        # 再起動直後など Module 未選択のまま表示されている場合は、
+        # 表示中の Module をセッションへ採用してから判定する
+        # （選択履歴・確認ボタン判定が Module ID で紐づくため）
+        if not session.module_id:
+            session.lesson_id = lesson_id or session.lesson_id
+            session.module_id = module_id or ""
+        # 「確認するを押した」こと自体を条件にできるよう、判定前に記録する
+        session.check_pressed_for = module_id or ""
         result = engine.evaluate_module(module)
         # 達成条件リストの行ごとマーカー表示のため、条件別の結果を保持する
         session_mod.set_condition_results(session, module_id, result)
@@ -253,6 +302,7 @@ class PL_OT_Retry(Operator):
         session.step_index = 0
         session.hint_level = 0
         session_mod.reset_result(session)
+        session_mod.reset_module_state(session)
         _tag_redraw(context)
         return {"FINISHED"}
 
@@ -414,6 +464,8 @@ class PL_OT_ToggleBanner(Operator):
 classes = (
     PL_OT_SelectLesson,
     PL_OT_SelectModule,
+    PL_OT_StartFirstModule,
+    PL_OT_ToggleDetails,
     PL_OT_StepNext,
     PL_OT_StepPrev,
     PL_OT_ToggleHint,

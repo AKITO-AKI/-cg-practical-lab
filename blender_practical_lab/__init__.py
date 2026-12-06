@@ -19,6 +19,7 @@ bl_info = {
 
 from . import preferences
 from .core import session as _session
+from .core import watcher as _watcher
 from .operators import actions as _actions
 from .operators import scene_factory as _scene_factory
 from .ui import banner as _banner
@@ -35,6 +36,7 @@ _MODULES = (
     _lesson_panel,
     _guide_panel,
     _banner,
+    _watcher,
 )
 
 

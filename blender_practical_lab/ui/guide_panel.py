@@ -1,17 +1,19 @@
-"""現在の Module のガイドパネル。
+"""現在の Module のガイドパネル（「いまやること」カード中心）。
 
-初見の学習者が Module を開いた瞬間に「何を・どこで・どうすれば・
-何が達成条件か」が分かることを目的にした表示順:
+デモプレイ第2回フィードバック（2026-12-06）を受けて再設計した表示順:
 
-  Module ID・タイトル → 状態 → 目標 → 解説 → 達成条件（条件ごとの
-  マーカーつきチェックリスト）→ やること（全手順の一覧、現在の手順を
-  強調し、場所タグと「操作先を表示」を併記）→ ヒント（現在の手順の
-  もの）→ 注意事項 → 確認結果 → ボタン（確認する / やり直す /
-  次のModule）
+  スタート画面（初回のみ）→ Module ID・タイトル・状態 →
+  【いまやること】カード（現在の手順1件・場所・操作先を表示・
+  できたかどうかの見分け方・大きな「確認する」・確認結果・
+  「次の手順へ」「次のModule」）→ 【達成条件】コンパクトな
+  チェックリスト → 【全手順】一覧 → 「詳しく」折りたたみ
+  （目標・解説・ヒント・注意事項）→ バナー ON/OFF
 
-手順は全件を一覧表示し、「前の手順 / 次の手順」ボタンで強調位置
-（▶）を移動する。操作直後に自動で次へは進めない（判定は
-「確認する」を押したときだけ）。
+進め方のループ（手順をやる → 確認する → 合格したら次へ）が
+スクロールなしで見えることを優先する。expected_action による
+自動検知（core/detection.py + core/watcher.py）で手順に✓が付いたら
+次の手順が強調される。検知できない手順は「次の手順へ」で進められる。
+最終判定は従来通り「確認する」のバリデータで取る。
 3D Viewport 左上のバナー（ui/banner.py）にも現在の手順と場所を
 常時表示する。ここではその ON/OFF も切り替える。
 """
@@ -21,8 +23,8 @@ import textwrap
 import bpy
 from bpy.types import Panel
 
+from ..core import detection as detection_mod
 from ..core import focus as focus_mod
-from ..core import loader
 from ..core import progress as progress_mod
 from ..core import session as session_mod
 
@@ -32,7 +34,7 @@ _WRAP_WIDTH = 34
 _CONDITION_MARKERS = {
     session_mod.CONDITION_PASS: ("CHECKMARK", "合格"),
     session_mod.CONDITION_FAIL: ("ERROR", "未達成"),
-    session_mod.CONDITION_MANUAL: ("HIDE_OFF", "要確認・自分の目で確認"),
+    session_mod.CONDITION_MANUAL: ("HIDE_OFF", "要確認"),
     session_mod.CONDITION_UNCHECKED: ("BLANK1", "未確認"),
 }
 
@@ -65,6 +67,137 @@ def _condition_label(condition):
     )
 
 
+# ---------------------------------------------------------------------------
+# スタート画面（初回のみ）
+# ---------------------------------------------------------------------------
+
+def _draw_start_screen(layout):
+    """進捗が無い初回に出すスタート画面。Module はボタンで開始する。"""
+    layout.label(text="CG PRACTICAL LAB へようこそ", icon="PRESET")
+    draw_wrapped(
+        layout,
+        "Blenderを実際に操作しながら学ぶ、初心者向けの教材です。"
+        "1つのModuleは数分で終わります。",
+    )
+    layout.separator()
+    layout.label(text="【進め方】", icon="SEQUENCE")
+    draw_wrapped(layout, "①「いまやること」の手順をやる")
+    draw_wrapped(layout, "②大きな「確認する」を押す")
+    draw_wrapped(layout, "③合格したら「次の手順へ」／「次のModule」へ進む")
+    layout.separator()
+    _lesson_data, first_module = session_mod.first_module_ref()
+    first_id = first_module.get("id", "BL-00-01") if first_module else "BL-00-01"
+    row = layout.row(align=True)
+    row.scale_y = 1.6
+    row.operator(
+        "practical_lab.start_first_module",
+        text=f"{first_id}を始める",
+        icon="PLAY",
+    )
+    layout.separator()
+    draw_wrapped(
+        layout,
+        "進捗はこのPCに自動で保存されます。"
+        "途中でBlenderを閉じても、続きから再開できます。",
+    )
+
+
+# ---------------------------------------------------------------------------
+# 「いまやること」カード
+# ---------------------------------------------------------------------------
+
+def _draw_now_card(layout, session, module, status):
+    """パネル最上部に固定する「いまやること」カード。
+
+    現在の手順1件・見分け方・「確認する」・結果・次へのボタンを
+    1つの箱にまとめ、スクロール先に消えないようにする。
+    戻り値: 現在の手順（Step dict）。手順が無ければ None。
+    """
+    box = layout.box()
+    box.label(text="【いまやること】", icon="PLAY")
+    steps = module.get("steps", []) or []
+    cleared = status == progress_mod.CLEARED
+
+    if cleared:
+        draw_wrapped(box, "このModuleはClear済みです。お疲れさまでした！")
+        row = box.row(align=True)
+        row.scale_y = 1.6
+        row.operator(
+            "practical_lab.next_module", text="次のModule", icon="PLAY"
+        )
+        row = box.row(align=True)
+        row.operator("practical_lab.retry", text="やり直す", icon="LOOP_BACK")
+        return steps[-1] if steps else None
+
+    if not steps:
+        box.label(text="手順データがありません。")
+        row = box.row(align=True)
+        row.scale_y = 1.6
+        row.operator("practical_lab.check", text="確認する", icon="FILE_TICK")
+        return None
+
+    idx = max(0, min(session.step_index, len(steps) - 1))
+    step = steps[idx]
+    done = session_mod.get_done_steps(session, module.get("id", ""))
+    box.label(text=f"手順 {idx + 1} / {len(steps)}", icon="SEQUENCE")
+    draw_wrapped(box, f"▶ {step.get('instruction', '')}")
+
+    location = focus_mod.step_location(step)
+    if location:
+        draw_wrapped(box, f"【場所：{location}】")
+
+    if focus_mod.resolve_focus(step) is not None:
+        row = box.row(align=True)
+        row.operator(
+            "practical_lab.focus_target",
+            text="操作先を表示",
+            icon="SELECT_SET",
+        )
+
+    box.separator()
+    box.label(text="できたかどうかの見分け方", icon="QUESTION")
+    draw_wrapped(box, detection_mod.step_expected_result(step))
+    if idx in done:
+        box.label(text="✓ この手順はできています", icon="CHECKMARK")
+    elif detection_mod.is_detectable(step):
+        box.label(text="この手順は自動で検知されます", icon="REC")
+    else:
+        box.label(text="できたら「次の手順へ」を押してください", icon="INFO")
+
+    box.separator()
+    row = box.row(align=True)
+    row.scale_y = 1.6
+    row.operator("practical_lab.check", text="確認する", icon="FILE_TICK")
+
+    if session.last_result_status != "NONE" and session.last_result_text:
+        icon = "CHECKMARK" if session.last_result_status == "PASS" else "ERROR"
+        box.label(text="【確認結果】", icon=icon)
+        draw_wrapped(box, session.last_result_text)
+    if session.manual_pending:
+        row = box.row(align=True)
+        row.scale_y = 1.3
+        row.operator(
+            "practical_lab.manual_complete",
+            text="手動で完了にする",
+            icon="CHECKBOX_HLT",
+        )
+
+    row = box.row(align=True)
+    row.scale_y = 1.2
+    row.operator("practical_lab.step_prev", text="前の手順", icon="TRIA_LEFT")
+    row.operator("practical_lab.step_next", text="次の手順へ", icon="TRIA_RIGHT")
+    row = box.row(align=True)
+    row.scale_y = 1.2
+    row.operator("practical_lab.next_module", text="次のModule", icon="PLAY")
+    row = box.row(align=True)
+    row.operator("practical_lab.retry", text="やり直す", icon="LOOP_BACK")
+    return step
+
+
+# ---------------------------------------------------------------------------
+# 達成条件（コンパクトなチェックリスト）
+# ---------------------------------------------------------------------------
+
 def _draw_conditions(layout, session, module, status):
     """達成条件を、条件ごとの状態マーカーつきで全件表示する。"""
     layout.separator()
@@ -88,41 +221,69 @@ def _draw_conditions(layout, session, module, status):
             draw_wrapped(layout, f"　・{item}")
 
 
-def _draw_steps(layout, session, module, status):
-    """やること（手順）を全件一覧表示し、現在の手順を強調する。
+# ---------------------------------------------------------------------------
+# 全手順一覧（コンパクト）
+# ---------------------------------------------------------------------------
 
-    現在の手順の下には【場所：…】タグも表示する。
-    戻り値: 現在の手順（Step dict）。手順が無ければ None。
-    """
-    steps = module.get("steps", [])
+def _draw_steps_list(layout, session, module, status):
+    """全手順をコンパクトに一覧表示する（現在▶・完了✓）。"""
+    steps = module.get("steps", []) or []
     layout.separator()
-    layout.label(text=f"【やること（手順）】 全{len(steps)}件", icon="SEQUENCE")
+    layout.label(text=f"【全手順】 全{len(steps)}件", icon="SEQUENCE")
     if not steps:
         layout.label(text="手順データがありません。")
-        return None
+        return
     idx = max(0, min(session.step_index, len(steps) - 1))
     cleared = status == progress_mod.CLEARED
+    done = session_mod.get_done_steps(session, module.get("id", ""))
     for i, step in enumerate(steps):
-        if cleared or i < idx:
+        if cleared or i in done or i < idx:
             mark = "✓"
         elif i == idx:
             mark = "▶"
         else:
             mark = "・"
-        draw_wrapped(
-            layout, f"{mark} 手順{i + 1}: {step.get('instruction', '')}"
-        )
-        if i == idx and not cleared:
-            location = focus_mod.step_location(step)
-            if location:
-                draw_wrapped(layout, f"【場所：{location}】")
-    row = layout.row(align=True)
-    row.operator("practical_lab.step_prev", text="前の手順", icon="TRIA_LEFT")
-    row.operator(
-        "practical_lab.step_next", text="次の手順", icon="TRIA_RIGHT"
-    )
-    return steps[idx]
+        draw_wrapped(layout, f"{mark} 手順{i + 1}: {step.get('instruction', '')}")
 
+
+# ---------------------------------------------------------------------------
+# 「詳しく」折りたたみ（目標・解説・ヒント・注意事項）
+# ---------------------------------------------------------------------------
+
+def _draw_details(layout, session, module, current_step):
+    show = bool(getattr(session, "show_details", False))
+    layout.separator()
+    row = layout.row(align=True)
+    row.operator(
+        "practical_lab.toggle_details",
+        text="詳しく（目標・解説・ヒント・注意事項）",
+        icon="TRIA_DOWN" if show else "TRIA_RIGHT",
+    )
+    if not show:
+        return
+    layout.label(text="【目標】", icon="OUTLINER_OB_FLAG")
+    draw_wrapped(layout, module.get("objective", ""))
+    explanation = module.get("explanation")
+    if explanation:
+        layout.separator()
+        layout.label(text="【解説】", icon="TEXT")
+        draw_wrapped(layout, explanation)
+    if current_step is not None:
+        hint = current_step.get("hint")
+        if hint:
+            layout.separator()
+            layout.label(text="【ヒント】", icon="QUESTION")
+            draw_wrapped(layout, hint)
+    notes = module.get("notes")
+    if notes:
+        layout.separator()
+        layout.label(text="【注意事項】", icon="INFO")
+        draw_wrapped(layout, notes)
+
+
+# ---------------------------------------------------------------------------
+# パネル本体
+# ---------------------------------------------------------------------------
 
 class PL_PT_GuidePanel(Panel):
     bl_idname = "PL_PT_guide_panel"
@@ -137,9 +298,14 @@ class PL_PT_GuidePanel(Panel):
         layout = self.layout
         session = session_mod.get_session(context)
         progress_data = progress_mod.load_progress()
+
+        # --- 初回はスタート画面（自動で開始しない） ---
+        if session_mod.is_first_run(progress_data):
+            _draw_start_screen(layout)
+            return
+
         lesson_data = session_mod.current_lesson_data(context)
         module = session_mod.current_module(context)
-
         if not lesson_data or not module:
             layout.label(text="Moduleが選択されていません。", icon="INFO")
             layout.label(text="上のパネルからModuleを選んでください。")
@@ -147,11 +313,9 @@ class PL_PT_GuidePanel(Panel):
 
         lesson_id = lesson_data.get("lesson_id")
         module_id = module.get("id", "")
-        status = progress_mod.get_module_status(
-            progress_data, lesson_id, module_id
-        )
+        status = progress_mod.get_module_status(progress_data, lesson_id, module_id)
 
-        # --- タイトルと状態 ---
+        # --- タイトルと状態（コンパクト） ---
         layout.label(text=f"{module_id}", icon="PRESET")
         draw_wrapped(layout, module.get("title", ""))
         status_text = {
@@ -164,61 +328,17 @@ class PL_PT_GuidePanel(Panel):
             status_text += f" / 目安 {minutes}分"
         layout.label(text=status_text, icon="INFO")
 
-        # --- 目標 ---
-        layout.separator()
-        layout.label(text="【目標】", icon="OUTLINER_OB_FLAG")
-        draw_wrapped(layout, module.get("objective", ""))
+        # --- いまやること（最上部に固定） ---
+        current_step = _draw_now_card(layout, session, module, status)
 
-        # --- 解説 ---
-        explanation = module.get("explanation")
-        if explanation:
-            layout.separator()
-            layout.label(text="【解説】", icon="TEXT")
-            draw_wrapped(layout, explanation)
-
-        # --- 達成条件（条件ごとのマーカーつき） ---
+        # --- 達成条件（常時見える位置） ---
         _draw_conditions(layout, session, module, status)
 
-        # --- やること（手順・全件表示） ---
-        current_step = _draw_steps(layout, session, module, status)
+        # --- 全手順一覧 ---
+        _draw_steps_list(layout, session, module, status)
 
-        # --- 操作先ハイライト（対象が決まる手順だけ） ---
-        if (
-            current_step is not None
-            and focus_mod.resolve_focus(current_step) is not None
-        ):
-            row = layout.row(align=True)
-            row.operator(
-                "practical_lab.focus_target",
-                text="操作先を表示",
-                icon="SELECT_SET",
-            )
-
-        # --- ヒント（現在の手順のもの） ---
-        if current_step is not None:
-            hint = current_step.get("hint")
-            if hint:
-                layout.separator()
-                layout.label(text="【ヒント】", icon="QUESTION")
-                draw_wrapped(layout, hint)
-
-        # --- 注意事項 ---
-        notes = module.get("notes")
-        if notes:
-            layout.separator()
-            layout.label(text="【注意事項】", icon="INFO")
-            draw_wrapped(layout, notes)
-
-        # --- 確認結果 ---
-        if session.last_result_status != "NONE" and session.last_result_text:
-            layout.separator()
-            icon = (
-                "CHECKMARK"
-                if session.last_result_status == "PASS"
-                else "ERROR"
-            )
-            layout.label(text="【確認結果】", icon=icon)
-            draw_wrapped(layout, session.last_result_text)
+        # --- 詳しく（目標・解説・ヒント・注意事項） ---
+        _draw_details(layout, session, module, current_step)
 
         # --- バナー ON/OFF ---
         layout.separator()
@@ -226,32 +346,8 @@ class PL_PT_GuidePanel(Panel):
         banner_on = bool(getattr(session, "banner_enabled", True))
         row.operator(
             "practical_lab.toggle_banner",
-            text=(
-                "ビューポートバナー: 表示中"
-                if banner_on
-                else "ビューポートバナー: 非表示"
-            ),
+            text="ビューポートバナー: 表示中" if banner_on else "ビューポートバナー: 非表示",
         )
-
-        # --- 操作ボタン ---
-        layout.separator()
-        row = layout.row(align=True)
-        row.scale_y = 1.2
-        row.operator("practical_lab.check", text="確認する", icon="FILE_TICK")
-        row.operator("practical_lab.retry", text="やり直す", icon="LOOP_BACK")
-        row = layout.row(align=True)
-        row.scale_y = 1.2
-        row.operator(
-            "practical_lab.next_module", text="次のModule", icon="PLAY"
-        )
-        if session.manual_pending:
-            row = layout.row(align=True)
-            row.scale_y = 1.2
-            row.operator(
-                "practical_lab.manual_complete",
-                text="手動で完了にする",
-                icon="CHECKBOX_HLT",
-            )
 
 
 classes = (PL_PT_GuidePanel,)

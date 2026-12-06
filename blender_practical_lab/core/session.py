@@ -35,6 +35,18 @@ class PL_SessionState(PropertyGroup):
     last_condition_results: StringProperty(
         name="直近の条件別判定結果(JSON)", default=""
     )
+    # 手順単位の完了ラッチ（自動検知 or 「次の手順へ」で付く）。
+    # done_module_id が現在の Module と一致するときだけ有効。
+    done_steps: StringProperty(name="完了した手順(JSON)", default="")
+    done_module_id: StringProperty(name="完了手順の対象Module", default="")
+    # この Module の実施中に一度でも選択したオブジェクト名（BL-00-01 の
+    # 「実際に選択した」判定に使う）。history_module_id で対象を区別する。
+    selection_history: StringProperty(name="選択履歴(JSON)", default="")
+    history_module_id: StringProperty(name="選択履歴の対象Module", default="")
+    # 「確認する」を押した Module ID（押す体験そのものの判定に使う）
+    check_pressed_for: StringProperty(name="確認ボタンを押したModule", default="")
+    # ガイドパネルの「詳しく」（目標・解説・ヒント・注意事項）の展開状態
+    show_details: BoolProperty(name="詳しくを表示", default=False)
 
 
 def get_session(context):
@@ -103,6 +115,7 @@ def _apply_module_selection(context, lesson_data, module):
     session.last_result_text = ""
     session.manual_pending = False
     clear_condition_results(session)
+    reset_module_state(session)
     # 開始した Module は「進行中」として記録する
     progress_data = progress_mod.load_progress()
     status = progress_mod.get_module_status(
@@ -122,6 +135,155 @@ def reset_result(session):
     session.last_result_text = ""
     session.manual_pending = False
     clear_condition_results(session)
+
+
+# ---------------------------------------------------------------------------
+# 初回スタート画面の表示条件
+# ---------------------------------------------------------------------------
+
+def is_first_run(progress_data):
+    """進捗が一切無い初回かどうか（スタート画面を出す条件）。
+
+    どの Module も「進行中 / Clear」になっておらず、試行記録も無い
+    場合に True。Module を1つでも開始すれば False になる。
+    """
+    lessons = (progress_data or {}).get("lessons", {}) or {}
+    for lesson in lessons.values():
+        modules = (lesson or {}).get("modules", {}) or {}
+        for module in modules.values():
+            if (module or {}).get("status") in (
+                progress_mod.IN_PROGRESS,
+                progress_mod.CLEARED,
+            ):
+                return False
+            try:
+                if int((module or {}).get("attempts", 0) or 0) > 0:
+                    return False
+            except (TypeError, ValueError):
+                continue
+    return True
+
+
+def first_module_ref():
+    """カタログ先頭 Lesson の先頭 Module を (lesson_data, module) で返す。"""
+    entries = loader.catalog_lessons()
+    if not entries:
+        return None, None
+    lesson_data = loader.load_lesson(entries[0].get("id"))
+    if not lesson_data:
+        return None, None
+    modules = loader.get_modules(lesson_data)
+    if not modules:
+        return lesson_data, None
+    return lesson_data, modules[0]
+
+
+# ---------------------------------------------------------------------------
+# 手順完了ラッチと選択履歴（自動検知・BL-00-01 判定用）
+# ---------------------------------------------------------------------------
+
+def _load_json_list(raw):
+    if not raw:
+        return []
+    try:
+        parsed = json.loads(raw)
+    except (ValueError, TypeError):
+        return []
+    if not isinstance(parsed, list):
+        return []
+    return parsed
+
+
+def reset_module_state(session):
+    """Module 単位の一時状態（完了手順・選択履歴・確認ボタン記録）を消す。"""
+    try:
+        session.done_steps = ""
+        session.done_module_id = ""
+        session.selection_history = ""
+        session.history_module_id = ""
+        session.check_pressed_for = ""
+    except Exception:
+        pass
+
+
+def get_done_steps(session, module_id):
+    """完了ラッチ済みの手順インデックス集合を返す（別 Module の分は空）。"""
+    if not module_id:
+        return set()
+    if getattr(session, "done_module_id", "") != module_id:
+        return set()
+    result = set()
+    for value in _load_json_list(getattr(session, "done_steps", "")):
+        try:
+            result.add(int(value))
+        except (TypeError, ValueError):
+            continue
+    return result
+
+
+def mark_step_done(session, module_id, step_index):
+    """手順を完了としてラッチする。新しく付いた場合に True。"""
+    if not module_id:
+        return False
+    done = get_done_steps(session, module_id)
+    if int(step_index) in done:
+        return False
+    done.add(int(step_index))
+    try:
+        session.done_module_id = module_id
+        session.done_steps = json.dumps(sorted(done))
+    except Exception:
+        return False
+    return True
+
+
+def get_selection_history(session, module_id=None):
+    """この Module の実施中に選択したオブジェクト名のリストを返す。
+
+    module_id を指定し、履歴の対象 Module と一致しない場合は空リスト。
+    """
+    if module_id is not None:
+        if getattr(session, "history_module_id", "") != module_id:
+            return []
+    return [
+        str(name)
+        for name in _load_json_list(getattr(session, "selection_history", ""))
+    ]
+
+
+def add_selection_history(session, module_id, names):
+    """選択履歴へ名前を追加する。変化があった場合に True。"""
+    if not module_id or not names:
+        return False
+    history = get_selection_history(session, module_id)
+    changed = False
+    for name in names:
+        name = str(name or "")
+        if name and name not in history:
+            history.append(name)
+            changed = True
+    if changed:
+        try:
+            session.history_module_id = module_id
+            session.selection_history = json.dumps(history)
+        except Exception:
+            return False
+    return changed
+
+
+def history_satisfies(session, module_id, required_names):
+    """選択履歴が required_names をすべて含むかどうか（連番名も一致扱い）。"""
+    history = get_selection_history(session, module_id)
+    for required in required_names or []:
+        required = str(required or "")
+        if not required:
+            continue
+        if not any(
+            name == required or name.startswith(required + ".")
+            for name in history
+        ):
+            return False
+    return True
 
 
 # ---------------------------------------------------------------------------
@@ -163,19 +325,45 @@ def clear_condition_results(session):
     session.last_condition_results = ""
 
 
+def _live_session_pass(session, module, condition):
+    """セッション状態から即座に合格と分かる条件かどうか。
+
+    「実際に選択した」（selection_history_includes）と「確認するを押した」
+    （check_button_pressed）は単調なラッチなので、確認ボタンを押す前でも
+    達成した瞬間に合格マーカーを出してよい（BL-00-01 の即時フィードバック）。
+    """
+    if str(condition.get("type", "")).upper() != "CUSTOM":
+        return False
+    validator = str(condition.get("validator", ""))
+    module_id = module.get("id") if isinstance(module, dict) else ""
+    if validator == "selection_history_includes":
+        params = condition.get("params", {}) or {}
+        names = params.get("names") or []
+        return bool(names) and history_satisfies(session, module_id, names)
+    if validator == "check_button_pressed":
+        return bool(module_id) and (
+            getattr(session, "check_pressed_for", "") == module_id
+        )
+    return False
+
+
 def condition_display_state(session, module, module_status, index, condition):
     """達成条件1件のマーカー種別を返す。
 
     優先順位:
     1. Module が Clear 済みなら全条件が合格（PASS）。
-    2. 直近の「確認する」の結果がこの Module のものであれば、
+    2. セッションのラッチで即時合格と分かる条件（選択履歴・確認ボタン）は
+       保存済み結果より優先して合格（PASS）。
+    3. 直近の「確認する」の結果がこの Module のものであれば、
        条件別の結果（PASS / FAIL / MANUAL_PENDING / NOT_IMPLEMENTED_YET）を
        マーカー種別へ変換する。
-    3. 未チェックの場合は条件タイプで決める。MANUAL / VISUAL は
+    4. 未チェックの場合は条件タイプで決める。MANUAL / VISUAL は
        常に本人確認が必要なので要確認（MANUAL）、自動判定タイプは
        未確認（UNCHECKED）。
     """
     if module_status == progress_mod.CLEARED:
+        return CONDITION_PASS
+    if _live_session_pass(session, module, condition):
         return CONDITION_PASS
     stored = get_condition_results(session)
     if (

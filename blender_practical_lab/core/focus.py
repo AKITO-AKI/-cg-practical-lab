@@ -95,7 +95,7 @@ def banner_lines(module, step_index):
     steps = module.get("steps") or []
     idx = max(0, min(int(step_index or 0), len(steps) - 1))
     return {
-        "header": f"{module.get('id', '')} 手順 {idx + 1} / {len(steps)}",
+        "header": f"いまやること {module.get('id', '')} 手順 {idx + 1} / {len(steps)}",
         "location": step_location(step),
         "instruction": str(step.get("instruction") or ""),
         "step_index": idx,

@@ -34,8 +34,8 @@ class PL_PT_LessonPanel(Panel):
         current_lesson_id = (
             lesson_data.get("lesson_id") if lesson_data else session.lesson_id
         )
-        current_module = session_mod.current_module(context)
-        current_module_id = current_module.get("id") if current_module else ""
+        # 強調表示は「実際に開始した Module」だけ（初回の自動選択をしない）
+        current_module_id = session.module_id or ""
 
         # --- Lesson 一覧 ---
         layout.label(text="Lesson", icon="BOOKMARKS")

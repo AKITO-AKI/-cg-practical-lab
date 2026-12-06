@@ -45,6 +45,14 @@ class PL_PT_Header(Panel):
         else:
             layout.label(text="進捗: データがありません")
 
+        if session_mod.is_first_run(progress_data):
+            # 初回は自動で開始しない。スタート画面へ誘導する。
+            layout.label(
+                text="まずは下のModuleガイドから始めましょう",
+                icon="PLAY",
+            )
+            return
+
         lesson_data = session_mod.current_lesson_data(context)
         module = session_mod.current_module(context)
         if lesson_data:
@@ -53,7 +61,7 @@ class PL_PT_Header(Panel):
                 f"{lesson_data.get('title', '')}",
                 icon="BOOKMARKS",
             )
-        if module:
+        if module and session.module_id:
             layout.label(
                 text=f"Module: {module.get('id', '')}",
                 icon="DOT",

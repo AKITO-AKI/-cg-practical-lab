@@ -1,8 +1,10 @@
 """3Dビューポート隅のバナー（操作補助マーカー）。
 
-現在の Module・手順番号・操作場所・短い指示を、3D Viewport の
-左上に常時表示するオーバーレイ。学習者がプロパティエディターなど
-別エリアを見ている間も「今どこを触るか」が分かるようにする。
+「いまやること」（現在の手順）・操作場所・短い指示を、3D Viewport の
+左側（ヘッダーの下）に常時表示するオーバーレイ。学習者が
+プロパティエディターなど別エリアを見ている間も「今どこを触るか」が
+分かるようにする。テキストは実測ピクセル幅で折り返し、領域幅を
+超えて途切れないようにする。
 
 実装上の注意:
 - SpaceView3D.draw_handler_add(..., 'POST_PIXEL') で描画する。
@@ -40,6 +42,13 @@ _FONT_ID = 0
 _LINE_HEIGHT = 18
 _PADDING = 10
 _MAX_LINE_CHARS = 44
+# ヘッダー（上部バー）と重ならないよう、描画開始位置を下げる量。
+# POST_PIXEL の座標は WINDOW 領域内だが、レイアウトによっては
+# ヘッダーが重なって見えるため、安全側にオフセットする。
+_HEADER_OFFSET = 48
+# バナー最大幅（画面が狭い場合は領域幅に合わせて縮める）
+_MAX_BOX_WIDTH = 520
+_MAX_INSTRUCTION_LINES = 4
 
 
 def _banner_info():
@@ -62,6 +71,38 @@ def _wrap(text, width=_MAX_LINE_CHARS):
     for paragraph in str(text).split("\n"):
         lines.extend(textwrap.wrap(paragraph, width=width) or [""])
     return lines
+
+
+def _text_width(text):
+    try:
+        width, _height = blf.dimensions(_FONT_ID, text)
+        return float(width)
+    except Exception:
+        return len(text) * 8.0
+
+
+def _wrap_to_width(text, max_width_px):
+    """実測ピクセル幅で折り返す（日本語は1文字単位で詰める）。
+
+    文字数ベースの折り返しだと全角文字で箱からはみ出すため、
+    blf.dimensions で測りながら行を組み立てる。
+    """
+    lines = []
+    for paragraph in str(text).split("\n"):
+        if not paragraph:
+            lines.append("")
+            continue
+        current = ""
+        for char in paragraph:
+            candidate = current + char
+            if current and _text_width(candidate) > max_width_px:
+                lines.append(current)
+                current = char
+            else:
+                current = candidate
+        if current:
+            lines.append(current)
+    return lines or [""]
 
 
 def _draw_background(x, y, width, height):
@@ -115,23 +156,29 @@ def _draw_callback():
     if region is None:
         return
 
-    lines = [info["header"]]
-    if info["location"]:
-        lines.append("場所: " + info["location"])
-    lines.extend(_wrap(info["instruction"])[:3])
-
     _set_font_size(13)
+    # 領域幅に収まるよう、最大幅を先に決めてからピクセル幅で折り返す
+    max_box_w = max(160.0, min(float(_MAX_BOX_WIDTH), region.width - 24.0))
+    max_text_w = max_box_w - _PADDING * 2
+    lines = _wrap_to_width(info["header"], max_text_w)
+    if info["location"]:
+        lines.extend(_wrap_to_width("場所: " + info["location"], max_text_w))
+    instruction_lines = _wrap_to_width(info["instruction"], max_text_w)
+    if len(instruction_lines) > _MAX_INSTRUCTION_LINES:
+        instruction_lines = instruction_lines[:_MAX_INSTRUCTION_LINES]
+        instruction_lines[-1] = instruction_lines[-1].rstrip() + "…"
+    lines.extend(instruction_lines)
+
     text_width = 0.0
     for line in lines:
-        try:
-            width, _height = blf.dimensions(_FONT_ID, line)
-            text_width = max(text_width, width)
-        except Exception:
-            text_width = max(text_width, len(line) * 8)
-    box_w = text_width + _PADDING * 2
+        text_width = max(text_width, _text_width(line))
+    box_w = min(text_width + _PADDING * 2, max_box_w)
     box_h = _LINE_HEIGHT * len(lines) + _PADDING * 2
     x0 = 12
-    y_top = region.height - 12
+    # ヘッダーと重ならないよう、領域上端からヘッダー分だけ下げる
+    y_top = region.height - _HEADER_OFFSET
+    if y_top - box_h < 8:
+        y_top = box_h + 8
     _draw_background(x0, y_top - box_h, box_w, box_h)
 
     try:
