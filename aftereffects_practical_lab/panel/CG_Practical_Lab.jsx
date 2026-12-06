@@ -1,7 +1,7 @@
 ﻿#target aftereffects
 #targetengine "cg_practical_lab"
 //
-// CG PRACTICAL LAB — After Effects パネル（ScriptUI）
+// CG PRACTICAL LAB — After Effects パネル（ScriptUI） v0.1.2
 //
 // 初心者向けCG教材システム CG PRACTICAL LAB の After Effects 編。
 // Blender 編（Blender アドオン）/ Unity 編（Unity Editor 拡張）と
@@ -9,10 +9,26 @@
 // （STATE / PROPERTY / STRUCTURE / VISUAL / MANUAL）で動作する。
 //
 // 使い方:
-//   1. このファイルと Lessons フォルダを、After Effects の
-//      Scripts/ScriptUI Panels フォルダへコピーする。
-//   2. After Effects を再起動し、ウィンドウ メニューから
-//      「CG_Practical_Lab.jsx」を開く（ドッキング可能なパネル）。
+//   A. ドッキング可能パネルとして使う（管理者権限が必要な場合あり）:
+//      1. このファイルと Lessons フォルダを、After Effects の
+//         Scripts/ScriptUI Panels フォルダへコピーする。
+//      2. After Effects を再起動し、ウィンドウ（Window）メニューから
+//         「CG_Practical_Lab.jsx」を開く。
+//   B. 管理者権限なしで使う（学校PCなど）:
+//      1. このファイルと Lessons フォルダを、書き込める場所
+//         （デスクトップやドキュメントなど）に置く。
+//      2. After Effects の「ファイル（File）＞スクリプト（Scripts）＞
+//         スクリプトファイルを実行（Run Script File）」から
+//         このファイル（CG_Practical_Lab.jsx）を選ぶ。
+//         パレットウィンドウとしてパネルが開く。
+//      （同梱の CG_Practical_Lab_Launcher.jsx から開いてもよい）
+//
+// 注意: 進捗の保存には、環境設定（Preferences）の
+//   「スクリプトとエクスプレッション（Scripting & Expressions）」で
+//   「スクリプトによるファイルへの書き込みとネットワークへの
+//   アクセスを許可（Allow Scripts to Write Files and Access
+//   Network）」を有効にする必要がある。オフの場合はパネル上部に
+//   警告と直し方が表示される（学習自体は続けられる）。
 //
 // データの置き場所:
 //   - Lesson JSON: このスクリプトと同じフォルダの Lessons/
@@ -265,14 +281,44 @@
         return text;
     }
 
+    // 書き込み結果を理由付きで返す版。進捗保存の失敗を
+    // 黙って握りつぶさず、パネルに警告表示するために使う。
+    // 戻り値: {ok, reason, detail}
+    function writeTextFileResult(file, text) {
+        try {
+            var parent = file.parent;
+            if (parent && !parent.exists) { parent.create(); }
+            if (parent && !parent.exists) {
+                return { ok: false, reason: "folder_create_failed",
+                    detail: "フォルダを作成できませんでした: " +
+                        parent.fsName };
+            }
+            file.encoding = "UTF-8";
+            if (!file.open("w")) {
+                return { ok: false, reason: "open_failed",
+                    detail: file.error ? String(file.error) :
+                        "ファイルを開けませんでした" };
+            }
+            var wrote = file.write(text);
+            file.close();
+            if (wrote === false) {
+                return { ok: false, reason: "write_failed",
+                    detail: file.error ? String(file.error) :
+                        "書き込みに失敗しました" };
+            }
+            if (file.error) {
+                return { ok: false, reason: "write_failed",
+                    detail: String(file.error) };
+            }
+            return { ok: true, reason: "ok", detail: "" };
+        } catch (e) {
+            return { ok: false, reason: "exception",
+                detail: e.toString() };
+        }
+    }
+
     function writeTextFile(file, text) {
-        var parent = file.parent;
-        if (parent && !parent.exists) { parent.create(); }
-        file.encoding = "UTF-8";
-        if (!file.open("w")) { return false; }
-        file.write(text);
-        file.close();
-        return true;
+        return writeTextFileResult(file, text).ok;
     }
 
     function nowIso() {
@@ -290,6 +336,7 @@
     // ------------------------------------------------------------------
     // データ配置の解決
     // ------------------------------------------------------------------
+    var PANEL_VERSION = "v0.1.2";
     var DATA_FOLDER_NAME = "CG_Practical_Lab";
     var PRACTICE_FOLDER_NAME = "PL_Practice";
 
@@ -336,6 +383,212 @@
 
     function progressFile() {
         return new File(dataRootFolder().fsName + "/progress.json");
+    }
+
+    function progressBackupFile() {
+        return new File(dataRootFolder().fsName + "/progress.json.bak");
+    }
+
+    // ------------------------------------------------------------------
+    // 保存まわりの健康状態（書き込み許可の検査・保存失敗・復旧の通知）
+    // 「スクリプトによるファイルへの書き込みとネットワークへの
+    // アクセスを許可」設定がオフだと、進捗が一切保存できないのに
+    // 学習者には何も分からない、という事故を防ぐための仕組み。
+    // 検査に失敗してもパネルは開き、学習は続けられる（保存だけが
+    // できないことを明示する）。
+    // ------------------------------------------------------------------
+    var StorageHealth = {
+        probe: null,               // 書き込み検査の結果 {ok, reason, prefOff, detail}
+        lastSave: null,            // 直近の保存結果 {ok, reason, detail}
+        recoveredFromBackup: false,
+        loadCorruptNoBackup: false,
+        _seq: 0                    // 検査と保存の前後関係を判定する通し番号
+    };
+
+    // 「スクリプトによるファイルへの書き込みとネットワークへの
+    // アクセスを許可」設定の値。1=許可 / 0=不許可 / null=取得不能。
+    // 判定の本命は下の試行書き込みで、こちらは原因の切り分け用。
+    function scriptingWritePrefValue() {
+        try {
+            if (typeof app !== "undefined" && app.preferences &&
+                    app.preferences.getPrefAsLong) {
+                var v = app.preferences.getPrefAsLong(
+                    "Main Pref Section",
+                    "Pref_SCRIPTING_FILE_NETWORK_SECURITY");
+                return (v === 1) ? 1 : 0;
+            }
+        } catch (e) { /* 取得できなければ null のまま試行書き込みで判定 */ }
+        return null;
+    }
+
+    // 試行書き込みの観測結果から合否と原因を決める（純粋関数）。
+    // obs: {folderOk, openOk, writeOk, readBackOk, prefValue, errorText}
+    function evaluateWriteProbe(obs) {
+        obs = obs || {};
+        var prefOff = (obs.prefValue === 0);
+        if (obs.errorText) {
+            return { ok: false, reason: "exception", prefOff: prefOff,
+                detail: obs.errorText };
+        }
+        if (!obs.folderOk) {
+            return { ok: false,
+                reason: prefOff ? "pref_off" : "folder_create_failed",
+                prefOff: prefOff,
+                detail: "保存先フォルダを作成できませんでした" };
+        }
+        if (!obs.openOk) {
+            return { ok: false,
+                reason: prefOff ? "pref_off" : "open_failed",
+                prefOff: prefOff,
+                detail: "テストファイルを開けませんでした" };
+        }
+        if (!obs.writeOk) {
+            return { ok: false,
+                reason: prefOff ? "pref_off" : "write_failed",
+                prefOff: prefOff,
+                detail: "テストファイルへ書き込めませんでした" };
+        }
+        if (!obs.readBackOk) {
+            return { ok: false, reason: "verify_failed",
+                prefOff: prefOff,
+                detail: "書き込んだ内容を読み戻せませんでした" };
+        }
+        return { ok: true, reason: "ok", prefOff: false, detail: "" };
+    }
+
+    // 実際に小さなテストファイルを書いて読み戻すことで、
+    // スクリプトからのファイル書き込みが許可されているかを検査する。
+    function probeWriteAccess() {
+        var obs = { folderOk: false, openOk: false, writeOk: false,
+            readBackOk: false, prefValue: scriptingWritePrefValue(),
+            errorText: "" };
+        var probeFile = null;
+        try {
+            var root = dataRootFolder();
+            if (!root.exists) { root.create(); }
+            obs.folderOk = !!root.exists;
+            if (obs.folderOk) {
+                probeFile = new File(root.fsName + "/write_probe.tmp");
+                probeFile.encoding = "UTF-8";
+                obs.openOk = !!probeFile.open("w");
+                if (obs.openOk) {
+                    var wrote = probeFile.write(
+                        "cgpl-write-probe " + nowIso());
+                    probeFile.close();
+                    obs.writeOk = (wrote !== false) && !probeFile.error;
+                    if (obs.writeOk) {
+                        var back = readTextFile(probeFile);
+                        obs.readBackOk = !!(back &&
+                            back.indexOf("cgpl-write-probe") === 0);
+                    }
+                }
+            }
+        } catch (e) {
+            obs.errorText = e.toString();
+        }
+        if (probeFile) {
+            try {
+                if (probeFile.exists) { probeFile.remove(); }
+            } catch (e2) { /* 後片付けの失敗は検査結果に影響させない */ }
+        }
+        var result = evaluateWriteProbe(obs);
+        result.seq = ++StorageHealth._seq;
+        StorageHealth.probe = result;
+        return result;
+    }
+
+    function buildScriptWriteSettingSteps() {
+        return [
+            "直し方:",
+            "1. メニュー「編集（Edit）」＞「環境設定（Preferences）」" +
+                "＞「スクリプトとエクスプレッション" +
+                "（Scripting & Expressions）」を開く" +
+                "（Macは「After Effects」メニュー＞「設定（Settings）」から）",
+            "2. 「スクリプトによるファイルへの書き込みと" +
+                "ネットワークへのアクセスを許可（Allow Scripts to " +
+                "Write Files and Access Network）」にチェックを入れる",
+            "3. 「OK」を押して閉じ、この下の「もう一度検査する」を押す"
+        ];
+    }
+
+    function isPrefLikelyReason(reason, prefOff) {
+        return !!prefOff || reason === "pref_off" ||
+            reason === "open_failed" || reason === "write_failed" ||
+            reason === "folder_create_failed";
+    }
+
+    function buildWritePermissionText(probe) {
+        if (!probe || probe.ok) { return ""; }
+        var lines = [];
+        lines.push("⚠ 進捗を保存できない状態です");
+        lines.push("学習は続けられますが、Clearの記録や進捗が" +
+            "このPCに保存されません。先に次の設定を直すのがおすすめです。");
+        if (isPrefLikelyReason(probe.reason, probe.prefOff)) {
+            lines = lines.concat(buildScriptWriteSettingSteps());
+        } else {
+            lines.push("対処: 保存先フォルダ" +
+                "（Documents/CG_Practical_Lab）の権限と、" +
+                "ディスクの空き容量を確認してください。");
+        }
+        if (probe.detail) {
+            lines.push("（検査結果: " + probe.detail + "）");
+        }
+        return lines.join("\n");
+    }
+
+    function buildSaveFailureText(saveResult, probe) {
+        if (!saveResult || saveResult.ok) { return ""; }
+        var lines = [];
+        lines.push("⚠ 進捗を保存できませんでした");
+        var prefOff = !!(probe && probe.prefOff);
+        if (isPrefLikelyReason(saveResult.reason, prefOff)) {
+            lines.push("原因の可能性: 「スクリプトによるファイルへの" +
+                "書き込みとネットワークへのアクセスを許可」設定が" +
+                "オフのままです。");
+            lines = lines.concat(buildScriptWriteSettingSteps());
+            lines.push("設定を直したら「もう一度検査する」を" +
+                "押してください。いまの進捗はその時点で保存されます。");
+        } else {
+            lines.push("対処: 保存先フォルダ" +
+                "（Documents/CG_Practical_Lab）の権限と空き容量を" +
+                "確認し、「もう一度検査する」を押してください。");
+        }
+        if (saveResult.detail) {
+            lines.push("（詳細: " + saveResult.detail + "）");
+        }
+        return lines.join("\n");
+    }
+
+    // パネル上部の警告文。優先順位: 保存失敗 > 書き込み検査失敗 >
+    // バックアップ復旧の通知 > 復旧不能の通知。
+    function buildStorageWarningText(health) {
+        health = health || {};
+        if (health.lastSave && !health.lastSave.ok) {
+            return buildSaveFailureText(health.lastSave, health.probe);
+        }
+        // 保存成功が検査失敗より新しい場合だけ「書き込み可能」とみなす
+        // （古い保存成功で、直近の検査失敗を隠さないため）
+        var probeSeq = (health.probe &&
+            typeof health.probe.seq === "number") ? health.probe.seq : 0;
+        var saveSeq = (health.lastSave &&
+            typeof health.lastSave.seq === "number") ?
+            health.lastSave.seq : 0;
+        var writeProven = !!(health.lastSave && health.lastSave.ok &&
+            saveSeq >= probeSeq);
+        if (!writeProven && health.probe && !health.probe.ok) {
+            return buildWritePermissionText(health.probe);
+        }
+        if (health.recoveredFromBackup) {
+            return "進捗ファイルが壊れていたため、直前の" +
+                "バックアップから自動で復旧しました。記録は復旧時点の" +
+                "ものに戻っています。そのまま学習を続けられます。";
+        }
+        if (health.loadCorruptNoBackup) {
+            return "進捗ファイルが壊れていて、バックアップからも" +
+                "復旧できませんでした。進捗は初期状態から始まります" +
+                "（学習自体はそのまま続けられます）。";
+        }
+        return "";
     }
 
     // ------------------------------------------------------------------
@@ -521,29 +774,171 @@
         return migrated;
     }
 
-    function loadProgress() {
-        var text = readTextFile(progressFile());
-        if (text) {
-            try {
-                var data = CPL_JSON.parse(text);
-                if (data && data.lessons) {
-                    Progress = data;
-                    return;
-                }
-                if (data && data.modules) {
-                    // 旧フラット形式 → ネスト形式へ移行し、保存し直す
-                    Progress = migrateFlatProgress(data);
-                    saveProgress();
-                    return;
-                }
-            } catch (e) { /* 壊れていたら初期状態で続行 */ }
+    // 進捗テキストの解析（純粋関数）。
+    // 戻り値: {ok, kind: "nested"/"flat"/"missing"/"invalid", data, error}
+    // schema_version の無い旧ネスト形式・旧フラット形式も読める。
+    function parseProgressText(text) {
+        if (text === null || text === undefined || text === "") {
+            return { ok: false, kind: "missing", data: null, error: "" };
         }
-        Progress = emptyProgress();
+        var data = null;
+        try {
+            data = CPL_JSON.parse(text);
+        } catch (e) {
+            return { ok: false, kind: "invalid", data: null,
+                error: e.toString() };
+        }
+        if (data && data.lessons) {
+            return { ok: true, kind: "nested", data: data, error: "" };
+        }
+        if (data && data.modules) {
+            return { ok: true, kind: "flat", data: data, error: "" };
+        }
+        return { ok: false, kind: "invalid", data: null,
+            error: "進捗データの形式が想定と違います" };
     }
 
+    // 読み込んだ進捗データを現行形式へ整える。
+    // schema_version / course_id が無ければ補い、旧フラット形式は
+    // ネスト形式へ移行する（記録内容は保持する）。
+    function normalizeProgressData(data) {
+        if (!data) { return emptyProgress(); }
+        if (data.lessons) {
+            return {
+                schema_version:
+                    (typeof data.schema_version === "number") ?
+                        data.schema_version : PROGRESS_SCHEMA_VERSION,
+                course_id: data.course_id || COURSE_ID,
+                ae_version: (data.ae_version !== undefined) ?
+                    data.ae_version :
+                    ((typeof app !== "undefined" && app.version) ?
+                        String(app.version) : null),
+                updated_at: data.updated_at || null,
+                lessons: data.lessons || {}
+            };
+        }
+        if (data.modules) { return migrateFlatProgress(data); }
+        return emptyProgress();
+    }
+
+    // 保存前に現行ファイルを .bak へ回してよいか（純粋関数）。
+    // 壊れた本体で正常なバックアップを上書きしないため、
+    // 本体が正常に読めたときだけ回す。
+    function shouldRotateBackup(mainParsed) {
+        return !!(mainParsed && mainParsed.ok);
+    }
+
+    // 本体とバックアップのどちらから復旧するか（純粋関数）。
+    function chooseProgressSource(mainParsed, bakParsed) {
+        if (mainParsed && mainParsed.ok) {
+            return { source: "main", recovered: false,
+                data: mainParsed.data, kind: mainParsed.kind };
+        }
+        if (bakParsed && bakParsed.ok) {
+            return { source: "backup", recovered: true,
+                data: bakParsed.data, kind: bakParsed.kind };
+        }
+        return { source: "empty", recovered: false, data: null,
+            kind: "missing" };
+    }
+
+    function loadProgress() {
+        var mainText = readTextFile(progressFile());
+        var mainParsed = parseProgressText(mainText);
+        var bakParsed = { ok: false, kind: "missing", data: null,
+            error: "" };
+        if (!mainParsed.ok) {
+            bakParsed = parseProgressText(
+                readTextFile(progressBackupFile()));
+        }
+        var choice = chooseProgressSource(mainParsed, bakParsed);
+        StorageHealth.recoveredFromBackup = false;
+        StorageHealth.loadCorruptNoBackup = false;
+        if (choice.source === "main") {
+            Progress = normalizeProgressData(choice.data);
+            if (choice.kind === "flat") {
+                // 旧フラット形式 → ネスト形式へ移行し、保存し直す
+                saveProgress();
+            }
+            return;
+        }
+        if (choice.source === "backup") {
+            // 本体が壊れている（または無い）ため、直近世代
+            // バックアップから自動復旧し、本体へ書き戻す。
+            // 壊れた本体は .bak へ回さない（shouldRotateBackup）。
+            Progress = normalizeProgressData(choice.data);
+            StorageHealth.recoveredFromBackup = true;
+            saveProgress();
+            return;
+        }
+        Progress = emptyProgress();
+        if (mainText && mainText.length > 0) {
+            StorageHealth.loadCorruptNoBackup = true;
+        }
+    }
+
+    // 保存の実処理: 本体が正常なら .bak へ回してから書き、
+    // 書き込み後に読み戻して検証する。戻り値: {ok, reason, detail}
+    function writeProgressWithBackup(text) {
+        try {
+            var root = dataRootFolder();
+            if (!root.exists) { root.create(); }
+            if (!root.exists) {
+                return { ok: false, reason: "folder_create_failed",
+                    detail: "保存先フォルダを作成できませんでした",
+                    rotatedBackup: false };
+            }
+            var file = progressFile();
+            var rotated = false;
+            if (file.exists) {
+                var currentText = readTextFile(file);
+                var currentParsed = parseProgressText(currentText);
+                if (shouldRotateBackup(currentParsed)) {
+                    var bakResult = writeTextFileResult(
+                        progressBackupFile(), currentText);
+                    rotated = bakResult.ok;
+                }
+            }
+            var writeResult = writeTextFileResult(file, text);
+            if (!writeResult.ok) {
+                return { ok: false, reason: writeResult.reason,
+                    detail: writeResult.detail, rotatedBackup: rotated };
+            }
+            var verifyParsed = parseProgressText(readTextFile(file));
+            if (!verifyParsed.ok) {
+                return { ok: false, reason: "verify_failed",
+                    detail: "保存後の読み戻しで進捗データを" +
+                        "確認できませんでした",
+                    rotatedBackup: rotated };
+            }
+            return { ok: true, reason: "ok", detail: "",
+                rotatedBackup: rotated };
+        } catch (e) {
+            return { ok: false, reason: "exception",
+                detail: e.toString(), rotatedBackup: false };
+        }
+    }
+
+    // 進捗を保存する。失敗は握りつぶさず StorageHealth へ記録し、
+    // パネルの警告表示（refreshStorageWarning）に反映する。
     function saveProgress() {
+        if (typeof Progress.schema_version !== "number") {
+            Progress.schema_version = PROGRESS_SCHEMA_VERSION;
+        }
+        if (!Progress.course_id) { Progress.course_id = COURSE_ID; }
+        if (!Progress.lessons) { Progress.lessons = {}; }
         Progress.updated_at = nowIso();
-        writeTextFile(progressFile(), CPL_JSON.stringify(Progress, 2));
+        var result = writeProgressWithBackup(
+            CPL_JSON.stringify(Progress, 2));
+        result.seq = ++StorageHealth._seq;
+        StorageHealth.lastSave = result;
+        if (result.ok) {
+            // 保存が通ったこと自体が書き込み可能の証明になる
+            StorageHealth.probe = { ok: true, reason: "ok",
+                prefOff: false, detail: "" };
+        }
+        refreshStorageWarning();
+        return result;
     }
 
     function isUnlocked(moduleData) {
@@ -992,9 +1387,13 @@
         return app.project.items.addFolder(PRACTICE_FOLDER_NAME);
     }
 
+    function practiceCompName(lessonId) {
+        return "PL_" + lessonId;
+    }
+
     function createPracticeComp(lessonId) {
         var folder = ensurePracticeFolder();
-        var name = "PL_" + lessonId;
+        var name = practiceCompName(lessonId);
         for (var i = 1; i <= app.project.numItems; i++) {
             var item = app.project.item(i);
             if (item instanceof CompItem && item.name === name) {
@@ -1016,6 +1415,86 @@
             parent = parent.parentFolder;
         }
         return false;
+    }
+
+    // Module単位の初期化対象か（純粋関数）。
+    // PL_Practice フォルダ内の、対象Lessonの練習コンポだけを対象にする。
+    // info: {name, isComp, inPractice}
+    function isPracticeCompTarget(info, lessonId) {
+        return !!(info && info.isComp && info.inPractice &&
+            info.name === practiceCompName(lessonId));
+    }
+
+    function collectPracticeCompTargets(lessonId) {
+        var targets = [];
+        if (typeof app === "undefined" || !app.project) { return targets; }
+        var folder = findPracticeFolder();
+        if (!folder) { return targets; }
+        for (var i = 1; i <= app.project.numItems; i++) {
+            var item = app.project.item(i);
+            var info = {
+                name: item.name,
+                isComp: item instanceof CompItem,
+                inPractice: isInPractice(item, folder)
+            };
+            if (isPracticeCompTarget(info, lessonId)) {
+                targets.push(item);
+            }
+        }
+        return targets;
+    }
+
+    // 現在のModule（Lesson）の練習コンポを削除して作り直す。
+    // PL_Practice フォルダ外の同名コンポには触れない。進捗は消さない。
+    function rebuildPracticeComp(lessonId) {
+        var name = practiceCompName(lessonId);
+        if (typeof app === "undefined" || !app.project) {
+            return { ok: false, removed: 0, name: name,
+                message: "After Effects のプロジェクトが" +
+                    "開かれていません" };
+        }
+        var targets = collectPracticeCompTargets(lessonId);
+        var removed = 0;
+        var undoStarted = false;
+        try {
+            if (app.beginUndoGroup) {
+                app.beginUndoGroup(
+                    "CG PRACTICAL LAB: 練習コンポを初期状態に戻す");
+                undoStarted = true;
+            }
+            for (var i = targets.length - 1; i >= 0; i--) {
+                targets[i].remove();
+                removed++;
+            }
+            var folder = ensurePracticeFolder();
+            var comp = app.project.items.addComp(
+                name, 1920, 1080, 1.0, 10.0, 30);
+            comp.parentFolder = folder;
+            comp.openInViewer();
+            if (undoStarted && app.endUndoGroup) { app.endUndoGroup(); }
+            return { ok: true, removed: removed, name: name,
+                message: "練習コンポ「" + name +
+                    "」を初期状態で作り直しました" };
+        } catch (e) {
+            if (undoStarted) {
+                try { app.endUndoGroup(); } catch (e2) { /* 無視 */ }
+            }
+            return { ok: false, removed: removed, name: name,
+                message: "練習コンポを作り直せませんでした（" +
+                    e.toString() + "）" };
+        }
+    }
+
+    // 練習コンポの作り直しに合わせて、手順ガイドだけを最初に戻す。
+    // 進捗（Clear・試行回数）は一切変更しない。
+    function resetModulePracticeState() {
+        Session.stepIndex = 0;
+        Session.completedSteps = {};
+        Session.lastResults = null;
+        Session.lastSummary = null;
+        Session.stepNotice = "練習コンポを初期状態に戻しました。" +
+            "手順1からやり直せます（進捗の記録はそのままです）。";
+        captureStepBaseline();
     }
 
     function resetPractice() {
@@ -1251,6 +1730,58 @@ return Session.lessonId? loadLesson(Session.lessonId): null;
 function currentModuleData() {
 if (!Session.lessonId ||!Session.moduleId) { return null;}
 return findModule(Session.lessonId, Session.moduleId);
+}
+
+// 保存まわりの警告表示（書き込み許可・保存失敗・復旧通知）。
+// 警告が無いときは領域ごと隠す。
+function refreshStorageWarning() {
+if (!UI.storageText) { return;}
+var text = buildStorageWarningText(StorageHealth);
+UI.storageText.text = text;
+UI.storageGroup.visible = text.length > 0;
+var actionable = !!((StorageHealth.probe && !StorageHealth.probe.ok) ||
+(StorageHealth.lastSave && !StorageHealth.lastSave.ok));
+UI.storageBtnRow.visible = actionable;
+relayoutPanel();
+}
+
+// 環境設定の「スクリプトとエクスプレッション」を開く
+// （コマンドID 3131。開けなければ手順文の表示に落とす）
+function openScriptingPreferences() {
+try {
+if (typeof app !== "undefined" && app.executeCommand) {
+app.executeCommand(3131);
+return;
+}
+} catch (e) { /* 下の案内表示に落とす */ }
+if (UI.resultText) {
+UI.resultText.text =
+"環境設定を開けませんでした。メニュー「編集（Edit）」＞" +
+"「環境設定（Preferences）」＞「スクリプトとエクスプレッション" +
+"（Scripting & Expressions）」から開いてください。";
+}
+}
+
+// 書き込み検査をやり直す。直っていたら、その場で現在の進捗を
+// 保存し、保存できなかった間の記録も残す。
+function recheckStorage() {
+var probe = probeWriteAccess();
+if (probe.ok) {
+var saved = saveProgress();
+refreshAll();
+if (UI.resultText) {
+UI.resultText.text = saved.ok
+? "保存できるようになりました。現在の進捗を保存しました。"
+: "書き込み検査は通りましたが、進捗の保存に失敗しました。" +
+"上の警告を確認してください。";
+}
+} else {
+refreshAll();
+if (UI.resultText) {
+UI.resultText.text =
+"まだ保存できない状態です。上の手順で設定を確認してください。";
+}
+}
 }
 
 function refreshHeader() {
@@ -1771,6 +2302,7 @@ UI.startModuleBtn.visible = false;
 UI.checkBtn.enabled = false;
 UI.manualBtn.enabled = false;
 UI.retryBtn.enabled = false;
+UI.moduleResetBtn.enabled = false;
 UI.nextModuleBtn.enabled = false;
 UI.prevStepBtn.enabled = false;
 UI.nextStepBtn.enabled = false;
@@ -1788,6 +2320,7 @@ return;
 var entry = moduleEntry(Session.lessonId, moduleData.id);
 var status = moduleStatus(Session.lessonId, moduleData.id);
 var started = status!== "NOT_STARTED";
+UI.moduleResetBtn.enabled = true;
 UI.moduleTitle.text = moduleData.id + " " + moduleData.title +
 "［" + statusLabel(status) + "］（試行 " + entry.attempts + " 回）";
 UI.conditionsText.text = conditionsText(moduleData);
@@ -1876,6 +2409,7 @@ relayoutPanel();
 }
 
 function refreshAll() {
+refreshStorageWarning();
 refreshHeader();
 refreshModuleList();
 refreshGuide();
@@ -1962,9 +2496,9 @@ return t;
 }
 
 function buildUI(thisObj) {
-var panel = (thisObj instanceof Panel)
+var panel = (typeof Panel !== "undefined" && thisObj instanceof Panel)
 ? thisObj
-: new Window("palette", "CG PRACTICAL LAB", undefined,
+: new Window("palette", "CG PRACTICAL LAB " + PANEL_VERSION, undefined,
 { resizeable: true});
 panel.orientation = "column";
 panel.alignChildren = ["fill", "top"];
@@ -1972,11 +2506,33 @@ panel.spacing = 6;
 panel.margins = 8;
 UI.foldouts = {};
 
-makeLabel(panel, "CG PRACTICAL LAB — After Effects 編");
+makeLabel(panel, "CG PRACTICAL LAB — After Effects 編 " + PANEL_VERSION);
 UI.progressBar = panel.add("progressbar", undefined, 0, 100);
 UI.progressBar.alignment = ["fill", "top"];
 UI.progressText = makeLabel(panel, "全体進捗: -");
 UI.currentText = makeLabel(panel, "現在: （未選択）");
+
+// 保存まわりの警告（書き込み許可がオフ・保存失敗・復旧通知）。
+// 通常時は隠れており、問題があるときだけ表示される。
+UI.storageGroup = panel.add("group");
+UI.storageGroup.orientation = "column";
+UI.storageGroup.alignChildren = ["fill", "top"];
+UI.storageGroup.spacing = 4;
+UI.storageText = makeText(UI.storageGroup, "", 150);
+UI.storageBtnRow = UI.storageGroup.add("group");
+UI.storageBtnRow.orientation = "row";
+UI.storageBtnRow.alignChildren = ["fill", "center"];
+UI.storagePrefsBtn = UI.storageBtnRow.add("button", undefined,
+"環境設定を開く");
+UI.storageRecheckBtn = UI.storageBtnRow.add("button", undefined,
+"もう一度検査する");
+UI.storagePrefsBtn.onClick = function () {
+openScriptingPreferences();
+};
+UI.storageRecheckBtn.onClick = function () {
+recheckStorage();
+};
+UI.storageGroup.visible = false;
 
 // 初回スタート画面（進捗が無い間だけ表示する）
 UI.startGroup = panel.add("group");
@@ -2169,6 +2725,28 @@ UI.resultText.text = "練習環境をリセットしました（" +
 removed + " 件を削除）。";
 }
 };
+UI.moduleResetBtn = UI.mainGroup.add("button", undefined,
+"このModuleの練習コンポを初期状態に戻す");
+UI.moduleResetBtn.alignment = ["fill", "top"];
+UI.moduleResetBtn.onClick = function () {
+if (!Session.lessonId || !Session.moduleId) { return;}
+var compName = practiceCompName(Session.lessonId);
+if (!confirm("現在のModuleの練習コンポ「" + compName +
+"」を削除して、空の状態で作り直します。\n" +
+"進捗の記録（Clearや試行回数）は消えません。続けますか？")) {
+return;
+}
+var res = rebuildPracticeComp(Session.lessonId);
+if (res.ok) {
+resetModulePracticeState();
+refreshAll();
+UI.resultText.text = res.message +
+"（削除した旧コンポ: " + res.removed + " 件）。" +
+"手順1からやり直せます。進捗の記録はそのままです。";
+} else {
+UI.resultText.text = res.message;
+}
+};
 
 panel.onResizing = panel.onResize = function () {
 this.layout.resize();
@@ -2177,6 +2755,9 @@ return panel;
 }
 
 function initData() {
+// 先に書き込み許可を検査する（失敗してもパネルは開く）。
+// 検査結果はパネル上部の警告表示に反映される。
+probeWriteAccess();
 Catalog = loadCatalog();
 loadProgress();
 }
@@ -2203,10 +2784,44 @@ selectLesson(Catalog.lessons[0].id);
 
 // ------------------------------------------------------------------
 // 起動
+// ScriptUI Panels 配置時（this が Panel）はドッキング可能パネル、
+// 「スクリプトファイルを実行」からの直接実行時はパレット
+// ウィンドウとして開く。管理者権限なしでも後者で使える。
 // ------------------------------------------------------------------
+function decideLaunchMode(hostIsPanel, hasWindow, hasApp, noUi) {
+if (noUi) { return "none";}
+if (hostIsPanel) { return "panel";}
+if (hasWindow && hasApp) { return "palette";}
+return "none";
+}
+
 var API = {
 JSON: CPL_JSON,
+PANEL_VERSION: PANEL_VERSION,
 compareValues: compareValues,
+probeWriteAccess: probeWriteAccess,
+evaluateWriteProbe: evaluateWriteProbe,
+scriptingWritePrefValue: scriptingWritePrefValue,
+buildWritePermissionText: buildWritePermissionText,
+buildSaveFailureText: buildSaveFailureText,
+buildStorageWarningText: buildStorageWarningText,
+parseProgressText: parseProgressText,
+normalizeProgressData: normalizeProgressData,
+shouldRotateBackup: shouldRotateBackup,
+chooseProgressSource: chooseProgressSource,
+writeProgressWithBackup: writeProgressWithBackup,
+practiceCompName: practiceCompName,
+isPracticeCompTarget: isPracticeCompTarget,
+collectPracticeCompTargets: collectPracticeCompTargets,
+rebuildPracticeComp: rebuildPracticeComp,
+resetModulePracticeState: resetModulePracticeState,
+decideLaunchMode: decideLaunchMode,
+_getStorageHealth: function () { return StorageHealth;},
+_setStorageHealth: function (obj) {
+for (var k in obj) {
+if (obj.hasOwnProperty(k)) { StorageHealth[k] = obj[k];}
+}
+},
 evaluateCondition: evaluateCondition,
 evaluateModule: evaluateModule,
 summarizeResults: summarizeResults,
@@ -2259,21 +2874,48 @@ noUi = (typeof $!== "undefined" && $.global &&
 $.global.CGPL_NO_UI === true);
 } catch (e) { noUi = false;}
 
-if (!noUi) {
+// ランチャー（CG_Practical_Lab_Launcher.jsx）が ScriptUI Panels
+// 配置時に Panel を渡してくる場合はそれをホストとして使う。
+// 使い終わったら消し、直接実行時に古い Panel を掴まないようにする。
+var hostObj = thisObj;
 try {
-if (thisObj instanceof Panel) {
+if (typeof $!== "undefined" && $.global &&
+$.global.CGPL_PANEL_HOST) {
+hostObj = $.global.CGPL_PANEL_HOST;
+$.global.CGPL_PANEL_HOST = null;
+}
+} catch (e) { /* hostObj は thisObj のまま */ }
+
+var launchMode = decideLaunchMode(
+typeof Panel !== "undefined" && hostObj instanceof Panel,
+typeof Window !== "undefined",
+typeof app !== "undefined" && !!app,
+noUi);
+
+if (launchMode === "panel") {
+try {
 initData();
-var builtPanel = buildUI(thisObj);
+var builtPanel = buildUI(hostObj);
 populateLessons(builtPanel);
 builtPanel.layout.resize();
-} else if (typeof Window!== "undefined" &&
-typeof app!== "undefined") {
+} catch (e) {
+// パネル外環境（テスト等）では UI を起動しない
+}
+} else if (launchMode === "palette") {
+try {
+// 直接実行を繰り返してもパレットが増えないよう前回分を閉じる
+try {
+if ($.global.CGPL_PALETTE) {
+$.global.CGPL_PALETTE.close();
+$.global.CGPL_PALETTE = null;
+}
+} catch (e2) { /* 閉じられなくても新規に開く */ }
 initData();
-var palette = buildUI(thisObj);
+var palette = buildUI(hostObj);
 populateLessons(palette);
 palette.center();
 palette.show();
-}
+try { $.global.CGPL_PALETTE = palette;} catch (e3) {}
 } catch (e) {
 // パネル外環境（テスト等）では UI を起動しない
 }

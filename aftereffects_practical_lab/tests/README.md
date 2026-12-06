@@ -18,7 +18,8 @@ Node.js でパースできない。検証では先頭が `#` の行を除去し�
 ExtendScript のオブジェクトモデル（`app.project` / CompItem /
 FootageItem / FolderItem / Layer 各種 / Property ツリー）と
 File / Folder I/O をスタブで再現し、UI を起動せずにパネルの
-中核ロジックだけを実行して検証する。79 項目すべてパス（2026-12-06）。
+中核ロジックだけを実行して検証する。v0.1.2 時点で
+128 項目すべてパス（2026-12-06。v0.1.2 の追加分は下記 2d）。
 
 - 自前 JSON ポリフィルで catalog + 全 29 Lesson（253 Module:
   番号付き 224 + Summary 29）をパースできること
@@ -91,6 +92,41 @@ File / Folder I/O をスタブで再現し、UI を起動せずにパネルの
 更新」「操作先を表示」「確認する」等）のたびに現在状態を
 評価する方式とした。
 
+### 2d. v0.1.2 の検証（2026-12-06 追加、49 項目）
+
+外部レビュー指摘（書き込み許可設定の検査なし・管理者権限前提の
+導入）への対応として追加した。
+
+- 書き込み許可の検査: `evaluateWriteProbe` の判定
+  （設定オフ→pref_off、設定オンでも書けない→write_failed、
+  フォルダ作成失敗・読み戻し失敗・例外）、警告文
+  `buildWritePermissionText`（設定手順の日英併記）、実ファイルでの
+  試行書き込み（成功時はプローブファイルが残らない）、
+  書き込み不可環境の再現（FileStub.failWrites）と
+  `app.preferences` の値による切り分け
+- 保存失敗の可視化: `buildSaveFailureText` /
+  `buildStorageWarningText` の優先順位（保存失敗 > 検査失敗 >
+  復旧通知。検査と保存の前後関係は通し番号で判定し、古い
+  保存成功で直近の検査失敗を隠さない）
+- 進捗JSON: `parseProgressText`（ネスト/旧フラット/破損/空）、
+  `normalizeProgressData`（schema_version 補完）、
+  `shouldRotateBackup` / `chooseProgressSource`、統合検証として
+  保存→`.bak` 回転→本体破損→自動復旧→本体書き戻し、
+  本体欠落時の復旧、本体・`.bak` とも破損時の初期化＋通知、
+  保存失敗の検出と回復、schema_version 無しの旧ネスト形式の互換
+- Module単位の初期化: `isPracticeCompTarget`（PL_Practice 内の
+  対象Lessonのコンポだけ）、`rebuildPracticeComp` 統合
+  （フォルダ外同名コンポ・他Lessonのコンポは無事、Undoグループ使用）、
+  `resetModulePracticeState`（手順は最初へ、Clear・試行回数は不変）
+- 起動方式: `decideLaunchMode` の判定、ScriptUI スタブによる
+  起動統合（Panel配置→ドッキング構築、直接実行→パレット表示、
+  二重実行でパレットが増えない、v0.1.2 表示、書き込み可能時は
+  警告なし）、ランチャー jsx の構文チェック
+- 入口レッスン AE-00〜05 の日英併記（メニュー名・パネル名・
+  プロパティ名）の存在確認と、AE-00-05 への書き込み許可設定の
+  手順追加。判定仕様（clear_conditions）と Module ID 体系は
+  編集前ハッシュとの一致で不変を確認済み
+
 ### 3. カリキュラム変換の検証（tools/convert_ae.py）
 
 変換ツールの検証機能で、生成した Lesson JSON が
@@ -104,3 +140,9 @@ File / Folder I/O をスタブで再現し、UI を起動せずにパネルの
 - 実プロジェクトに対する Validator の実測精度
   （特に Null レイヤー判定と Property ツリー走査の速度）
 - After Effects 2024 と 2025 での差異
+- v0.1.2 追加分: 書き込み許可オフ時の実際の挙動
+  （試行書き込みの失敗の出方、警告表示）、
+  「環境設定を開く」ボタン（コマンドID 3131）が
+  スクリプトとエクスプレッションを開くこと、
+  「スクリプトファイルを実行」からの直接実行と
+  ランチャー経由の起動、練習コンポ再構築の実プロジェクトでの挙動

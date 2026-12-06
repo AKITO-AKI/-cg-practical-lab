@@ -35,11 +35,24 @@ class FileStub {
   constructor(p) { this.fsName = p; this.encoding = null; }
   get exists() { return fs.existsSync(this.fsName); }
   get parent() { return new FolderStub(path.dirname(this.fsName)); }
-  open(mode) { return mode === "w" || this.exists; }
+  open(mode) {
+    // 「スクリプトによるファイルへの書き込み」許可オフの再現用
+    if (mode === "w" && FileStub.failWrites) { return false; }
+    return mode === "w" || this.exists;
+  }
   read() { return fs.readFileSync(this.fsName, "utf8"); }
-  write(t) { fs.writeFileSync(this.fsName, t, "utf8"); }
+  write(t) {
+    if (FileStub.failWrites) { return false; }
+    fs.writeFileSync(this.fsName, t, "utf8");
+    return true;
+  }
   close() {}
+  remove() {
+    if (this.exists) { fs.unlinkSync(this.fsName); }
+    return true;
+  }
 }
+FileStub.failWrites = false;
 class FolderStub {
   constructor(p) { this.fsName = p; }
   get exists() {
@@ -714,6 +727,481 @@ check("開始: startCurrentModule で進行中になる",
   CGPL.moduleStatus("AE-00", "AE-00-01") === "IN_PROGRESS" &&
   CGPL.isStarted(ae0001) === true &&
   CGPL.hasAnyProgress() === true);
+
+
+// 20. バージョン表示と起動方式の判定（v0.1.2）
+check("バージョン: PANEL_VERSION が v0.1.2",
+  CGPL.PANEL_VERSION === "v0.1.2");
+check("起動方式: Panel ホストは panel（ScriptUI Panels 配置）",
+  CGPL.decideLaunchMode(true, true, true, false) === "panel");
+check("起動方式: 非Panel＋Windowありは palette（直接実行）",
+  CGPL.decideLaunchMode(false, true, true, false) === "palette");
+check("起動方式: noUi / Window無し / app無しは none",
+  CGPL.decideLaunchMode(true, true, true, true) === "none" &&
+  CGPL.decideLaunchMode(false, false, true, false) === "none" &&
+  CGPL.decideLaunchMode(false, true, false, false) === "none");
+
+// 21. 書き込み許可の検査（設定検査の判定部）
+const probeOk = { folderOk: true, openOk: true, writeOk: true,
+  readBackOk: true, prefValue: 1, errorText: "" };
+check("書き込み検査: 全て通れば ok",
+  CGPL.evaluateWriteProbe(probeOk).ok === true);
+check("書き込み検査: 設定オフ（pref=0）で開けない場合は pref_off",
+  CGPL.evaluateWriteProbe({ folderOk: true, openOk: false,
+    writeOk: false, readBackOk: false, prefValue: 0,
+    errorText: "" }).reason === "pref_off");
+check("書き込み検査: 設定オンでも書けない場合は write_failed",
+  CGPL.evaluateWriteProbe({ folderOk: true, openOk: true,
+    writeOk: false, readBackOk: false, prefValue: 1,
+    errorText: "" }).reason === "write_failed");
+check("書き込み検査: フォルダ作成失敗 / 読み戻し失敗 / 例外",
+  CGPL.evaluateWriteProbe({ folderOk: false, openOk: false,
+    writeOk: false, readBackOk: false, prefValue: null,
+    errorText: "" }).reason === "folder_create_failed" &&
+  CGPL.evaluateWriteProbe({ folderOk: true, openOk: true,
+    writeOk: true, readBackOk: false, prefValue: 1,
+    errorText: "" }).reason === "verify_failed" &&
+  CGPL.evaluateWriteProbe({ folderOk: false, openOk: false,
+    writeOk: false, readBackOk: false, prefValue: null,
+    errorText: "boom" }).reason === "exception");
+const permText = CGPL.buildWritePermissionText(
+  { ok: false, reason: "pref_off", prefOff: true, detail: "x" });
+check("警告文: 設定手順（日英併記）と保存できない旨が入る",
+  permText.indexOf("進捗を保存できない状態です") >= 0 &&
+  permText.indexOf("スクリプトとエクスプレッション") >= 0 &&
+  permText.indexOf("Scripting & Expressions") >= 0 &&
+  permText.indexOf(
+    "スクリプトによるファイルへの書き込みとネットワークへのアクセスを許可") >= 0 &&
+  permText.indexOf("学習は続けられます") >= 0);
+check("警告文: 検査OKなら空文字",
+  CGPL.buildWritePermissionText({ ok: true }) === "");
+// 実ファイルでの試行書き込み（成功時はプローブファイルが残らない）
+const probePath = path.join(dataDir, "write_probe.tmp");
+const liveProbe = CGPL.probeWriteAccess();
+check("書き込み検査（実ファイル）: 成功し、プローブが残らない",
+  liveProbe.ok === true && !fs.existsSync(probePath) &&
+  CGPL._getStorageHealth().probe.ok === true);
+// 書き込み不可の再現（許可オフ相当）
+FileStub.failWrites = true;
+const blockedProbe = CGPL.probeWriteAccess();
+check("書き込み検査（実ファイル）: 書けない環境では失敗する",
+  blockedProbe.ok === false &&
+  CGPL.buildStorageWarningText(CGPL._getStorageHealth())
+    .indexOf("進捗を保存できない状態です") >= 0);
+FileStub.failWrites = false;
+// 環境設定の値による切り分け（pref=0 なら pref_off）
+app.preferences = { getPrefAsLong: function () { return 0; } };
+check("書き込み検査: 環境設定の値 0 を読み取れる",
+  CGPL.scriptingWritePrefValue() === 0);
+FileStub.failWrites = true;
+check("書き込み検査: 設定オフ＋書けない場合は pref_off と判定",
+  CGPL.probeWriteAccess().reason === "pref_off");
+FileStub.failWrites = false;
+delete app.preferences;
+check("書き込み検査: 設定APIが無ければ null（試行書き込みで判定）",
+  CGPL.scriptingWritePrefValue() === null);
+CGPL.probeWriteAccess();
+
+// 22. 保存失敗の可視化と警告文の優先順位
+const saveFailText = CGPL.buildSaveFailureText(
+  { ok: false, reason: "open_failed", detail: "denied" },
+  { ok: false, reason: "pref_off", prefOff: true });
+check("保存失敗文: 「保存できませんでした」＋理由＋対処が入る",
+  saveFailText.indexOf("進捗を保存できませんでした") >= 0 &&
+  saveFailText.indexOf("スクリプトとエクスプレッション") >= 0 &&
+  saveFailText.indexOf("もう一度検査する") >= 0 &&
+  saveFailText.indexOf("denied") >= 0);
+check("警告文の優先順位: 保存失敗 > 検査失敗 > 復旧通知 > なし",
+  CGPL.buildStorageWarningText({
+    probe: { ok: false, reason: "pref_off", prefOff: true },
+    lastSave: { ok: false, reason: "open_failed", detail: "" },
+    recoveredFromBackup: true, loadCorruptNoBackup: false })
+    .indexOf("進捗を保存できませんでした") >= 0 &&
+  CGPL.buildStorageWarningText({
+    probe: { ok: false, reason: "pref_off", prefOff: true },
+    lastSave: null, recoveredFromBackup: true,
+    loadCorruptNoBackup: false })
+    .indexOf("進捗を保存できない状態です") >= 0 &&
+  CGPL.buildStorageWarningText({
+    probe: { ok: true }, lastSave: { ok: true },
+    recoveredFromBackup: true, loadCorruptNoBackup: false })
+    .indexOf("バックアップから自動で復旧しました") >= 0 &&
+  CGPL.buildStorageWarningText({
+    probe: { ok: true }, lastSave: null,
+    recoveredFromBackup: false, loadCorruptNoBackup: true })
+    .indexOf("復旧できませんでした") >= 0 &&
+  CGPL.buildStorageWarningText({
+    probe: { ok: true }, lastSave: { ok: true },
+    recoveredFromBackup: false, loadCorruptNoBackup: false }) === "");
+check("警告文: 保存成功が証明になれば古い検査失敗は出さない",
+  CGPL.buildStorageWarningText({
+    probe: { ok: false, reason: "pref_off", prefOff: true, seq: 1 },
+    lastSave: { ok: true, seq: 2 },
+    recoveredFromBackup: false, loadCorruptNoBackup: false }) === "");
+check("警告文: 検査失敗のほうが新しければ古い保存成功で隠さない",
+  CGPL.buildStorageWarningText({
+    probe: { ok: false, reason: "pref_off", prefOff: true, seq: 3 },
+    lastSave: { ok: true, seq: 2 },
+    recoveredFromBackup: false, loadCorruptNoBackup: false })
+    .indexOf("進捗を保存できない状態です") >= 0);
+
+// 23. 進捗JSON: schema_version / バックアップ / 破損復旧
+check("進捗解析: ネスト形式 / 旧フラット形式 / 破損 / 空",
+  CGPL.parseProgressText(
+    '{"schema_version":1,"lessons":{}}').kind === "nested" &&
+  CGPL.parseProgressText('{"modules":{}}').kind === "flat" &&
+  CGPL.parseProgressText("{壊れている").ok === false &&
+  CGPL.parseProgressText(null).kind === "missing" &&
+  CGPL.parseProgressText('{"foo":1}').ok === false);
+const normalizedNoSchema = CGPL.normalizeProgressData(
+  { course_id: "cg_practical_lab", lessons: { "AE-00": {
+    status: "IN_PROGRESS", modules: {} } } });
+check("進捗整形: schema_version 無しの旧ネスト形式へ補完される",
+  normalizedNoSchema.schema_version === 1 &&
+  normalizedNoSchema.lessons["AE-00"].status === "IN_PROGRESS");
+check("進捗整形: 既存の schema_version は保持される",
+  CGPL.normalizeProgressData({ schema_version: 1, lessons: {} })
+    .schema_version === 1);
+check("バックアップ回転: 本体が正常なときだけ回す",
+  CGPL.shouldRotateBackup({ ok: true }) === true &&
+  CGPL.shouldRotateBackup({ ok: false }) === false &&
+  CGPL.shouldRotateBackup(null) === false);
+check("復旧元選択: 本体優先、本体破損時はバックアップ",
+  CGPL.chooseProgressSource({ ok: true, data: { a: 1 }, kind: "nested" },
+    { ok: true, data: { b: 2 }, kind: "nested" }).source === "main" &&
+  CGPL.chooseProgressSource({ ok: false },
+    { ok: true, data: { b: 2 }, kind: "nested" }).source === "backup" &&
+  CGPL.chooseProgressSource({ ok: false }, { ok: false })
+    .source === "empty");
+// 統合: 保存→.bak回転→本体破損→自動復旧
+const bakPath = progressPath + ".bak";
+fs.rmSync(progressPath, { force: true });
+fs.rmSync(bakPath, { force: true });
+CGPL._setStorageHealth({ probe: { ok: true }, lastSave: null,
+  recoveredFromBackup: false, loadCorruptNoBackup: false });
+function progressWith(attempts) {
+  return { schema_version: 1, course_id: "cg_practical_lab",
+    ae_version: null, updated_at: null, lessons: { "AE-00": {
+      status: "IN_PROGRESS", modules: { "AE-00-01": {
+        status: "CLEARED", attempts: attempts,
+        cleared_at: "2026-12-06T00:00:00.000",
+        last_attempt_at: "2026-12-06T00:00:00.000",
+        manual: false } } } } };
+}
+CGPL._setProgress(progressWith(1));
+const saveA = CGPL.saveProgress();
+check("保存: 成功し schema_version がファイルに入る",
+  saveA.ok === true &&
+  JSON.parse(fs.readFileSync(progressPath, "utf8")).schema_version === 1);
+CGPL._setProgress(progressWith(2));
+const saveB = CGPL.saveProgress();
+check("保存: 直近世代が .bak へ回る",
+  saveB.ok === true && saveB.rotatedBackup === true &&
+  JSON.parse(fs.readFileSync(bakPath, "utf8"))
+    .lessons["AE-00"].modules["AE-00-01"].attempts === 1 &&
+  JSON.parse(fs.readFileSync(progressPath, "utf8"))
+    .lessons["AE-00"].modules["AE-00-01"].attempts === 2);
+fs.writeFileSync(progressPath, "{壊れたJSON", "utf8");
+CGPL._setProgress({ schema_version: 1, course_id: "cg_practical_lab",
+  ae_version: null, updated_at: null, lessons: {} });
+CGPL.loadProgress();
+check("復旧: 本体破損時は .bak から自動復旧する",
+  CGPL.moduleStatus("AE-00", "AE-00-01") === "CLEARED" &&
+  CGPL._getProgress().lessons["AE-00"].modules["AE-00-01"]
+    .attempts === 1 &&
+  CGPL._getStorageHealth().recoveredFromBackup === true);
+check("復旧: 本体ファイルが正常なJSONへ書き戻される",
+  CGPL.parseProgressText(fs.readFileSync(progressPath, "utf8")).ok === true &&
+  CGPL.buildStorageWarningText(CGPL._getStorageHealth())
+    .indexOf("バックアップから自動で復旧しました") >= 0);
+fs.rmSync(progressPath, { force: true });
+CGPL._setProgress({ schema_version: 1, course_id: "cg_practical_lab",
+  ae_version: null, updated_at: null, lessons: {} });
+CGPL.loadProgress();
+check("復旧: 本体が無い場合も .bak から復旧する",
+  CGPL.moduleStatus("AE-00", "AE-00-01") === "CLEARED" &&
+  CGPL._getStorageHealth().recoveredFromBackup === true);
+fs.writeFileSync(progressPath, "破損", "utf8");
+fs.writeFileSync(bakPath, "破損", "utf8");
+CGPL.loadProgress();
+check("復旧: 本体・.bak とも破損なら初期状態＋通知フラグ",
+  CGPL.moduleStatus("AE-00", "AE-00-01") === "NOT_STARTED" &&
+  CGPL._getStorageHealth().loadCorruptNoBackup === true &&
+  CGPL.buildStorageWarningText(CGPL._getStorageHealth())
+    .indexOf("復旧できませんでした") >= 0);
+// 保存失敗の検出（書き込み不可の再現）
+CGPL._setStorageHealth({ recoveredFromBackup: false,
+  loadCorruptNoBackup: false });
+FileStub.failWrites = true;
+const failedSave = CGPL.saveProgress();
+check("保存失敗: ok=false が返り、警告文に反映される",
+  failedSave.ok === false &&
+  CGPL._getStorageHealth().lastSave.ok === false &&
+  CGPL.buildStorageWarningText(CGPL._getStorageHealth())
+    .indexOf("進捗を保存できませんでした") >= 0);
+FileStub.failWrites = false;
+const recoveredSave = CGPL.saveProgress();
+check("保存失敗: 直れば保存でき、警告が消える",
+  recoveredSave.ok === true &&
+  CGPL.buildStorageWarningText(CGPL._getStorageHealth()) === "");
+// schema_version 無しの旧ネスト形式ファイルも読める
+fs.writeFileSync(progressPath, JSON.stringify({
+  course_id: "cg_practical_lab", lessons: { "AE-01": {
+    status: "IN_PROGRESS", modules: { "AE-01-01": {
+      status: "CLEARED", attempts: 3, cleared_at: null,
+      last_attempt_at: null, manual: true } } } } }), "utf8");
+CGPL.loadProgress();
+check("互換: schema_version 無しの旧ネスト形式が読める",
+  CGPL.moduleStatus("AE-01", "AE-01-01") === "CLEARED" &&
+  CGPL._getProgress().schema_version === 1);
+
+// 24. Module単位の「初期状態に戻す」（練習コンポ再構築）
+check("再構築対象: PL_Practice内の対象Lessonのコンポだけ",
+  CGPL.isPracticeCompTarget(
+    { name: "PL_AE-03", isComp: true, inPractice: true }, "AE-03") &&
+  !CGPL.isPracticeCompTarget(
+    { name: "PL_AE-03", isComp: true, inPractice: false }, "AE-03") &&
+  !CGPL.isPracticeCompTarget(
+    { name: "PL_AE-04", isComp: true, inPractice: true }, "AE-03") &&
+  !CGPL.isPracticeCompTarget(
+    { name: "PL_AE-03", isComp: false, inPractice: true }, "AE-03") &&
+  CGPL.practiceCompName("AE-03") === "PL_AE-03");
+function addRemove(item) {
+  item.remove = function () {
+    const i = project._items.indexOf(this);
+    if (i >= 0) { project._items.splice(i, 1); }
+  };
+  return item;
+}
+project.items = {
+  addFolder: function (name) {
+    const f = new FolderItem();
+    f.name = name;
+    f.parentFolder = project.rootFolder;
+    project._items.push(f);
+    return f;
+  },
+  addComp: function (name) {
+    const c = addRemove(makeComp(name, []));
+    c.parentFolder = project.rootFolder;
+    project._items.push(c);
+    return c;
+  },
+};
+let undoGroups = 0;
+app.beginUndoGroup = function () { undoGroups++; };
+app.endUndoGroup = function () {};
+const practiceFolderItem = new FolderItem();
+practiceFolderItem.name = "PL_Practice";
+practiceFolderItem.parentFolder = project.rootFolder;
+const oldPracticeComp = addRemove(makeComp("PL_AE-03", []));
+oldPracticeComp.parentFolder = practiceFolderItem;
+const outsideComp = addRemove(makeComp("PL_AE-03", []));
+outsideComp.parentFolder = project.rootFolder;
+const otherLessonComp = addRemove(makeComp("PL_AE-04", []));
+otherLessonComp.parentFolder = practiceFolderItem;
+project._items = [practiceFolderItem, oldPracticeComp, outsideComp,
+  otherLessonComp];
+project.activeItem = oldPracticeComp;
+CGPL._setProgress({ schema_version: 1, course_id: "cg_practical_lab",
+  ae_version: null, updated_at: null, lessons: { "AE-03": {
+    status: "IN_PROGRESS", modules: { "AE-03-01": {
+      status: "CLEARED", attempts: 5, cleared_at: "2026-12-06T00:00:00.000",
+      last_attempt_at: "2026-12-06T00:00:00.000", manual: false } } } } });
+CGPL._setSession({ lessonId: "AE-03", moduleId: "AE-03-01",
+  stepIndex: 2, completedSteps: { 0: true, 1: true },
+  stepBaselineDetected: false, stepNotice: "",
+  lastResults: [{ status: "PASS" }], lastSummary: "PASS" });
+const rebuildRes = CGPL.rebuildPracticeComp("AE-03");
+const inFolderAe03 = project._items.filter(
+  (it) => it.name === "PL_AE-03" &&
+    it.parentFolder === practiceFolderItem);
+check("再構築: 対象コンポだけ削除して作り直す（フォルダ外・他Lessonは無事）",
+  rebuildRes.ok === true && rebuildRes.removed === 1 &&
+  project._items.indexOf(oldPracticeComp) < 0 &&
+  project._items.indexOf(outsideComp) >= 0 &&
+  project._items.indexOf(otherLessonComp) >= 0 &&
+  inFolderAe03.length === 1 && inFolderAe03[0] !== oldPracticeComp &&
+  undoGroups >= 1);
+CGPL.resetModulePracticeState();
+check("再構築: 手順は最初に戻るが進捗（Clear・試行回数）は消えない",
+  CGPL._getSession().stepIndex === 0 &&
+  Object.keys(CGPL._getSession().completedSteps).length === 0 &&
+  CGPL._getSession().stepNotice.indexOf("進捗の記録はそのまま") >= 0 &&
+  CGPL.moduleStatus("AE-03", "AE-03-01") === "CLEARED" &&
+  CGPL._getProgress().lessons["AE-03"].modules["AE-03-01"]
+    .attempts === 5);
+project._items = [];
+project.activeItem = null;
+const rebuildFresh = CGPL.rebuildPracticeComp("AE-05");
+check("再構築: フォルダが無い状態からでも用意できる",
+  rebuildFresh.ok === true && rebuildFresh.removed === 0 &&
+  project._items.some((it) => it.name === "PL_Practice") &&
+  project._items.some((it) => it.name === "PL_AE-05"));
+
+// 25. 起動統合（ScriptUI Panels配置 / 直接実行 / 二重起動ガード）
+// ScriptUI の最小スタブで buildUI まで通し、起動方式を検証する。
+class CtrlStub {
+  constructor(type, text) {
+    this.type = type;
+    this.text = text || "";
+    this.children = [];
+    this.visible = true;
+    this.enabled = true;
+    this.layout = { layout: function () {}, resize: function () {} };
+  }
+  add(type, bounds, text) {
+    const c = new CtrlStub(type, text);
+    this.children.push(c);
+    return c;
+  }
+  removeAll() { this.children = []; }
+  center() {}
+  show() { this.shown = true; }
+  close() { this.closed = true; }
+}
+class PanelStub extends CtrlStub {}
+class WindowStub extends CtrlStub {
+  constructor(kind, title) {
+    super("window", title);
+    WindowStub.instances.push(this);
+  }
+}
+WindowStub.instances = [];
+function findCtrlText(ctrl, substr) {
+  if (!ctrl) { return false; }
+  if (typeof ctrl.text === "string" && ctrl.text.indexOf(substr) >= 0) {
+    return true;
+  }
+  for (const child of ctrl.children || []) {
+    if (findCtrlText(child, substr)) { return true; }
+  }
+  return false;
+}
+function makeLaunchSandbox() {
+  const launchProject = {
+    file: null,
+    rootFolder: new FolderItem(),
+    activeItem: null,
+    _items: [],
+    get numItems() { return this._items.length; },
+    item(i) { return this._items[i - 1]; },
+  };
+  launchProject.rootFolder.name = "Root";
+  const sb = {
+    console,
+    $: { fileName: JSX_PATH, global: null },
+    File: FileStub,
+    Folder: FolderStub,
+    app: { project: launchProject },
+    CompItem, FootageItem, FolderItem,
+    AVLayer, ShapeLayer, TextLayer, CameraLayer, LightLayer,
+    PropertyType: { PROPERTY: "PROPERTY", INDEXED_GROUP: "INDEXED_GROUP",
+      NAMED_GROUP: "NAMED_GROUP", GROUP: "GROUP" },
+    Panel: PanelStub,
+    Window: WindowStub,
+    confirm: function () { return true; },
+    alert: function () {},
+  };
+  sb.$.global = sb;
+  sb.globalThis = sb;
+  vm.createContext(sb);
+  return sb;
+}
+// 25a. ScriptUI Panels 配置（Panel ホスト）→ ドッキングパネルとして開く
+WindowStub.instances = [];
+const panelSandbox = makeLaunchSandbox();
+const hostPanel = new PanelStub("panel", "");
+panelSandbox.$.global.CGPL_PANEL_HOST = hostPanel;
+vm.runInContext(stripped, panelSandbox, { filename: "CG_Practical_Lab.jsx" });
+check("起動統合: Panel配置では Window を作らず Panel に構築する",
+  WindowStub.instances.length === 0 &&
+  findCtrlText(hostPanel, "CG PRACTICAL LAB — After Effects 編 v0.1.2") &&
+  panelSandbox.$.global.CGPL_PANEL_HOST === null);
+check("起動統合: 書き込み可能な環境では保存警告が出ない",
+  !findCtrlText(hostPanel, "進捗を保存できない状態です"));
+// 25b. 直接実行（Run Script File）→ パレットとして開く。二重実行で増えない
+WindowStub.instances = [];
+const paletteSandbox = makeLaunchSandbox();
+vm.runInContext(stripped, paletteSandbox,
+  { filename: "CG_Practical_Lab.jsx" });
+check("起動統合: 直接実行でパレットが開く",
+  WindowStub.instances.length === 1 &&
+  WindowStub.instances[0].shown === true &&
+  findCtrlText(WindowStub.instances[0], "v0.1.2"));
+vm.runInContext(stripped, paletteSandbox,
+  { filename: "CG_Practical_Lab.jsx" });
+check("起動統合: 直接実行を繰り返してもパレットは増えない",
+  WindowStub.instances.length === 2 &&
+  WindowStub.instances[0].closed === true &&
+  WindowStub.instances[1].shown === true);
+// 25c. ランチャーが構文として妥当で、本体参照を含む
+let launcherSrc = fs.readFileSync(
+  path.join(PANEL_DIR, "CG_Practical_Lab_Launcher.jsx"), "utf8");
+if (launcherSrc.charCodeAt(0) === 0xfeff) {
+  launcherSrc = launcherSrc.slice(1);
+}
+new vm.Script(launcherSrc.split("\n")
+  .filter((l) => !/^#/.test(l)).join("\n"));
+check("ランチャー: 構文OKで本体（CG_Practical_Lab.jsx）を読み込む",
+  launcherSrc.indexOf("CG_Practical_Lab.jsx") >= 0 &&
+  launcherSrc.indexOf("$.evalFile") >= 0);
+
+// 26. 入口レッスン（AE-00〜05）の日英併記
+function lessonStepsText(lessonId) {
+  const data = JSON.parse(fs.readFileSync(
+    path.join(LESSONS_DIR, lessonId + ".json"), "utf8"));
+  const parts = [];
+  for (const m of data.modules) {
+    parts.push(m.objective || "", m.explanation || "", m.notes || "");
+    for (const s of m.steps || []) {
+      parts.push(s.instruction || "", s.hint || "", s.location || "");
+    }
+  }
+  return parts.join("\n");
+}
+check("日英併記 AE-00: ファイル（File）/ ウィンドウ（Window）等",
+  lessonStepsText("AE-00").indexOf("ファイル（File）") >= 0 &&
+  lessonStepsText("AE-00").indexOf("ウィンドウ（Window）") >= 0 &&
+  lessonStepsText("AE-00").indexOf("環境設定（Preferences）") >= 0);
+const ae0005 = JSON.parse(fs.readFileSync(
+  path.join(LESSONS_DIR, "AE-00.json"), "utf8"))
+  .modules.find((m) => m.id === "AE-00-05");
+const writeAccessStep = ae0005.steps.find(
+  (s) => s.expected_action === "ENABLE_SCRIPT_WRITE_ACCESS");
+check("日英併記 AE-00-05: 書き込み許可設定の手順がある",
+  !!writeAccessStep &&
+  writeAccessStep.instruction.indexOf(
+    "スクリプトとエクスプレッション（Scripting & Expressions）") >= 0 &&
+  writeAccessStep.instruction.indexOf(
+    "スクリプトによるファイルへの書き込みとネットワークへのアクセスを許可" +
+    "（Allow Scripts to Write Files and Access Network）") >= 0);
+check("日英併記 AE-01: パネル名の併記",
+  lessonStepsText("AE-01").indexOf("プロジェクトパネル（Project）") >= 0 &&
+  lessonStepsText("AE-01").indexOf("タイムラインパネル（Timeline）") >= 0 &&
+  lessonStepsText("AE-01").indexOf(
+    "エフェクト＆プリセット（Effects & Presets）") >= 0 &&
+  lessonStepsText("AE-01").indexOf(
+    "エフェクトコントロール（Effect Controls）") >= 0);
+check("日英併記 AE-02: 読み込み（Import）/ フッテージパネル（Footage）",
+  lessonStepsText("AE-02").indexOf("読み込み（Import）") >= 0 &&
+  lessonStepsText("AE-02").indexOf("フッテージパネル（Footage）") >= 0);
+check("日英併記 AE-03: コンポジション設定 / フレームレート / ピクセルアスペクト比",
+  lessonStepsText("AE-03").indexOf(
+    "コンポジション設定（Composition Settings）") >= 0 &&
+  lessonStepsText("AE-03").indexOf("フレームレート（Frame Rate）") >= 0 &&
+  lessonStepsText("AE-03").indexOf(
+    "ピクセルアスペクト比（Pixel Aspect Ratio）") >= 0);
+check("日英併記 AE-04: 平面（Solid）/ レイヤーを分割（Split Layer）",
+  lessonStepsText("AE-04").indexOf("平面（Solid）") >= 0 &&
+  lessonStepsText("AE-04").indexOf("レイヤーを分割（Split Layer）") >= 0);
+check("日英併記 AE-05: Transform系プロパティの併記",
+  lessonStepsText("AE-05").indexOf("アンカーポイント（Anchor Point）") >= 0 &&
+  lessonStepsText("AE-05").indexOf("位置（Position）") >= 0 &&
+  lessonStepsText("AE-05").indexOf("スケール（Scale）") >= 0 &&
+  lessonStepsText("AE-05").indexOf("回転（Rotation）") >= 0 &&
+  lessonStepsText("AE-05").indexOf("不透明度（Opacity）") >= 0 &&
+  lessonStepsText("AE-05").indexOf("親とリンク（Parent & Link）") >= 0);
 
 console.log("");
 console.log("結果: " + passed + " passed, " + failed + " failed");

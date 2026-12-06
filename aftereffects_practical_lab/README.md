@@ -1,4 +1,4 @@
-# CG PRACTICAL LAB — After Effects 編（ScriptUI パネル）
+# CG PRACTICAL LAB — After Effects 編（ScriptUI パネル） v0.1.2
 
 初心者向けCG教材システム CG PRACTICAL LAB の After Effects 編です。
 Blender 編（Blender アドオン）/ Unity 編（Unity Editor 拡張）と同一の
@@ -9,15 +9,42 @@ AE 標準のスクリプトパネル方式（ウィンドウ メニューから�
 CEP を使わないため署名やインストーラが不要です。学校への寄贈・配布が
 簡単な形を優先しました。
 
-## インストール
+## インストールと起動
+
+起動方法は2つあります。学校PCなど管理者権限が無い環境では B を使ってください。
+
+### A. ドッキング可能パネルとして使う（管理者権限が必要な場合あり）
 
 1. `panel/` フォルダの中身（`CG_Practical_Lab.jsx` と `Lessons/` フォルダ）を、
    After Effects の **Scripts/ScriptUI Panels** フォルダへコピーします。
    - Windows: `C:\Program Files\Adobe\Adobe After Effects 2025\Support Files\Scripts\ScriptUI Panels\`
    - Mac: `/Applications/Adobe After Effects 2025/Scripts/ScriptUI Panels/`
 2. After Effects を再起動します。
-3. **ウィンドウ** メニューから「CG_Practical_Lab.jsx」を開きます。
+3. **ウィンドウ（Window）** メニューから「CG_Practical_Lab.jsx」を開きます。
    パネルはドッキング可能です。
+
+### B. 管理者権限なしで使う（直接実行）
+
+1. `panel/` フォルダの中身（`CG_Practical_Lab.jsx` と `Lessons/` フォルダ）を、
+   書き込める場所（デスクトップやドキュメントなど）に置きます。
+2. After Effects の **ファイル（File）＞スクリプト（Scripts）＞
+   スクリプトファイルを実行（Run Script File）** から
+   `CG_Practical_Lab.jsx` を選びます。パレットウィンドウとして開きます。
+   同梱の `CG_Practical_Lab_Launcher.jsx` から開いても同じです
+   （本体を同じフォルダ、無ければ `Documents/CG_Practical_Lab/` から探します）。
+3. もう一度実行してもパレットは増えません（前回分を閉じて開き直します）。
+
+### 必須設定: スクリプトによるファイル書き込みの許可
+
+進捗の保存には、**編集（Edit）＞環境設定（Preferences）＞
+スクリプトとエクスプレッション（Scripting & Expressions）** で
+「**スクリプトによるファイルへの書き込みとネットワークへのアクセスを
+許可（Allow Scripts to Write Files and Access Network）**」を有効に
+する必要があります（Mac は「After Effects」メニュー＞「設定（Settings）」
+から開きます）。パネルは起動時に実際に試行書き込みで検査し、オフの
+場合はパネル上部に警告と直し方を表示します（学習自体は続けられますが、
+進捗は保存されません）。設定を直したら「もう一度検査する」を押すと、
+その時点で現在の進捗が保存されます。
 
 > 注意: `CG_Practical_Lab.jsx` は UTF-8（BOM付き）で保存されています。
 > テキストエディタで開いて保存し直す場合は、文字コードを UTF-8 の
@@ -29,6 +56,7 @@ CEP を使わないため署名やインストーラが不要です。学校へ�
 aftereffects_practical_lab/
 ├── panel/
 │   ├── CG_Practical_Lab.jsx   パネル本体（この1ファイルで完結）
+│   ├── CG_Practical_Lab_Launcher.jsx  本体を開くだけのランチャー
 │   └── Lessons/               カリキュラムデータ（Lesson JSON）
 │       ├── catalog.json
 │       ├── AE-00.json
@@ -42,15 +70,17 @@ aftereffects_practical_lab/
 | データ | 場所 |
 |---|---|
 | Lesson JSON | スクリプトと同じフォルダの `Lessons/`（見つからない場合は `Documents/CG_Practical_Lab/Lessons/`、それも無ければ起動時にフォルダ選択ダイアログ） |
-| 進捗 JSON | `Documents/CG_Practical_Lab/progress.json`（スクリプトを入れ直しても進捗が残る） |
+| 進捗 JSON | `Documents/CG_Practical_Lab/progress.json`（スクリプトを入れ直しても進捗が残る）。直近世代バックアップ `progress.json.bak` を保存前に回し、本体が壊れた場合は起動時に自動復旧する |
 
 進捗は Module ごとに `NOT_STARTED / IN_PROGRESS / CLEARED`、
 試行回数、Clear 日時、手動完了かどうかを記録します。
 保存形式は Blender 編 / Unity 編と共通のネスト形式
-（`lessons → modules`）に統一されています。旧バージョンの
-フラット形式（トップレベル `modules`）の progress.json が残って
-いる場合は、起動時の読み込みでネスト形式へ自動移行し、
-保存し直します（記録内容は保持されます）。
+（`lessons → modules`、`schema_version` 付き）に統一されています。
+旧バージョンのフラット形式（トップレベル `modules`）や
+`schema_version` の無い旧ネスト形式の progress.json が残って
+いる場合は、起動時の読み込みで現行形式へ自動移行し、
+保存し直します（記録内容は保持されます）。保存に失敗した場合は
+パネル上部に「進捗を保存できませんでした」と理由・対処が表示されます。
 
 ## 対応バージョン
 
@@ -118,6 +148,13 @@ aftereffects_practical_lab/
 （`PL_AE-00` のような名前、1920×1080 / 30fps / 10秒）を作り、
 「練習リセット」は PL_Practice フォルダの中身だけを削除します。
 フォルダ外のユーザーの素材・Composition は削除しません。
+「このModuleの練習コンポを初期状態に戻す」は、現在の Lesson の
+練習コンポだけを削除して作り直します（確認ダイアログ付き。
+進捗の記録は消えず、手順ガイドだけが最初に戻ります）。
+
+入口レッスン AE-00〜05 の手順文には、メニュー名・パネル名・
+プロパティ名の日英併記（例：「ウィンドウ（Window）」）を入れて
+います。英語版 After Effects でも同じ手順をたどれます。
 
 ## 未検証事項（正直な記録）
 
