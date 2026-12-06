@@ -1,6 +1,6 @@
 {
  "course_id": "cg_practical_lab",
- "generated_at": "2026-12-05T08:42:30.688653+00:00",
+ "generated_at": "2026-12-06T06:51:45.875529+00:00",
  "totals": {
   "lessons": 99,
   "numbered": 789,
@@ -28,15 +28,15 @@
      "modules": [
       {
        "id": "BL-00-01",
-       "title": "Blenderとは・3DCGの基本",
-       "objective": "Blenderが3D制作ソフトであり、3D空間・オブジェクト・シーンを扱うことを知る。",
+       "title": "教材の使い方と3DCGの基本",
+       "objective": "この教材の進め方（いまやること→確認する→次の手順へ）を実際に体験し、3D空間・オブジェクト・シーンの基本を知る。",
        "kind": "numbered",
        "judgment": [
-        "STATE",
+        "CUSTOM",
         "MANUAL"
        ],
-       "steps": 4,
-       "estimated_minutes": 5
+       "steps": 6,
+       "estimated_minutes": 8
       },
       {
        "id": "BL-00-02",
