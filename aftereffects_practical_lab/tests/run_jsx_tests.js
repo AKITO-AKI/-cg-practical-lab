@@ -382,6 +382,339 @@ check("移行: ネスト形式はそのまま読み戻せる",
   CGPL.moduleStatus("AE-01", "AE-01-03") === "CLEARED" &&
   CGPL.moduleStatus("AE-00", "AE-00-02") === "IN_PROGRESS");
 
+// 14. 達成条件マーカー（conditionMarker）
+check("マーカー: 結果なしは［未確認］",
+  CGPL.conditionMarker(null, "IN_PROGRESS") === "［未確認］");
+check("マーカー: PASS は［合格］",
+  CGPL.conditionMarker({ status: "PASS" }, "IN_PROGRESS") === "［合格］");
+check("マーカー: FAIL は［未達成］",
+  CGPL.conditionMarker({ status: "FAIL" }, "IN_PROGRESS") === "［未達成］");
+check("マーカー: MANUAL_PENDING は［要確認］",
+  CGPL.conditionMarker({ status: "MANUAL_PENDING" }, "IN_PROGRESS") ===
+    "［要確認］");
+check("マーカー: NOT_IMPLEMENTED は［要確認］",
+  CGPL.conditionMarker({ status: "NOT_IMPLEMENTED" }, "IN_PROGRESS") ===
+    "［要確認］");
+check("マーカー: 手動完了で CLEARED なら本人確認分も［合格］",
+  CGPL.conditionMarker({ status: "MANUAL_PENDING" }, "CLEARED") ===
+    "［合格］");
+
+// 15. buildConditionsText（マーカー付き条件一覧）
+const condModule = { id: "AE-99-01", lesson_id: "AE-99",
+  clear_conditions: [
+    { type: "STATE", description: "保存されている" },
+    { type: "VISUAL", description: "見た目が意図どおり",
+      checklist: ["色を確認", "位置を確認"] },
+    { type: "MANUAL", description: "説明できる",
+      checklist: ["自分の言葉で言える"] },
+  ] };
+const textNoResult = CGPL.buildConditionsText(condModule, null,
+  "IN_PROGRESS");
+check("条件一覧: 未確認時は全件［未確認］＋案内文",
+  textNoResult.indexOf("［未確認］ [STATE]") >= 0 &&
+  textNoResult.indexOf("［未確認］ [VISUAL（本人確認）]") >= 0 &&
+  textNoResult.indexOf("確認する") >= 0 &&
+  textNoResult.indexOf("- 色を確認") >= 0);
+const textWithResult = CGPL.buildConditionsText(condModule,
+  [{ status: "PASS" }, { status: "MANUAL_PENDING" },
+   { status: "FAIL" }], "IN_PROGRESS");
+check("条件一覧: 結果がマーカーに反映される",
+  textWithResult.indexOf("［合格］ [STATE]") >= 0 &&
+  textWithResult.indexOf("［要確認］ [VISUAL（本人確認）]") >= 0 &&
+  textWithResult.indexOf("［未達成］ [MANUAL]") >= 0);
+
+// 16. buildStepsText（全手順一覧）
+const stepModule = { steps: [
+  { instruction: "手順A" }, { instruction: "手順B" },
+  { instruction: "手順C" } ] };
+const stepsText = CGPL.buildStepsText(stepModule, 1);
+check("手順一覧: ✓ / ▶ / ・ と番号が付く",
+  stepsText.indexOf("✓ 1. 手順A") >= 0 &&
+  stepsText.indexOf("▶ 2. 手順B") >= 0 &&
+  stepsText.indexOf("・ 3. 手順C") >= 0);
+check("手順一覧: 手順なしはプレースホルダ",
+  CGPL.buildStepsText({ steps: [] }, 0).indexOf("記載がありません") >= 0);
+
+// 17. 操作先ハイライト（focus 解決と適用）
+const focusLayerA = makeLayer(AVLayer, { name: "Title" });
+const focusLayerB = makeLayer(AVLayer, { name: "BG" });
+focusLayerB.selected = true;
+const focusComp = makeComp("PL_AE-03", [focusLayerA, focusLayerB]);
+let viewerOpened = false;
+focusComp.openInViewer = function () { viewerOpened = true; };
+project._items = [focusComp];
+project.activeItem = focusComp;
+check("focus: コンポ名で検索できる",
+  CGPL.findCompItemByName("PL_AE-03") === focusComp &&
+  CGPL.findCompItemByName("PL_AE-99") === null);
+check("focus: レイヤー名で検索できる",
+  CGPL.findLayerInComp(focusComp, "Title") === focusLayerA &&
+  CGPL.findLayerInComp(focusComp, "Missing") === null);
+const resComp = CGPL.applyFocus({ kind: "comp", name: "PL_AE-03" });
+check("focus: comp を開く",
+  resComp.ok === true && viewerOpened === true);
+viewerOpened = false;
+const resLayer = CGPL.applyFocus(
+  { kind: "layer", comp: "PL_AE-03", name: "Title" });
+check("focus: layer を開いて選択（他は選択解除）",
+  resLayer.ok === true && viewerOpened === true &&
+  focusLayerA.selected === true && focusLayerB.selected === false);
+check("focus: 存在しないコンポは ok=false で理由を返す",
+  CGPL.resolveFocusTarget({ kind: "comp", name: "PL_AE-99" }).ok ===
+    false &&
+  CGPL.resolveFocusTarget({ kind: "comp", name: "PL_AE-99" }).message
+    .indexOf("見つかりません") >= 0);
+check("focus: 存在しないレイヤーは ok=false",
+  CGPL.resolveFocusTarget(
+    { kind: "layer", comp: "PL_AE-03", name: "Missing" }).ok === false);
+check("focus: 未対応 kind / focus なしは ok=false（例外を投げない）",
+  CGPL.resolveFocusTarget({ kind: "unknown" }).ok === false &&
+  CGPL.resolveFocusTarget(null).ok === false &&
+  CGPL.applyFocus(undefined).ok === false);
+
+// 18. 拡充データの品質監査（全 Lesson / 全 Module）
+// explanation が全件ある / 手順は 3〜6 件 / 全手順に location /
+// MANUAL・VISUAL 条件には checklist / 定型文が残っていないこと
+const BOILERPLATE = ["該当ボタン", "対象→目的→入力/設定→結果",
+  "迷ったら対象Layer", "まず初期値・既定設定で動作を確認し",
+  "値を一度に複数変えず、1項目ずつ動かして結果を比較する"];
+let auditProblems = [];
+for (const entry of catalog.lessons) {
+  const lesson = CGPL.loadLesson(entry.id);
+  for (const m of lesson.modules) {
+    if (!m.explanation || m.explanation.length === 0) {
+      auditProblems.push(m.id + ": explanation が空");
+    }
+    const steps = m.steps || [];
+    if (steps.length < 3 || steps.length > 6) {
+      auditProblems.push(m.id + ": steps が " + steps.length + " 件");
+    }
+    for (const s of steps) {
+      if (!s.location) {
+        auditProblems.push(m.id + ": location 欠落");
+        break;
+      }
+      for (const bp of BOILERPLATE) {
+        if ((s.instruction || "").indexOf(bp) >= 0 ||
+            (s.hint || "").indexOf(bp) >= 0) {
+          auditProblems.push(m.id + ": 定型文「" + bp + "」が残存");
+        }
+      }
+    }
+    for (const bp of BOILERPLATE) {
+      if ((m.notes || "").indexOf(bp) >= 0) {
+        auditProblems.push(m.id + ": notes に定型文が残存");
+      }
+    }
+    for (const c of m.clear_conditions || []) {
+      if ((c.type === "MANUAL" || c.type === "VISUAL") &&
+          (!c.checklist || c.checklist.length === 0)) {
+        auditProblems.push(m.id + ": " + c.type +
+          " 条件に checklist が無い");
+      }
+    }
+  }
+}
+if (auditProblems.length > 0) {
+  console.log("  監査の問題（先頭10件）:");
+  for (const p of auditProblems.slice(0, 10)) {
+    console.log("    - " + p);
+  }
+}
+check("拡充データ品質監査（全253 Module）", auditProblems.length === 0);
+
+// 19. ガイド再設計（いまやることカード / 自動検知 / スタート画面）
+// 19a. hasAnyProgress（初回スタート画面の判定）
+CGPL._setProgress({ schema_version: 1, course_id: "cg_practical_lab",
+  ae_version: null, updated_at: null, lessons: {} });
+check("スタート画面: 進捗なしは hasAnyProgress=false",
+  CGPL.hasAnyProgress() === false);
+CGPL._setProgress({ schema_version: 1, course_id: "cg_practical_lab",
+  ae_version: null, updated_at: null, lessons: {
+    "AE-00": { status: "IN_PROGRESS", modules: {
+      "AE-00-01": { status: "IN_PROGRESS", attempts: 0,
+        cleared_at: null, last_attempt_at: null, manual: false } } } } });
+check("スタート画面: 進行中があれば hasAnyProgress=true",
+  CGPL.hasAnyProgress() === true);
+CGPL._setProgress({ schema_version: 1, course_id: "cg_practical_lab",
+  ae_version: null, updated_at: null, lessons: {
+    "AE-00": { status: "NOT_STARTED", modules: {
+      "AE-00-01": { status: "NOT_STARTED", attempts: 1,
+        cleared_at: null, last_attempt_at: null, manual: false } } } } });
+check("スタート画面: 試行のみでも hasAnyProgress=true",
+  CGPL.hasAnyProgress() === true);
+
+// 19b. detectStep（手順の自動検知）
+project._items = [focusComp];
+project.activeItem = focusComp;
+check("自動検知: layer があれば検知（作成系）",
+  CGPL.detectStep({ expected_action: "CREATE_TITLE_LAYER",
+    focus: { kind: "layer", comp: "PL_AE-03", name: "Title" } },
+    "AE-03").detected === true);
+check("自動検知: layer が無ければ未検知",
+  CGPL.detectStep({ expected_action: "CREATE_TITLE_LAYER",
+    focus: { kind: "layer", comp: "PL_AE-03", name: "Missing" } },
+    "AE-03").detected === false);
+focusLayerA.selected = true;
+check("自動検知: SELECT 系は選択中なら検知",
+  CGPL.detectStep({ expected_action: "SELECT_TITLE_LAYER",
+    focus: { kind: "layer", comp: "PL_AE-03", name: "Title" } },
+    "AE-03").detected === true);
+focusLayerA.selected = false;
+check("自動検知: SELECT 系は未選択なら未検知",
+  CGPL.detectStep({ expected_action: "SELECT_TITLE_LAYER",
+    focus: { kind: "layer", comp: "PL_AE-03", name: "Title" } },
+    "AE-03").detected === false);
+check("自動検知: comp が開かれていれば検知",
+  CGPL.detectStep({ expected_action: "OPEN_PRACTICE_COMP",
+    focus: { kind: "comp", name: "PL_AE-03" } },
+    "AE-03").detected === true);
+project.activeItem = null;
+check("自動検知: comp が開かれていなければ未検知",
+  CGPL.detectStep({ expected_action: "OPEN_PRACTICE_COMP",
+    focus: { kind: "comp", name: "PL_AE-03" } },
+    "AE-03").detected === false);
+check("自動検知: OPEN_PRACTICE_COMP はアクティブな練習コンポで検知",
+  CGPL.detectStep({ expected_action: "OPEN_PRACTICE_COMP" },
+    "AE-03").detected === false &&
+  (project.activeItem = focusComp,
+   CGPL.detectStep({ expected_action: "OPEN_PRACTICE_COMP" },
+     "AE-03").detected === true));
+project.file = { name: "practice.aep" };
+check("自動検知: SAVE_PROJECT は保存済みで検知",
+  CGPL.detectStep({ expected_action: "SAVE_PROJECT" },
+    "AE-00").detected === true);
+project.file = null;
+check("自動検知: SAVE_PROJECT は未保存で未検知",
+  CGPL.detectStep({ expected_action: "SAVE_PROJECT" },
+    "AE-00").detected === false);
+project.file = { name: "practice.aep" };
+check("自動検知: 理解系の手順は検知不能",
+  CGPL.detectStep({ expected_action: "UNDERSTAND_AE_ROLE" },
+    "AE-00").detectable === false &&
+  CGPL.detectStep(null, "AE-00").detectable === false);
+check("自動検知: 見分け方テキストが返る",
+  CGPL.detectStep({ expected_action: "SAVE_PROJECT" },
+    "AE-00").howToTell.indexOf("保存") >= 0);
+
+// 19c. shouldAutoAdvance / nextIncompleteIndex
+const detTrue = { detectable: true, detected: true, howToTell: "x" };
+check("自動進行: 未達成→達成の遷移でのみ進む",
+  CGPL.shouldAutoAdvance(detTrue, false, false) === true &&
+  CGPL.shouldAutoAdvance(detTrue, true, false) === false &&
+  CGPL.shouldAutoAdvance(detTrue, false, true) === false &&
+  CGPL.shouldAutoAdvance(
+    { detectable: true, detected: false }, false, false) === false);
+const fourSteps = { steps: [{}, {}, {}, {}] };
+check("自動進行: 次の未完了手順を探す",
+  CGPL.nextIncompleteIndex(fourSteps, { 0: true, 2: true }, 0) === 1 &&
+  CGPL.nextIncompleteIndex(fourSteps, { 0: true, 2: true }, 1) === 3 &&
+  CGPL.nextIncompleteIndex(fourSteps,
+    { 0: true, 1: true, 2: true, 3: true }, 0) === -1);
+
+// 19d. カード表示テキスト
+const stepsWithMap = CGPL.buildStepsText(stepModule, 1,
+  { 0: true, 2: true });
+check("手順一覧: completedMap で ✓ / ▶ が付く",
+  stepsWithMap.indexOf("✓ 1. 手順A") >= 0 &&
+  stepsWithMap.indexOf("▶ 2. 手順B") >= 0 &&
+  stepsWithMap.indexOf("✓ 3. 手順C") >= 0);
+check("自動チェック文: 検知不能 / すでに達成 / できている / まだ",
+  CGPL.buildAutoCheckText({ detectable: false }, false, false)
+    .indexOf("見分けられません") >= 0 &&
+  CGPL.buildAutoCheckText(detTrue, true, false)
+    .indexOf("すでにできている") >= 0 &&
+  CGPL.buildAutoCheckText(detTrue, false, true)
+    .indexOf("できています") >= 0 &&
+  CGPL.buildAutoCheckText({ detectable: true, detected: false },
+    false, false).indexOf("自動チェックを更新") >= 0);
+check("見分け方: 検知結果を優先し、無ければ確認する案内",
+  CGPL.buildHowToTell({}, detTrue) === "x" &&
+  CGPL.buildHowToTell({}, { detectable: false, howToTell: "" })
+    .indexOf("確認する") >= 0);
+check("カード見出し: 手順番号が入る",
+  CGPL.buildNowCardHeader(stepModule, 1)
+    .indexOf("手順 2 / 3") >= 0);
+check("確認結果文: 次の一手が案内される",
+  CGPL.buildResultsText([{ status: "PASS", message: "ok" }], "PASS")
+    .indexOf("次のModuleへ") >= 0 &&
+  CGPL.buildResultsText(
+    [{ status: "MANUAL_PENDING", message: "m" }], "MANUAL_PENDING")
+    .indexOf("手動で完了にする") >= 0 &&
+  CGPL.buildResultsText([{ status: "FAIL", message: "f" }], "FAIL")
+    .indexOf("もう一度") >= 0 &&
+  CGPL.buildResultsText(null, null)
+    .indexOf("まだ確認していません") >= 0);
+const startText = CGPL.buildStartScreenText(
+  { id: "AE-00-01", title: "After Effectsとは" });
+check("スタート画面文: 3ステップと開始Moduleが含まれる",
+  startText.indexOf("3ステップ") >= 0 &&
+  startText.indexOf("AE-00-01") >= 0 &&
+  startText.indexOf("確認する") >= 0 &&
+  startText.indexOf("いまやること") >= 0);
+
+// 19e. applyAutoDetection（実データの layer-focus 手順で統合確認）
+let autoTarget = null;
+for (const entry of catalog.lessons) {
+  const lesson = CGPL.loadLesson(entry.id);
+  for (const m of lesson.modules) {
+    const steps = m.steps || [];
+    for (let si = 0; si < steps.length; si++) {
+      if (steps[si].focus && steps[si].focus.kind === "layer") {
+        autoTarget = { lessonId: entry.id, module: m,
+          stepIndex: si, step: steps[si] };
+        break;
+      }
+    }
+    if (autoTarget) { break; }
+  }
+  if (autoTarget) { break; }
+}
+const autoLayer = makeLayer(AVLayer,
+  { name: autoTarget.step.focus.name });
+autoLayer.selected = true;
+const autoComp = makeComp(autoTarget.step.focus.comp, [autoLayer]);
+project._items = [autoComp];
+project.activeItem = autoComp;
+const autoProgress = { schema_version: 1,
+  course_id: "cg_practical_lab", ae_version: null, updated_at: null,
+  lessons: {} };
+autoProgress.lessons[autoTarget.lessonId] = {
+  status: "IN_PROGRESS", modules: {} };
+autoProgress.lessons[autoTarget.lessonId].modules[autoTarget.module.id] = {
+  status: "IN_PROGRESS", attempts: 0, cleared_at: null,
+  last_attempt_at: null, manual: false };
+CGPL._setProgress(autoProgress);
+CGPL._setSession({ lessonId: autoTarget.lessonId,
+  moduleId: autoTarget.module.id, stepIndex: autoTarget.stepIndex,
+  completedSteps: {}, stepBaselineDetected: false, stepNotice: "",
+  lastResults: null, lastSummary: null });
+CGPL.applyAutoDetection();
+check("自動進行: 検知で手順に✓が付き次へ進む",
+  CGPL._getSession().completedSteps[autoTarget.stepIndex] === true &&
+  CGPL._getSession().stepNotice.length > 0);
+CGPL._setSession({ stepIndex: autoTarget.stepIndex,
+  completedSteps: {}, stepBaselineDetected: true, stepNotice: "" });
+CGPL.applyAutoDetection();
+check("自動進行: 最初から達成済みの手順は自動では進まない",
+  CGPL._getSession().completedSteps[autoTarget.stepIndex] ===
+    undefined);
+
+// 19f. Module の開始（選択だけでは始まらず、ボタンで始まる）
+CGPL._setProgress({ schema_version: 1, course_id: "cg_practical_lab",
+  ae_version: null, updated_at: null, lessons: {} });
+CGPL._setSession({ lessonId: "AE-00", moduleId: "AE-00-01",
+  stepIndex: 0, completedSteps: {}, stepBaselineDetected: false,
+  stepNotice: "", lastResults: null, lastSummary: null });
+const ae0001 = ae00.modules.find((m) => m.id === "AE-00-01");
+check("開始: 選択直後は未開始",
+  CGPL.isStarted(ae0001) === false);
+CGPL.startCurrentModule();
+check("開始: startCurrentModule で進行中になる",
+  CGPL.moduleStatus("AE-00", "AE-00-01") === "IN_PROGRESS" &&
+  CGPL.isStarted(ae0001) === true &&
+  CGPL.hasAnyProgress() === true);
+
 console.log("");
 console.log("結果: " + passed + " passed, " + failed + " failed");
 process.exit(failed > 0 ? 1 : 0);

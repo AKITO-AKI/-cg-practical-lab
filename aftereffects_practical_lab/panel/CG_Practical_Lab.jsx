@@ -1041,9 +1041,117 @@
         lessonId: null,
         moduleId: null,
         stepIndex: 0,
+        completedSteps: {},
+        stepBaselineDetected: false,
+        stepNotice: "",
+        startDismissed: false,
         lastResults: null,
         lastSummary: null
     };
+
+    // 進捗が1件でも記録されているか（初回スタート画面の判定用）
+    function hasAnyProgress() {
+        var lessons = Progress.lessons || {};
+        for (var lessonId in lessons) {
+            if (!lessons.hasOwnProperty(lessonId)) { continue; }
+            var modules = (lessons[lessonId] && lessons[lessonId].modules) || {};
+            for (var moduleId in modules) {
+                if (!modules.hasOwnProperty(moduleId)) { continue; }
+                var entry = modules[moduleId] || {};
+                if (entry.status && entry.status !== "NOT_STARTED") {
+                    return true;
+                }
+                if (entry.attempts && entry.attempts > 0) { return true; }
+            }
+        }
+        return false;
+    }
+
+    // Module が開始済みか（「始める」ボタン押下後）。
+    // 選択しただけでは開始しない（開いたら急に始まっている状態にしない）。
+    function isStarted(moduleData) {
+        if (!moduleData) { return false; }
+        var lessonId = moduleData.lesson_id ||
+            lessonIdOfModule(moduleData.id);
+        return moduleStatus(lessonId, moduleData.id) !== "NOT_STARTED";
+    }
+
+    // 現在手順になった時点の検知状態を基準として記録する。
+    // 基準時点で既に検知できている手順は自動では進めず、
+    // 学習者の「次の手順へ」操作で進める（最初から満たされている
+    // 手順で手応えなく進んでしまわないため）。
+    function captureStepBaseline() {
+        var moduleData = currentModuleData();
+        if (!moduleData || !isStarted(moduleData)) {
+            Session.stepBaselineDetected = false;
+            return;
+        }
+        var steps = moduleData.steps || [];
+        if (steps.length === 0 || Session.stepIndex >= steps.length) {
+            Session.stepBaselineDetected = false;
+            return;
+        }
+        var detection = detectStep(steps[Session.stepIndex], Session.lessonId);
+        Session.stepBaselineDetected = detection.detected === true;
+    }
+
+    function resetStepState() {
+        Session.stepIndex = 0;
+        Session.completedSteps = {};
+        Session.stepNotice = "";
+        Session.lastResults = null;
+        Session.lastSummary = null;
+        var moduleData = currentModuleData();
+        if (moduleData && moduleStatus(Session.lessonId, moduleData.id) ===
+                "CLEARED") {
+            // Clear済み Module の再表示では全手順を完了として示す
+            var steps = moduleData.steps || [];
+            for (var i = 0; i < steps.length; i++) {
+                Session.completedSteps[i] = true;
+            }
+            Session.stepIndex = steps.length > 0 ? steps.length - 1 : 0;
+        }
+        captureStepBaseline();
+    }
+
+    function activateStep(index) {
+        var moduleData = currentModuleData();
+        var steps = moduleData ? (moduleData.steps || []) : [];
+        if (steps.length === 0) {
+            Session.stepIndex = 0;
+            Session.stepBaselineDetected = false;
+            return;
+        }
+        if (index < 0) { index = 0; }
+        if (index >= steps.length) { index = steps.length - 1; }
+        Session.stepIndex = index;
+        captureStepBaseline();
+    }
+
+    function markAllStepsCompleted() {
+        var moduleData = currentModuleData();
+        if (!moduleData) { return; }
+        var steps = moduleData.steps || [];
+        for (var i = 0; i < steps.length; i++) {
+            Session.completedSteps[i] = true;
+        }
+    }
+
+    // Module を開始する（進行中にし、手順ガイドを初期化する）
+    function startCurrentModule() {
+        var moduleData = currentModuleData();
+        if (!moduleData) { return; }
+        var entry = moduleEntry(Session.lessonId, moduleData.id);
+        if (entry.status === "NOT_STARTED") {
+            entry.status = "IN_PROGRESS";
+            refreshLessonStatus(Session.lessonId);
+            saveProgress();
+        }
+        resetStepState();
+        Session.stepNotice =
+            "Moduleを開始しました。まず「いまやること」の手順を行ってください。";
+        refreshAll();
+    }
 
     function checkCurrentModule() {
         var moduleData = findModule(Session.lessonId, Session.moduleId);
@@ -1062,6 +1170,8 @@
             entry.status = "CLEARED";
             entry.manual = false;
             entry.cleared_at = nowIso();
+            markAllStepsCompleted();
+            Session.stepNotice = "";
         }
         refreshLessonStatus(Session.lessonId);
         saveProgress();
@@ -1090,6 +1200,8 @@
         entry.status = "CLEARED";
         entry.manual = true;
         entry.cleared_at = nowIso();
+        markAllStepsCompleted();
+        Session.stepNotice = "";
         refreshLessonStatus(Session.lessonId);
         saveProgress();
         return { ok: true, results: results };
@@ -1097,22 +1209,28 @@
 
     function retryCurrentModule() {
         var entry = moduleEntry(Session.lessonId, Session.moduleId);
-        entry.status = "NOT_STARTED";
+        // やり直しは「開始済みのまま最初から」に戻す（未開始には戻さない）
+        entry.status = "IN_PROGRESS";
         entry.manual = false;
         entry.cleared_at = null;
-        Session.lastResults = null;
-        Session.lastSummary = null;
-        Session.stepIndex = 0;
+        resetStepState();
+        Session.stepNotice = "最初からやり直します。手順1から進めてください。";
         refreshLessonStatus(Session.lessonId);
         saveProgress();
     }
 
 // ------------------------------------------------------------------
 // UI（ScriptUI ドッキング可能パネル）
-// 表示順は Blender 編 / Unity 編と同じ:
-// タイトル＋状態 → 目標 → 解説 → 達成条件（状態マーカー付き）→
-// やること（全手順を番号付き一覧）→ ヒント（現在の手順、常時表示）→
-// 注意事項（ある場合のみ）→【場所】→「操作先を表示」→ 確認結果
+// ガイド再設計（デモプレイ第2回フィードバック対応、3ホスト共通）:
+//   用語: 「いまやること」「達成条件」「確認する」「次の手順へ」「次のModuleへ」
+//   構成: 「いまやること」カード最上部（現在の手順1件＋見分け方＋
+//     自動チェック＋大きな「確認する」＋結果＋次へボタン）→
+//     達成条件チェックリスト常時表示 → Lesson/Module選択 →
+//     目標・解説・全手順・注意事項は折りたたみ（トグルボタン）→ 練習環境
+//   初回（進捗なし）はスタート画面を出し、Module は
+//     「このModuleを始める」ボタンで開始する。
+//   手順の自動検知はタイマー監視をせず、パネル操作のたびに
+//     現在状態を評価する（detectStep 参照）。
 // ------------------------------------------------------------------
 var UI = {};
 
@@ -1211,16 +1329,255 @@ return buildConditionsText(moduleData, Session.lastResults, status);
 
 // やること: 全手順を番号付きで一覧表示する。
 // 現在の手順は ▶、終わった手順は ✓、これからの手順は ・。
-function buildStepsText(moduleData, currentIndex) {
+function buildStepsText(moduleData, currentIndex, completedMap) {
 var steps = moduleData.steps || [];
 if (steps.length === 0) { return "（手順の記載がありません）";}
 var lines = [];
 for (var i = 0; i < steps.length; i++) {
 var mark = "・";
+if (completedMap) {
+if (completedMap[i]) { mark = "✓";}
+else if (i === currentIndex) { mark = "▶";}
+} else {
 if (i < currentIndex) { mark = "✓";}
 else if (i === currentIndex) { mark = "▶";}
+}
 lines.push(mark + " " + (i + 1) + ". " +
 (steps[i].instruction || ""));
+}
+return lines.join("\n");
+}
+
+// ------------------------------------------------------------------
+// 手順の自動検知（「やったら進む」の見える化）
+// ExtendScript には選択変更イベントが無く、app.scheduleTask による
+// タイマー監視はパネル終了時などに不安定になりやすいため、常時監視は
+// しない。代わりに、パネル操作のたび（「自動チェックを更新」
+// 「操作先を表示」「確認する」など）に現在状態を評価し、
+// 手順完了を検知したら✓を付けて次の手順へ進める。
+// Module の最終判定は従来どおり「確認する」のバリデータが行う。
+// ------------------------------------------------------------------
+function detectStep(step, lessonId) {
+var none = { detectable: false, detected: false, howToTell: ""};
+if (!step) { return none;}
+try {
+var action = step.expected_action || "";
+if (step.focus && step.focus.kind === "comp") {
+var comp = findCompItemByName(step.focus.name);
+var active = activeComp();
+return {
+detectable: true,
+detected: !!(comp && active && active === comp),
+howToTell: "コンポジション「" + step.focus.name +
+"」が開かれていること"
+};
+}
+if (step.focus && step.focus.kind === "layer") {
+var lcomp = findCompItemByName(step.focus.comp);
+var layer = lcomp ? findLayerInComp(lcomp, step.focus.name) : null;
+if (action.indexOf("SELECT") >= 0) {
+return {
+detectable: true,
+detected: !!(layer && layer.selected === true),
+howToTell: "レイヤー「" + step.focus.name +
+"」が選択されていること"
+};
+}
+return {
+detectable: true,
+detected: !!layer,
+howToTell: "レイヤー「" + step.focus.name +
+"」がコンポジション「" + step.focus.comp + "」にあること"
+};
+}
+if (action.indexOf("SAVE") >= 0) {
+var saved = (typeof app !== "undefined" && app.project) ?
+(app.project.file !== null && app.project.file !== undefined) : false;
+return {
+detectable: true,
+detected: saved,
+howToTell: "プロジェクトが保存されていること"
+};
+}
+if (action.indexOf("PRACTICE_COMP") >= 0 && lessonId) {
+var practiceName = "PL_" + lessonId;
+var pcomp = findCompItemByName(practiceName);
+if (action.indexOf("OPEN") >= 0) {
+var pactive = activeComp();
+return {
+detectable: true,
+detected: !!(pcomp && pactive && pactive === pcomp),
+howToTell: "練習コンポ「" + practiceName + "」が開かれていること"
+};
+}
+return {
+detectable: true,
+detected: !!pcomp,
+howToTell: "練習コンポ「" + practiceName + "」が用意されていること"
+};
+}
+if (action.indexOf("NEW_COMP") >= 0 ||
+action.indexOf("CREATE_COMP") >= 0) {
+return {
+detectable: true,
+detected: countProjectItems("comp") > 0,
+howToTell: "コンポジションが用意されていること"
+};
+}
+} catch (e) {
+return none;
+}
+return none;
+}
+
+// 自動で次へ進めてよいか（未達成→達成の遷移だけを対象にする）
+function shouldAutoAdvance(detection, baselineDetected, alreadyCompleted) {
+return !!(detection && detection.detectable && detection.detected &&
+!baselineDetected && !alreadyCompleted);
+}
+
+function nextIncompleteIndex(moduleData, completedMap, fromIndex) {
+var steps = moduleData.steps || [];
+var i;
+for (i = fromIndex + 1; i < steps.length; i++) {
+if (!completedMap[i]) { return i;}
+}
+for (i = 0; i <= fromIndex && i < steps.length; i++) {
+if (!completedMap[i]) { return i;}
+}
+return -1;
+}
+
+function allStepsCompleted(moduleData) {
+var steps = moduleData.steps || [];
+if (steps.length === 0) { return true;}
+for (var i = 0; i < steps.length; i++) {
+if (!Session.completedSteps[i]) { return false;}
+}
+return true;
+}
+
+// 現在手順の自動検知を更新する。検知したら✓を付けて次へ進める。
+// 戻り値は（進めた場合は新しい現在手順の）検知結果。
+function applyAutoDetection() {
+var none = { detectable: false, detected: false, howToTell: ""};
+var moduleData = currentModuleData();
+if (!moduleData || !isStarted(moduleData)) { return none;}
+var steps = moduleData.steps || [];
+if (steps.length === 0) { return none;}
+if (Session.stepIndex >= steps.length) {
+Session.stepIndex = steps.length - 1;
+}
+var detection = detectStep(steps[Session.stepIndex], Session.lessonId);
+if (shouldAutoAdvance(detection, Session.stepBaselineDetected,
+!!Session.completedSteps[Session.stepIndex])) {
+var finished = Session.stepIndex;
+Session.completedSteps[finished] = true;
+var next = nextIncompleteIndex(moduleData, Session.completedSteps,
+finished);
+if (next >= 0) {
+Session.stepNotice = "手順 " + (finished + 1) +
+" ができました ✓ 次の手順へ進みます。";
+activateStep(next);
+detection = detectStep(steps[Session.stepIndex], Session.lessonId);
+} else {
+Session.stepNotice =
+"全ての手順が終わりました。「確認する」を押してください。";
+}
+}
+return detection;
+}
+
+function buildHowToTell(step, detection) {
+if (detection && detection.howToTell) { return detection.howToTell;}
+return "操作が終わったら下の「確認する」を押してください。" +
+"達成条件に［合格］が付いたらできています。";
+}
+
+function buildAutoCheckText(detection, baselineDetected, currentCompleted) {
+if (!detection || !detection.detectable) {
+return "自動チェック: この手順は自動で見分けられません。" +
+"できたら「次の手順へ」を押してください。";
+}
+if (detection.detected && currentCompleted) {
+return "自動チェック: できています ✓";
+}
+if (detection.detected && baselineDetected) {
+return "自動チェック: すでにできている状態です。" +
+"内容を確認したら「次の手順へ」で進めます。";
+}
+if (detection.detected) {
+return "自動チェック: できています ✓";
+}
+return "自動チェック: まだです" +
+"（操作したら「自動チェックを更新」を押してください）";
+}
+
+function buildNowCardHeader(moduleData, stepIndex) {
+var steps = moduleData.steps || [];
+if (steps.length === 0) { return "いまやること";}
+return "いまやること（手順 " + (stepIndex + 1) + " / " +
+steps.length + "）";
+}
+
+// 確認結果の表示文（次に何をすればよいかまで含める）
+function buildResultsText(results, summary) {
+if (!results) {
+return "まだ確認していません。「確認する」を押してください。";
+}
+var marks = {
+PASS: "○", FAIL: "×", MANUAL_PENDING: "△",
+NOT_IMPLEMENTED: "△"
+};
+var lines = [];
+for (var i = 0; i < results.length; i++) {
+var r = results[i];
+var line = (marks[r.status] || "?") + " " + r.message;
+if (r.degraded_from === "VISUAL") {
+line += "（VISUAL判定は本人確認に読み替えます）";
+}
+lines.push(line);
+if (r.checklist && r.checklist.length > 0) {
+lines.push("　確認項目:");
+for (var j = 0; j < r.checklist.length; j++) {
+lines.push("　　- " + r.checklist[j]);
+}
+}
+}
+if (summary === "PASS") {
+lines.push("→ Clearしました！「次のModuleへ」を押してください。");
+} else if (summary === "MANUAL_PENDING") {
+lines.push("→ 自動判定は通過しました。確認項目を自分の目で" +
+"確かめたら「手動で完了にする」を押してください。");
+} else {
+lines.push("→ まだ条件を満たしていません。× の項目を直して" +
+"もう一度「確認する」を押してください。");
+}
+return lines.join("\n");
+}
+
+// 初回スタート画面の本文
+function buildStartScreenText(firstModule) {
+var lines = [];
+lines.push("CG PRACTICAL LAB — After Effects編へようこそ");
+lines.push("");
+lines.push("この教材は、After Effectsを実際に操作しながら" +
+"モーショングラフィックスと映像合成の基礎を学ぶチュートリアルです。" +
+"ガイドの指示どおりに操作し、結果をその場で確認しながら進めます。" +
+"進捗はこのPCの中だけに保存されます。");
+lines.push("");
+lines.push("進め方は3ステップです");
+lines.push("1. 「いまやること」に表示された手順を、After Effectsで操作します。");
+lines.push("2. できたら「確認する」を押します。達成条件に［合格］が付いたら成功です。");
+lines.push("3. 「次の手順へ」や「次のModuleへ」で先へ進みます。" +
+"手順によっては「自動チェックを更新」で✓が付きます。");
+lines.push("");
+lines.push("練習はProject内の「PL_Practice」フォルダの中だけで行います。" +
+"既存の素材には触れません。");
+if (firstModule) {
+lines.push("");
+lines.push("まずは " + firstModule.id + "「" + firstModule.title +
+"」から始めます。");
 }
 return lines.join("\n");
 }
@@ -1317,39 +1674,60 @@ if (UI.rootPanel) { UI.rootPanel.layout.layout(true);}
 } catch (e) {}
 }
 
+function relayoutPanel() {
+try {
+if (UI.rootPanel) { UI.rootPanel.layout.layout(true);}
+} catch (e) {}
+}
+
+// 折りたたみセクション（ScriptUIには Foldout が無いため
+// トグルボタン＋表示切替で実現する）
+function makeFoldout(parent, key, title, height, defaultOpen) {
+var group = parent.add("group");
+group.orientation = "column";
+group.alignChildren = ["fill", "top"];
+group.spacing = 2;
+var btn = group.add("button", undefined, title);
+btn.alignment = ["fill", "top"];
+var text = makeText(group, "", height);
+UI.foldouts[key] = {
+group: group, btn: btn, text: text,
+title: title, open:!!defaultOpen
+};
+btn.onClick = function () {
+var f = UI.foldouts[key];
+f.open =!f.open;
+updateFoldout(key);
+relayoutPanel();
+};
+updateFoldout(key);
+return UI.foldouts[key];
+}
+
+function updateFoldout(key) {
+var f = UI.foldouts[key];
+if (!f) { return;}
+f.btn.text = (f.open? "▼ ": "▶ ") + f.title;
+var hasText = f.text.text && f.text.text.length > 0;
+f.text.visible = f.open && hasText;
+}
+
+function updateAllFoldouts() {
+for (var key in UI.foldouts) {
+if (UI.foldouts.hasOwnProperty(key)) { updateFoldout(key);}
+}
+}
+
 function resultsText() {
 if (!Session.lastResults) {
-return "まだ確認していません。「確認する」を押してください。";
+var moduleData = currentModuleData();
+if (moduleData && moduleStatus(Session.lessonId, moduleData.id) ===
+"CLEARED") {
+return "Clear済みです。「次のModuleへ」を押してください。";
 }
-var marks = {
-PASS: "○", FAIL: "×", MANUAL_PENDING: "△",
-NOT_IMPLEMENTED: "△"
-};
-var lines = [];
-for (var i = 0; i < Session.lastResults.length; i++) {
-var r = Session.lastResults[i];
-var line = (marks[r.status] || "?") + " " + r.message;
-if (r.degraded_from === "VISUAL") {
-line += "（VISUAL判定は本人確認に読み替えます）";
+return buildResultsText(null, null);
 }
-lines.push(line);
-if (r.checklist && r.checklist.length > 0) {
-lines.push("　確認項目:");
-for (var j = 0; j < r.checklist.length; j++) {
-lines.push("　　- " + r.checklist[j]);
-}
-}
-}
-if (Session.lastSummary === "PASS") {
-lines.push("→ Clearしました！「次のModule」へ進めます。");
-} else if (Session.lastSummary === "MANUAL_PENDING") {
-lines.push("→ 自動判定は通過しました。確認項目を自分の目で" +
-"確かめたら「手動で完了」を押してください。");
-} else {
-lines.push("→ まだ条件を満たしていません。× の項目を直して" +
-"もう一度「確認する」を押してください。");
-}
-return lines.join("\n");
+return buildResultsText(Session.lastResults, Session.lastSummary);
 }
 
 function statusLabel(status) {
@@ -1358,63 +1736,131 @@ if (status === "IN_PROGRESS") { return "進行中";}
 return "未着手";
 }
 
+// 初回スタート画面の表示切替（進捗が無い間だけ出す）
+function refreshStartScreen() {
+if (!UI.startGroup) { return;}
+var show =!hasAnyProgress() &&!Session.startDismissed;
+UI.startGroup.visible = show;
+if (UI.mainGroup) { UI.mainGroup.visible =!show;}
+if (show && Catalog && Catalog.lessons.length > 0) {
+var lesson = loadLesson(Catalog.lessons[0].id);
+var first = (lesson && lesson.modules.length > 0)?
+lesson.modules[0]: null;
+UI.startText.text = buildStartScreenText(first);
+if (first) {
+UI.startBtn.text = first.id + "「" + first.title + "」を始める";
+}
+}
+relayoutPanel();
+}
+
 function refreshGuide() {
 var moduleData = currentModuleData();
 if (!UI.moduleTitle) { return;}
 if (!moduleData) {
 UI.moduleTitle.text = "Module が選択されていません";
-UI.objectiveText.text = "";
-UI.explanationText.text = "";
-UI.conditionsText.text = "";
-UI.stepText.text = "";
-UI.stepCountText.text = "";
-UI.hintText.text = "";
-UI.notesText.text = "";
-setSectionVisible(UI.notesLabel, UI.notesText, false);
+UI.nowHeader.text = "いまやること";
+UI.nowStepText.text = "";
 UI.locationText.text = "";
+UI.howToTellText.text = "";
+UI.hintText.text = "";
+UI.autoCheckText.text = "";
+UI.stepNoticeText.text = "";
+UI.stepCountText.text = "";
+UI.startModuleBtn.visible = false;
+UI.checkBtn.enabled = false;
+UI.manualBtn.enabled = false;
+UI.retryBtn.enabled = false;
+UI.nextModuleBtn.enabled = false;
+UI.prevStepBtn.enabled = false;
+UI.nextStepBtn.enabled = false;
 UI.focusBtn.enabled = false;
+UI.autoRefreshBtn.enabled = false;
+UI.conditionsText.text = "";
 UI.resultText.text = "";
+UI.foldouts.objective.text.text = "";
+UI.foldouts.explanation.text.text = "";
+UI.foldouts.steps.text.text = "";
+UI.foldouts.notes.text.text = "";
+updateAllFoldouts();
 return;
 }
 var entry = moduleEntry(Session.lessonId, moduleData.id);
 var status = moduleStatus(Session.lessonId, moduleData.id);
+var started = status!== "NOT_STARTED";
 UI.moduleTitle.text = moduleData.id + " " + moduleData.title +
 "［" + statusLabel(status) + "］（試行 " + entry.attempts + " 回）";
-UI.objectiveText.text = moduleData.objective || "";
-UI.explanationText.text = moduleData.explanation || "";
 UI.conditionsText.text = conditionsText(moduleData);
+UI.foldouts.objective.text.text = moduleData.objective || "";
+UI.foldouts.explanation.text.text = moduleData.explanation || "";
+UI.foldouts.steps.text.text = buildStepsText(moduleData,
+started ? Session.stepIndex : -1, Session.completedSteps);
+var notes = moduleData.notes || "";
+UI.foldouts.notes.text.text = notes;
+UI.foldouts.notes.group.visible = notes.length > 0;
 var steps = moduleData.steps || [];
-if (Session.stepIndex >= steps.length) {
-Session.stepIndex = Math.max(0, steps.length - 1);
+if (!started) {
+UI.nowHeader.text = "いまやること";
+UI.nowStepText.text =
+"このModuleはまだ始まっていません。始める前に内容を確認できます。\n" +
+"目標: " + (moduleData.objective || "") + "\n" +
+"進め方: 手順を操作する →「確認する」→「次の手順へ」／「次のModuleへ」";
+UI.locationText.text = "";
+UI.howToTellText.text = "";
+UI.hintText.text = "";
+UI.autoCheckText.text = "";
+UI.stepNoticeText.text = "";
+UI.stepCountText.text = "";
+UI.startModuleBtn.visible = true;
+UI.startModuleBtn.enabled = true;
+UI.checkBtn.enabled = false;
+UI.manualBtn.enabled = false;
+UI.retryBtn.enabled = false;
+UI.nextModuleBtn.enabled = false;
+UI.prevStepBtn.enabled = false;
+UI.nextStepBtn.enabled = false;
+UI.focusBtn.enabled = false;
+UI.autoRefreshBtn.enabled = false;
+UI.resultText.text = "「このModuleを始める」を押すと、手順が表示されます。";
+updateAllFoldouts();
+relayoutPanel();
+return;
 }
+UI.startModuleBtn.visible = false;
+var detection = applyAutoDetection();
+UI.nowHeader.text = buildNowCardHeader(moduleData, Session.stepIndex);
 if (steps.length > 0) {
-UI.stepText.text = buildStepsText(moduleData, Session.stepIndex);
+var step = steps[Session.stepIndex];
+UI.nowStepText.text = step.instruction || "";
+UI.locationText.text = "";
+UI.howToTellText.text = "見分け方: " + buildHowToTell(step, detection);
+UI.hintText.text = step.hint? ("ヒント: " + step.hint): "";
+UI.autoCheckText.text = buildAutoCheckText(detection,
+Session.stepBaselineDetected,
+!!Session.completedSteps[Session.stepIndex]);
+UI.focusBtn.enabled =!!step.focus;
 UI.stepCountText.text = "手順 " + (Session.stepIndex + 1) +
 " / " + steps.length;
-var step = steps[Session.stepIndex];
-UI.hintText.text = step.hint || "";
-UI.locationText.text = "【場所：" + (step.location || "―") + "】";
-var resolved = step.focus? resolveFocusTarget(step.focus): null;
-UI.focusBtn.enabled = !!(resolved && resolved.ok);
 } else {
-UI.stepText.text = "（手順の記載がありません）";
-UI.stepCountText.text = "手順 0 / 0";
-UI.hintText.text = "";
+UI.nowStepText.text = "（手順の記載がありません）";
 UI.locationText.text = "";
+UI.howToTellText.text = "見分け方: " + buildHowToTell(null, detection);
+UI.hintText.text = "";
+UI.autoCheckText.text = "";
 UI.focusBtn.enabled = false;
+UI.stepCountText.text = "手順 0 / 0";
 }
+UI.stepNoticeText.text = Session.stepNotice || "";
+UI.foldouts.steps.text.text = buildStepsText(moduleData,
+Session.stepIndex, Session.completedSteps);
 UI.prevStepBtn.enabled = Session.stepIndex > 0;
-UI.nextStepBtn.enabled = Session.stepIndex < steps.length - 1;
-var notes = moduleData.notes || "";
-UI.notesText.text = notes;
-setSectionVisible(UI.notesLabel, UI.notesText, notes.length > 0);
-UI.resultText.text = resultsText();
-var status = moduleStatus(Session.lessonId, moduleData.id);
+UI.nextStepBtn.enabled =!allStepsCompleted(moduleData);
+UI.autoRefreshBtn.enabled = true;
 UI.checkBtn.enabled = status!== "CLEARED";
 UI.manualBtn.enabled = status!== "CLEARED" &&
-!!moduleData.allow_manual_completion;
-UI.retryBtn.enabled = status!== "NOT_STARTED";
-// 次のModule: 現在が CLEARED で、次が存在するときだけ
+!!moduleData.allow_manual_completion &&
+Session.lastSummary === "MANUAL_PENDING";
+UI.retryBtn.enabled = true;
 var lesson = currentLessonData();
 var idx = -1;
 if (lesson) {
@@ -1424,11 +1870,32 @@ if (lesson.modules[i].id === moduleData.id) { idx = i;}
 }
 UI.nextModuleBtn.enabled = status === "CLEARED" && lesson &&
 idx >= 0 && idx < lesson.modules.length - 1;
+UI.resultText.text = resultsText();
+updateAllFoldouts();
+relayoutPanel();
 }
 
 function refreshAll() {
 refreshHeader();
 refreshModuleList();
+refreshGuide();
+refreshStartScreen();
+}
+
+// 「次の手順へ」の手動進行（現在手順を完了として次へ）
+function manualAdvanceStep() {
+var moduleData = currentModuleData();
+if (!moduleData) { return;}
+Session.completedSteps[Session.stepIndex] = true;
+var next = nextIncompleteIndex(moduleData, Session.completedSteps,
+Session.stepIndex);
+if (next >= 0) {
+Session.stepNotice = "";
+activateStep(next);
+} else {
+Session.stepNotice =
+"全ての手順が終わりました。「確認する」を押してください。";
+}
 refreshGuide();
 }
 
@@ -1436,20 +1903,20 @@ function selectLesson(lessonId) {
 Session.lessonId = lessonId;
 var lesson = loadLesson(lessonId);
 Session.moduleId = null;
-Session.stepIndex = 0;
-Session.lastResults = null;
-Session.lastSummary = null;
 if (lesson && lesson.modules.length > 0) {
-// 最初の未Clear（無ければ先頭）を選ぶ
+// 最初の未Clear（解放済み）を選ぶ。開始はしない。
 var pick = lesson.modules[0];
 for (var i = 0; i < lesson.modules.length; i++) {
-if (moduleStatus(lessonId, lesson.modules[i].id)!== "CLEARED") {
-pick = lesson.modules[i];
+var candidate = lesson.modules[i];
+if (moduleStatus(lessonId, candidate.id)!== "CLEARED" &&
+isUnlocked(candidate)) {
+pick = candidate;
 break;
 }
 }
 Session.moduleId = pick.id;
 }
+resetStepState();
 refreshAll();
 }
 
@@ -1463,16 +1930,9 @@ UI.resultText.text =
 refreshModuleList();
 return;
 }
+// 選択しただけでは開始しない（「このModuleを始める」で開始する）
 Session.moduleId = moduleId;
-Session.stepIndex = 0;
-Session.lastResults = null;
-Session.lastSummary = null;
-var entry = moduleEntry(Session.lessonId, moduleId);
-if (entry.status === "NOT_STARTED") {
-entry.status = "IN_PROGRESS";
-refreshLessonStatus(Session.lessonId);
-saveProgress();
-}
+resetStepState();
 refreshAll();
 }
 
@@ -1482,6 +1942,7 @@ if (!lesson) { return;}
 for (var i = 0; i < lesson.modules.length - 1; i++) {
 if (lesson.modules[i].id === Session.moduleId) {
 selectModule(lesson.modules[i + 1].id);
+startCurrentModule();
 return;
 }
 }
@@ -1509,6 +1970,7 @@ panel.orientation = "column";
 panel.alignChildren = ["fill", "top"];
 panel.spacing = 6;
 panel.margins = 8;
+UI.foldouts = {};
 
 makeLabel(panel, "CG PRACTICAL LAB — After Effects 編");
 UI.progressBar = panel.add("progressbar", undefined, 0, 100);
@@ -1516,60 +1978,79 @@ UI.progressBar.alignment = ["fill", "top"];
 UI.progressText = makeLabel(panel, "全体進捗: -");
 UI.currentText = makeLabel(panel, "現在: （未選択）");
 
-makeLabel(panel, "Lesson");
-UI.lessonDropdown = panel.add("dropdownlist", undefined, []);
-UI.lessonDropdown.alignment = ["fill", "top"];
-UI.lessonDropdown.onChange = function () {
-if (this.selection) {
-selectLesson(this.selection.lessonId);
+// 初回スタート画面（進捗が無い間だけ表示する）
+UI.startGroup = panel.add("group");
+UI.startGroup.orientation = "column";
+UI.startGroup.alignChildren = ["fill", "top"];
+UI.startGroup.spacing = 4;
+UI.startText = makeText(UI.startGroup, "", 190);
+UI.startBtn = UI.startGroup.add("button", undefined, "学習を始める");
+UI.startBtn.alignment = ["fill", "top"];
+UI.startBtn.preferredSize = [-1, 36];
+UI.startBtn.onClick = function () {
+Session.startDismissed = true;
+if (Catalog && Catalog.lessons.length > 0) {
+selectLesson(Catalog.lessons[0].id);
+startCurrentModule();
+} else {
+refreshAll();
 }
 };
-
-makeLabel(panel, "Module 一覧");
-UI.moduleList = panel.add("listbox", undefined, [],
-{ multiselect: false});
-UI.moduleList.alignment = ["fill", "top"];
-UI.moduleList.preferredSize = [-1, 120];
-UI.moduleList.onChange = function () {
-if (this.selection && this.selection.moduleId &&
-this.selection.moduleId!== Session.moduleId) {
-selectModule(this.selection.moduleId);
-}
+UI.browseBtn = UI.startGroup.add("button", undefined, "Lesson一覧から選ぶ");
+UI.browseBtn.alignment = ["fill", "top"];
+UI.browseBtn.onClick = function () {
+Session.startDismissed = true;
+refreshAll();
 };
 
+UI.mainGroup = panel.add("group");
+UI.mainGroup.orientation = "column";
+UI.mainGroup.alignChildren = ["fill", "top"];
+UI.mainGroup.spacing = 6;
 UI.rootPanel = panel;
-UI.moduleTitle = makeLabel(panel, "Module");
-makeLabel(panel, "【目標】");
-UI.objectiveText = makeText(panel, "", 36);
-makeLabel(panel, "【解説】");
-UI.explanationText = makeText(panel, "", 52);
-makeLabel(panel, "【達成条件】");
-UI.conditionsText = makeText(panel, "", 68);
-makeLabel(panel, "【やること】");
-UI.stepText = makeText(panel, "", 96);
-var stepNav = panel.add("group");
+UI.moduleTitle = makeLabel(UI.mainGroup, "Module");
+
+// 「いまやること」カード（最上部。現在の手順1件＋見分け方＋
+// 大きな「確認する」＋結果＋次へボタン）
+var card = UI.mainGroup.add("panel", undefined, "いまやること");
+card.orientation = "column";
+card.alignChildren = ["fill", "top"];
+card.spacing = 4;
+card.margins = 8;
+UI.nowHeader = makeLabel(card, "いまやること");
+UI.nowStepText = makeText(card, "", 54);
+UI.locationText = makeLabel(card, "");
+UI.howToTellText = makeText(card, "", 36);
+UI.hintText = makeText(card, "", 36);
+UI.autoCheckText = makeText(card, "", 30);
+UI.stepNoticeText = makeLabel(card, "");
+UI.startModuleBtn = card.add("button", undefined, "このModuleを始める");
+UI.startModuleBtn.alignment = ["fill", "top"];
+UI.startModuleBtn.preferredSize = [-1, 36];
+UI.startModuleBtn.onClick = function () {
+startCurrentModule();
+};
+var stepNav = card.add("group");
 stepNav.orientation = "row";
 stepNav.alignChildren = ["left", "center"];
-UI.prevStepBtn = stepNav.add("button", undefined, "前の手順");
-UI.nextStepBtn = stepNav.add("button", undefined, "次の手順");
+UI.prevStepBtn = stepNav.add("button", undefined, "前の手順へ");
+UI.nextStepBtn = stepNav.add("button", undefined, "次の手順へ");
 UI.stepCountText = stepNav.add("statictext", undefined, "手順 0 / 0");
 UI.prevStepBtn.onClick = function () {
 if (Session.stepIndex > 0) {
-Session.stepIndex--;
+Session.stepNotice = "";
+activateStep(Session.stepIndex - 1);
 refreshGuide();
 }
 };
 UI.nextStepBtn.onClick = function () {
-Session.stepIndex++;
-refreshGuide();
+manualAdvanceStep();
 };
-makeLabel(panel, "【ヒント】");
-UI.hintText = makeText(panel, "", 36);
-UI.notesLabel = makeLabel(panel, "【注意事項】");
-UI.notesText = makeText(panel, "", 36);
-UI.locationText = makeLabel(panel, "");
-UI.focusBtn = panel.add("button", undefined, "操作先を表示");
-UI.focusBtn.alignment = ["fill", "top"];
+var focusRow = card.add("group");
+focusRow.orientation = "row";
+focusRow.alignChildren = ["fill", "center"];
+UI.focusBtn = focusRow.add("button", undefined, "操作先を表示");
+UI.autoRefreshBtn = focusRow.add("button", undefined, "自動チェックを更新");
 UI.focusBtn.onClick = function () {
 var moduleData = currentModuleData();
 if (!moduleData) { return;}
@@ -1577,23 +2058,33 @@ var steps = moduleData.steps || [];
 var step = steps[Session.stepIndex];
 if (!step ||!step.focus) { return;}
 var res = applyFocus(step.focus);
-UI.resultText.text = res.message;
+refreshGuide();
+var message = res.message;
+if (Session.stepNotice) {
+message += "\n" + Session.stepNotice;
+}
+if (Session.lastResults) {
+message += "\n" + resultsText();
+}
+UI.resultText.text = message;
 };
-
-makeLabel(panel, "【確認結果】");
-UI.resultText = makeText(panel, "", 68);
-
-var actions = panel.add("group");
-actions.orientation = "row";
-actions.alignChildren = ["fill", "center"];
-UI.checkBtn = actions.add("button", undefined, "確認する");
-UI.manualBtn = actions.add("button", undefined, "手動で完了");
-UI.retryBtn = actions.add("button", undefined, "やり直す");
-UI.nextModuleBtn = actions.add("button", undefined, "次のModule");
+UI.autoRefreshBtn.onClick = function () {
+refreshGuide();
+};
+UI.checkBtn = card.add("button", undefined, "確認する");
+UI.checkBtn.alignment = ["fill", "top"];
+UI.checkBtn.preferredSize = [-1, 36];
 UI.checkBtn.onClick = function () {
 checkCurrentModule();
 refreshAll();
 };
+UI.resultText = makeText(card, "", 68);
+var actions = card.add("group");
+actions.orientation = "row";
+actions.alignChildren = ["fill", "center"];
+UI.manualBtn = actions.add("button", undefined, "手動で完了にする");
+UI.retryBtn = actions.add("button", undefined, "やり直す");
+UI.nextModuleBtn = actions.add("button", undefined, "次のModuleへ");
 UI.manualBtn.onClick = function () {
 var res = manualCompleteCurrentModule();
 if (!res.ok && res.reason === "not_allowed") {
@@ -1616,9 +2107,41 @@ refreshAll();
 UI.nextModuleBtn.onClick = function () {
 gotoNextModule();
 };
+makeLabel(card, "進め方: いまやることを操作 →「確認する」→「次の手順へ」／「次のModuleへ」");
 
-makeLabel(panel, "PL_Practice フォルダ内に隔離されます");
-var practice = panel.add("group");
+// 達成条件チェックリスト（常時表示）
+makeLabel(UI.mainGroup, "");
+UI.conditionsText = makeText(UI.mainGroup, "", 68);
+
+// Lesson / Module の選択
+makeLabel(UI.mainGroup, "Lesson");
+UI.lessonDropdown = UI.mainGroup.add("dropdownlist", undefined, []);
+UI.lessonDropdown.alignment = ["fill", "top"];
+UI.lessonDropdown.onChange = function () {
+if (this.selection) {
+selectLesson(this.selection.lessonId);
+}
+};
+makeLabel(UI.mainGroup, "Module 一覧");
+UI.moduleList = UI.mainGroup.add("listbox", undefined, [],
+{ multiselect: false});
+UI.moduleList.alignment = ["fill", "top"];
+UI.moduleList.preferredSize = [-1, 100];
+UI.moduleList.onChange = function () {
+if (this.selection && this.selection.moduleId &&
+this.selection.moduleId!== Session.moduleId) {
+selectModule(this.selection.moduleId);
+}
+};
+
+// 目標・解説・全手順・注意事項は折りたたみ
+makeFoldout(UI.mainGroup, "objective", "目標", 36, false);
+makeFoldout(UI.mainGroup, "explanation", "解説", 52, false);
+makeFoldout(UI.mainGroup, "steps", "全手順", 96, true);
+makeFoldout(UI.mainGroup, "notes", "注意事項", 36, false);
+
+makeLabel(UI.mainGroup, "PL_Practice フォルダ内に隔離されます");
+var practice = UI.mainGroup.add("group");
 practice.orientation = "row";
 practice.alignChildren = ["fill", "center"];
 var folderBtn = practice.add("button", undefined, "練習フォルダ準備");
@@ -1632,8 +2155,10 @@ UI.resultText.text =
 compBtn.onClick = function () {
 if (Session.lessonId) {
 createPracticeComp(Session.lessonId);
+refreshGuide();
 UI.resultText.text = "練習コンポ PL_" + Session.lessonId +
-" を作成（または開き）ました。";
+" を作成（または開き）ました。" +
+(Session.stepNotice? ("\n" + Session.stepNotice): "");
 }
 };
 resetBtn.onClick = function () {
@@ -1699,6 +2224,25 @@ applyFocus: applyFocus,
 loadProgress: loadProgress,
 saveProgress: saveProgress,
 lessonIdOfModule: lessonIdOfModule,
+hasAnyProgress: hasAnyProgress,
+isStarted: isStarted,
+detectStep: detectStep,
+shouldAutoAdvance: shouldAutoAdvance,
+nextIncompleteIndex: nextIncompleteIndex,
+allStepsCompleted: allStepsCompleted,
+applyAutoDetection: applyAutoDetection,
+buildHowToTell: buildHowToTell,
+buildAutoCheckText: buildAutoCheckText,
+buildNowCardHeader: buildNowCardHeader,
+buildResultsText: buildResultsText,
+buildStartScreenText: buildStartScreenText,
+startCurrentModule: startCurrentModule,
+_setSession: function (obj) {
+for (var k in obj) {
+if (obj.hasOwnProperty(k)) { Session[k] = obj[k];}
+}
+},
+_getSession: function () { return Session;},
 _setLessonsFolder: function (folder) {
 _lessonsFolderCache = folder;
 },

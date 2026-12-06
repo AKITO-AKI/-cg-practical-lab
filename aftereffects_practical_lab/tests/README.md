@@ -18,7 +18,7 @@ Node.js でパースできない。検証では先頭が `#` の行を除去し�
 ExtendScript のオブジェクトモデル（`app.project` / CompItem /
 FootageItem / FolderItem / Layer 各種 / Property ツリー）と
 File / Folder I/O をスタブで再現し、UI を起動せずにパネルの
-中核ロジックだけを実行して検証する。53 項目すべてパス（2026-12-05）。
+中核ロジックだけを実行して検証する。79 項目すべてパス（2026-12-06）。
 
 - 自前 JSON ポリフィルで catalog + 全 29 Lesson（253 Module:
   番号付き 224 + Summary 29）をパースできること
@@ -62,6 +62,34 @@ File / Folder I/O をスタブで再現し、UI を起動せずにパネルの
   explanation 非空、手順 3〜6 件、全手順に location、
   MANUAL・VISUAL 条件への checklist 付与、定型文
   （ボイラープレート）の残存ゼロを機械チェック
+
+### 2c. ガイド再設計の検証（2026-12-06 追加、26 項目）
+
+デモプレイ第2回フィードバック対応で、パネルを「いまやること」
+カード最上部＋達成条件常時表示＋折りたたみ＋初回スタート画面へ
+作り替えた。レッスンデータは変更していない。検証項目:
+
+- `hasAnyProgress`: 進捗なし→false、進行中/試行のみ→true
+  （スタート画面の表示判定）
+- `detectStep`（手順の自動検知）: layer-focus の存在/選択、
+  comp-focus のアクティブ判定、SAVE_PROJECT の保存状態、
+  OPEN_PRACTICE_COMP、理解系手順の検知不能、見分け方テキスト
+- `shouldAutoAdvance`: 未達成→達成の遷移でのみ自動進行し、
+  最初から達成済み・完了済みでは進まない
+- `nextIncompleteIndex`: 次の未完了手順の探索
+- `buildStepsText` の completedMap 版（✓/▶）、
+  `buildAutoCheckText` / `buildHowToTell` / `buildNowCardHeader` /
+  `buildResultsText`（次の一手の案内）/ `buildStartScreenText`
+- `applyAutoDetection` 統合: 実データの layer-focus 手順で
+  検知→✓→次手順への進行と、基準達成済み時の非進行
+- Module 開始の明示化: 選択直後は未開始、
+  `startCurrentModule` で IN_PROGRESS になる
+
+自動検知の方式判断: ExtendScript には選択変更イベントが無く、
+`app.scheduleTask` のタイマー監視はパネル終了時などに不安定に
+なりやすいため常時監視はしない。パネル操作（「自動チェックを
+更新」「操作先を表示」「確認する」等）のたびに現在状態を
+評価する方式とした。
 
 ### 3. カリキュラム変換の検証（tools/convert_ae.py）
 
