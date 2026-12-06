@@ -169,6 +169,51 @@ namespace CG.PracticalLab.Editor
             return JsonMap.GetString(module, "status", NotStarted);
         }
 
+        /// <summary>
+        /// 学習進捗が1件でも記録されているか（初回スタート画面の判定用）。
+        /// Module の状態が未着手以外、または試行回数が1以上なら「進捗あり」。
+        /// </summary>
+        public static bool HasAnyProgress(Dictionary<string, object> data)
+        {
+            if (data == null)
+            {
+                return false;
+            }
+            var lessons = JsonMap.GetDict(data, "lessons");
+            if (lessons == null)
+            {
+                return false;
+            }
+            foreach (var lessonPair in lessons)
+            {
+                var lesson = lessonPair.Value as IDictionary<string, object>;
+                var modules = lesson != null ? JsonMap.GetDict(lesson, "modules") : null;
+                if (modules == null)
+                {
+                    continue;
+                }
+                foreach (var modulePair in modules)
+                {
+                    var module = modulePair.Value as IDictionary<string, object>;
+                    if (module == null)
+                    {
+                        continue;
+                    }
+                    if (JsonMap.GetString(module, "status", NotStarted) != NotStarted)
+                    {
+                        return true;
+                    }
+                    double attempts;
+                    if (JsonMap.TryGetNumber(module, "attempts", out attempts)
+                        && attempts > 0)
+                    {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
         public static string GetLessonStatus(Dictionary<string, object> data, string lessonId)
         {
             if (data == null)

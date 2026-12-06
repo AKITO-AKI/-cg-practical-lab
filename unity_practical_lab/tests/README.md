@@ -1,5 +1,54 @@
 # Unity 編の検証記録
 
+## ガイド再設計（2026-12-06、デモプレイ第2回フィードバック対応）
+
+診断（`demo-play-feedback-02-diagnosis.md` 第2・3・5節）に基づき、
+3ホスト共通の設計言語でガイドを作り替えた。レッスンデータ
+（総数・ID・判定仕様）は変更していない。
+
+### UI（PracticalLabWindow.cs）
+
+- 「いまやること」カードを右カラム最上部に固定: 現在の手順1件＋
+  見分け方＋自動チェック状態＋大きな「確認する」＋確認結果＋
+  「次の手順へ」「次のModuleへ」。ボタンがスクロール先に消える
+  構造を廃止した。
+- 達成条件チェックリストをカード直下に常時表示（カードと条件は
+  スクロール外）。目標・解説・全手順・注意事項は Foldout 化し、
+  スクロール領域へ後退させた。
+- 初回（進捗なし）はスタート画面（説明＋進め方3ステップ＋開始
+  ボタン）を表示。Module は選択しただけでは開始せず
+  「このModuleを始める」ボタンで開始する（従来の選択時自動
+  IN_PROGRESS 化を廃止）。進捗リセット時はスタート画面に戻る。
+- Lesson 最終 Module の Clear 後は「次のLessonへ」を提示する。
+- 手動完了後の本人確認条件は［合格］に読み替える（AE 編と統一）。
+
+### 手順の自動検知（StepAutoDetector.cs 新規）
+
+- `Selection.selectionChanged` / `hierarchyChanged` /
+  `projectChanged` で再描画し、OnGUI で現在手順を評価する。
+- 検知規則: focus 対象（GameObject/Asset）の選択・出現、
+  再生（PLAY）/ 停止（STOP）/ Scene 保存（SAVE）/
+  GameObject 作成・削除 / 選択 / ウィンドウのフォーカス
+  （Console 等）。検知不能な手順は「次の手順へ」で手動進行。
+- 手順が現在手順になった時点を基準として記録し、未達成→達成の
+  遷移でのみ自動進行する（最初から満たされている手順で
+  手応えなく進まないため）。最終判定は従来どおり
+  ValidatorEngine（「確認する」押下時）。
+- ProgressStore に `HasAnyProgress`（スタート画面判定）を追加。
+
+### 検証
+
+- スタブコンパイル: `hidden_files/unity_stub/` のスタブに
+  `Selection.selectionChanged` / `Selection.gameObjects` /
+  `EditorApplication.hierarchyChanged` / `projectChanged` /
+  `EditorWindow.focusedWindow` / `EditorGUILayout.Foldout` /
+  `GUIStyle.fontSize` を追加し、Editor 全7ファイルを
+  .NET SDK 8.0.404 でコンパイル → **0 エラー / 0 警告**。
+- check_cs_balance.py: 全7ファイル OK。
+- Hub データ再生成: レッスンデータ未変更のため不要。
+- 未検証: 実機でのカード固定表示のレイアウト、自動検知の
+  誤検知・未検知（最初の3 Module の通し確認が必要）。
+
 ## ガイドUI刷新と UN-10〜36 コンテンツ拡充（2026-12-05）
 
 Blender 編ガイドに合わせた UI 刷新と、変換データのままだった
