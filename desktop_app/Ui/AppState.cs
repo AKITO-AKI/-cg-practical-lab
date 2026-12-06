@@ -70,34 +70,4 @@ namespace CgPracticalLab
             return store;
         }
     }
-
-    /// <summary>見た目の共通設定（落ち着いた単色アクセント + 標準コントロール）。</summary>
-    public static class Theme
-    {
-        public static readonly System.Drawing.Color Accent =
-            System.Drawing.Color.FromArgb(43, 108, 176);
-        public static readonly System.Drawing.Color AccentDark =
-            System.Drawing.Color.FromArgb(35, 88, 143);
-        public static readonly System.Drawing.Color TextMuted =
-            System.Drawing.Color.FromArgb(96, 108, 118);
-        public static readonly System.Drawing.Color OkGreen =
-            System.Drawing.Color.FromArgb(38, 127, 74);
-        public static readonly System.Drawing.Color WarnAmber =
-            System.Drawing.Color.FromArgb(176, 116, 20);
-
-        public static System.Drawing.Font BaseFont
-        {
-            get { return new System.Drawing.Font("Yu Gothic UI", 9F); }
-        }
-
-        public static System.Drawing.Font HeadingFont
-        {
-            get { return new System.Drawing.Font("Yu Gothic UI", 12F, System.Drawing.FontStyle.Bold); }
-        }
-
-        public static System.Drawing.Font SmallFont
-        {
-            get { return new System.Drawing.Font("Yu Gothic UI", 8.5F); }
-        }
-    }
 }

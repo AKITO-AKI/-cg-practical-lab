@@ -146,17 +146,11 @@ namespace CgPracticalLab.Core
             {
                 return;
             }
-            try
-            {
-                string tmpRoot = Path.GetDirectoryName(zipPath);
-                if (!string.IsNullOrEmpty(tmpRoot) && Directory.Exists(tmpRoot))
-                {
-                    Directory.Delete(tmpRoot, true);
-                }
-            }
-            catch (Exception)
+            string tmpRoot = Path.GetDirectoryName(zipPath);
+            if (!string.IsNullOrEmpty(tmpRoot))
             {
                 // 片付けの失敗でセットアップを失敗扱いにしない
+                FileOps.TryDeleteDirectory(tmpRoot);
             }
         }
 
@@ -196,9 +190,162 @@ namespace CgPracticalLab.Core
         }
     }
 
-    /// <summary>ファイルコピーの共通処理（インストーラーと同じ「自分のコピー先だけ」方針）。</summary>
+    /// <summary>
+    /// ファイルコピーの共通処理（インストーラーと同じ「自分のコピー先だけ」方針）。
+    ///
+    /// 堅牢化の方針（デモプレイ第2回フィードバック対応）:
+    /// - フォルダの入れ替えは「削除→コピー」ではなく
+    ///   「ステージングへ完全コピー→旧フォルダをリネーム退避→本名へリネーム」
+    ///   方式にする。コピーが途中で失敗しても旧フォルダは無傷で残るため、
+    ///   「半端に消えた状態が残って毎回同じ場所で失敗する」ことがなくなる。
+    /// - コピー・削除・リネームの前に読み取り専用属性を再帰的に解除する
+    ///   （OneDrive 同期が付ける属性で全体が落ちないようにする）。
+    /// - IOException / UnauthorizedAccessException には短い待機付きで
+    ///   数回リトライする（同期エンジンやウイルス対策の一時的な掴みを吸収する）。
+    /// - 退避フォルダの後片付けはベストエフォート。失敗しても入れ替え自体は
+    ///   成功扱いにし、警告として呼び出し側へ知らせる。
+    /// </summary>
     public static class FileOps
     {
+        /// <summary>リトライ回数（初回＋再試行の合計ではなく「試行の総数」）。</summary>
+        public const int DefaultAttempts = 3;
+
+        /// <summary>
+        /// IOException / UnauthorizedAccessException のときだけ、
+        /// 短い待機を挟んで再試行する。それ以外の例外はそのまま投げる。
+        /// retryDelayMs はテストで 0 にできるよう引数化してある。
+        /// </summary>
+        public static void Retry(Action action, int attempts = DefaultAttempts, int retryDelayMs = 200)
+        {
+            if (action == null)
+            {
+                throw new ArgumentNullException(nameof(action));
+            }
+            if (attempts < 1)
+            {
+                attempts = 1;
+            }
+            for (int attempt = 1; ; attempt++)
+            {
+                try
+                {
+                    action();
+                    return;
+                }
+                catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+                {
+                    if (attempt >= attempts)
+                    {
+                        throw;
+                    }
+                    if (retryDelayMs > 0)
+                    {
+                        System.Threading.Thread.Sleep(retryDelayMs * attempt);
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// ファイル／フォルダの読み取り専用属性を再帰的に解除する。
+        /// 個別の失敗は握りつぶして続ける（解除できないものは後段のリトライと
+        /// エラー案内で拾う）。対象が無ければ何もしない。
+        /// </summary>
+        public static void ClearReadOnlyRecursive(string path)
+        {
+            if (string.IsNullOrEmpty(path))
+            {
+                return;
+            }
+            try
+            {
+                if (File.Exists(path))
+                {
+                    ClearReadOnly(path);
+                    return;
+                }
+                if (!Directory.Exists(path))
+                {
+                    return;
+                }
+                ClearReadOnly(path);
+                foreach (var file in Directory.GetFiles(path, "*", SearchOption.AllDirectories))
+                {
+                    ClearReadOnly(file);
+                }
+                foreach (var dir in Directory.GetDirectories(path, "*", SearchOption.AllDirectories))
+                {
+                    ClearReadOnly(dir);
+                }
+            }
+            catch (Exception)
+            {
+                // 列挙自体に失敗しても、コピー側のリトライに任せる
+            }
+        }
+
+        private static void ClearReadOnly(string path)
+        {
+            try
+            {
+                var attrs = File.GetAttributes(path);
+                if ((attrs & FileAttributes.ReadOnly) != 0)
+                {
+                    File.SetAttributes(path, attrs & ~FileAttributes.ReadOnly);
+                }
+            }
+            catch (Exception)
+            {
+                // 1件の失敗で全体を止めない
+            }
+        }
+
+        /// <summary>1ファイルを堅牢にコピーする（属性解除＋リトライ付き上書き）。</summary>
+        public static void CopyFileRobust(string sourceFile, string destFile)
+        {
+            string destDir = Path.GetDirectoryName(destFile);
+            if (!string.IsNullOrEmpty(destDir))
+            {
+                Directory.CreateDirectory(destDir);
+            }
+            Retry(() =>
+            {
+                ClearReadOnlyRecursive(destFile);
+                File.Copy(sourceFile, destFile, true);
+            });
+        }
+
+        /// <summary>
+        /// フォルダを再帰削除する（属性解除＋リトライ付き）。
+        /// 対象が無ければ何もしない。失敗しきった場合は例外を投げる。
+        /// </summary>
+        public static void DeleteDirectoryRobust(string dir)
+        {
+            if (string.IsNullOrEmpty(dir) || !Directory.Exists(dir))
+            {
+                return;
+            }
+            Retry(() =>
+            {
+                ClearReadOnlyRecursive(dir);
+                Directory.Delete(dir, true);
+            });
+        }
+
+        /// <summary>ベストエフォート削除。成功したら true、失敗しても例外は投げない。</summary>
+        public static bool TryDeleteDirectory(string dir)
+        {
+            try
+            {
+                DeleteDirectoryRobust(dir);
+                return !Directory.Exists(dir);
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
         /// <summary>フォルダを再帰コピーする（コピー先は上書き更新）。</summary>
         public static void CopyDirectory(string sourceDir, string destDir, string[] skipDirNames = null)
         {
@@ -206,7 +353,7 @@ namespace CgPracticalLab.Core
             foreach (var file in Directory.GetFiles(sourceDir))
             {
                 string dest = Path.Combine(destDir, Path.GetFileName(file));
-                File.Copy(file, dest, true);
+                CopyFileRobust(file, dest);
             }
             foreach (var dir in Directory.GetDirectories(sourceDir))
             {
@@ -232,37 +379,115 @@ namespace CgPracticalLab.Core
         }
 
         /// <summary>
-        /// AE パネルを ScriptUI Panels へコピーする。
-        /// jsx 本体は上書き、Lessons は自分のコピー先だけを入れ替える。
+        /// フォルダをステージング＋入れ替え方式で置き換える。
+        /// 手順: ①コピー先の隣のステージングフォルダへ完全コピー
+        /// （失敗したらステージングを片付けて例外。旧フォルダは無傷）
+        /// ②旧フォルダがあればリネームで退避 ③ステージングを本名へリネーム
+        /// （失敗したら退避分を戻して例外） ④退避分をベストエフォート削除
+        /// （失敗しても成功扱い。onWarning で知らせる）。
+        /// ステージング／退避フォルダ名は "." 始まりにする。Unity は
+        /// "." 始まりのフォルダをアセットとして取り込まないため、
+        /// 残ってしまっても学習の邪魔をしない。
         /// </summary>
-        public static void CopyAePanel(string payloadDir, string panelsDir)
+        public static void ReplaceDirectory(string sourceDir, string destDir, Action<string> onWarning = null)
+        {
+            if (string.IsNullOrEmpty(destDir))
+            {
+                throw new ArgumentException("コピー先が指定されていません。", nameof(destDir));
+            }
+            string parent = Path.GetDirectoryName(destDir.TrimEnd(
+                Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
+            if (string.IsNullOrEmpty(parent))
+            {
+                parent = ".";
+            }
+            Directory.CreateDirectory(parent);
+
+            string token = Guid.NewGuid().ToString("N");
+            string staging = Path.Combine(parent, ".cgpl-staging-" + token);
+            string backup = Path.Combine(parent, ".cgpl-backup-" + token);
+
+            // ① ステージングへ完全コピー（ここで失敗しても旧フォルダは無傷）
+            try
+            {
+                CopyDirectory(sourceDir, staging);
+            }
+            catch (Exception)
+            {
+                TryDeleteDirectory(staging);
+                throw;
+            }
+
+            bool hadDest = Directory.Exists(destDir);
+            bool movedToBackup = false;
+            try
+            {
+                // ② 旧フォルダを退避（削除ではなくリネーム。掴まれていても通りやすい）
+                if (hadDest)
+                {
+                    Retry(() =>
+                    {
+                        ClearReadOnlyRecursive(destDir);
+                        Directory.Move(destDir, backup);
+                    });
+                    movedToBackup = true;
+                }
+                // ③ ステージングを本名へ
+                Retry(() => Directory.Move(staging, destDir));
+            }
+            catch (Exception)
+            {
+                // 入れ替えに失敗したら、退避した旧フォルダを戻す
+                if (movedToBackup && !Directory.Exists(destDir) && Directory.Exists(backup))
+                {
+                    try
+                    {
+                        Directory.Move(backup, destDir);
+                    }
+                    catch (Exception)
+                    {
+                        // 戻せない場合は退避フォルダが残る（"." 始まりなので
+                        // Unity には取り込まれない）。元の例外を優先して投げる。
+                    }
+                }
+                TryDeleteDirectory(staging);
+                throw;
+            }
+
+            // ④ 退避分の後片付け（失敗しても入れ替えは成功扱い）
+            if (movedToBackup && !TryDeleteDirectory(backup))
+            {
+                if (onWarning != null)
+                {
+                    onWarning("古い教材フォルダの後片付けができませんでした（残っていても学習には影響しません）: " + backup);
+                }
+            }
+        }
+
+        /// <summary>
+        /// AE パネルを ScriptUI Panels へコピーする。
+        /// jsx 本体は堅牢コピー、Lessons はステージング入れ替えで置き換える。
+        /// </summary>
+        public static void CopyAePanel(string payloadDir, string panelsDir, Action<string> onWarning = null)
         {
             Directory.CreateDirectory(panelsDir);
             string jsx = Path.Combine(payloadDir, "CG_Practical_Lab.jsx");
-            File.Copy(jsx, Path.Combine(panelsDir, "CG_Practical_Lab.jsx"), true);
+            CopyFileRobust(jsx, Path.Combine(panelsDir, "CG_Practical_Lab.jsx"));
             string lessonsSrc = Path.Combine(payloadDir, "Lessons");
             string lessonsDest = Path.Combine(panelsDir, "Lessons");
-            if (Directory.Exists(lessonsDest))
-            {
-                Directory.Delete(lessonsDest, true);
-            }
-            CopyDirectory(lessonsSrc, lessonsDest);
+            ReplaceDirectory(lessonsSrc, lessonsDest, onWarning);
         }
 
         /// <summary>
         /// Unity パッケージをプロジェクトの Packages へコピーする。
-        /// コピー先（自分のパッケージ）だけを入れ替える。
+        /// コピー先（自分のパッケージ）だけをステージング入れ替えで置き換える。
         /// </summary>
-        public static void CopyUnityPackage(string packageDir, string projectDir)
+        public static void CopyUnityPackage(string packageDir, string projectDir, Action<string> onWarning = null)
         {
             string packagesDir = Path.Combine(projectDir, "Packages");
             Directory.CreateDirectory(packagesDir);
             string dest = Path.Combine(packagesDir, "com.cg-practical-lab.unity");
-            if (Directory.Exists(dest))
-            {
-                Directory.Delete(dest, true);
-            }
-            CopyDirectory(packageDir, dest);
+            ReplaceDirectory(packageDir, dest, onWarning);
         }
     }
 }

@@ -5,12 +5,47 @@
 （hub_app）が担っていた役割を、1つの `CGPracticalLab.exe` に統合しました。
 
 - **セットアップ**タブ: Blender / Unity / After Effects の検出と
-  教材セットアップ（インストーラーと同一処理）
+  教材セットアップ（インストーラーと同一処理）。3ステップの状態
+  （未実行／実行中／完了／スキップ／失敗）をカードで常時表示する
 - **ダッシュボード**タブ: 3ホストの progress.json を統合して進捗表示
   （統合ルール・分母 888 は hub_app と同一）
 - **カリキュラム**タブ: 全99レッスンの閲覧・検索
   （データは hub_app/data/curriculum.json を埋め込み）
 - **はじめに**タブ: 使い方の要点
+
+見た目はダーク基調（深いチャコール＋シアン〜ミント系アクセント）の
+カード型レイアウトで、状態は色＋記号（○／▶／✓／―／✕）で示す。
+3ホストのガイドと同じ言葉（「いまやること」「達成条件」「確認する」）で
+案内する。
+
+## セットアップの堅牢化（2026-12-06、デモプレイ第2回対応）
+
+Unity プロジェクトが OneDrive 配下にある環境でセットアップが毎回
+失敗する問題への対応。フォルダの入れ替え（Unity パッケージ /
+AE の Lessons）は「削除→コピー」ではなく
+**ステージング＋入れ替え方式**に変更した:
+
+1. コピー先の隣のステージングフォルダ（`.cgpl-staging-<guid>`）へ完全コピー
+   （失敗しても旧フォルダは無傷。半端に消えた状態が残らない）
+2. 旧フォルダをリネームで退避（`.cgpl-backup-<guid>`）→
+   ステージングを本名へリネーム（失敗したら退避分を戻す）
+3. 退避分の削除はベストエフォート（失敗してもセットアップは成功扱い、
+   警告ログのみ。`.` 始まりフォルダは Unity に取り込まれない）
+
+あわせて、コピー・削除・リネーム前に読み取り専用属性を再帰解除し、
+IOException / UnauthorizedAccessException には短い待機付きで3回まで
+リトライする。Blender 側（アドオン ZIP 生成・導入用スクリプト展開）も
+同じ堅牢コピーを通す。AE の管理者昇格フロー（--ae-copy）は従来どおり。
+
+事前チェック（Unity）:
+
+- プロジェクトパスが OneDrive 配下なら、警告＋対処案内
+  （Unity を閉じ同期を一時停止／OneDrive 外への移動を推奨）を出して続行
+- `Temp/UnityLockfile` があれば Unity 起動中とみなし、
+  「Unity Editor を閉じてから再実行」を案内してスキップ（失敗扱いにしない）
+
+エラー表示は学習者向け日本語＋次の一手に統一した（生の英語例外は
+主メッセージに出さず、ログの「詳細:」行に残す）。
 
 ## ビルド方法
 
@@ -73,12 +108,15 @@ desktop_app/
 │   ├── Progress.cs           progress.json の読み込み・統合・集計
 │   ├── Hosts.cs              ホスト検出と進捗ファイルの場所
 │   ├── Payload.cs            リリース内ペイロードの解決・アドオンZIP生成
+│   ├── SetupChecks.cs        Unity 事前チェック（OneDrive／起動中）と日本語エラー文
 │   ├── Settings.cs           アプリ設定（%APPDATA%\CGPracticalLab\settings.json）
 │   ├── SetupActions.cs       プロセス実行・権限まわり（本体専用）
-│   └── FileOps（Payload.cs 内）コピー処理
+│   └── FileOps（Payload.cs 内）堅牢コピー（ステージング入れ替え・属性解除・リトライ）
 ├── Ui/
 │   ├── MainForm.cs / AppState.cs / SetupTab.cs / DashboardTab.cs
 │   ├── CurriculumTab.cs / IntroTab.cs
+│   ├── Theme.cs              配色・フォントの共通設定
+│   └── Controls.cs           カード・進捗バー・ステップカード等の自前描画部品
 └── Tests/                    Core ロジックの検証ハーネス（下記）
 ```
 
@@ -128,12 +166,17 @@ Blender の場所は `bpy.utils.user_resource("CONFIG")` の実フォルダに
 ## テスト
 
 Core ロジック（進捗統合・パス解決・ホスト検出・ZIP 生成・コピー・
-設定の往復）は、GUI 不要のコンソールハーネスで検証できます。
+設定の往復・ステージング入れ替え・リトライ／属性解除・OneDrive／
+ロック判定・日本語エラー文）は、GUI 不要のコンソールハーネスで
+検証できます。
 
 ```bat
 dotnet run --project Tests/CgPracticalLab.CoreTests.csproj
 ```
 
-実績: 40 件全 PASS（フィクスチャは Tests/fixtures/。
+実績: 71 件全 PASS（2026-12-06。フィクスチャは Tests/fixtures/。
 統合の競合解決は hub_app と同じ優先順位
-＝ 状態ランク → 試行回数 → cleared_at で検証）。
+＝ 状態ランク → 試行回数 → cleared_at で検証。
+ステージング入れ替えは「コピー失敗時に旧パッケージが無傷で残る」
+「読み取り専用ファイルがあっても入れ替わる」「`.cgpl-*` の残骸が
+残らない」ことを含めて検証）。

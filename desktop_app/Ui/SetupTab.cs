@@ -9,28 +9,62 @@ namespace CgPracticalLab
 {
     /// <summary>
     /// セットアップタブ。
-    /// ホストアプリの検出状態を表示し、「セットアップを実行」1つで
-    /// Blender アドオン導入 / AE パネルコピー / Unity パッケージ配置を
-    /// まとめて行う（インストーラースクリプトと同じ処理・同じ順番）。
+    /// 3ステップ（Blender / After Effects / Unity）の状態をカードで常時表示し、
+    /// 「セットアップを実行」1つでまとめて行う
+    /// （インストーラースクリプトと同じ処理・同じ順番）。
+    /// エラーは学習者向け日本語＋次の一手で示し、詳細はログに残す。
     /// </summary>
     public sealed class SetupTab : UserControl
     {
         private readonly AppState _state;
 
-        private Label _blenderStatus;
-        private Label _blenderDetail;
-        private Label _unityStatus;
-        private Label _unityDetail;
-        private Label _aeStatus;
-        private Label _aeDetail;
+        private StepCard _blenderCard;
+        private StepCard _aeCard;
+        private StepCard _unityCard;
         private TextBox _unityProjectBox;
+        private Button _browseButton;
         private Button _runButton;
+        private Label _projectHint;
         private TextBox _logBox;
+
+        /// <summary>1ステップの結果（状態＋サマリ文言）。</summary>
+        private sealed class StepOutcome
+        {
+            public StepState State;
+            public string Summary;
+            public string ResultText;
+
+            public static StepOutcome Done(string summary)
+            {
+                return new StepOutcome { State = StepState.Done, Summary = summary, ResultText = "完了" };
+            }
+
+            public static StepOutcome Skipped(string summary, string reason)
+            {
+                return new StepOutcome
+                {
+                    State = StepState.Skipped,
+                    Summary = summary,
+                    ResultText = "スキップ（" + reason + "）",
+                };
+            }
+
+            public static StepOutcome Failed(string summary, string reason)
+            {
+                return new StepOutcome
+                {
+                    State = StepState.Failed,
+                    Summary = summary,
+                    ResultText = "失敗（" + reason + "）",
+                };
+            }
+        }
 
         public SetupTab(AppState state)
         {
             _state = state;
             Dock = DockStyle.Fill;
+            BackColor = Theme.Background;
             BuildUi();
             RefreshStatus();
         }
@@ -42,7 +76,8 @@ namespace CgPracticalLab
                 Dock = DockStyle.Fill,
                 ColumnCount = 1,
                 RowCount = 5,
-                Padding = new Padding(16),
+                Padding = new Padding(18, 14, 18, 14),
+                BackColor = Theme.Background,
             };
             root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
@@ -51,142 +86,139 @@ namespace CgPracticalLab
             root.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
             Controls.Add(root);
 
-            var title = new Label
-            {
-                Text = "セットアップ",
-                Font = Theme.HeadingFont,
-                AutoSize = true,
-                Margin = new Padding(0, 0, 0, 4),
-            };
-            root.Controls.Add(title);
+            var title = UiFactory.Title("セットアップ");
+            title.Margin = new Padding(0, 0, 0, 2);
+            root.Controls.Add(title, 0, 0);
 
-            var intro = new Label
-            {
-                Text = "入っているソフトを自動で見つけて、教材をセットアップします。" +
-                       "入っていないソフトは自動でスキップされます。何度実行しても大丈夫です。",
-                AutoSize = true,
-                ForeColor = Theme.TextMuted,
-                Margin = new Padding(0, 0, 0, 10),
-            };
-            root.Controls.Add(intro);
+            var intro = UiFactory.Muted(
+                "いまやることは「セットアップを実行」を押すだけです。" +
+                "入っているソフトを自動で見つけて教材を使える状態にします。" +
+                "入っていないソフトは自動でスキップされます。何度実行しても大丈夫です。");
+            intro.Margin = new Padding(0, 0, 0, 12);
+            root.Controls.Add(intro, 0, 1);
+            root.Resize += (sender, e) => UiFactory.WrapTo(intro, root, 36);
 
-            // ---- ホストの状態 ----
-            var statusGroup = new GroupBox
-            {
-                Text = "ソフトの状態",
-                Dock = DockStyle.Top,
-                AutoSize = true,
-                Padding = new Padding(10),
-                Margin = new Padding(0, 0, 0, 10),
-            };
-            var statusTable = new TableLayoutPanel
-            {
-                Dock = DockStyle.Fill,
-                ColumnCount = 3,
-                RowCount = 3,
-                AutoSize = true,
-            };
-            statusTable.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 130));
-            statusTable.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 210));
-            statusTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-            statusGroup.Controls.Add(statusTable);
-
-            _blenderStatus = new Label { AutoSize = true };
-            _blenderDetail = new Label { AutoSize = true, ForeColor = Theme.TextMuted };
-            AddStatusRow(statusTable, 0, "Blender", _blenderStatus, _blenderDetail);
-            _unityStatus = new Label { AutoSize = true };
-            _unityDetail = new Label { AutoSize = true, ForeColor = Theme.TextMuted };
-            AddStatusRow(statusTable, 1, "Unity", _unityStatus, _unityDetail);
-            _aeStatus = new Label { AutoSize = true };
-            _aeDetail = new Label { AutoSize = true, ForeColor = Theme.TextMuted };
-            AddStatusRow(statusTable, 2, "After Effects", _aeStatus, _aeDetail);
-            root.Controls.Add(statusGroup);
-
-            // ---- Unity プロジェクト + 実行ボタン ----
-            var actionPanel = new TableLayoutPanel
+            // ---- 3ステップの状態カード ----
+            var steps = new TableLayoutPanel
             {
                 Dock = DockStyle.Top,
                 ColumnCount = 3,
-                RowCount = 2,
+                RowCount = 1,
                 AutoSize = true,
-                Margin = new Padding(0, 0, 0, 10),
+                BackColor = Theme.Background,
+                Margin = new Padding(0, 0, 0, 12),
             };
-            actionPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 130));
-            actionPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-            actionPanel.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-            var projectLabel = new Label
-            {
-                Text = "Unity プロジェクト",
-                AutoSize = true,
-                Anchor = AnchorStyles.Left,
-                Margin = new Padding(0, 6, 0, 0),
-            };
-            actionPanel.Controls.Add(projectLabel, 0, 0);
-            _unityProjectBox = new TextBox
-            {
-                Dock = DockStyle.Fill,
-                ReadOnly = true,
-                Text = _state.Settings.UnityProjectPath ?? "",
-                Margin = new Padding(0, 3, 6, 3),
-            };
-            actionPanel.Controls.Add(_unityProjectBox, 1, 0);
-            var browseButton = new Button
-            {
-                Text = "プロジェクトを選ぶ",
-                AutoSize = true,
-                Margin = new Padding(0, 2, 0, 2),
-            };
-            browseButton.Click += OnBrowseUnityProject;
-            actionPanel.Controls.Add(browseButton, 2, 0);
+            steps.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33F));
+            steps.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33F));
+            steps.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.34F));
+            steps.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            _blenderCard = new StepCard("STEP 1", "Blender") { Dock = DockStyle.Fill };
+            _aeCard = new StepCard("STEP 2", "After Effects") { Dock = DockStyle.Fill };
+            _unityCard = new StepCard("STEP 3", "Unity") { Dock = DockStyle.Fill };
+            _unityCard.Margin = new Padding(0);
+            steps.Controls.Add(_blenderCard, 0, 0);
+            steps.Controls.Add(_aeCard, 1, 0);
+            steps.Controls.Add(_unityCard, 2, 0);
+            root.Controls.Add(steps, 0, 2);
 
-            _runButton = new Button
+            // ---- 実行カード（Unity プロジェクト選択＋実行ボタン） ----
+            var actionCard = new CardPanel
             {
-                Text = "セットアップを実行",
-                BackColor = Theme.Accent,
-                ForeColor = Color.White,
-                FlatStyle = FlatStyle.Flat,
-                Font = new Font("Yu Gothic UI", 11F, FontStyle.Bold),
-                Height = 42,
-                Dock = DockStyle.Fill,
-                Margin = new Padding(0, 8, 0, 0),
+                Dock = DockStyle.Top,
+                AutoSize = true,
+                Margin = new Padding(0, 0, 0, 12),
             };
-            _runButton.FlatAppearance.BorderSize = 0;
+            var actionTable = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 3,
+                RowCount = 4,
+                AutoSize = true,
+                BackColor = Theme.Surface,
+            };
+            actionTable.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 150));
+            actionTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+            actionTable.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            actionTable.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            actionTable.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            actionTable.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            actionTable.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            actionCard.Controls.Add(actionTable);
+
+            var actionHeading = UiFactory.CardHeading("いまやること");
+            actionTable.Controls.Add(actionHeading, 0, 0);
+            actionTable.SetColumnSpan(actionHeading, 3);
+
+            var projectLabel = UiFactory.Body("Unity プロジェクト");
+            projectLabel.Margin = new Padding(0, 7, 0, 0);
+            actionTable.Controls.Add(projectLabel, 0, 1);
+            _unityProjectBox = UiFactory.DarkTextBox();
+            _unityProjectBox.Dock = DockStyle.Fill;
+            _unityProjectBox.ReadOnly = true;
+            _unityProjectBox.Text = _state.Settings.UnityProjectPath ?? "";
+            _unityProjectBox.Margin = new Padding(0, 3, 8, 3);
+            actionTable.Controls.Add(_unityProjectBox, 1, 1);
+            _browseButton = UiFactory.SecondaryButton("プロジェクトを選ぶ");
+            _browseButton.Margin = new Padding(0, 2, 0, 2);
+            _browseButton.Click += OnBrowseUnityProject;
+            actionTable.Controls.Add(_browseButton, 2, 1);
+
+            _projectHint = new Label
+            {
+                Font = Theme.SmallFont,
+                ForeColor = Theme.Warn,
+                AutoSize = true,
+                Visible = false,
+                Margin = new Padding(0, 2, 0, 4),
+            };
+            actionTable.Controls.Add(_projectHint, 0, 2);
+            actionTable.SetColumnSpan(_projectHint, 3);
+            actionCard.Resize += (sender, e) =>
+                _projectHint.MaximumSize = new Size(Math.Max(60, actionCard.Width - 28), 0);
+
+            _runButton = UiFactory.PrimaryButton("セットアップを実行");
+            _runButton.Height = 46;
+            _runButton.Dock = DockStyle.Fill;
+            _runButton.Margin = new Padding(0, 8, 0, 0);
             _runButton.Click += OnRunSetup;
-            actionPanel.Controls.Add(_runButton, 0, 1);
-            actionPanel.SetColumnSpan(_runButton, 3);
-            root.Controls.Add(actionPanel);
+            actionTable.Controls.Add(_runButton, 0, 3);
+            actionTable.SetColumnSpan(_runButton, 3);
+            root.Controls.Add(actionCard, 0, 3);
 
-            // ---- ログ ----
+            // ---- ログカード ----
+            var logCard = new CardPanel
+            {
+                Dock = DockStyle.Fill,
+                Padding = new Padding(14, 12, 14, 12),
+            };
+            var logTable = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 1,
+                RowCount = 2,
+                BackColor = Theme.Surface,
+            };
+            logTable.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            logTable.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+            var logHeading = UiFactory.CardHeading("ログ（詳しい記録）");
+            logTable.Controls.Add(logHeading, 0, 0);
             _logBox = new TextBox
             {
                 Dock = DockStyle.Fill,
                 Multiline = true,
                 ReadOnly = true,
                 ScrollBars = ScrollBars.Vertical,
-                Font = new Font("Yu Gothic UI", 9F),
-                BackColor = Color.White,
+                Font = Theme.LogFont,
+                BackColor = Theme.Header,
+                ForeColor = Theme.Text,
+                BorderStyle = BorderStyle.FixedSingle,
             };
-            root.Controls.Add(_logBox);
+            logTable.Controls.Add(_logBox, 0, 1);
+            logCard.Controls.Add(logTable);
+            root.Controls.Add(logCard, 0, 4);
         }
 
-        private static void AddStatusRow(
-            TableLayoutPanel table, int row, string name, Label status, Label detail)
-        {
-            var nameLabel = new Label
-            {
-                Text = name,
-                AutoSize = true,
-                Font = new Font("Yu Gothic UI", 9F, FontStyle.Bold),
-                Margin = new Padding(0, 4, 0, 4),
-            };
-            table.Controls.Add(nameLabel, 0, row);
-            status.Margin = new Padding(0, 4, 0, 4);
-            table.Controls.Add(status, 1, row);
-            detail.Margin = new Padding(0, 4, 0, 4);
-            table.Controls.Add(detail, 2, row);
-        }
-
-        /// <summary>検出状態を再表示する。</summary>
+        /// <summary>検出状態をステップカードの補足へ反映する（実行結果は消さない）。</summary>
         public void RefreshStatus()
         {
             string programFiles = _state.ProgramFiles;
@@ -194,62 +226,79 @@ namespace CgPracticalLab
             string blenderExe = HostDetection.FindBlender(programFiles);
             if (blenderExe == null)
             {
-                SetStatus(_blenderStatus, "未検出", Theme.WarnAmber);
-                _blenderDetail.Text = "Blender 4.5 LTS を入れると自動で見つかります";
+                _blenderCard.SetDetectionDetail(
+                    "未検出：Blender 4.5 LTS を入れると自動で見つかります");
             }
             else
             {
                 bool placed = SetupActions.IsBlenderAddonPlaced(_state.RoamingAppData);
-                SetStatus(_blenderStatus,
-                    placed ? "導入済み・教材セットアップ済み" : "導入済み",
-                    placed ? Theme.OkGreen : Theme.Accent);
-                _blenderDetail.Text = blenderExe;
-            }
-
-            string hubExe;
-            System.Collections.Generic.List<string> editors;
-            HostDetection.FindUnity(programFiles, out hubExe, out editors);
-            if (hubExe == null && editors.Count == 0)
-            {
-                SetStatus(_unityStatus, "未検出", Theme.WarnAmber);
-                _unityDetail.Text = "Unity Hub / Unity 6.3 LTS が見つかりません";
-            }
-            else
-            {
-                SetStatus(_unityStatus, "導入済み", Theme.Accent);
-                var parts = new System.Collections.Generic.List<string>();
-                if (hubExe != null)
-                {
-                    parts.Add("Unity Hub");
-                }
-                foreach (var editor in editors)
-                {
-                    parts.Add("Editor " + Path.GetFileName(Path.GetDirectoryName(
-                        Path.GetDirectoryName(editor))));
-                }
-                _unityDetail.Text = string.Join(" / ", parts.ToArray());
+                _blenderCard.SetDetectionDetail(placed
+                    ? "検出済み・教材セットアップ済み"
+                    : "検出済み（実行するとアドオンを入れます）");
             }
 
             string panelsDir = HostDetection.FindAePanelsDir(programFiles);
             if (panelsDir == null)
             {
-                SetStatus(_aeStatus, "未検出", Theme.WarnAmber);
-                _aeDetail.Text = "After Effects 2024 / 2025 が見つかりません";
+                _aeCard.SetDetectionDetail(
+                    "未検出：After Effects 2024 / 2025 が見つかりません");
             }
             else
             {
                 bool placed = SetupActions.IsAePanelPlaced(panelsDir);
-                SetStatus(_aeStatus,
-                    placed ? "導入済み・教材セットアップ済み" : "導入済み",
-                    placed ? Theme.OkGreen : Theme.Accent);
-                _aeDetail.Text = panelsDir;
+                _aeCard.SetDetectionDetail(placed
+                    ? "検出済み・教材セットアップ済み"
+                    : "検出済み（実行するとパネルをコピーします）");
             }
+
+            string hubExe;
+            System.Collections.Generic.List<string> editors;
+            HostDetection.FindUnity(programFiles, out hubExe, out editors);
+            string project = _state.Settings.UnityProjectPath;
+            if (hubExe == null && editors.Count == 0)
+            {
+                _unityCard.SetDetectionDetail(
+                    "未検出：Unity Hub / Unity 6.3 LTS が見つかりません");
+            }
+            else if (string.IsNullOrEmpty(project))
+            {
+                _unityCard.SetDetectionDetail(
+                    "検出済み（プロジェクトを選ぶと教材を入れます）");
+            }
+            else
+            {
+                _unityCard.SetDetectionDetail(
+                    "検出済み・プロジェクト選択済み");
+            }
+
+            RefreshProjectHint();
         }
 
-        private static void SetStatus(Label label, string text, Color color)
+        /// <summary>Unity プロジェクトに関する事前注意（OneDrive／起動中）を表示する。</summary>
+        private void RefreshProjectHint()
         {
-            label.Text = text;
-            label.ForeColor = color;
+            string project = _state.Settings.UnityProjectPath;
+            var hints = new System.Collections.Generic.List<string>();
+            if (!string.IsNullOrEmpty(project))
+            {
+                if (UnityProjectChecks.IsUnderOneDrive(project))
+                {
+                    hints.Add("注意: このプロジェクトは OneDrive の中にあります。" +
+                              "セットアップ前に Unity を閉じ、OneDrive の同期を一時停止すると安定します。" +
+                              "プロジェクトを OneDrive の外（例: C:\\UnityProjects）へ移すこともおすすめです。");
+                }
+                if (UnityProjectChecks.IsUnityEditorRunning(project))
+                {
+                    hints.Add("Unity Editor が起動中のようです。セットアップ前に Unity Editor を閉じてください。");
+                }
+                if (Directory.Exists(project) && !UnityProjectChecks.LooksLikeUnityProject(project))
+                {
+                    hints.Add("注意: このフォルダには Assets / ProjectSettings が見当たりません。" +
+                              "Unity プロジェクトのフォルダか確認してください。");
+                }
+            }
+            _projectHint.Text = string.Join(Environment.NewLine, hints.ToArray());
+            _projectHint.Visible = hints.Count > 0;
         }
 
         private void OnBrowseUnityProject(object sender, EventArgs e)
@@ -268,14 +317,12 @@ namespace CgPracticalLab
                     _state.Settings.UnityProjectPath = dialog.SelectedPath;
                     _state.Settings.Save();
                     _unityProjectBox.Text = dialog.SelectedPath;
-                    bool looksLikeProject =
-                        Directory.Exists(Path.Combine(dialog.SelectedPath, "Assets")) &&
-                        Directory.Exists(Path.Combine(dialog.SelectedPath, "ProjectSettings"));
-                    if (!looksLikeProject)
+                    if (!UnityProjectChecks.LooksLikeUnityProject(dialog.SelectedPath))
                     {
                         Log("注意: 選ばれたフォルダには Assets / ProjectSettings が見当たりません。" +
                             "Unity プロジェクトではないかもしれません。");
                     }
+                    RefreshStatus();
                 }
             }
         }
@@ -283,66 +330,104 @@ namespace CgPracticalLab
         private async void OnRunSetup(object sender, EventArgs e)
         {
             _runButton.Enabled = false;
+            _browseButton.Enabled = false;
             try
             {
                 Log("=== セットアップを開始します ===");
-                string blenderResult = await Task.Run(() => StepBlender());
-                string aeResult = await StepAfterEffects();
-                string unityResult = await Task.Run(() => StepUnity());
+
+                SetStep(_blenderCard, StepState.Running, "アドオンをインストールしています…");
+                var blender = await Task.Run(() => StepBlender());
+                SetStep(_blenderCard, blender.State, blender.Summary);
+
+                SetStep(_aeCard, StepState.Running, "パネルをコピーしています…");
+                var ae = await StepAfterEffects();
+                SetStep(_aeCard, ae.State, ae.Summary);
+
+                SetStep(_unityCard, StepState.Running, "パッケージを配置しています…");
+                var unity = await Task.Run(() => StepUnity());
+                SetStep(_unityCard, unity.State, unity.Summary);
+
                 Log("");
-                Log("結果: Blender: " + blenderResult +
-                    " / After Effects: " + aeResult +
-                    " / Unity: " + unityResult);
-                Log("おつかれさまでした。ダッシュボードタブで進捗の見え方も確認できます。");
+                Log("結果: Blender: " + blender.ResultText +
+                    " / After Effects: " + ae.ResultText +
+                    " / Unity: " + unity.ResultText);
+                if (blender.State == StepState.Failed ||
+                    ae.State == StepState.Failed ||
+                    unity.State == StepState.Failed)
+                {
+                    Log("失敗した手順は、上の案内（次の一手）を試してから、もう一度「セットアップを実行」を押してください。");
+                }
+                else
+                {
+                    Log("おつかれさまでした。ダッシュボードタブで進捗の見え方も確認できます。");
+                }
+            }
+            catch (Exception ex)
+            {
+                Log(FriendlyErrors.Describe(ex, "セットアップ"));
+                Log("詳細: " + FriendlyErrors.Detail(ex));
             }
             finally
             {
                 _runButton.Enabled = true;
+                _browseButton.Enabled = true;
                 RefreshStatus();
             }
         }
 
+        private void SetStep(StepCard card, StepState state, string summary)
+        {
+            if (InvokeRequired)
+            {
+                BeginInvoke(new Action<StepCard, StepState, string>(SetStep), card, state, summary);
+                return;
+            }
+            card.SetState(state, summary);
+        }
+
         // ---------------- Blender ----------------
 
-        private string StepBlender()
+        private StepOutcome StepBlender()
         {
-            Log("--- 1/3 Blender ---");
+            Log("--- STEP 1/3 Blender ---");
             string blenderExe = HostDetection.FindBlender(_state.ProgramFiles);
             if (blenderExe == null)
             {
                 Log("Blender が見つかりませんでした。この手順はスキップします。");
                 Log("Blender 4.5 LTS は https://www.blender.org/download/ から無料で入れられます。");
-                return "スキップ（未検出）";
+                return StepOutcome.Skipped("未検出のためスキップしました", "未検出");
             }
             Log("Blender が見つかりました: " + blenderExe);
 
-            bool builtFromSource;
-            string sourceUsed;
-            string zipPath = _state.Payload.ResolveAddonZip(out builtFromSource, out sourceUsed);
-            if (zipPath == null)
-            {
-                Log("アドオンの ZIP もソースフォルダも見つかりませんでした。");
-                Log("Google Drive で配布しているリリース ZIP 一式から実行してください。");
-                return "失敗（アドオンが見つかりません）";
-            }
-            if (builtFromSource)
-            {
-                Log("配布用 ZIP が無いため、ソースフォルダから一時 ZIP を作成しました:");
-                Log("  " + sourceUsed);
-            }
-
-            string pyPath = Path.Combine(
-                Path.GetTempPath(), "cgpl_install_blender_addon.py");
-            if (SetupActions.ExtractEmbeddedResource(
-                    "CgPracticalLab.install_blender_addon.py", pyPath) == null)
-            {
-                Log("導入用スクリプトの取り出しに失敗しました。");
-                return "失敗";
-            }
-
-            Log("アドオンをインストールしています（Blender は画面に出ません）…");
+            string zipPath = null;
+            bool builtFromSource = false;
             try
             {
+                string sourceUsed;
+                zipPath = _state.Payload.ResolveAddonZip(out builtFromSource, out sourceUsed);
+                if (zipPath == null)
+                {
+                    Log("アドオンの ZIP もソースフォルダも見つかりませんでした。");
+                    Log("配布しているリリース ZIP 一式を展開したフォルダから実行してください。");
+                    return StepOutcome.Failed("教材ファイルが見つかりませんでした", "アドオンが見つかりません");
+                }
+                if (builtFromSource)
+                {
+                    Log("配布用 ZIP が無いため、ソースフォルダから一時 ZIP を作成しました:");
+                    Log("  " + sourceUsed);
+                }
+
+                string pyPath = Path.Combine(
+                    Path.GetTempPath(), "cgpl_install_blender_addon.py");
+                if (SetupActions.ExtractEmbeddedResource(
+                        "CgPracticalLab.install_blender_addon.py", pyPath) == null)
+                {
+                    Log("導入用スクリプトの取り出しに失敗しました。");
+                    Log("アプリを再起動してもう一度実行するか、00_はじめに.md の手動手順をお試しください。");
+                    return StepOutcome.Failed("導入用スクリプトを取り出せませんでした", "手動手順をご覧ください");
+                }
+
+                Log("アドオンをインストールしています（Blender は画面に出ません）…");
                 var result = SetupActions.RunBlenderAddonInstall(blenderExe, pyPath, zipPath);
                 foreach (var line in result.Output.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None))
                 {
@@ -355,33 +440,43 @@ namespace CgPracticalLab
                 {
                     Log("完了しました。Blender を開いて、3D Viewport で N キーを押し、");
                     Log("サイドバーの「PRACTICAL LAB」タブを開いてください。");
-                    return "完了";
+                    return StepOutcome.Done("アドオンをインストールしました");
                 }
                 Log("自動インストールがうまくいきませんでした。");
-                Log("00_はじめに.md の「手動で入れる場合（Blender）」をお試しください。");
-                return "失敗（手動手順をご覧ください）";
+                Log("Blender を閉じてから再実行するか、00_はじめに.md の「手動で入れる場合（Blender）」をお試しください。");
+                return StepOutcome.Failed("自動インストールできませんでした", "手動手順をご覧ください");
+            }
+            catch (Exception ex)
+            {
+                Log(FriendlyErrors.Describe(ex, "Blender の教材セットアップ"));
+                Log("詳細: " + FriendlyErrors.Detail(ex));
+                return StepOutcome.Failed("問題が起きました（ログの案内をご覧ください）", "手動手順をご覧ください");
             }
             finally
             {
-                _state.Payload.CleanupTempZip(zipPath, builtFromSource);
+                if (zipPath != null)
+                {
+                    _state.Payload.CleanupTempZip(zipPath, builtFromSource);
+                }
             }
         }
 
         // ---------------- After Effects ----------------
 
-        private async Task<string> StepAfterEffects()
+        private async Task<StepOutcome> StepAfterEffects()
         {
-            Log("--- 2/3 After Effects ---");
+            Log("--- STEP 2/3 After Effects ---");
             string panelsDir = HostDetection.FindAePanelsDir(_state.ProgramFiles);
             if (panelsDir == null)
             {
                 Log("After Effects が見つかりませんでした。この手順はスキップします。");
-                return "スキップ（未検出）";
+                return StepOutcome.Skipped("未検出のためスキップしました", "未検出");
             }
             if (!_state.Payload.HasAePayload)
             {
                 Log("AE パネルの教材ファイルが見つかりませんでした: " + _state.Payload.AePayloadDir);
-                return "失敗（教材ファイルが見つかりません）";
+                Log("配布しているリリース ZIP 一式を展開したフォルダから実行してください。");
+                return StepOutcome.Failed("教材ファイルが見つかりませんでした", "教材ファイルが見つかりません");
             }
             if (SetupActions.IsAdmin())
             {
@@ -389,16 +484,19 @@ namespace CgPracticalLab
                 {
                     try
                     {
-                        FileOps.CopyAePanel(_state.Payload.AePayloadDir, panelsDir);
+                        FileOps.CopyAePanel(_state.Payload.AePayloadDir, panelsDir,
+                            warning => Log("注意: " + warning));
                         Log("完了しました。コピー先: " + panelsDir);
                         Log("After Effects を（再）起動して、「ウィンドウ」メニューから");
                         Log("「CG_Practical_Lab.jsx」を開いてください。");
-                        return "完了";
+                        return StepOutcome.Done("パネルをコピーしました");
                     }
                     catch (Exception ex)
                     {
-                        Log("コピーに失敗しました: " + ex.Message);
-                        return "失敗（手動手順をご覧ください）";
+                        Log(FriendlyErrors.Describe(ex, "After Effects の教材コピー"));
+                        Log("詳細: " + FriendlyErrors.Detail(ex));
+                        Log("After Effects を閉じてから再実行するか、00_はじめに.md の「手動で入れる場合（After Effects）」をお試しください。");
+                        return StepOutcome.Failed("コピーできませんでした", "手動手順をご覧ください");
                     }
                 });
             }
@@ -412,28 +510,40 @@ namespace CgPracticalLab
             bool ok = await Task.Run(() => AeCopyMode.RunElevated(out message, out cancelled));
             if (ok)
             {
-                Log("完了しました。" + message);
-                Log("After Effects を（再）起動して、「ウィンドウ」メニューから");
+                foreach (var line in (message ?? "").Split(new[] { "\r\n", "\n" }, StringSplitOptions.None))
+                {
+                    if (line.Trim().Length > 0)
+                    {
+                        Log(line.Trim());
+                    }
+                }
+                Log("完了しました。After Effects を（再）起動して、「ウィンドウ」メニューから");
                 Log("「CG_Practical_Lab.jsx」を開いてください。");
-                return "完了";
+                return StepOutcome.Done("パネルをコピーしました");
             }
             if (cancelled)
             {
                 Log("管理者権限が得られなかったので、この手順はスキップします。");
                 Log("あとでこのアプリを右クリック→「管理者として実行」で起動すると、");
                 Log("確認なしでコピーできます。");
-                return "スキップ（管理者権限が必要です）";
+                return StepOutcome.Skipped("管理者権限が得られなかったためスキップしました", "管理者権限が必要です");
             }
-            Log("コピーに失敗しました: " + message);
-            Log("00_はじめに.md の「手動で入れる場合（After Effects）」をお試しください。");
-            return "失敗（手動手順をご覧ください）";
+            foreach (var line in (message ?? "").Split(new[] { "\r\n", "\n" }, StringSplitOptions.None))
+            {
+                if (line.Trim().Length > 0)
+                {
+                    Log(line.Trim());
+                }
+            }
+            Log("After Effects を閉じてから再実行するか、00_はじめに.md の「手動で入れる場合（After Effects）」をお試しください。");
+            return StepOutcome.Failed("コピーできませんでした", "手動手順をご覧ください");
         }
 
         // ---------------- Unity ----------------
 
-        private string StepUnity()
+        private StepOutcome StepUnity()
         {
-            Log("--- 3/3 Unity ---");
+            Log("--- STEP 3/3 Unity ---");
             string project = _state.Settings.UnityProjectPath;
             if (string.IsNullOrEmpty(project))
             {
@@ -441,27 +551,50 @@ namespace CgPracticalLab
                 Log("上の「プロジェクトを選ぶ」から選んで、もう一度実行してください。");
                 Log("（手動の場合は、プロジェクトの Packages フォルダへ");
                 Log("「02_Unity\\com.cg-practical-lab.unity」フォルダをコピーするだけです）");
-                return "スキップ（プロジェクト未選択）";
+                return StepOutcome.Skipped("プロジェクト未選択のためスキップしました", "プロジェクト未選択");
             }
+
+            // 事前チェック: OneDrive 配下なら警告して続行、Unity 起動中ならスキップ
+            if (UnityProjectChecks.IsUnderOneDrive(project))
+            {
+                Log("注意: このプロジェクトは OneDrive の中にあります。同期がファイルを掴んでいると失敗しやすくなります。");
+                Log("うまくいかない場合は、Unity を閉じ、OneDrive の同期を一時停止してから再実行してください。");
+                Log("プロジェクトを OneDrive の外（例: C:\\UnityProjects）へ移すこともおすすめです。");
+            }
+            if (UnityProjectChecks.IsUnityEditorRunning(project))
+            {
+                Log("Unity Editor がこのプロジェクトを開いているようです（Temp/UnityLockfile を検出）。");
+                Log("Unity Editor を閉じてから、もう一度「セットアップを実行」を押してください。");
+                return StepOutcome.Skipped("Unity 起動中のためスキップしました", "Unity 起動中");
+            }
+            if (Directory.Exists(project) && !UnityProjectChecks.LooksLikeUnityProject(project))
+            {
+                Log("注意: 選ばれたフォルダには Assets / ProjectSettings が見当たりません。");
+                Log("Unity プロジェクトのフォルダか確認してください（このまま続けます）。");
+            }
+
             string packageDir = _state.Payload.FindUnityPackageDir();
             if (packageDir == null)
             {
                 Log("Unity パッケージが見つかりませんでした。");
-                Log("Google Drive で配布しているリリース ZIP 一式から実行してください。");
-                return "失敗（パッケージが見つかりません）";
+                Log("配布しているリリース ZIP 一式を展開したフォルダから実行してください。");
+                return StepOutcome.Failed("教材パッケージが見つかりませんでした", "パッケージが見つかりません");
             }
             try
             {
-                FileOps.CopyUnityPackage(packageDir, project);
+                FileOps.CopyUnityPackage(packageDir, project,
+                    warning => Log("注意: " + warning));
                 Log("完了しました: " + Path.Combine(project, "Packages", "com.cg-practical-lab.unity"));
                 Log("Unity Editor でプロジェクトを開き、メニュー");
                 Log("「Window > PRACTICAL LAB」からウィンドウを開いてください。");
-                return "完了";
+                return StepOutcome.Done("パッケージを配置しました");
             }
             catch (Exception ex)
             {
-                Log("コピーに失敗しました: " + ex.Message);
-                return "失敗（手動手順をご覧ください）";
+                Log(FriendlyErrors.Describe(ex, "Unity の教材コピー"));
+                Log("詳細: " + FriendlyErrors.Detail(ex));
+                Log("手動の場合は、プロジェクトの Packages フォルダへ「02_Unity\\com.cg-practical-lab.unity」をコピーしてください。");
+                return StepOutcome.Failed("コピーできませんでした", "手動手順をご覧ください");
             }
         }
 

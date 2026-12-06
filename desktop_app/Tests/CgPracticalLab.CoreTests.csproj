@@ -20,6 +20,7 @@
     <Compile Include="..\Core\Progress.cs" Link="Core\Progress.cs" />
     <Compile Include="..\Core\Hosts.cs" Link="Core\Hosts.cs" />
     <Compile Include="..\Core\Payload.cs" Link="Core\Payload.cs" />
+    <Compile Include="..\Core\SetupChecks.cs" Link="Core\SetupChecks.cs" />
     <Compile Include="..\Core\Settings.cs" Link="Core\Settings.cs" />
   </ItemGroup>
 

@@ -38,6 +38,10 @@ namespace CgPracticalLab.CoreTests
             TestDetection();
             TestAddonZipBuild();
             TestFileOps();
+            TestStagingSwap();
+            TestRetryAndAttributes();
+            TestSetupChecks();
+            TestFriendlyErrors();
             TestSettingsRoundtrip();
 
             Console.WriteLine();
@@ -298,6 +302,229 @@ namespace CgPracticalLab.CoreTests
             {
                 Directory.Delete(root, true);
             }
+        }
+
+        // ---------------- ステージング入れ替え（セットアップ堅牢化） ----------------
+
+        private static void TestStagingSwap()
+        {
+            string root = NewTempDir();
+            try
+            {
+                string package = Path.Combine(root, "com.cg-practical-lab.unity");
+                Touch(Path.Combine(package, "package.json"));
+                Touch(Path.Combine(package, "Editor", "Window.cs"));
+                string project = Path.Combine(root, "MyProject");
+                string dest = Path.Combine(project, "Packages", "com.cg-practical-lab.unity");
+
+                FileOps.CopyUnityPackage(package, project);
+                Check(File.Exists(Path.Combine(dest, "Editor", "Window.cs")),
+                    "staging: unity package installed");
+
+                // 再実行: 古いファイルと読み取り専用ファイルがあっても入れ替わる
+                Touch(Path.Combine(dest, "STALE.txt"));
+                string readOnlyFile = Path.Combine(dest, "Editor", "Window.cs");
+                File.SetAttributes(readOnlyFile,
+                    File.GetAttributes(readOnlyFile) | FileAttributes.ReadOnly);
+                FileOps.CopyUnityPackage(package, project);
+                Check(!File.Exists(Path.Combine(dest, "STALE.txt")),
+                    "staging: stale file removed on re-copy");
+                Check(File.Exists(Path.Combine(dest, "package.json")),
+                    "staging: package still present after re-copy over read-only files");
+
+                // ステージング／退避フォルダが Packages に残っていない
+                string packagesDir = Path.Combine(project, "Packages");
+                bool leftovers = false;
+                foreach (var dir in Directory.GetDirectories(packagesDir))
+                {
+                    string name = Path.GetFileName(dir);
+                    if (name.StartsWith(".cgpl-")) { leftovers = true; }
+                }
+                Check(!leftovers, "staging: no .cgpl-* leftovers in Packages/");
+
+                // コピー元が無い場合は失敗し、旧パッケージは無傷で残る
+                // （旧方式の「削除→コピー」では半端に消えた状態が残っていた）
+                bool threw = false;
+                try
+                {
+                    FileOps.CopyUnityPackage(Path.Combine(root, "missing-package"), project);
+                }
+                catch (Exception)
+                {
+                    threw = true;
+                }
+                Check(threw, "staging: missing source throws");
+                Check(File.Exists(Path.Combine(dest, "package.json")) &&
+                      File.Exists(Path.Combine(dest, "Editor", "Window.cs")),
+                    "staging: old package intact after failed copy");
+
+                // AE Lessons も読み取り専用があっても入れ替わる
+                string payload = Path.Combine(root, "03_AfterEffects");
+                Touch(Path.Combine(payload, "CG_Practical_Lab.jsx"));
+                Touch(Path.Combine(payload, "Lessons", "AE-00.json"));
+                string panels = Path.Combine(root, "Panels");
+                FileOps.CopyAePanel(payload, panels);
+                string aeReadOnly = Path.Combine(panels, "Lessons", "AE-00.json");
+                File.SetAttributes(aeReadOnly,
+                    File.GetAttributes(aeReadOnly) | FileAttributes.ReadOnly);
+                Touch(Path.Combine(panels, "Lessons", "STALE.json"));
+                FileOps.CopyAePanel(payload, panels);
+                Check(!File.Exists(Path.Combine(panels, "Lessons", "STALE.json")),
+                    "staging: ae lessons replaced over read-only files");
+                bool aeLeftovers = false;
+                foreach (var dir in Directory.GetDirectories(panels))
+                {
+                    if (Path.GetFileName(dir).StartsWith(".cgpl-")) { aeLeftovers = true; }
+                }
+                Check(!aeLeftovers, "staging: no .cgpl-* leftovers in Panels/");
+            }
+            finally
+            {
+                FileOps.TryDeleteDirectory(root);
+            }
+        }
+
+        // ---------------- リトライと属性解除 ----------------
+
+        private static void TestRetryAndAttributes()
+        {
+            // 一時的な IOException は再試行で通る
+            int calls = 0;
+            FileOps.Retry(() =>
+            {
+                calls += 1;
+                if (calls < 3)
+                {
+                    throw new IOException("transient");
+                }
+            }, attempts: 3, retryDelayMs: 0);
+            Check(calls == 3, "retry: succeeds on 3rd attempt (calls=" + calls + ")");
+
+            // 回数を使い切ったら例外を投げる
+            int failCalls = 0;
+            bool threwIo = false;
+            try
+            {
+                FileOps.Retry(() =>
+                {
+                    failCalls += 1;
+                    throw new UnauthorizedAccessException("denied");
+                }, attempts: 3, retryDelayMs: 0);
+            }
+            catch (UnauthorizedAccessException)
+            {
+                threwIo = true;
+            }
+            Check(threwIo && failCalls == 3,
+                "retry: gives up after 3 attempts (calls=" + failCalls + ")");
+
+            // 対象外の例外はリトライしない
+            int otherCalls = 0;
+            bool threwOther = false;
+            try
+            {
+                FileOps.Retry(() =>
+                {
+                    otherCalls += 1;
+                    throw new ArgumentException("bad");
+                }, attempts: 3, retryDelayMs: 0);
+            }
+            catch (ArgumentException)
+            {
+                threwOther = true;
+            }
+            Check(threwOther && otherCalls == 1,
+                "retry: non-IO exceptions are not retried (calls=" + otherCalls + ")");
+
+            // 読み取り専用属性の再帰解除
+            string root = NewTempDir();
+            try
+            {
+                string file = Path.Combine(root, "sub", "a.txt");
+                Touch(file);
+                File.SetAttributes(file, File.GetAttributes(file) | FileAttributes.ReadOnly);
+                FileOps.ClearReadOnlyRecursive(root);
+                Check((File.GetAttributes(file) & FileAttributes.ReadOnly) == 0,
+                    "attributes: read-only cleared recursively");
+
+                // 存在しないパスでも例外にならない
+                FileOps.ClearReadOnlyRecursive(Path.Combine(root, "nope"));
+                Check(FileOps.TryDeleteDirectory(Path.Combine(root, "nope")),
+                    "attributes: TryDeleteDirectory tolerates missing dir");
+            }
+            finally
+            {
+                FileOps.TryDeleteDirectory(root);
+            }
+        }
+
+        // ---------------- セットアップ事前チェック ----------------
+
+        private static void TestSetupChecks()
+        {
+            Check(UnityProjectChecks.IsUnderOneDrive(
+                    @"C:\Users\zhang_et30uk\OneDrive\Desktop\My project"),
+                "onedrive: desktop-sync path detected");
+            Check(UnityProjectChecks.IsUnderOneDrive(@"C:\Users\a\OneDrive - Contoso\Proj"),
+                "onedrive: business folder detected");
+            Check(UnityProjectChecks.IsUnderOneDrive("C:/Users/a/OneDrive/Proj"),
+                "onedrive: forward-slash path detected");
+            Check(!UnityProjectChecks.IsUnderOneDrive(@"C:\UnityProjects\My project"),
+                "onedrive: plain path not flagged");
+            Check(!UnityProjectChecks.IsUnderOneDrive(@"C:\Users\a\OneDrive2\Proj"),
+                "onedrive: OneDrive2 is not flagged");
+            Check(!UnityProjectChecks.IsUnderOneDrive(@"C:\Users\a\MyOneDrive\Proj"),
+                "onedrive: MyOneDrive is not flagged");
+            Check(!UnityProjectChecks.IsUnderOneDrive(""), "onedrive: empty path not flagged");
+            Check(!UnityProjectChecks.IsUnderOneDrive(null), "onedrive: null path not flagged");
+
+            string root = NewTempDir();
+            try
+            {
+                string project = Path.Combine(root, "Proj");
+                Directory.CreateDirectory(Path.Combine(project, "Assets"));
+                Directory.CreateDirectory(Path.Combine(project, "ProjectSettings"));
+                Check(UnityProjectChecks.LooksLikeUnityProject(project),
+                    "unity project shape detected");
+                Check(!UnityProjectChecks.LooksLikeUnityProject(root),
+                    "non-project folder not flagged as unity project");
+                Check(!UnityProjectChecks.IsUnityEditorRunning(project),
+                    "lockfile: absent means not running");
+                Touch(Path.Combine(project, "Temp", "UnityLockfile"));
+                Check(UnityProjectChecks.IsUnityEditorRunning(project),
+                    "lockfile: Temp/UnityLockfile means running");
+                Check(!UnityProjectChecks.IsUnityEditorRunning(""),
+                    "lockfile: empty project means not running");
+            }
+            finally
+            {
+                FileOps.TryDeleteDirectory(root);
+            }
+        }
+
+        // ---------------- 学習者向けエラー文 ----------------
+
+        private static void TestFriendlyErrors()
+        {
+            string denied = FriendlyErrors.Describe(
+                new UnauthorizedAccessException("Access to the path 'x' is denied."),
+                "Unity の教材コピー");
+            Check(denied.Contains("Unity の教材コピー") && denied.Contains("OneDrive"),
+                "friendly: access denied gives japanese guidance with OneDrive hint");
+            Check(!denied.Contains("Access to the path"),
+                "friendly: raw english exception not in main message");
+
+            string missing = FriendlyErrors.Describe(new DirectoryNotFoundException("nope"));
+            Check(missing.Contains("リリース ZIP"),
+                "friendly: not-found points to release zip");
+
+            string generic = FriendlyErrors.Describe(new InvalidOperationException("boom"));
+            Check(generic.Contains("手動で入れる場合"),
+                "friendly: generic error points to manual steps");
+
+            string detail = FriendlyErrors.Detail(new IOException("disk"));
+            Check(detail.Contains("IOException") && detail.Contains("disk"),
+                "friendly: detail keeps exception type and message for log");
         }
 
         // ---------------- 設定の往復 ----------------

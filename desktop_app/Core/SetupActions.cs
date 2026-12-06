@@ -40,10 +40,16 @@ namespace CgPracticalLab
                     return null;
                 }
                 Directory.CreateDirectory(Path.GetDirectoryName(destPath));
-                using (var file = File.Create(destPath))
+                // 前回の残骸が読み取り専用でも書き直せるよう、属性解除＋リトライで書く
+                FileOps.Retry(() =>
                 {
-                    stream.CopyTo(file);
-                }
+                    FileOps.ClearReadOnlyRecursive(destPath);
+                    using (var file = File.Create(destPath))
+                    {
+                        stream.Position = 0;
+                        stream.CopyTo(file);
+                    }
+                });
                 return destPath;
             }
         }
@@ -187,13 +193,17 @@ namespace CgPracticalLab
                     message = "AE パネルの教材ファイルが見つかりませんでした: " + payload.AePayloadDir;
                     return false;
                 }
-                FileOps.CopyAePanel(payload.AePayloadDir, panelsDir);
-                message = "コピー先: " + panelsDir;
+                string warning = null;
+                FileOps.CopyAePanel(payload.AePayloadDir, panelsDir, w => warning = w);
+                message = "コピー先: " + panelsDir +
+                    (warning == null ? "" : "（" + warning + "）");
                 return true;
             }
             catch (Exception ex)
             {
-                message = "コピーに失敗しました: " + ex.Message;
+                // 主メッセージは学習者向け日本語、詳細は2行目以降の補助として残す
+                message = FriendlyErrors.Describe(ex, "After Effects の教材コピー") +
+                    Environment.NewLine + "詳細: " + FriendlyErrors.Detail(ex);
                 return false;
             }
         }
@@ -240,7 +250,10 @@ namespace CgPracticalLab
                 {
                     string[] lines = File.ReadAllLines(resultPath);
                     bool ok = lines.Length > 0 && lines[0].Trim() == "OK";
-                    message = lines.Length > 1 ? lines[1] : "";
+                    // 2行目以降はすべてメッセージ（詳細行も含めて親へ渡す）
+                    message = lines.Length > 1
+                        ? string.Join(Environment.NewLine, lines, 1, lines.Length - 1)
+                        : "";
                     return ok;
                 }
                 message = process.ExitCode == 0 ? "" : "コピーに失敗しました。";
