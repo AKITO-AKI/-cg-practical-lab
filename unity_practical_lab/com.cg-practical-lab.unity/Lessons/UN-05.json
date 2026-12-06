@@ -30,7 +30,7 @@
         {
           "expected_action": "LIST_COMPONENTS",
           "hint": "Cubeには最初から複数のComponentが付いています。1つのGameObjectに部品が集まっている様子を見てください。",
-          "instruction": "HierarchyでCubeを1つ選び、Inspectorに並ぶComponent（Transform、Mesh Filter、Mesh Renderer、Box Colliderなど）の名前を上から確認します。"
+          "instruction": "HierarchyでCubeを1つ選び、Inspectorに並ぶComponent（Transform、Mesh Filter（形の指定）、Mesh Renderer（描画）、Box Collider（当たり判定）など）の名前を上から確認します。"
         },
         {
           "expected_action": "FIND_COMPONENT_CONTROLS",
@@ -71,7 +71,7 @@
         {
           "expected_action": "CHECK_TRANSFORM_NOT_REMOVABLE",
           "hint": "他のComponentの歯車メニューと見比べてください。Transformだけ扱いが異なります。",
-          "instruction": "CubeのInspectorでTransformを確認し、歯車メニューに「Remove Component」が無い（選べない）ことを確認します。"
+          "instruction": "CubeのInspectorでTransformを確認し、歯車メニューに「Remove Component」（Componentを削除）が無い（選べない）ことを確認します。"
         },
         {
           "expected_action": "RESET_TRANSFORM",
@@ -121,7 +121,7 @@
         {
           "expected_action": "CHECK_MESH_FILTER",
           "hint": "Mesh欄の右端の選択ボタンから、組み込みMeshの一覧も見られます。",
-          "instruction": "Cubeを追加して「ShapeCube」と名付け、InspectorのMesh Filterで、Meshの欄に立方体のMeshが指定されていることを確認します。"
+          "instruction": "Cubeを追加して「ShapeCube」と名付け、InspectorのMesh Filterで、Mesh（形のデータ）の欄に立方体のMeshが指定されていることを確認します。"
         },
         {
           "expected_action": "SWAP_MESH",
@@ -176,7 +176,7 @@
         {
           "expected_action": "ENABLE_AND_CHECK_MATERIAL",
           "hint": "Materialの詳しい扱いはUN-08で行います。ここでは「描画担当がMaterials欄を持っている」ことの確認までです。",
-          "instruction": "チェックボックスを戻して再表示し、Mesh RendererのMaterials欄にMaterialが1つ指定されていることを確認します。"
+          "instruction": "チェックボックスを戻して再表示し、Mesh RendererのMaterials（質感の指定）欄にMaterialが1つ指定されていることを確認します。"
         }
       ],
       "title": "Mesh Renderer"
@@ -225,7 +225,7 @@
         {
           "expected_action": "ADD_BOX_COLLIDER",
           "hint": "検索欄に「Box Collider」と入力すると速く見つかります。追加されるとInspectorにBox Colliderの項目が現れます。",
-          "instruction": "ComponentPracticeを選んだ状態でInspectorの「Add Component」を押し、「Box Collider」を検索して追加します。"
+          "instruction": "ComponentPracticeを選んだ状態でInspectorの「Add Component」（Componentを追加）を押し、「Box Collider」を検索して追加します。"
         }
       ],
       "title": "Componentの追加"
@@ -323,8 +323,8 @@
         },
         {
           "expected_action": "COPY_PASTE_COMPONENT_VALUES",
-          "hint": "「Paste Component as New」は別物で、Componentそのものを追加します。ここではValues（値）の方を使います。",
-          "instruction": "1つのCubeのTransformの歯車メニューから「Copy Component」を選び、もう1つのCubeのTransformの歯車メニューで「Paste Component Values」を選び、値がコピーされることを確認します。"
+          "hint": "「Paste Component as New」（Componentごと追加）は別物で、Componentそのものを追加します。ここではValues（値）の方を使います。",
+          "instruction": "1つのCubeのTransformの歯車メニューから「Copy Component」（Componentをコピー）を選び、もう1つのCubeのTransformの歯車メニューで「Paste Component Values」（値だけを貼り付け）を選び、値がコピーされることを確認します。"
         }
       ],
       "title": "Inspectorの設定"

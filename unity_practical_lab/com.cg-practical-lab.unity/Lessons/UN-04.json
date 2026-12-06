@@ -111,7 +111,7 @@
         {
           "expected_action": "SET_ROTATION_Y",
           "hint": "Scene ViewでCubeの角が斜めを向くようになります。数値入力が確実です。",
-          "instruction": "MoveCubeを選び、TransformのRotationのYを45に設定します。"
+          "instruction": "MoveCubeを選び、TransformのRotation（回転）のYを45に設定します。"
         },
         {
           "expected_action": "TRY_ROTATION_X",
@@ -172,12 +172,12 @@
         {
           "expected_action": "SET_SCALE",
           "hint": "RotationはこのModuleでは変更しません。前Moduleで設定したY=45はそのままで構いません。",
-          "instruction": "MoveCubeのScaleをX=2、Y=1、Z=1に設定し、横に伸びることを確認します。"
+          "instruction": "MoveCubeのScale（大きさの倍率）をX=2、Y=1、Z=1に設定し、横に伸びることを確認します。"
         },
         {
           "expected_action": "NOTE_SCALE_RESET",
           "hint": "ResetはComponentを初期状態に戻す操作です（UN-05-02でも扱います）。",
-          "instruction": "Scaleの値をすべて1に戻す方法として、Transformの歯車メニューにResetがあることを確認します（このModuleでは2、1、1のまま進めて構いません）。"
+          "instruction": "Scaleの値をすべて1に戻す方法として、Transformの歯車メニューにReset（初期状態に戻す）があることを確認します（このModuleでは2、1、1のまま進めて構いません）。"
         }
       ],
       "title": "Scale"
@@ -213,7 +213,7 @@
         {
           "expected_action": "FIND_COORDINATE_TOGGLES",
           "hint": "Scene Viewの左上付近にある「Global」と表示された切り替えが座標系の選択です。",
-          "instruction": "Scene View上部のツール設定で、Pivot／CenterとGlobal／Localの切り替えボタンがあることを確認します。"
+          "instruction": "Scene View上部のツール設定で、Pivot（基準点）／Center（中心）とGlobal（Scene全体の基準）／Local（物自身の基準）の切り替えボタンがあることを確認します。"
         },
         {
           "expected_action": "COMPARE_GLOBAL_LOCAL",

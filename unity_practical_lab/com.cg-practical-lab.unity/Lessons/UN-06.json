@@ -137,7 +137,7 @@
         {
           "expected_action": "MOVE_INSTANCE",
           "hint": "位置のような配置情報はInstanceごとに持てます。一方、Component構成は型と共通です。",
-          "instruction": "2つ目のInstanceのPositionを変更し、1つ目とは独立して動かせることを確認します。"
+          "instruction": "2つ目のInstance（型から生まれた実物）のPositionを変更し、1つ目とは独立して動かせることを確認します。"
         }
       ],
       "title": "Prefab Instance"
@@ -173,7 +173,7 @@
         {
           "expected_action": "OPEN_PREFAB_MODE",
           "hint": "Prefab Modeでは背景が変わり、そのPrefabだけが編集対象になります。終了は画面上部の戻るボタンやSceneタブで戻ります。",
-          "instruction": "ProjectウィンドウでMyCubeのPrefab Assetをダブルクリックし、Prefab Modeが開くことを確認します。"
+          "instruction": "ProjectウィンドウでMyCubeのPrefab Assetをダブルクリックし、Prefab Mode（型だけを編集する専用画面）が開くことを確認します。"
         },
         {
           "expected_action": "EDIT_PREFAB_SCALE",
@@ -219,17 +219,17 @@
         {
           "expected_action": "MAKE_OVERRIDE",
           "hint": "ScaleのようなComponentの値の変更がOverrideの対象です。",
-          "instruction": "SceneのMyCubeのInstanceを1つ選び、TransformのScaleのXを3に変更します。InspectorでScaleの欄が太字（Override状態）になることを確認します。"
+          "instruction": "SceneのMyCubeのInstanceを1つ選び、TransformのScaleのXを3に変更します。InspectorでScaleの欄が太字（Override（上書き変更）状態）になることを確認します。"
         },
         {
           "expected_action": "OPEN_OVERRIDES",
           "hint": "Overridesボタンは、OverrideがあるInstanceを選んだときだけ表示されます。",
-          "instruction": "Inspector上部の「Overrides」ドロップダウンを開き、変更内容の一覧が表示されることを確認します。"
+          "instruction": "Inspector上部の「Overrides」（上書き一覧）ドロップダウンを開き、変更内容の一覧が表示されることを確認します。"
         },
         {
           "expected_action": "REVERT_OVERRIDE",
           "hint": "Applyを選ぶと型へ反映されます。このModuleでは取り消す側（Revert）を体験し、Applyは場所の確認までとします。",
-          "instruction": "一覧から「Revert All」を選び、Scaleが型の値に戻ることを確認します。"
+          "instruction": "一覧から「Revert All」（すべて取り消す）を選び、Scaleが型の値に戻ることを確認します。"
         }
       ],
       "title": "Apply・Revert"
@@ -265,7 +265,7 @@
         {
           "expected_action": "CREATE_VARIANT",
           "hint": "名前は「MyCube Variant」のようになります。そのまま使って構いません。",
-          "instruction": "ProjectウィンドウでMyCubeのPrefab Assetを右クリックし、Create > Prefab Variantを選びます。"
+          "instruction": "ProjectウィンドウでMyCubeのPrefab Assetを右クリックし、Create > Prefab Variant（派生型）を選びます。"
         },
         {
           "expected_action": "EDIT_VARIANT",

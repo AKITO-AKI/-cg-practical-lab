@@ -78,6 +78,23 @@ namespace CG.PracticalLab.Editor
         }
 
         /// <summary>
+        /// Lesson の練習エリアを再構築する（初期状態に戻す）。
+        /// エリア自体（PL_Practice/&lt;Lesson ID&gt;）を削除して作り直すため、
+        /// 中身だけでなくエリアに付いた変更（移動・Component 追加等）も消える。
+        /// エリアが存在しない場合は新規作成する。PL_Practice の外側には触れない。
+        /// 削除・作成は Undo に登録されるので、Ctrl+Z で取り消せる。
+        /// </summary>
+        public static GameObject RebuildLessonArea(string lessonId)
+        {
+            GameObject area = FindLessonArea(lessonId);
+            if (area != null)
+            {
+                Undo.DestroyObjectImmediate(area);
+            }
+            return EnsureLessonArea(lessonId);
+        }
+
+        /// <summary>
         /// Lesson の練習エリアの中身だけをリセットする。
         /// エリア自体と PL_Practice の外側には一切触れない。
         /// エリアが存在しない場合は false を返す。

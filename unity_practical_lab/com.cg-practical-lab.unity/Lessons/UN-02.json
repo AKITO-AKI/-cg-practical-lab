@@ -35,7 +35,7 @@
         {
           "expected_action": "CHECK_PROJECT_FOLDER",
           "hint": "プロジェクトの保存先は、Unity Hubのプロジェクト一覧でパスを確認できます。",
-          "instruction": "OSのエクスプローラー／Finderでプロジェクトの保存先フォルダを開き、Assets／Library／ProjectSettingsのフォルダが実在することを確認します（中身の変更はしません）。"
+          "instruction": "OSのエクスプローラー／Finderでプロジェクトの保存先フォルダを開き、Assets／Library（Unityが自動生成する作業フォルダ）／ProjectSettings（プロジェクトの設定）のフォルダが実在することを確認します（中身の変更はしません）。"
         }
       ],
       "title": "Projectの構造"
@@ -112,17 +112,17 @@
         {
           "expected_action": "CREATE_FOLDER",
           "hint": "名前入力状態になるので、そのまま「Practice」と入力してEnterで確定します。",
-          "instruction": "ProjectウィンドウでAssetsを右クリックし、Create > Folderで「Practice」フォルダを作成します。"
+          "instruction": "ProjectウィンドウでAssetsを右クリックし、Create（作成）> Folder（フォルダ）で「Practice」フォルダを作成します。"
         },
         {
           "expected_action": "RENAME_FOLDER",
           "hint": "選択してF2キーでも名前変更できます。",
-          "instruction": "作成したPracticeフォルダを右クリックしてRenameを選び、「MyPractice」に名前を変更します。"
+          "instruction": "作成したPracticeフォルダを右クリックしてRename（名前変更）を選び、「MyPractice」に名前を変更します。"
         },
         {
           "expected_action": "DELETE_FOLDER",
           "hint": "削除したAssetは元に戻せません。大事なAssetを消す前には必ず中身を確認してください。今回は空フォルダなので問題ありません。",
-          "instruction": "MyPracticeフォルダを選択し、Deleteで削除します（確認ダイアログが出たらDeleteを選びます）。"
+          "instruction": "MyPracticeフォルダを選択し、Deleteで削除します（確認ダイアログが出たらDelete（削除）を選びます）。"
         }
       ],
       "title": "ファイル・フォルダ管理"
@@ -163,12 +163,12 @@
         {
           "expected_action": "VIEW_IMPORT_SETTINGS",
           "hint": "Sceneファイル自体にはImport Settingsは表示されません。画像やモデルなどの「素材系」Assetで表示されるものです。",
-          "instruction": "取り込んだ画像を選び、InspectorにImport Settings（Texture TypeやMax Sizeなど）が表示されることを確認します。"
+          "instruction": "取り込んだ画像を選び、InspectorにImport Settings（取り込み設定。Texture Type（画像の種類）やMax Size（最大サイズ）など）が表示されることを確認します。"
         },
         {
           "expected_action": "CHANGE_AND_APPLY_IMPORT",
           "hint": "Applyを押すまで設定は確定しません。変更→Apply→結果確認が基本の流れです。",
-          "instruction": "Max Sizeの値を1段階変更して「Apply」を押し、再Importが走ることを確認したら、値を元に戻して再度Applyします。"
+          "instruction": "Max Sizeの値を1段階変更して「Apply」（適用）を押し、再Importが走ることを確認したら、値を元に戻して再度Applyします。"
         }
       ],
       "title": "Import Settings"
@@ -204,7 +204,7 @@
         {
           "expected_action": "OPEN_PACKAGE_MANAGER",
           "hint": "開くまで少し時間がかかることがあります。",
-          "instruction": "メニューのWindow > Package Managerを開きます。"
+          "instruction": "メニューのWindow（ウィンドウ）> Package Manager（パッケージ管理）を開きます。"
         },
         {
           "expected_action": "SWITCH_PACKAGE_LIST",
@@ -250,7 +250,7 @@
         {
           "expected_action": "INSTALL_PACKAGE",
           "hint": "導入にはインターネット接続が必要です。オフライン環境では、この手順は流れの確認のみとし、接続できる環境で実施してください。",
-          "instruction": "右下の「Install」を押し、導入が完了するまで待ちます。"
+          "instruction": "右下の「Install」（インストール）を押し、導入が完了するまで待ちます。"
         },
         {
           "expected_action": "VERIFY_PACKAGE_INSTALLED",

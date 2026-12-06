@@ -72,15 +72,25 @@ Lesson / Module の手順をガイドしながら、実際の操作結果を判�
 - 「練習エリアを作成」: Scene 内に練習専用の Root GameObject
   `PL_Practice` と、Lesson 専用の子エリア `PL_Practice/<Lesson ID>` を
   用意します。練習はこの中だけで行い、既存の GameObject には触れません。
-- 「練習エリアをリセット」: その Lesson のエリアの中身だけを初期状態に
-  戻します。エリアの外側は一切変更しません。
-- 作成・リセットは Undo で取り消せます。
+- 「練習エリアを初期状態に戻す」: その Lesson のエリア
+  （`PL_Practice/<Lesson ID>`）を作り直します。エリアの外側は
+  一切変更しません。
+- 「このModuleを初期状態に戻す」（いまやることカード内）: エリアの
+  再構築に加えて手順を最初に戻します。進捗（Clear・試行回数）は
+  消えません。確認ダイアログが出ます。
+- 作成・再構築は Undo で取り消せます。
 
-進捗（未着手 / 進行中 / Clear、試行回数、Clear 日時）は、プロジェクトの
-`Library/CgPracticalLab/progress.json` に保存され、Editor の再起動や
-ドメインリロードをまたいで保持されます（Library フォルダは通常、
-バージョン管理の対象外です）。リセットはウィンドウ上部の
-「進捗をリセット」から行えます。
+進捗（未着手 / 進行中 / Clear、試行回数、Clear 日時）は、ドキュメント内
+`CG_Practical_Lab/progress_unity.json` に保存されます（v0.1.2 で
+プロジェクトの `Library/CgPracticalLab/progress.json` から移行。
+Library を削除しても進捗は残ります）。旧保存先に進捗が残っている場合は
+初回読み込み時に自動で移行し、旧ファイルは `progress.json.migrated` に
+リネームされます。保存のたびに直近3世代のバックアップ
+（`progress_unity.json.bak1`〜`bak3`）を回し、進捗ファイルが壊れていた
+場合は最新バックアップから自動復旧して、ガイド画面にお知らせを表示
+します。進捗のリセットはウィンドウ上部の「進捗をリセット」から
+行えます（直前の進捗はバックアップに残ります）。ガイド画面のヘッダーに
+教材バージョン（v0.1.2）が表示されます。
 
 ## 判定の仕組み
 
@@ -123,7 +133,7 @@ com.cg-practical-lab.unity/
     CG.PracticalLab.Editor.asmdef
     LessonData.cs       データモデル + JSON パーサ（MiniJson）
     LessonLoader.cs     AssetDatabase 経由のデータ読み込み
-    ProgressStore.cs    進捗のローカル JSON 保存（Library/CgPracticalLab/）
+    ProgressStore.cs    進捗のローカル JSON 保存（Documents/CG_Practical_Lab/progress_unity.json。旧 Library 保存先からの移行・3世代バックアップ・破損復旧つき）
     ValidatorEngine.cs  判定エンジン + Scene 検索補助
     PracticeSceneUtility.cs  練習エリア（PL_Practice）の作成・リセット
     StepAutoDetector.cs      手順の自動検知（選択・作成・再生・保存等）
@@ -154,3 +164,9 @@ com.cg-practical-lab.unity/
   （0エラー / 0警告）まで検証済みで、実機での描画・検知の実挙動は
   未検証です。特に自動検知の誤検知・未検知がないか、最初の3 Module を
   通しで確認してください。
+- v0.1.2 の進捗保存先移行（Library → ドキュメント）・3世代バックアップ・
+  破損復旧・Module 単位の初期状態リセット・バージョン表示は、
+  スタブコンパイルと保存ロジックの実行ハーネス（移行・回転・復旧の
+  シナリオ）で検証済みです。実機では、旧保存先に進捗がある状態での
+  起動（自動移行とお知らせ表示）、Library 削除後も進捗が残ること、
+  「このModuleを初期状態に戻す」で進捗が消えないことを確認してください。

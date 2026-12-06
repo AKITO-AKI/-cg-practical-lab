@@ -14,7 +14,11 @@
 // 達成条件チェックリスト（常時表示）: 条件ごとの状態マーカー
 // （［合格］［未達成］［要確認］［未確認］）
 // 目標・解説・全手順・注意事項は折りたたみ（Foldout）
-// 練習環境: PL_Practice 配下の Lesson 専用エリアの作成・リセット
+// 練習環境: PL_Practice 配下の Lesson 専用エリアの作成・再構築
+// （「このModuleを初期状態に戻す」はエリアを再構築し、手順を最初に戻す。
+// 進捗（Clear・試行回数）は消さない）
+// ヘッダーに教材バージョン（ProgressStore.LabVersion）を表示する。
+// 進捗の移行・復旧が起きた場合はヘッダーにお知らせを表示する。
 // 手順の進行:
 // StepAutoDetector が選択変更等から手順完了を自動検知し、
 // 手順に✓を付けて次の手順へ進める。検知できない手順は
@@ -412,12 +416,18 @@ private void DrawStartScreen()
 {
 EditorGUILayout.BeginVertical(EditorStyles.helpBox);
 EditorGUILayout.LabelField(
-"CG PRACTICAL LAB — Unity編へようこそ", EditorStyles.boldLabel);
+"CG PRACTICAL LAB — Unity編へようこそ（" + ProgressStore.LabVersion + "）",
+EditorStyles.boldLabel);
 EditorGUILayout.LabelField(
 "この教材は、Unityを実際に操作しながらCGとゲーム制作の基礎を学ぶ"
 + "チュートリアルです。ガイドの指示どおりに操作し、結果をその場で"
 + "確認しながら進めます。進捗はこのPCの中だけに保存されます。",
 EditorStyles.wordWrappedLabel);
+EditorGUILayout.LabelField(
+"進捗の保存先: ドキュメント内 CG_Practical_Lab/progress_unity.json"
++ "（プロジェクトの Library を消しても進捗は残ります）。",
+EditorStyles.wordWrappedLabel);
+DrawLoadNotice();
 EditorGUILayout.Space();
 EditorGUILayout.LabelField("進め方は3ステップです", EditorStyles.boldLabel);
 EditorGUILayout.LabelField(
@@ -476,10 +486,30 @@ return null;
 return lesson.Modules[0];
 }
 
+/// <summary>進捗の移行・復旧のお知らせ（起きた場合のみ表示）。</summary>
+private void DrawLoadNotice()
+{
+string notice = ProgressStore.LastLoadNotice;
+if (string.IsNullOrEmpty(notice))
+{
+return;
+}
+EditorGUILayout.BeginHorizontal();
+EditorGUILayout.LabelField(
+"お知らせ: " + notice, EditorStyles.wordWrappedLabel);
+if (GUILayout.Button("閉じる", GUILayout.Width(60)))
+{
+ProgressStore.ClearLastLoadNotice();
+}
+EditorGUILayout.EndHorizontal();
+}
+
 private void DrawHeader()
 {
 EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-EditorGUILayout.LabelField("CG PRACTICAL LAB", EditorStyles.boldLabel);
+EditorGUILayout.LabelField(
+"CG PRACTICAL LAB（" + ProgressStore.LabVersion + "）", EditorStyles.boldLabel);
+DrawLoadNotice();
 int total = 0;
 int cleared = 0;
 if (_allLessons!= null)
@@ -532,7 +562,8 @@ if (GUILayout.Button("進捗をリセット", GUILayout.Width(110)))
 {
 if (EditorUtility.DisplayDialog(
 "進捗のリセット",
-"全ての学習進捗を初期化します。よろしいですか？",
+"全ての学習進捗を初期化します。よろしいですか？\n"
++ "（直前の進捗はバックアップファイルに残ります）",
 "リセットする", "キャンセル"))
 {
 ProgressStore.ResetAll();
@@ -665,11 +696,66 @@ EditorGUILayout.LabelField(
 EditorGUILayout.LabelField(
 "進め方: 手順を操作する →「確認する」→「次の手順へ」／「次のModuleへ」",
 EditorStyles.wordWrappedLabel);
+if (!string.IsNullOrEmpty(_stepNotice))
+{
+EditorGUILayout.LabelField(_stepNotice, BoldWrapStyle);
+}
 if (GUILayout.Button("このModuleを始める", GUILayout.Height(36)))
 {
 StartModule(module);
 }
+DrawModuleResetButton(module);
+EditorGUILayout.LabelField(
+"練習エリアが散らかったときは「初期状態に戻す」で作り直せます"
++ "（進捗は消えません）。",
+EditorStyles.miniLabel);
 EditorGUILayout.EndVertical();
+}
+
+/// <summary>
+/// 現在の Module の練習エリアを再構築するボタン。
+/// 進捗（Clear・試行回数）は消さず、手順だけ最初に戻す。
+/// </summary>
+private void DrawModuleResetButton(ModuleData module)
+{
+if (!GUILayout.Button("このModuleを初期状態に戻す", GUILayout.Height(24)))
+{
+return;
+}
+if (EditorUtility.DisplayDialog(
+"Moduleを初期状態に戻す",
+module.Id + "「" + module.Title + "」の練習エリア（"
++ PracticeSceneUtility.RootName + " / " + _currentLesson.LessonId
++ "）を作り直し、手順を最初に戻します。\n"
++ "エリアの中の物は削除されますが、進捗（Clear・試行回数）は消えません。\n"
++ "（Ctrl+Zで取り消せます）",
+"初期状態に戻す", "キャンセル"))
+{
+RebuildCurrentModuleArea(module);
+}
+}
+
+private void RebuildCurrentModuleArea(ModuleData module)
+{
+GameObject area = PracticeSceneUtility.RebuildLessonArea(
+_currentLesson.LessonId);
+Selection.activeGameObject = area;
+EditorGUIUtility.PingObject(area);
+_lastResult = null;
+ResetStepState();
+if (IsStarted(module))
+{
+ActivateStep(0);
+_stepNotice = "練習エリアを初期状態に戻しました。手順1から進めてください"
++ "（進捗はそのままです）。";
+}
+else
+{
+_stepNotice = "練習エリアを初期状態に戻しました。"
++ "「このModuleを始める」を押して手順1から進めてください"
++ "（進捗はそのままです）。";
+}
+Repaint();
 }
 
 private void DrawNowCard(ModuleData module)
@@ -704,7 +790,7 @@ EditorGUILayout.LabelField(step.Instruction, StepStyle);
 if (!string.IsNullOrEmpty(step.Location))
 {
 EditorGUILayout.LabelField(
-"", EditorStyles.wordWrappedLabel);
+"操作場所: " + step.Location, EditorStyles.wordWrappedLabel);
 }
 string howToTell =!string.IsNullOrEmpty(detection.HowToTell)
 ? detection.HowToTell
@@ -802,6 +888,11 @@ _stepNotice = "最初からやり直します。手順1から進めてくださ�
 Repaint();
 }
 EditorGUILayout.EndHorizontal();
+DrawModuleResetButton(module);
+EditorGUILayout.LabelField(
+"「やり直す」は進捗を進行中に戻します。"
++ "「初期状態に戻す」は練習エリアだけを作り直し、進捗は変えません。",
+EditorStyles.miniLabel);
 
 DrawNextButton(module, cleared);
 EditorGUILayout.LabelField(
@@ -1152,7 +1243,9 @@ EditorGUILayout.LabelField("練習環境", EditorStyles.boldLabel);
 EditorGUILayout.LabelField(
 "練習は「" + PracticeSceneUtility.RootName + " / "
 + _currentLesson.LessonId
-+ "」の中だけで行います。既存の GameObject には触れません。",
++ "」の中だけで行います。既存の GameObject には触れません。"
++ "「このModuleを初期状態に戻す」（いまやることカード内）は、"
++ "エリアの再構築に加えて手順も最初に戻します。",
 EditorStyles.wordWrappedLabel);
 EditorGUILayout.BeginHorizontal();
 if (GUILayout.Button("練習エリアを作成", GUILayout.Width(130)))
@@ -1165,16 +1258,21 @@ EditorGUIUtility.PingObject(area);
 using (new EditorGUI.DisabledScope(
 PracticeSceneUtility.FindLessonArea(_currentLesson.LessonId) == null))
 {
-if (GUILayout.Button("練習エリアをリセット", GUILayout.Width(150)))
+if (GUILayout.Button("練習エリアを初期状態に戻す", GUILayout.Width(180)))
 {
 if (EditorUtility.DisplayDialog(
-"練習エリアのリセット",
+"練習エリアを初期状態に戻す",
 "「" + PracticeSceneUtility.RootName + " / "
 + _currentLesson.LessonId
-+ "」の中身だけを初期状態に戻します。よろしいですか？",
-"リセットする", "キャンセル"))
++ "」を作り直します。エリアの中の物は削除されますが、"
++ "進捗（Clear・試行回数）は消えません。よろしいですか？\n"
++ "（Ctrl+Zで取り消せます）",
+"初期状態に戻す", "キャンセル"))
 {
-PracticeSceneUtility.ResetLessonArea(_currentLesson.LessonId);
+GameObject area = PracticeSceneUtility.RebuildLessonArea(
+_currentLesson.LessonId);
+Selection.activeGameObject = area;
+EditorGUIUtility.PingObject(area);
 }
 }
 }

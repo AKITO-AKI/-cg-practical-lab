@@ -30,12 +30,12 @@
         {
           "expected_action": "LOCATE_MAIN_WINDOWS",
           "hint": "初期レイアウトでは、中央がScene、その近くにGameタブ、左にHierarchy、右にInspector、下にProjectとConsoleのタブがあります。",
-          "instruction": "Editor画面全体を見渡し、Scene／Game／Hierarchy／Inspector／Project／Consoleの各ウィンドウがどこにあるかを確認します。"
+          "instruction": "Editor画面全体を見渡し、Scene（編集画面）／Game（ゲーム画面）／Hierarchy（物の一覧）／Inspector（設定画面）／Project（素材の一覧）／Console（メッセージ表示）の各ウィンドウがどこにあるかを確認します。"
         },
         {
           "expected_action": "OPEN_WINDOW_MENU",
           "hint": "ウィンドウを閉じてしまった場合も、このWindowメニューから開き直せます。",
-          "instruction": "メニューのWindowを開き、ウィンドウの一覧がここから開けることを確認します（ここでは開くだけで構いません）。"
+          "instruction": "メニューのWindow（ウィンドウ）を開き、ウィンドウの一覧がここから開けることを確認します（ここでは開くだけで構いません）。"
         }
       ],
       "title": "Editor画面の構成"
@@ -72,7 +72,7 @@
         {
           "expected_action": "NAVIGATE_SCENE_VIEW",
           "hint": "Alt＋左ドラッグでも回転できます。トラックパッドでは2本指操作でも代用できます。",
-          "instruction": "Scene Viewの中で、右ドラッグで視点回転、マウスホイールでズーム、中ドラッグ（ホイール押し込み）でパン移動を試します。"
+          "instruction": "Scene View（編集用の3D画面）の中で、右ドラッグで視点回転、マウスホイールでズーム、中ドラッグ（ホイール押し込み）でパン移動を試します。"
         },
         {
           "expected_action": "FOCUS_OBJECT",
@@ -118,7 +118,7 @@
         {
           "expected_action": "OPEN_GAME_VIEW",
           "hint": "Sceneタブの隣にGameタブがあります。表示が真っ暗な場合は、Cameraの向きやLightの有無が原因のことがあります。",
-          "instruction": "Gameタブをクリックし、Main Cameraを通した映像が表示されることを確認します。"
+          "instruction": "Game（ゲーム画面）タブをクリックし、Main Cameraを通した映像が表示されることを確認します。"
         },
         {
           "expected_action": "LINK_CAMERA_AND_GAMEVIEW",
@@ -200,12 +200,12 @@
         {
           "expected_action": "VIEW_COMPONENTS_IN_INSPECTOR",
           "hint": "各Componentの名前の横にあるチェックボックスは、有効／無効の切り替えです。",
-          "instruction": "HierarchyでMain Cameraを選び、InspectorにCameraやTransformなどのComponentが並ぶことを確認します。"
+          "instruction": "HierarchyでMain Cameraを選び、InspectorにCameraやTransform（位置・回転・大きさ）などのComponent（部品）が並ぶことを確認します。"
         },
         {
           "expected_action": "EDIT_VALUE_IN_INSPECTOR",
           "hint": "数値欄はドラッグでも変更できます。間違えたらCtrl+Zで戻せるので、恐れず触ってみてください。",
-          "instruction": "TransformのPositionの数値を1つ変更し、Scene Viewの表示が連動することを確認したら、Ctrl+Zで元に戻します。"
+          "instruction": "TransformのPosition（位置）の数値を1つ変更し、Scene Viewの表示が連動することを確認したら、Ctrl+Zで元に戻します。"
         }
       ],
       "title": "Inspector"
@@ -246,7 +246,7 @@
         {
           "expected_action": "OPEN_CREATE_MENU",
           "hint": "Assetの作成・名前変更・削除は、原則このProjectウィンドウの中で行います。OSのエクスプローラーで直接動かすと不整合の原因になります。",
-          "instruction": "Projectウィンドウ内で右クリックし、Createメニューから作れるもの（Folder、C# Scriptなど）の一覧を確認します（ここでは開くだけで構いません）。"
+          "instruction": "Projectウィンドウ内で右クリックし、Create（新規作成）メニューから作れるもの（Folder（フォルダ）、C# Scriptなど）の一覧を確認します（ここでは開くだけで構いません）。"
         }
       ],
       "title": "Project"
@@ -281,7 +281,7 @@
       "steps": [
         {
           "expected_action": "OPEN_CONSOLE",
-          "hint": "Projectウィンドウと同じ段にタブとして並んでいます。見当たらない場合はWindow > General > Consoleから開けます。",
+          "hint": "Projectウィンドウと同じ段にタブとして並んでいます。見当たらない場合はWindow（ウィンドウ）> General（一般）> Consoleから開けます。",
           "instruction": "Consoleタブを開き、現在表示されているメッセージの有無と色を確認します。"
         },
         {
@@ -328,7 +328,7 @@
         {
           "expected_action": "RESET_LAYOUT",
           "hint": "Unity 6では右上のレイアウト名のドロップダウンから選べます（2022 LTSでは右上の「Layout」から同様に選べます）。カスタム配置は同じ場所から保存もできます。",
-          "instruction": "画面右上のレイアウト選択から「Default」を選び、配置が初期状態に戻ることを確認します。"
+          "instruction": "画面右上のレイアウト選択から「Default」（初期配置）を選び、配置が初期状態に戻ることを確認します。"
         }
       ],
       "title": "ウィンドウの配置変更"

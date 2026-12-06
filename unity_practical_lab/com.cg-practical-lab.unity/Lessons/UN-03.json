@@ -79,7 +79,7 @@
         {
           "expected_action": "CREATE_NEW_SCENE",
           "hint": "Unity 6と2022 LTSでダイアログの見た目は少し異なりますが、「New Scene→テンプレート選択→Create」の流れは共通です。",
-          "instruction": "File > New Sceneを開き、テンプレート（3D向けのもの）を選んで「Create」を押します。保存を促すダイアログが出たら、現在のSceneを保存してから進みます。"
+          "instruction": "File（ファイル）> New Scene（新規Scene）を開き、テンプレート（3D向けのもの）を選んで「Create」（作成）を押します。保存を促すダイアログが出たら、現在のSceneを保存してから進みます。"
         },
         {
           "expected_action": "SAVE_SCENE_AS_PRACTICE",
@@ -165,12 +165,12 @@
         {
           "expected_action": "CREATE_EMPTY_GAMEOBJECT",
           "hint": "名前は「GameObject」という初期名で追加されます。",
-          "instruction": "メニューのGameObject > Create Emptyを選び、空のGameObjectがHierarchyに追加されることを確認します。"
+          "instruction": "メニューのGameObject > Create Empty（空のGameObjectを作成）を選び、空のGameObjectがHierarchyに追加されることを確認します。"
         },
         {
           "expected_action": "INSPECT_AND_DELETE_EMPTY",
           "hint": "空でもTransform（位置情報）だけは必ず付いています。これがGameObjectの最小構成です。",
-          "instruction": "追加したGameObjectを選び、InspectorにTransformだけが表示されることを確認したら、そのGameObjectを削除します（右クリック→Delete）。"
+          "instruction": "追加したGameObjectを選び、InspectorにTransformだけが表示されることを確認したら、そのGameObjectを削除します（右クリック→Delete（削除））。"
         }
       ],
       "title": "GameObject"
@@ -222,12 +222,12 @@
         {
           "expected_action": "ADD_CUBE",
           "hint": "Hierarchyで右クリック→3D Object > Cubeでも追加できます。",
-          "instruction": "GameObject > 3D Object > Cubeを選び、Cubeを追加します。"
+          "instruction": "GameObject > 3D Object（3Dの物）> Cube（立方体）を選び、Cubeを追加します。"
         },
         {
           "expected_action": "ADD_SPHERE_AND_MOVE",
           "hint": "PositionはInspectorのTransformで数値を入れるか、Scene Viewで移動ツール（W）を使って動かします。",
-          "instruction": "同じ手順でGameObject > 3D Object > Sphereを追加し、TransformのPositionを変更してCubeと重ならない位置へ動かします。"
+          "instruction": "同じ手順でGameObject > 3D Object > Sphere（球）を追加し、TransformのPositionを変更してCubeと重ならない位置へ動かします。"
         }
       ],
       "title": "Primitiveの追加"
@@ -387,7 +387,7 @@
       "steps": [
         {
           "expected_action": "SUMMARY_ADD_PRIMITIVES",
-          "hint": "CylinderはGameObject > 3D Object > Cylinderから追加できます。既に同名の物がある場合は、追加分を対象に名前を付け直してください。",
+          "hint": "Cylinder（円柱）はGameObject > 3D Object > Cylinderから追加できます。既に同名の物がある場合は、追加分を対象に名前を付け直してください。",
           "instruction": "PracticeSceneを開き（Scenesフォルダのファイルをダブルクリック）、CubeとSphereとCylinderを1つずつ追加します。"
         },
         {
