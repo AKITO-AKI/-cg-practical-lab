@@ -2,64 +2,66 @@
 
 初心者向けCG教材システム。Blender / Unity / After Effects を、実際のソフトを操作しながら学ぶインタラクティブ教材です。
 
+## ダウンロード（学習者・デモプレイの方へ）
+
+**配布用パッケージは Google Drive のリリース ZIP です：**
+`CG_PRACTICAL_LAB_v0.1.2_リリース一式.zip`
+（Drive「01_CG・映像」フォルダ内の「CG_PRACTICAL_LAB_v0.1.2_デモプレイ配布」フォルダ）
+
+1. zip をダウンロードして**展開**する
+2. 展開したフォルダの `00_はじめに.md` を開く
+3. Windows は `05_DesktopApp/CGPracticalLab.exe`、macOS は `installers/macos_setup.command` でセットアップする
+4. デモプレイの方は `07_デモプレイ記録シート.md` の課題を実施する
+
+このリポジトリは**ソースコード置き場**です。GitHub から ZIP で
+ダウンロードしても配布用パッケージ（Blender アドオン ZIP、
+Unity パッケージ .tgz、デスクトップアプリ exe）は含まれません
+（バイナリは Drive で配布する運用のため）。
+学習・デモプレイには必ず Drive のリリース ZIP を使ってください。
+
+## 概要
+
 - カリキュラム：全 **99 Lessons / 888 学習単位**（番号付きModule 789 + Summary 99）
   - Blender BL-00〜32（33 Lessons）
   - Unity UN-00〜36（37 Lessons）
   - After Effects AE-00〜28（29 Lessons）
 - 各Moduleに学習目標・操作手順・Clear条件・判定方式（STATE / PROPERTY / STRUCTURE / VISUAL / MANUAL）・ヒント・注意事項を定義
 - 学習者側にAI・API・ネット接続を要求しない設計
+- 進捗は書類フォルダ `Documents/CG_Practical_Lab/` に保存
+  （Blender：`progress_blender.json`、Unity：`progress_unity.json`、AE：`progress.json`。旧保存先からは自動移行）
 
 ## 製品構成
 
 | ディレクトリ | 内容 |
 |---|---|
-| `blender_practical_lab/` | Blenderアドオン（Python / Blender 4.5 LTS） |
-| `unity_practical_lab/` | Unity Editor拡張（C# / UPMパッケージ `com.cg-practical-lab.unity`。バージョンは下記「現状」参照） |
-| `aftereffects_practical_lab/` | After Effects ScriptUIパネル（ExtendScript / AE 2024・2025想定、`panel/CG_Practical_Lab.jsx`） |
+| `blender_practical_lab/` | Blenderアドオン（Python / Blender 5.3対象） |
+| `unity_practical_lab/` | Unity Editor拡張（C# / UPMパッケージ `com.cg-practical-lab.unity` / Unity 6.3 LTS対象） |
+| `aftereffects_practical_lab/` | After Effects ScriptUIパネル（ExtendScript / AE 2024以降想定、`panel/CG_Practical_Lab.jsx`） |
 | `hub_app/` | 統合アプリ（ゼロビルドのローカルWebアプリ。ダッシュボード・カリキュラム閲覧・3領域の進捗統合。`index.html` をブラウザで開くだけで動作） |
-| `desktop_app/` | Windows デスクトップアプリ（.NET 8 WinForms、単一ファイル `CGPracticalLab.exe`。セットアップ・進捗ダッシュボード・カリキュラム閲覧を統合し、リリースの表側になる。スクリプト版インストーラーは予備に降格） |
+| `desktop_app/` | Windows デスクトップアプリ（.NET 8 WinForms、単一ファイル `CGPracticalLab.exe`。セットアップ・進捗ダッシュボード・カリキュラム閲覧を統合。Windows の正規ルート） |
 | `setup/` | セットアップガイド（`SETUP.md`）と実機検証チェックリスト（`REAL_MACHINE_CHECKLIST.md`） |
-| `release/CG_PRACTICAL_LAB_v0.1/` | 配布用リリースパッケージ。入口は `00_はじめに.md`。Windows 用デスクトップアプリ（`05_DesktopApp/CGPracticalLab.exe`、正規ルート）、ダブルクリックで導入できるインストーラー（`installers/macos_setup.command` / Windows は `windows_setup.bat`＋本体 `windows_setup.ps1`、予備）、Blender アドオン ZIP、Unity パッケージ（.tgz＋フォルダ版）、AE パネル、統合アプリを同梱 |
+| `release/` | リリース用ステージング（テキストのみ。詳細は `release/README.md`）。配布用 ZIP は Drive で配布 |
 | `tools/` | カリキュラム変換・統合データ生成ツール |
 | `docs/` | ロードマップ等のドキュメント |
 
-導入手順は `setup/SETUP.md` に一本化しています。
-3 ホストの進捗ファイル（progress.json）は
-`lessons → modules` のネスト形式で統一されています
-（AE の旧フラット形式は読み込み時に自動移行）。
+カリキュラム確定文書（統合マスター最終版v3）と製品の全体説明
+（`CG_PRACTICAL_LAB_全容ドキュメント.md`）は Google Drive に保管しています（01_CG・映像 フォルダ）。
 
-カリキュラム確定文書（統合マスター最終版v3）は Google Drive に保管しています（01_CG・映像 フォルダ）。
+## 現状（2026-12-06、v0.1.2 リリース）
 
-## 現状（2026-12-05、プロダクト仮完成）
-
+- **現行バージョン：v0.1.2**（デスクトップアプリ／Blenderアドオン／Unityパッケージ／AEパネル共通表示）
 - フェーズ 1〜6（Blender実装 / Unity実装 / After Effects実装 /
-  統合アプリ作成 / 環境構築 / 通し統合）が完了し、**仮完成**の状態
-- 機械検証は全スイート通過: Blender スタブテスト 54 件、
-  AE ロジックテスト 35 件、統合アプリ スモークテスト 9 件、
-  カリキュラム整合性監査（99 Lessons / 番号付き 789 +
-  Summary 99 + 補足演習 10 = 898 Module、ID の全域一意性・
-  カタログ整合・前提参照を検証、問題 0 件）
-- **リリース v0.1 を作成**（`release/CG_PRACTICAL_LAB_v0.1/`）:
-  ダブルクリックで導入できるインストーラー（macOS / Windows）と
-  各ホスト用パッケージを同梱。導入導線はこれが正規ルートで、
-  手動手順はフォールバック。インストーラーは Linux サンドボックスで
-  ドライラン検証済み（スタブ Blender + 偽アプリ配置で4ステップ
-  完了・再実行の冪等性・未導入時の graceful スキップを確認）
-- **Windows デスクトップアプリを作成**（`desktop_app/`）:
-  セットアップ＋進捗ダッシュボード＋カリキュラム閲覧を
-  単一ファイル `CGPracticalLab.exe`（自己完結型、約68.5 MiB）に
-  統合し、リリースの `05_DesktopApp/` に同梱。Windows の正規ルートは
-  このアプリになり、スクリプト版インストーラーは予備に降格。
-  ビルドは 0 エラー / 0 ワーニング、Core ロジックの検証ハーネス
-  40 件全 PASS。WinForms の実機起動は未検証（下記チェックリスト）
-- 残るのは **実機検証**（`setup/REAL_MACHINE_CHECKLIST.md`。
-  作成環境に各ホスト本体が無いため未実施。インストーラーの
-  macOS 実機実行とデスクトップアプリの Windows 実機初回起動が
-  最優先項目）→ デモプレイ →
-  フィードバック → ブラッシュアップ
-- Unity の対象バージョンは **Unity 6.3 LTS で確定**
-  （2026-12-05 本人決定。コードは 6.3 / 2022.3 両対応の API のみ
-  使用しているが、対象・実機検証は 6.3 LTS）
+  統合アプリ作成 / 環境構築 / 通し統合）が完了し、デモプレイ第1〜2回の
+  フィードバック対応（初心者向け導線の再設計、OneDrive 対策、
+  日本語UIでの名前非依存判定、進捗の Documents 統一、
+  解答リプレイ検証による手順の事実誤り修正）を反映済み
+- 機械検証：Blender テスト 311 件＋解答リプレイ検証 307/318 モジュール、
+  AE テスト 128 件、デスクトップアプリ テスト 109 件、Unity スタブビルド 0 エラー
+- 自動判定率（条件ベース実測）：Blender 11.4% / Unity 15.0% / AE 46.6%
+  （Blender・Unity の自動判定拡大が次の改善テーマ）
+- 残るのは **デモプレイ第3回**（実機での初回導線確認）→
+  フィードバック → ブラッシュアップ → 情報デザイン部へ寄贈
+- 対象バージョン：Blender 5.3 / Unity 6.3 LTS / After Effects 2024 以降
 
 ## ロードマップ
 
@@ -69,7 +71,7 @@
 4. 統合アプリ作成 ✅
 5. 環境構築 ✅
 6. 通し統合（プロダクト仮完成）✅
-7. デモプレイ
+7. デモプレイ（第3回実施中）
 8. フィードバック
 9. ブラッシュアップ → 情報デザイン部へ寄贈
 

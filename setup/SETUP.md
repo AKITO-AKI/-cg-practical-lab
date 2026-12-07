@@ -98,9 +98,10 @@ PC 内のローカル JSON に保存されます。
 
 取り込み後、メニュー **Window > PRACTICAL LAB** からウィンドウを開く。
 
-- 進捗ファイル: プロジェクト内 `Library/CgPracticalLab/progress.json`
-  （Library はバージョン管理対象外。プロジェクトを移すと進捗は
-  引き継がれない点に注意）
+- 進捗ファイル: `Documents/CG_Practical_Lab/progress_unity.json`
+  （v0.1.2 以降。プロジェクトの Library を消しても進捗は残ります。
+  旧保存先のプロジェクト内 `Library/CgPracticalLab/progress.json` に
+  進捗が残っている場合は、Unity を開いたときに自動で移行されます）
 
 ### 3.3 After Effects 編（ScriptUI パネル）
 
@@ -126,7 +127,8 @@ PC 内のローカル JSON に保存されます。
 ### 3.4 統合アプリ（hub_app）
 
 1. `hub_app/index.html` をブラウザで開く（ダブルクリックでよい）。
-2. 「進捗を取り込む」で各ホストの progress.json を選ぶ
+2. 「進捗を取り込む」で各ホストの進捗ファイル（Unity は
+   `progress_unity.json`）を選ぶ
    （まとめてドラッグ＆ドロップでも可。領域は自動判定される）。
 3. 統合した進捗はブラウザの localStorage に保存され、次回も残る。
    「統合した進捗を JSON で書き出す」で持ち運びもできる。
@@ -167,7 +169,7 @@ files/
 | Blender アドオン | Blender のアドオンフォルダ（Install で自動配置） |
 | Blender 進捗 | Blender ユーザーフォルダ内 `cg_practical_lab/progress.json` |
 | Unity パッケージ | 学習用プロジェクトの `Packages/com.cg-practical-lab.unity/` |
-| Unity 進捗 | 同プロジェクトの `Library/CgPracticalLab/progress.json` |
+| Unity 進捗 | `Documents/CG_Practical_Lab/progress_unity.json`（旧保存先はプロジェクト内 `Library/CgPracticalLab/progress.json`） |
 | AE パネル + Lessons | AE の `Scripts/ScriptUI Panels/` |
 | AE 進捗 | `Documents/CG_Practical_Lab/progress.json` |
 | 統合アプリ | 任意の場所（`hub_app/index.html` をブラウザで開く） |
@@ -184,14 +186,14 @@ files/
 - [ ] **Unity**: Window > PRACTICAL LAB が開き、Lesson 一覧
       （37 件）が表示される
 - [ ] **Unity**: UN-00-01 を Clear できる
-- [ ] **Unity**: プロジェクトの `Library/CgPracticalLab/progress.json`
+- [ ] **Unity**: ドキュメント内 `CG_Practical_Lab/progress_unity.json`
       が作成されている
 - [ ] **After Effects**: ウィンドウ メニューからパネルが開き、
       Lesson 一覧（29 件）が表示される
 - [ ] **After Effects**: AE-00-01 を Clear できる
 - [ ] **After Effects**: `Documents/CG_Practical_Lab/progress.json`
       が作成され、ネスト形式（`lessons` キー）で記録されている
-- [ ] **統合アプリ**: 3 つの progress.json を取り込むと、
+- [ ] **統合アプリ**: 3 つの進捗ファイルを取り込むと、
       ダッシュボードに 3 領域ぶんの Clear が反映される
 
 実機ならではの詳細確認項目は `REAL_MACHINE_CHECKLIST.md` に

@@ -136,11 +136,20 @@
 - [ ] 変換分の自動判定 3 件が実機で動く:
       UN-10-07（ReflectionProbe 存在）、UN-30-04
       （SpriteRenderer 存在）、UN-31-01（Rigidbody2D 存在）
-- [ ] 練習エリア（PL_Practice）の作成・リセットが動き、
+- [ ] 練習エリア（PL_Practice）の作成・初期状態への再構築が動き、
       Undo で取り消せる
+- [ ] 「このModuleを初期状態に戻す」でエリアが再構築され、手順が
+      最初に戻る一方、進捗（Clear・試行回数）が消えない
+- [ ] ガイド画面のヘッダーにバージョン（v0.1.2）が表示される
 - [ ] ドメインリロード・Editor 再起動をまたいで進捗が保持される
-- [ ] `Library/CgPracticalLab/progress.json` がネスト形式で
-      書かれている
+- [ ] `Documents/CG_Practical_Lab/progress_unity.json` がネスト形式で
+      書かれている（schema_version つき）
+- [ ] 旧保存先 `Library/CgPracticalLab/progress.json` に進捗がある
+      状態で起動すると、新保存先へ自動移行され、旧ファイルが
+      `progress.json.migrated` になり、ガイドにお知らせが出る
+- [ ] プロジェクトの Library を削除しても進捗が残る
+- [ ] 進捗ファイルを壊した状態で起動すると、バックアップ
+      （progress_unity.json.bak1）から復旧し、お知らせが出る
 
 ## After Effects（2024 / 2025 実機）
 
