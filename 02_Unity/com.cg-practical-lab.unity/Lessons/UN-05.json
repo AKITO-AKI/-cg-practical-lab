@@ -1,0 +1,456 @@
+{
+  "lesson_id": "UN-05",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Componentの役割を自分の言葉で説明できる",
+            "Cubeに付いているComponentを3つ挙げられる"
+          ],
+          "description": "Componentの役割を理解した",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 5,
+      "explanation": "GameObject自体は「入れ物」で、実際の性質や機能はComponentが担当します。見た目を作る部品、光を出す部品、音を鳴らす部品など、必要な部品を組み合わせてGameObjectの役割を作ります。",
+      "id": "UN-05-01",
+      "lesson_id": "UN-05",
+      "notes": "「GameObject＝物、Component＝その物の性質と機能」という対応は、UN-00-02で触れた土台の実践編です。",
+      "objective": "ComponentがGameObjectに性質や機能を与える部品であることを理解する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "LIST_COMPONENTS",
+          "hint": "Cubeには最初から複数のComponentが付いています。1つのGameObjectに部品が集まっている様子を見てください。",
+          "instruction": "HierarchyでCubeを1つ選び、Inspectorに並ぶComponent（Transform、Mesh Filter（形の指定）、Mesh Renderer（描画）、Box Collider（当たり判定）など）の名前を上から確認します。"
+        },
+        {
+          "expected_action": "FIND_COMPONENT_CONTROLS",
+          "hint": "ここでは操作せず、場所の確認だけ行います。実際の追加・削除は後のModuleで行います。",
+          "instruction": "Component名の横のチェックボックスや歯車メニューが、各Componentに対する操作の入口であることを確認します。"
+        }
+      ],
+      "title": "Componentとは"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Transformが削除できない必須Componentだと説明できる",
+            "Resetで初期値に戻せることを確認した"
+          ],
+          "description": "Transformの特殊な位置づけを理解した",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 5,
+      "explanation": "Transformは特別なComponentで、全てのGameObjectに必ず1つ付いていて、削除できません。UN-04で操作したPosition／Rotation／Scaleは、このTransform Componentの値です。",
+      "id": "UN-05-02",
+      "lesson_id": "UN-05",
+      "notes": "Transformが無いGameObjectは存在しません。「位置を持たない物は置けない」というUnityの決まりです。",
+      "objective": "Transformが全GameObjectに必須のComponentであり、位置・回転・大きさを担うことを理解する。",
+      "prerequisites": [
+        "UN-05-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "CHECK_TRANSFORM_NOT_REMOVABLE",
+          "hint": "他のComponentの歯車メニューと見比べてください。Transformだけ扱いが異なります。",
+          "instruction": "CubeのInspectorでTransformを確認し、歯車メニューに「Remove Component」（Componentを削除）が無い（選べない）ことを確認します。"
+        },
+        {
+          "expected_action": "RESET_TRANSFORM",
+          "hint": "ResetはComponent単位で初期状態に戻す操作です。間違えて触ったときの復旧手段として覚えてください。",
+          "instruction": "Transformの歯車メニューからResetを選び、Position／Rotation／Scaleが初期値に戻ることを確認します。"
+        }
+      ],
+      "title": "Transform Component"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "check": "component_exists",
+          "component": "MeshFilter",
+          "description": "ShapeCubeにMesh Filterが付いている",
+          "name_pattern": "^ShapeCube$",
+          "operator": ">=",
+          "type": "STRUCTURE",
+          "value": 1
+        },
+        {
+          "checklist": [
+            "Mesh Filterが形を決めると説明できる",
+            "Meshを差し替えて形が変わることを確認した"
+          ],
+          "description": "Mesh Filterの役割を確認できた",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "Mesh Filterは、GameObjectがどの形（Mesh）を表示するかを持っているComponentです。Cubeなら立方体のMesh、Sphereなら球のMeshが入っています。形そのものの指定はMesh Filter、描画の担当は次のModuleのMesh Rendererです。",
+      "id": "UN-05-03",
+      "lesson_id": "UN-05",
+      "notes": "MeshはAssetとして存在し、Mesh Filterは「どのMeshを使うか」の参照を持っているだけです。元のMeshデータを書き換えているわけではありません。",
+      "objective": "Mesh FilterがGameObjectの「形（Mesh）」を決めるComponentであることを理解する。",
+      "prerequisites": [
+        "UN-05-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE / MANUAL",
+      "steps": [
+        {
+          "expected_action": "CHECK_MESH_FILTER",
+          "hint": "Mesh欄の右端の選択ボタンから、組み込みMeshの一覧も見られます。",
+          "instruction": "Cubeを追加して「ShapeCube」と名付け、InspectorのMesh Filterで、Mesh（形のデータ）の欄に立方体のMeshが指定されていることを確認します。"
+        },
+        {
+          "expected_action": "SWAP_MESH",
+          "hint": "GameObjectの名前はShapeCubeのまま、形だけが変わります。「名前・形・描画は別々に決まる」ことがポイントです。",
+          "instruction": "Mesh FilterのMesh欄の選択ボタンから「Sphere」を選び、Scene Viewで形が球に変わることを確認したら、Meshを「Cube」に戻します。"
+        }
+      ],
+      "title": "Mesh Filter"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "check": "component_exists",
+          "component": "MeshRenderer",
+          "description": "ShapeCubeにMesh Rendererが付いている",
+          "name_pattern": "^ShapeCube$",
+          "operator": ">=",
+          "type": "STRUCTURE",
+          "value": 1
+        },
+        {
+          "checklist": [
+            "Mesh Rendererを無効にすると見えなくなることを確認した",
+            "Materials欄の場所を確認した"
+          ],
+          "description": "Mesh Rendererの役割を確認できた",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "Mesh Rendererは、Mesh Filterの形を実際に画面へ描くComponentです。描画に使うMaterial（質感）の指定もここにあります。Mesh Rendererを無効にすると、物は存在したまま画面からだけ消えます。",
+      "id": "UN-05-04",
+      "lesson_id": "UN-05",
+      "notes": "「見えない」原因は、削除・非アクティブ・Renderer無効など複数あります。切り分けの第一歩はInspectorでComponentの状態を見ることです。",
+      "objective": "Mesh RendererがMeshを画面に描画するComponentであり、無効化すると見えなくなることを理解する。",
+      "prerequisites": [
+        "UN-05-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE / MANUAL",
+      "steps": [
+        {
+          "expected_action": "DISABLE_MESH_RENDERER",
+          "hint": "Hierarchyには残っています。「存在するが見えない」状態です。",
+          "instruction": "ShapeCubeのMesh Rendererのチェックボックスを外し、Scene ViewとGame Viewから形が消えることを確認します。"
+        },
+        {
+          "expected_action": "ENABLE_AND_CHECK_MATERIAL",
+          "hint": "Materialの詳しい扱いはUN-08で行います。ここでは「描画担当がMaterials欄を持っている」ことの確認までです。",
+          "instruction": "チェックボックスを戻して再表示し、Mesh RendererのMaterials（質感の指定）欄にMaterialが1つ指定されていることを確認します。"
+        }
+      ],
+      "title": "Mesh Renderer"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "check": "component_exists",
+          "component": "BoxCollider",
+          "description": "ComponentPracticeにBox Colliderが付いている",
+          "name_pattern": "^ComponentPractice$",
+          "operator": ">=",
+          "type": "STRUCTURE",
+          "value": 1
+        },
+        {
+          "checklist": [
+            "Add ComponentからBox Colliderを追加できた"
+          ],
+          "description": "Add ComponentでComponentを追加できた",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "Componentの追加は、Inspector下部の「Add Component」ボタンから行います。一覧はカテゴリ別に分かれていて、検索もできます。追加したComponentは、その場で機能し始めます。",
+      "id": "UN-05-05",
+      "lesson_id": "UN-05",
+      "notes": "Componentは必要な分だけ付けるのが基本です。役割の分からないComponentを試しに大量に付けると、挙動の切り分けが難しくなります。",
+      "objective": "Add Componentから新しいComponentを追加できるようになる。",
+      "prerequisites": [
+        "UN-05-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE / MANUAL",
+      "steps": [
+        {
+          "expected_action": "CREATE_COMPONENT_PRACTICE",
+          "hint": "空のGameObjectにはTransformしか付いていない状態から始めます。",
+          "instruction": "空のGameObjectを作成し（GameObject > Create Empty）、名前を「ComponentPractice」に変更します。"
+        },
+        {
+          "expected_action": "ADD_BOX_COLLIDER",
+          "hint": "検索欄に「Box Collider」と入力すると速く見つかります。追加されるとInspectorにBox Colliderの項目が現れます。",
+          "instruction": "ComponentPracticeを選んだ状態でInspectorの「Add Component」（Componentを追加）を押し、「Box Collider」を検索して追加します。"
+        }
+      ],
+      "title": "Componentの追加"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "check": "gameobject_exists",
+          "description": "NoRendererCubeがSceneに存在する",
+          "name_pattern": "^NoRendererCube$",
+          "operator": ">=",
+          "type": "STRUCTURE",
+          "value": 1
+        },
+        {
+          "check": "component_exists",
+          "component": "MeshRenderer",
+          "description": "NoRendererCubeからMesh Rendererが外れている",
+          "name_pattern": "^NoRendererCube$",
+          "operator": "==",
+          "type": "STRUCTURE",
+          "value": 0
+        },
+        {
+          "checklist": [
+            "Remove Componentで削除できた",
+            "GameObject自体は残っていることを確認した"
+          ],
+          "description": "Componentの削除ができた",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "Componentの削除は、そのComponentの歯車メニューから「Remove Component」で行います。GameObjectは残り、その機能だけが外れます。たとえばMesh Rendererを外せば「存在するが描かれない物」になります。",
+      "id": "UN-05-06",
+      "lesson_id": "UN-05",
+      "notes": "Transformだけは削除できません（UN-05-02）。また、他のComponentから必須とされているComponentは削除が制限される場合があります。",
+      "objective": "Componentを削除でき、削除がGameObject自体の削除と違うことを理解する。",
+      "prerequisites": [
+        "UN-05-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE / MANUAL",
+      "steps": [
+        {
+          "expected_action": "CREATE_NORENDERER_CUBE",
+          "hint": "削除の練習は専用の物で行います。大事な物を直接触らないのが安全な進め方です。",
+          "instruction": "Cubeを追加して「NoRendererCube」と名付けます。"
+        },
+        {
+          "expected_action": "REMOVE_MESH_RENDERER",
+          "hint": "HierarchyにはNoRendererCubeが残っています。「物の削除」と「部品の削除」の違いを確認してください。",
+          "instruction": "NoRendererCubeのMesh Rendererの歯車メニューから「Remove Component」を選び、InspectorからMesh Rendererが消え、Scene Viewでも見えなくなることを確認します。"
+        }
+      ],
+      "title": "Componentの削除"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "複数選択でInspectorが変わることを確認した",
+            "Componentの値をコピー＆ペーストできた"
+          ],
+          "description": "Inspectorの補助機能を使えた",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "Inspectorには、値の入力以外にも作業を助ける機能があります。Component単位の値コピー＆ペースト、複数選択時の一括変更などです。設定作業が多いUnityでは、これらを知っていると作業が大きく速くなります。",
+      "id": "UN-05-07",
+      "lesson_id": "UN-05",
+      "notes": "複数選択中の一部項目は、値がバラバラな場合に混在表示になります。そのまま入力すると全て同じ値にそろいます。",
+      "objective": "Inspectorの複数選択表示や、値のコピー＆ペーストなど、設定作業を助ける機能を使えるようになる。",
+      "prerequisites": [
+        "UN-05-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "MULTI_SELECT_INSPECT",
+          "hint": "複数選択中は、値を変えると選んだ全てに同じ変更が入ります。便利な反面、誤操作にも注意が必要です。",
+          "instruction": "Cubeを2つ選択（Ctrl+クリックで追加選択）し、Inspectorが「複数選択」の表示になり、共通のComponentだけが表示されることを確認します。"
+        },
+        {
+          "expected_action": "COPY_PASTE_COMPONENT_VALUES",
+          "hint": "「Paste Component as New」（Componentごと追加）は別物で、Componentそのものを追加します。ここではValues（値）の方を使います。",
+          "instruction": "1つのCubeのTransformの歯車メニューから「Copy Component」（Componentをコピー）を選び、もう1つのCubeのTransformの歯車メニューで「Paste Component Values」（値だけを貼り付け）を選び、値がコピーされることを確認します。"
+        }
+      ],
+      "title": "Inspectorの設定"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Componentが単独では存在できないと説明できる",
+            "GameObjectの役割はComponentの組み合わせで決まると説明できる"
+          ],
+          "description": "ComponentとGameObjectの関係を整理できた",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 5,
+      "explanation": "Componentは必ずどれかのGameObjectに付いて存在し、単独ではSceneに置けません。逆にGameObjectは、Componentの組み合わせで役割が決まります。この関係は、今後Script（C#）を扱うときにも、そのまま土台になります。",
+      "id": "UN-05-08",
+      "lesson_id": "UN-05",
+      "notes": "ScriptもComponentの一種として扱われます（UN-12以降）。この関係の理解が、そのままScriptの理解につながります。",
+      "objective": "「1つのGameObjectに複数のComponent」「Componentは単独では存在できない」という関係を整理して理解する。",
+      "prerequisites": [
+        "UN-05-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "REVIEW_RELATIONSHIP",
+          "hint": "UN-05-05で自分が組み立てた実例で考えるのが一番確実です。",
+          "instruction": "ComponentPracticeのInspectorを開き、付いているComponent（TransformとBox Collider）を確認し、「入れ物と部品」の関係を自分の言葉で整理します。"
+        },
+        {
+          "expected_action": "DUPLICATE_AND_CHECK",
+          "hint": "複製はComponent構成ごとコピーされます。",
+          "instruction": "HierarchyでComponentPracticeを複製（Ctrl+D）し、コピー側にも同じComponent構成が引き継がれることを確認したら、コピーは削除します。"
+        }
+      ],
+      "title": "ComponentとGameObjectの関係"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "check": "component_exists",
+          "component": "MeshFilter",
+          "description": "AssembledにMesh Filterが付いている",
+          "name_pattern": "^Assembled$",
+          "operator": ">=",
+          "type": "STRUCTURE",
+          "value": 1
+        },
+        {
+          "check": "component_exists",
+          "component": "MeshRenderer",
+          "description": "AssembledにMesh Rendererが付いている",
+          "name_pattern": "^Assembled$",
+          "operator": ">=",
+          "type": "STRUCTURE",
+          "value": 1
+        },
+        {
+          "check": "component_exists",
+          "component": "BoxCollider",
+          "description": "AssembledにBox Colliderが付いている",
+          "name_pattern": "^Assembled$",
+          "operator": ">=",
+          "type": "STRUCTURE",
+          "value": 1
+        },
+        {
+          "checklist": [
+            "空のGameObjectから3つのComponentを組み立てて表示できた"
+          ],
+          "description": "空のGameObjectからComponentを組み立てられた",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 12,
+      "explanation": "このLessonの総仕上げです。空のGameObjectから出発し、形・描画・当たり判定のComponentを自分で追加して、「見えて、形があり、触れられる物」を組み立てます。",
+      "id": "UN-05-SUMMARY",
+      "lesson_id": "UN-05",
+      "notes": "Summaryは通常ModuleのClearを自動で引き継ぎません。実際に組み立ててから確認してください。",
+      "objective": "必要なComponentを自分で選び、組み合わせてGameObjectを構成できるようになる。",
+      "prerequisites": [
+        "UN-05-01",
+        "UN-05-02",
+        "UN-05-03",
+        "UN-05-04",
+        "UN-05-05",
+        "UN-05-06",
+        "UN-05-07",
+        "UN-05-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE / MANUAL",
+      "steps": [
+        {
+          "expected_action": "SUMMARY_CREATE_EMPTY",
+          "hint": "Transformだけの状態から始めます。",
+          "instruction": "空のGameObjectを作成し、「Assembled」と名付けます。"
+        },
+        {
+          "expected_action": "SUMMARY_ADD_COMPONENTS",
+          "hint": "Mesh FilterにはMeshが未指定の状態で追加されます。次の手順で指定します。",
+          "instruction": "Add ComponentでMesh Filter、Mesh Renderer、Box Colliderの3つを追加します。"
+        },
+        {
+          "expected_action": "SUMMARY_ASSIGN_MESH",
+          "hint": "Mesh RendererのMaterialsには初期Materialが自動で入ります。表示されない場合はMesh Rendererのチェックが入っているか確認してください。",
+          "instruction": "Mesh FilterのMesh欄に「Cube」を指定し、Scene Viewに立方体が表示されることを確認します。"
+        }
+      ],
+      "title": "Summary｜必要なComponentを組み合わせてオブジェクトを構成"
+    }
+  ],
+  "objective": "Componentの追加・削除・設定変更の方法と、代表的なComponent（Transform／Mesh Filter／Mesh Renderer）の役割を理解し、GameObjectをComponentの組み合わせで構成できるようになる。",
+  "prerequisites": [],
+  "title": "Componentの仕組み"
+}

@@ -1,0 +1,546 @@
+{
+  "lesson_id": "UN-27",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "UIの役割を表示と操作の2面で説明できる",
+            "完成形の構成要素を挙げられる"
+          ],
+          "description": "UIの役割（情報表示と操作受付）を説明でき、このレッスンで作る「Canvas＋Text＋Button＋クリック反応」の全体像を把握できている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 6,
+      "explanation": "ゲームのUIは、体力表示やスコアのような「情報表示」と、ボタンのような「操作の受け付け」を担います。3D空間に置くGameObjectとは違い、画面に張り付いて表示されるのが特徴です。ここではレッスン全体像として、CanvasにTextとButtonを置き、クリックをScriptへ届けるまでの流れを先に掴みます。",
+      "id": "UN-27-01",
+      "lesson_id": "UN-27",
+      "notes": "UIは通常のGameObjectと違いRect Transformで位置を決めます。以後のモジュールでTransformの数値感覚と違う場面が出るので、その前提を持って進んでください。",
+      "objective": "UI用途を自力で説明・操作する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "CHECK_EMPTY_GAME_VIEW",
+          "hint": "UIはGameビューで初めて正しく見えます。Sceneビューだけでは配置の成否を判断しないでください。",
+          "instruction": "Practice Sceneを開き、Gameビューを見ます。画面上に文字やボタンが一切無い、素の3D画面であることを確認し、ここへUIを足していくのが今回の作業だと把握します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "DECOMPOSE_UI_GOAL",
+          "hint": "要素が1つでも欠けると無反応になります。特にEventSystemの欠落は気付きにくい事故です（UN-27-06）。",
+          "instruction": "完成形を分解します。土台のCanvas、文字を出すText（TMP）、押せるButton、クリックを受け取るEventSystem、反応するScript、の5要素がそろって初めて「押せるUI」になります。",
+          "location": "Hierarchy"
+        },
+        {
+          "expected_action": "CHECK_EXISTING_UI",
+          "hint": "Canvasの重複は表示順の混乱の元です。既存物がある場合はこのレッスンでは再利用してください。",
+          "instruction": "Hierarchyに既存のUIが無いかも確認します。CanvasやEventSystemが既にあれば新規作成せず、それを使う方針に切り替えます。",
+          "location": "Hierarchy"
+        }
+      ],
+      "title": "UI用途"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "HierarchyにCanvasが表示されている",
+            "InspectorにCanvasコンポーネント群が確認できる"
+          ],
+          "description": "HierarchyにCanvasが存在し、Canvasコンポーネント（Canvas／Canvas Scaler／Graphic Raycaster）が付いている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 7,
+      "explanation": "Canvasは、すべてのUIの土台になる専用GameObjectです。子に置いたTextやButtonはCanvasの範囲内に画面表示され、位置もCanvas基準のRect Transformで決まります。ここではメニューからCanvasを作成し、HierarchyにCanvasとEventSystemが並ぶ初期状態を作ります。",
+      "id": "UN-27-02",
+      "lesson_id": "UN-27",
+      "notes": "Canvasを削除すると子のUIごと消えます。練習で作り直す場合も、消す前に子に何があるか確認してからにしてください。",
+      "objective": "Canvasを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-27-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "CREATE_CANVAS",
+          "focus": {
+            "kind": "object",
+            "name": "Canvas"
+          },
+          "hint": "UIメニューから作ると、次モジュールで扱うEventSystemも同時に追加されるのが標準動作です。",
+          "instruction": "Hierarchyの何もない場所を右クリックし、UI > Canvasを選ぶか、上部メニューのGameObject > UI > Canvasで作成します。HierarchyにCanvasが追加されます。",
+          "location": "Hierarchy"
+        },
+        {
+          "expected_action": "CHECK_CANVAS_COMPONENTS",
+          "focus": {
+            "component": "Canvas",
+            "kind": "inspector",
+            "name": "Canvas"
+          },
+          "hint": "Graphic Raycasterが無いとボタンが反応しません。欠けていればAdd Componentで足してください。",
+          "instruction": "Canvasを選び、InspectorにCanvas、Canvas Scaler、Graphic Raycasterの3コンポーネントが並んでいることを確認します。Graphic Raycasterがクリック判定の受け口です。",
+          "location": "Inspector > Canvas"
+        },
+        {
+          "expected_action": "SEE_CANVAS_IN_SCENE",
+          "hint": "Canvasの枠は画面解像度に対応する大きさです。3Dオブジェクトのスケール感と混同しないでください。",
+          "instruction": "Sceneビューを見ます。Canvasの範囲が白い枠で大きく表示され、3Dオブジェクトとは別次元の広さで広がっていることを確認します。",
+          "location": "Sceneビュー"
+        }
+      ],
+      "title": "Canvas"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Render Modeの表示がScreen Space - Overlayになっている",
+            "Camera方式とWorld Space方式との違いを挙げられる"
+          ],
+          "description": "CanvasのRender ModeがScreen Space - Overlayに設定され、他の2方式との違いを説明できている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 6,
+      "explanation": "CanvasのRender Modeは、UIをどこに描くかの方式です。Screen Space - Overlayは画面へ直接重ねる最も基本の方式、Screen Space - Cameraは指定カメラ経由、World Spaceは3D空間内の板として置く方式です。ここでは既定のOverlayを確認し、他の2方式との違いを理解します。",
+      "id": "UN-27-03",
+      "lesson_id": "UN-27",
+      "notes": "World Spaceに変えるとUIが空間内の板になり、カメラ設定やスケールの扱いが一変します。このレッスンではOverlayのまま進めてください。",
+      "objective": "Render Modeを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-27-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "CHECK_RENDER_MODE_OVERLAY",
+          "focus": {
+            "component": "Canvas",
+            "kind": "inspector",
+            "name": "Canvas"
+          },
+          "hint": "新規作成時の既定値がOverlayです。変わっていた場合はここでOverlayへ戻します。",
+          "instruction": "Canvasを選択し、InspectorのCanvasコンポーネント最上部にあるRender Modeドロップダウンを開きます。Screen Space - Overlayが選ばれていることを確認します。",
+          "location": "Inspector > Canvas"
+        },
+        {
+          "expected_action": "COMPARE_RENDER_MODES",
+          "hint": "Camera方式はUIより手前に3D物を差し込みたい場合等に使います。使い分けの入口として名前だけ押さえてください。",
+          "instruction": "ドロップダウンの他の選択肢を確認します。Screen Space - CameraはRender Camera欄が現れてカメラ越しに描く方式、World SpaceはCanvas自体がRect Transformで空間に置かれる方式です。今回は選ばずに閉じます。",
+          "location": "Inspector > Canvas"
+        },
+        {
+          "expected_action": "VERIFY_OVERLAY_BEHAVIOR",
+          "hint": "固定表示こそOverlayの性質です。HUDのような常時表示UIに向いています。",
+          "instruction": "OverlayのままGameビューを見て、UIがカメラの位置に関係なく画面に固定表示される想定であることを確認します。カメラをSceneビューで動かしてもCanvas枠が追随しない点も見ます。",
+          "location": "Gameビュー"
+        }
+      ],
+      "title": "Render Mode"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Canvas配下にText (TMP)オブジェクトがある",
+            "Gameビューに書き換えた文字列が表示されている"
+          ],
+          "description": "Canvasの子にTextMeshProのTextオブジェクトが配置され、設定した文字列がGameビューに表示されている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "文字表示にはTextMeshPro（TMP）を使います。標準の学習環境ではTMPが推奨され、フォントアセット経由でくっきりした文字を出せます。ここではCanvasの子にTextMeshProのTextを配置し、表示文字列を書き換えてGameビューで読める状態にします。",
+      "id": "UN-27-04",
+      "lesson_id": "UN-27",
+      "notes": "TMPを初めて使うプロジェクトでは、TMP EssentialsのImportを求められる場合があります。その場合はImportしてから配置を続けてください。",
+      "objective": "Text/TMPを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-27-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "CREATE_TMP_TEXT",
+          "focus": {
+            "kind": "object",
+            "name": "Text (TMP)"
+          },
+          "hint": "TMP Importのダイアログが出たらTMP EssentialsをImportしてから進めてください。",
+          "instruction": "HierarchyでCanvasを右クリックし、UI > Text - TextMeshProを選びます。Canvasの子にText (TMP)というオブジェクトが作られ、SceneビューのCanvas中央に「New Text」と表示されます。",
+          "location": "Hierarchy"
+        },
+        {
+          "expected_action": "EDIT_TMP_STRING",
+          "focus": {
+            "component": "TextMeshProUGUI",
+            "kind": "inspector",
+            "name": "Text (TMP)"
+          },
+          "hint": "入力欄はコンポーネント上部の大きなテキストエリアです。オブジェクト名ではなくこの欄が表示内容です。",
+          "instruction": "Text (TMP)を選び、InspectorのTextMeshPro - Text (UI)コンポーネントのText入力欄を、例えば「スコア：0」のようなレッスン用の文字列に書き換えます。",
+          "location": "Inspector > TextMeshPro"
+        },
+        {
+          "expected_action": "POSITION_TMP_TEXT",
+          "hint": "アンカーを決めずに位置だけ動かすと、解像度変更で表示位置がずれます。先にアンカー、次に位置の順が基本です。",
+          "instruction": "Rect Transformで位置を画面左上寄りへ調整します。アンカーのプリセット（左上の九宮格アイコン）でTop Leftを選び、Pos X／Pos Yで余白を付けると画面端に張り付いた表示になります。",
+          "location": "Inspector > Rect Transform"
+        },
+        {
+          "expected_action": "VERIFY_TEXT_IN_GAME",
+          "hint": "Sceneビューの見た目とGameビューの実際の表示は一致しないことがあります。判定はGameビューで行ってください。",
+          "instruction": "Gameビューに切り替え、書き換えた文字列が意図した位置に読める大きさで表示されることを確認します。文字が小さすぎる場合はFont Sizeを上げます。",
+          "location": "Gameビュー"
+        }
+      ],
+      "title": "Text/TMP"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Canvas配下にButtonオブジェクトがある",
+            "ボタンのラベルが書き換えられている",
+            "Gameビューにボタンが表示されている"
+          ],
+          "description": "Canvasの子にButtonオブジェクトが配置され、ラベル文字列が設定され、Gameビューにボタンとして表示されている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "Buttonは、見た目のImageとクリック判定、押したときの色変化をまとめたUI部品です。Canvasの子にButton - TextMeshProを置くと、子Textごと一式が作られます。ここでは配置とラベル書き換え、押下時の色設定の場所を確認し、反応自体の接続はUN-27-07で行います。",
+      "id": "UN-27-05",
+      "lesson_id": "UN-27",
+      "notes": "Buttonのクリック判定範囲はImageの矩形そのものです。Imageを透明にすると見えないのに押せるボタンになるので、透明化する場合は注意してください。",
+      "objective": "Buttonを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-27-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "CREATE_TMP_BUTTON",
+          "focus": {
+            "kind": "object",
+            "name": "Button"
+          },
+          "hint": "Button本体にImageとButtonコンポーネント、子のTextが表示文字、という分担がButtonの標準構成です。",
+          "instruction": "HierarchyでCanvasを右クリックし、UI > Button - TextMeshProを選びます。Canvasの子にButtonが作られ、その子にText (TMP)がぶら下がる階層になることを確認します。",
+          "location": "Hierarchy"
+        },
+        {
+          "expected_action": "EDIT_BUTTON_LABEL",
+          "hint": "ラベルはButton本体ではなく子のText側で変えます。本体のInspectorを探しても文字列欄はありません。",
+          "instruction": "子のText (TMP)を選び、Text欄を「押す」のようなボタンらしいラベルに書き換えます。Gameビューでボタンの中央にラベルが表示されることを確認します。",
+          "location": "Inspector > TextMeshPro"
+        },
+        {
+          "expected_action": "CHECK_BUTTON_COLORS",
+          "focus": {
+            "component": "Button",
+            "kind": "inspector",
+            "name": "Button"
+          },
+          "hint": "Play中に押すとPressed Colorへ変わります。この色変化が「押せた」目視サインになります。",
+          "instruction": "Button本体を選び、InspectorのButtonコンポーネントでTransitionがColor Tintになっていること、Pressed Color等の色欄があることを確認します。色は変更せず場所だけ把握します。",
+          "location": "Inspector > Button"
+        },
+        {
+          "expected_action": "POSITION_BUTTON",
+          "hint": "Textとボタンが重なるとクリック判定が手前の要素に奪われます。表示物同士は離して置いてください。",
+          "instruction": "Rect Transformでボタンを画面中央下寄りへ移動し、UN-27-04のTextと重ならない配置にします。",
+          "location": "Sceneビュー"
+        }
+      ],
+      "title": "Button"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "HierarchyにEventSystemが表示されている",
+            "EventSystemが1つだけである"
+          ],
+          "description": "HierarchyにEventSystemが1つだけ存在し、Event SystemとInput System UI Input Module（またはStandalone Input Module）が付いている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 6,
+      "explanation": "EventSystemは、マウスやタッチの入力を「どのUIへの操作か」に変換して届ける裏方GameObjectです。これが無いと、Buttonが画面にあってもクリックが一切届きません。UI作成時に自動で追加されるのが通常ですが、消えていたら手動で足す方法まで確認します。",
+      "id": "UN-27-06",
+      "lesson_id": "UN-27",
+      "notes": "EventSystemはSceneに1つだけ置くのが原則です。2つあると警告や二重反応の原因になるので、重複を見つけたら片方を削除してください。",
+      "objective": "EventSystemを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-27-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "FIND_EVENT_SYSTEM",
+          "focus": {
+            "kind": "object",
+            "name": "EventSystem"
+          },
+          "hint": "見つからない場合は削除されたか、Canvasを手作業で組み立てた可能性があります。次手順で追加します。",
+          "instruction": "HierarchyでEventSystemを探します。UN-27-02でCanvasをUIメニューから作っていれば、Canvasと並んで自動追加されているはずです。",
+          "location": "Hierarchy"
+        },
+        {
+          "expected_action": "CHECK_EVENT_SYSTEM_COMPONENTS",
+          "focus": {
+            "component": "EventSystem",
+            "kind": "inspector",
+            "name": "EventSystem"
+          },
+          "hint": "入力モジュールの種類はプロジェクトのInput設定で変わります。どちらか1つ付いていれば機能します。",
+          "instruction": "EventSystemを選び、InspectorにEvent Systemコンポーネントと入力モジュール（Input System UI Input Module等）が付いていることを確認します。",
+          "location": "Inspector > EventSystem"
+        },
+        {
+          "expected_action": "ADD_EVENT_SYSTEM_IF_MISSING",
+          "hint": "追加操作は「無かった場合のみ」です。二重追加がこのモジュールで一番起きやすい事故です。",
+          "instruction": "もしEventSystemが無ければ、Hierarchyを右クリックしUI > Event Systemで追加します。既にある場合は追加せず、重複が無いことだけ確認します。",
+          "location": "Hierarchy"
+        }
+      ],
+      "title": "EventSystem"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "On Clickリストにエントリが1件登録されている",
+            "対象オブジェクト欄がNoneでない",
+            "メソッドがドロップダウンで選択されている"
+          ],
+          "description": "ButtonのOn Clickに、対象GameObjectとpublicメソッドが登録され、参照切れ（None）になっていない",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 10,
+      "explanation": "OnClick接続は、ButtonのクリックをScriptのpublicメソッドへ届ける配線です。受け側Scriptにpublic void型のメソッドを用意し、ButtonのOn Click欄へ「対象オブジェクト＋メソッド」を登録します。ここではカウンターを例に、クリックでTextの数字が増える配線を完成させます。",
+      "id": "UN-27-07",
+      "lesson_id": "UN-27",
+      "notes": "On Clickに登録できるのはpublicメソッドだけです。privateなメソッドは一覧に出てこないので、見つからない場合はメソッドのpublic指定を疑ってください。",
+      "objective": "OnClick接続を自力で説明・操作する。",
+      "prerequisites": [
+        "UN-27-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "WRITE_UI_SCRIPT",
+          "hint": "メソッド名とpublic voidの形が配線の鍵です。引数なし・戻り値なしのpublicメソッドがOn Clickの基本形です。",
+          "instruction": "Projectウィンドウ > AssetsでC# Scriptを作成し名前をUiPracticeとします。外部エディタ（IDE）で開き、using TMPro; を書き、public TextMeshProUGUI label; と int count; 、そして public void OnButtonClicked() { count++; label.text = \"スコア：\" + count; } を書いて保存します。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "ATTACH_AND_ASSIGN_LABEL",
+          "focus": {
+            "component": "UiPractice",
+            "kind": "inspector",
+            "name": "UIManager"
+          },
+          "hint": "Label欄がNoneのままだとクリック時にNullエラーになります。配線前に参照を埋めるのが順序です。",
+          "instruction": "UiPracticeをアタッチするための空GameObject（名前：UIManager）をHierarchyに作り、Add ComponentでUiPracticeを付けます。InspectorのLabel欄へ、UN-27-04のText (TMP)をドラッグして割り当てます。",
+          "location": "Inspector > UiPractice"
+        },
+        {
+          "expected_action": "CONNECT_ONCLICK",
+          "focus": {
+            "component": "Button",
+            "kind": "inspector",
+            "name": "Button"
+          },
+          "hint": "ドロップダウンは「コンポーネント名 > メソッド名」の階層です。同名メソッドが複数ある場合は対象の取り違えに注意してください。",
+          "instruction": "Buttonを選び、InspectorのButtonコンポーネント下部On Click欄で「＋」を押します。対象欄へUIManagerをドラッグし、右側ドロップダウンからUiPractice > OnButtonClickedを選びます。",
+          "location": "Inspector > Button"
+        },
+        {
+          "expected_action": "VERIFY_ONCLICK_ENTRY",
+          "hint": "この読み合わせが配線ミスの最後の砦です。次モジュールのPlay検証前に必ず目で確認してください。",
+          "instruction": "On Click欄のエントリが、対象＝UIManager、関数＝OnButtonClickedと表示され、None表示が無いことを読み合わせて確認し、Ctrl+Sで保存します。",
+          "location": "Inspector > Button"
+        }
+      ],
+      "title": "OnClick接続"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "クリックでボタンの色変化が見える",
+            "クリックのたびにTextの数字が増える",
+            "Consoleにエラーが出ていない"
+          ],
+          "description": "Play中にButtonをクリックするとTextの表示が変化し、Consoleにエラーが出ないことを確認できている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 7,
+      "explanation": "配線が正しいかは、Playして実際にクリックするまで分かりません。ここではGameビューでボタンを押し、色がPressed Colorへ変わること、Textの数字が1ずつ増えること、Consoleにエラーが出ないことの3点で動作を確定させます。反応が無い場合の切り分け順序も併せて身に付けます。",
+      "id": "UN-27-08",
+      "lesson_id": "UN-27",
+      "notes": "Play中の変更は停止すると戻ります。クリック確認はPlay中に完結させ、直しが必要なら停止してから設定側を直してください。",
+      "objective": "Play操作を自力で説明・操作する。",
+      "prerequisites": [
+        "UN-27-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "PLAY_SHOW_UI",
+          "hint": "まず表示の確認です。UI自体が見えない場合はCanvas側の問題なので、クリック以前にそちらを直します。",
+          "instruction": "ツールバーのPlayボタンを押し、GameビューでUN-27-04のTextとUN-27-05のButtonが表示されていることを確認します。",
+          "location": "ツールバー（Playボタン）"
+        },
+        {
+          "expected_action": "CLICK_BUTTON_GAME",
+          "hint": "色が変われば「入力がボタンへ届いた」証拠です。変わらない場合はEventSystemの有無を疑います。",
+          "instruction": "Gameビュー内のボタンをマウスでクリックします。押した瞬間にボタンの色がPressed Colorへ変わることを見ます。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "CLICK_AND_COUNT",
+          "hint": "色は変わるのに数字が増えない場合は、On Clickの対象・メソッド選択ミスかLabel参照切れが濃厚です。",
+          "instruction": "続けて3回クリックし、Textの数字が1、2、3と増えていくことを確認します。増えればOn Click配線とメソッド実行まで一貫して成功です。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "STOP_CHECK_ERRORS",
+          "hint": "NullReferenceExceptionは参照切れの典型です。UiPracticeのLabel欄がNoneでないか戻って確認してください。",
+          "instruction": "Playを停止し、Consoleに赤いエラーが無いことを確認して終えます。エラーがある場合は最初の1件の文面（NullReference等）を控えておきます。",
+          "location": "Console"
+        }
+      ],
+      "title": "Play操作"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Canvas・Text・Button・EventSystemがそろっている",
+            "On Clickにメソッドが登録されている",
+            "Playでクリック反応を確認した",
+            "Consoleに未解決Errorがない"
+          ],
+          "description": "CanvasからOn Click配線までを通しで構築でき、Play中にクリックでTextが変化し、Consoleに未解決Errorがない",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 15,
+      "explanation": "Summaryでは、空のScene状態からCanvas作成、Render Mode確認、TMP Text配置、Button配置、EventSystem確認、On Click配線、Play検証までを通しで再現します。分けると単純な各操作が、正しい順序で一続きにできるか、そしてクリックで表示が変わる完成状態まで持っていけるかがゴールです。",
+      "id": "UN-27-SUMMARY",
+      "lesson_id": "UN-27",
+      "notes": "Summaryは各モジュールのClear引き継ぎでは完了しません。新規または初期化したPractice Scene上で通し操作し、クリック反応まで確認してください。",
+      "objective": "UI・Event Systemの8 Moduleを統合し、操作を通しで再現する。",
+      "prerequisites": [
+        "UN-27-01",
+        "UN-27-02",
+        "UN-27-03",
+        "UN-27-04",
+        "UN-27-05",
+        "UN-27-06",
+        "UN-27-07",
+        "UN-27-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE / PROPERTY / STRUCTURE + 必要なVISUAL・MANUAL",
+      "steps": [
+        {
+          "expected_action": "SUMMARY_CANVAS_SETUP",
+          "hint": "土台の3点（Canvas／EventSystem／Overlay）を最初に固めると後の配線ミスが減ります。",
+          "instruction": "Practice SceneでHierarchyを右クリックしUI > Canvasを作成します。自動追加されたEventSystemが1つだけあること、CanvasのRender ModeがScreen Space - OverlayであることをInspectorで確認します。",
+          "location": "Hierarchy"
+        },
+        {
+          "expected_action": "SUMMARY_TEXT_BUTTON",
+          "hint": "ラベルの書き換え先はButtonの子Text側です。本体に文字列欄は無い点を通しでも意識してください。",
+          "instruction": "Canvasの子にText - TextMeshProとButton - TextMeshProを配置します。Textの文字列を「スコア：0」、ボタンのラベルを「押す」に書き換え、Rect Transformで両者が重ならない位置へ置きます。",
+          "location": "Inspector > TextMeshPro"
+        },
+        {
+          "expected_action": "SUMMARY_WIRE_ONCLICK",
+          "hint": "参照（Label）と配線（On Click）の2か所がこのSummaryの急所です。両方ともNoneが無いか読み合わせます。",
+          "instruction": "UiPractice Script（public void OnButtonClickedでTextを更新するもの）をUIManagerにアタッチし、Label欄へTextを割り当てます。次にButtonのOn ClickへUIManagerとOnButtonClickedを登録します。",
+          "location": "Inspector > Button"
+        },
+        {
+          "expected_action": "SUMMARY_PLAY_VERIFY",
+          "hint": "反応が無い場合はEventSystem→On Click対象→Label参照の順で切り分けてください。",
+          "instruction": "Playボタンを押し、Gameビューでボタンを3回クリックして数字が増えることを確認します。Playを止め、ConsoleにErrorが無いことを確認します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "SUMMARY_SAVE_REOPEN",
+          "hint": "保存後の再確認までがSummaryの範囲です。",
+          "instruction": "Ctrl+Sで保存し、Sceneを開き直してもCanvas一式とOn Click登録が残っていることを最終確認します。",
+          "location": "Console"
+        }
+      ],
+      "title": "Summary｜Lesson Summary課題"
+    }
+  ],
+  "objective": "Canvas上にUIを作り、ButtonイベントをScriptへ接続する。開始状態：Unity 6.3 LTS / Windows / URP。専用Practice SceneまたはProjectコピーを使用。終了状態：当Lessonの規定Asset/Component/コードと操作確認が保存され、Consoleに未解決Errorがない。",
+  "prerequisites": [],
+  "title": "UI・Event System"
+}

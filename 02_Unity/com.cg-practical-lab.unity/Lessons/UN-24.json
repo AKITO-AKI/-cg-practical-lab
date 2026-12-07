@@ -1,0 +1,543 @@
+{
+  "lesson_id": "UN-24",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "StateとTransitionの役割を言葉で言えた",
+            "ComponentとControllerの違いを言えた"
+          ],
+          "description": "AnimatorがClipの切り替えを管理する仕組みであり、ComponentとControllerの二層構造だと説明できている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 7,
+      "explanation": "Animatorは、複数のAnimation Clipを『どの順番で、どの条件で切り替えるか』を管理する仕組みです。Clipが曲ファイルなら、AnimatorはプレイリストとDJを兼ねた存在で、State（状態）とTransition（遷移）という言葉で切り替えを設計します。単体再生（UN-23）との違いは、この『切り替え』がある点です。",
+      "id": "UN-24-01",
+      "lesson_id": "UN-24",
+      "notes": "Animator Component（オブジェクト側）と Animator Controller（設計データ側）は別物です。ComponentはControllerを参照して動きます。この二層構造が混乱の元なので最初に区別してください。",
+      "objective": "Animatorの役割を自力で説明・操作する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "LOOK_AT_ANIMATOR_COMPONENT",
+          "focus": {
+            "component": "Animator",
+            "kind": "inspector",
+            "name": "AnimCube"
+          },
+          "hint": "UN-23では自動で用意されました。このモジュールでは『中身を理解して次は自分で作る』ための観察です。",
+          "instruction": "UN-23で自動生成された構成を例に、Hierarchyで AnimCube を選び、Inspector > Animator に Controller 欄があることを確認します。ここに設計データ（Controller）が入っています。",
+          "location": "Inspector > Animator"
+        },
+        {
+          "expected_action": "OPEN_CONTROLLER_GRAPH",
+          "hint": "箱がState、矢印が遷移の入口です。このグラフ画面がAnimator設計の主戦場になります。",
+          "instruction": "ProjectウィンドウでそのController Assetをダブルクリックし、Animatorウィンドウに State（四角い箱）と Entry からの矢印が表示されることを確認します。",
+          "location": "Animatorウィンドウ"
+        },
+        {
+          "expected_action": "EXPLAIN_STATE_TRANSITION",
+          "hint": "説明できれば概念は完了です。実作は次のモジュールから行います。",
+          "instruction": "『待機Stateで待機Clip、移動Stateで歩行Clip、矢印の条件で切り替え』という例を自分の言葉で説明し、Clip単体再生との違い（切り替えの有無）を整理します。",
+          "location": "Animatorウィンドウ"
+        },
+        {
+          "expected_action": "FINISH_ANIMATOR_CONCEPT",
+          "hint": "観察対象のControllerは編集しないでください。実作用は別Assetで新規に作ります。",
+          "instruction": "Consoleにエラーがないことを確認して終えます。このモジュールでは新規作成は行いません。",
+          "location": "Console"
+        }
+      ],
+      "title": "Animatorの役割"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Create > Animator Controllerで作成した",
+            "名前を付けて保存されている"
+          ],
+          "description": "新規Animator Controllerが作成され、Project内にAssetとして存在している",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 7,
+      "explanation": "Animator Controllerは、StateとTransitionの設計図を保存するAssetです。Projectウィンドウで Create > Animator Controller から作り、名前は対象キャラクターや用途が分かるものにします。まず『入れ物』を作ることが、State設計の出発点です。",
+      "id": "UN-24-02",
+      "lesson_id": "UN-24",
+      "notes": "Controllerはオブジェクトに依存しないAssetです。同じControllerを複数のキャラクターで使い回せる反面、対象ごとに変えたい場合は複製して分けてください。",
+      "objective": "Controller Assetを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-24-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "CREATE_CONTROLLER",
+          "focus": {
+            "kind": "asset",
+            "path": "Assets/Animations/PlayerAnimator.controller"
+          },
+          "hint": "作成場所はClipと同じAnimationsフォルダに揃えると、関連Assetがまとまって管理しやすくなります。",
+          "instruction": "Projectウィンドウ > Assets > Animations フォルダで右クリックし、Create > Animator Controller を選びます。新規Assetが作成され、名前入力状態になることを確認します。",
+          "location": "Projectウィンドウ > Assets"
+        },
+        {
+          "expected_action": "NAME_PLAYER_ANIMATOR",
+          "hint": "名前は『誰の・何のControllerか』が基準です。『New Animator Controller』のままでは複数化した瞬間に判別不能になります。",
+          "instruction": "名前を『PlayerAnimator』と入力して確定します。アイコンがController専用の表示になることを確認します。",
+          "location": "Projectウィンドウ > Assets"
+        },
+        {
+          "expected_action": "OPEN_EMPTY_GRAPH",
+          "hint": "空のグラフが正常な初期状態です。Stateは次のモジュール以降で自分で置いていきます。",
+          "instruction": "PlayerAnimator をダブルクリックし、Animatorウィンドウが開いて Entry／Any State／Exit の3つの既定ノードだけがある空のグラフが表示されることを確認します。",
+          "location": "Animatorウィンドウ"
+        },
+        {
+          "expected_action": "VERIFY_CONTROLLER_ASSET",
+          "hint": "ダブルクリックで開いただけでは何も変わりません。Assetの存在確認がこのモジュールのClear条件です。",
+          "instruction": "Projectウィンドウに戻り、PlayerAnimatorがAssetとして残っていることを確認して保存します。",
+          "location": "Projectウィンドウ > Assets"
+        }
+      ],
+      "title": "Controller Asset"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Animatorコンポーネントが追加されている",
+            "Controller欄がNoneでない"
+          ],
+          "description": "対象オブジェクトにAnimatorコンポーネントがあり、Controller欄にPlayerAnimatorが設定されている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 7,
+      "explanation": "作ったControllerは、オブジェクト側のAnimator Componentに設定して初めて意味を持ちます。Componentが付いていないオブジェクトはアニメーションの再生系そのものが無く、Controller欄が空のComponentは『設計図なし』で何も再生しません。対象オブジェクトへComponentを追加し、Controllerを割り当てます。",
+      "id": "UN-24-03",
+      "lesson_id": "UN-24",
+      "notes": "Animator Componentの Avatar や Apply Root Motion は今回扱いません。Controller欄への割当がこのモジュールの範囲です。チェック項目を増やさないでください。",
+      "objective": "Animator Componentを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-24-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "ADD_ANIMATOR_COMPONENT",
+          "focus": {
+            "component": "Animator",
+            "kind": "inspector",
+            "name": "AnimCube"
+          },
+          "hint": "UN-23で自動追加された経験があるはずです。今回は手動で追加するのが再現のポイントです。",
+          "instruction": "Hierarchyで対象オブジェクト（AnimCube、または新規の『Character』Cube）を選び、Inspector下部の Add Component から『Animator』を検索して追加します。",
+          "location": "Inspector > Animator"
+        },
+        {
+          "expected_action": "ASSIGN_CONTROLLER",
+          "hint": "ドラッグ＆ドロップでも設定できます。NoneのままではPlayしても一切再生されません。",
+          "instruction": "Inspector > Animator の Controller 欄右端の◎を押し、一覧から PlayerAnimator を選んで設定します。欄に『PlayerAnimator』と表示されることを確認します。",
+          "location": "Inspector > Animator"
+        },
+        {
+          "expected_action": "PLAY_EMPTY_CONTROLLER",
+          "hint": "無言で何も起きないのが空Controllerの正常な挙動です。次のモジュールでStateを入れて初めて動き出します。",
+          "instruction": "Playしてもこの段階ではStateが無いため何も起きないことを確認し、それが『設計図が空』だからだと理解します。エラーが出ないことも合わせて確認します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "SAVE_ANIMATOR_ASSIGN",
+          "hint": "割当はScene側の情報です。Scene保存を忘れると次回開いたときにNoneへ戻ります。",
+          "instruction": "Playを止め、Ctrl+SでSceneを保存します。Controller欄の設定が保存後も残っていることを確認して終えます。",
+          "location": "Inspector > Animator"
+        }
+      ],
+      "title": "Animator Component"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Stateが1つ以上グラフに存在する",
+            "StateにClipがMotionとして入っている"
+          ],
+          "description": "AnimatorグラフにClipを持つStateが配置されている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "Stateは、Animatorグラフ上の『状態』を表す箱で、1つのStateが原則1つのClip（Motion）の再生を担当します。ClipをAnimatorウィンドウへドラッグすると、そのClipをMotionに持つStateが自動で作られます。まずは再生させたいClipをStateとして配置することが設計の第一歩です。",
+      "id": "UN-24-04",
+      "lesson_id": "UN-24",
+      "notes": "State名は初期状態ではClip名と同じになります。後で分かりやすい名前に変えても、Motion参照は切れません。",
+      "objective": "State追加を自力で説明・操作する。",
+      "prerequisites": [
+        "UN-24-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "DRAG_CLIP_AS_STATE",
+          "focus": {
+            "kind": "asset",
+            "name": "MoveUp"
+          },
+          "hint": "ドラッグで作るとMotion設定まで自動で終わります。右クリック > Create State > Empty から作る方法は次モジュールで扱います。",
+          "instruction": "PlayerAnimator をダブルクリックしてAnimatorウィンドウを開き、Projectウィンドウから MoveUp Clip をグラフの空きスペースへドラッグ＆ドロップします。",
+          "location": "Animatorウィンドウ"
+        },
+        {
+          "expected_action": "VERIFY_STATE_BOX",
+          "hint": "色がオレンジに近いStateはDefault State候補です。Defaultの正式な扱いはUN-24-06です。",
+          "instruction": "グラフに『MoveUp』という名前のState（箱）が現れ、Entryからの矢印が自動でつながる場合があることを確認します。",
+          "location": "Animatorウィンドウ"
+        },
+        {
+          "expected_action": "CHECK_STATE_MOTION",
+          "hint": "Motion欄がこのStateの正体です。空なら再生されません。",
+          "instruction": "Stateをクリックして選択し、右側Inspector（Animatorウィンドウ用）に Motion 欄があり、MoveUp Clipが入っていることを確認します。",
+          "location": "Animatorウィンドウ"
+        },
+        {
+          "expected_action": "ADD_SECOND_STATE",
+          "hint": "2つ揃うと次々モジュールのTransition（矢印）の実験台になります。1つだけでもClear条件は満たします。",
+          "instruction": "もう1本Clipがある場合は同じ手順で2つ目のStateも置き、グラフに複数の箱が並ぶ状態にして保存します（Ctrl+S）。",
+          "location": "Animatorウィンドウ"
+        }
+      ],
+      "title": "State追加"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "対象StateのMotionがNoneでない",
+            "PlayでそのStateのClipが再生される"
+          ],
+          "description": "StateのMotion欄にAnimation Clipが正しく割り当てられている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "Motion割当は、StateとClipを結び付ける参照設定です。Emptyで作ったStateはMotionが空（None）で、Playしても何も再生されません。Stateを選択し、InspectorのMotion欄へClipを設定することで、そのStateが『何を再生するか』が決まります。",
+      "id": "UN-24-05",
+      "lesson_id": "UN-24",
+      "notes": "Motion欄に設定できるのはAnimation Clip等のMotion Assetです。Scene上のオブジェクトは設定できません。候補に出ない場合はAssetの種類違いを疑ってください。",
+      "objective": "Motion割当を自力で説明・操作する。",
+      "prerequisites": [
+        "UN-24-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "CREATE_EMPTY_STATE",
+          "hint": "EmptyはMotionなしの箱です。わざと空を作ることで、割当の意味を実感する実験にします。",
+          "instruction": "Animatorウィンドウのグラフで右クリックし、Create State > Empty を選んで空のStateを作り、『SubMove』という名前に変更します。",
+          "location": "Animatorウィンドウ"
+        },
+        {
+          "expected_action": "CHECK_MOTION_NONE",
+          "hint": "NoneのStateは『何もしない状態』です。エラーにはなりませんが再生もされません。",
+          "instruction": "SubMove Stateを選択し、Animatorウィンドウ右側Inspectorの Motion 欄が None であることを確認します。",
+          "location": "Animatorウィンドウ"
+        },
+        {
+          "expected_action": "ASSIGN_MOTION_CLIP",
+          "focus": {
+            "kind": "asset",
+            "name": "MoveUp"
+          },
+          "hint": "一覧に出るのはProject内のClipだけです。目的のClipがない場合は保存場所（Animationsフォルダ）を確認してください。",
+          "instruction": "Motion欄の◎を押してClip一覧から MoveUp（または別のClip）を選び、欄にClip名が表示されることを確認します。",
+          "location": "Animatorウィンドウ"
+        },
+        {
+          "expected_action": "PLAY_ASSIGNED_MOTION",
+          "hint": "再生されて初めて割当完了です。欄に名前があるだけでは、参照先Clipの中身までは保証されません。",
+          "instruction": "このStateを一時的にDefaultにしてPlayする、またはTransitionでつないでPlayし、割当てたClipの動きが再生されることを確認したら、構成を元に戻して保存します。",
+          "location": "Gameビュー"
+        }
+      ],
+      "title": "Motion割当"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "対象Stateがオレンジ色になっている",
+            "Play開始直後にそのStateから再生が始まる"
+          ],
+          "description": "意図したStateがDefault State（オレンジ色）として指定され、Entryとつながっている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 7,
+      "explanation": "Default Stateは、Play開始時に最初に入るStateです。グラフではオレンジ色で示され、Entryからの矢印がつながります。どのStateをDefaultにするかで、ゲーム開始直後の見た目（待機か、移動か）が決まります。Set as Layer Default Stateで明示的に指定するのが操作です。",
+      "id": "UN-24-06",
+      "lesson_id": "UN-24",
+      "notes": "DefaultにできるStateは1つだけです。別のStateをDefaultにすると、前のDefaultは自動で通常Stateに戻ります。",
+      "objective": "Default Stateを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-24-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "SELECT_DEFAULT_CANDIDATE",
+          "hint": "右クリックメニューに Set as Layer Default State があります。まず対象を取り違えないことが大切です。",
+          "instruction": "Animatorウィンドウで PlayerAnimator を開き、最初に再生したいState（MoveUp等）を右クリックします。",
+          "location": "Animatorウィンドウ"
+        },
+        {
+          "expected_action": "SET_DEFAULT_STATE",
+          "hint": "オレンジ＝Defaultの合図です。色が変わらなければ指定が反映されていません。",
+          "instruction": "Set as Layer Default State を選び、そのStateがオレンジ色に変わり、Entryからの矢印がそのStateへつながることを確認します。",
+          "location": "Animatorウィンドウ"
+        },
+        {
+          "expected_action": "SWITCH_DEFAULT_BACK",
+          "hint": "Defaultは常に1つ、という排他性を確認する実験です。戻し忘れに注意してください。",
+          "instruction": "別のStateを右クリックして同様にDefaultへ変えると、前のStateの色が通常に戻ることを確認し、最終的に意図したStateをDefaultへ戻します。",
+          "location": "Animatorウィンドウ"
+        },
+        {
+          "expected_action": "PLAY_FROM_DEFAULT",
+          "hint": "開始直後の動きがDefaultの証明です。途中から切り替わった動きと混同しないよう、Play直後の数秒だけを見てください。",
+          "instruction": "Playし、開始直後にDefault StateのClipから再生が始まることをGameビューで確認して保存します。",
+          "location": "Gameビュー"
+        }
+      ],
+      "title": "Default State"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "State間に矢印（Transition）がある",
+            "Has Exit Timeと遷移時間が設定されている"
+          ],
+          "description": "2つのState間にTransitionが作成され、Exit Time等の遷移設定が行われている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 10,
+      "explanation": "Transitionは、State同士をつなぐ矢印で、『いつ隣のStateへ移るか』を決めます。最も単純な条件は Exit Time（今のClipが終わるまで再生してから移る）で、Has Exit Time のチェックと遷移時間の設定が基本操作です。これにより、Clipを最後まで見せてから次へつなぐ流れが作れます。",
+      "id": "UN-24-07",
+      "lesson_id": "UN-24",
+      "notes": "Transitionを選択すると表示される帯グラフ（遷移の重なり表示）が、ブレンド期間の可視化です。Transition Durationを大きくすると、動き同士がなめらかに混ざります。",
+      "objective": "Transitionを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-24-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "MAKE_TRANSITION",
+          "hint": "矢印の向きが遷移方向です。逆向きに引いた場合はDeleteキーで消して引き直してください。",
+          "instruction": "Animatorウィンドウで、遷移元のState（例：MoveUp）を右クリックし、Make Transition を選んでから遷移先のState（例：SubMove）をクリックし、矢印が引かれることを確認します。",
+          "location": "Animatorウィンドウ"
+        },
+        {
+          "expected_action": "SELECT_TRANSITION",
+          "hint": "矢印本体をクリックしないと設定は出ません。State側の設定と混同しないでください。",
+          "instruction": "作ったTransition（矢印）をクリックして選択し、Animatorウィンドウ右側Inspectorに遷移設定（Has Exit Time、Transition Duration等）が表示されることを確認します。",
+          "location": "Animatorウィンドウ"
+        },
+        {
+          "expected_action": "SET_EXIT_TIME_DURATION",
+          "hint": "Exit Timeは正規化時間（0〜1）です。1で『最後まで再生』、0.5で『半分で切替』になります。",
+          "instruction": "Has Exit Time にチェックを入れ、Exit Time を 1（Clipの最後まで）に、Transition Duration を 0.25 に設定します。",
+          "location": "Animatorウィンドウ"
+        },
+        {
+          "expected_action": "MAKE_RETURN_TRANSITION",
+          "hint": "往復できる構成にすると、次のPlay検証で遷移を繰り返し観察できます。",
+          "instruction": "逆方向のTransitionも同様に作り、A→B→Aと往復できるグラフにして Ctrl+S で保存します。",
+          "location": "Animatorウィンドウ"
+        }
+      ],
+      "title": "Transition"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Default Stateから再生が始まった",
+            "Exit Timeで次Stateへ遷移した",
+            "遷移後も再生が継続した"
+          ],
+          "description": "Play中にState遷移が設計通りに起こることを、AnimatorウィンドウとGameビューで確認できている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 9,
+      "explanation": "作ったグラフは、Play中にAnimatorウィンドウを開いておくと、現在のStateが青く進捗バー付きで表示され、遷移の瞬間を目で追えます。このモジュールではPlayしながらグラフとGameビューを見比べ、Default→遷移→次Stateという流れが設計通りに起きることを検証します。",
+      "id": "UN-24-08",
+      "lesson_id": "UN-24",
+      "notes": "Play中のグラフ編集は停止時に巻き戻ります。検証中に値を変えた場合は、停止後にもう一度同じ変更を入れて保存してください。",
+      "objective": "Play検証を自力で説明・操作する。",
+      "prerequisites": [
+        "UN-24-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "PLAY_WATCH_DEFAULT_ACTIVE",
+          "hint": "2画面を並べて見るのがPlay検証の型です。Gameビューだけでは『どのStateか』が分かりません。",
+          "instruction": "Animatorウィンドウを開いたままツールバーのPlayボタンを押し、Gameビューで対象が動き出すことと、グラフでDefault Stateがアクティブ（進捗バー表示）になることを同時に確認します。",
+          "location": "Animatorウィンドウ"
+        },
+        {
+          "expected_action": "OBSERVE_TRANSITION_MOMENT",
+          "hint": "切り替わらない場合は、Transitionの向きとHas Exit Timeを止めてから確認してください。",
+          "instruction": "Clipが終わるタイミング（Exit Time=1）で、アクティブなStateが遷移先へ移り、Gameビューの動きが次のClipへ切り替わる瞬間を観察します。",
+          "location": "Animatorウィンドウ"
+        },
+        {
+          "expected_action": "OBSERVE_LOOP_TRANSITION",
+          "hint": "循環が成立すれば、待機⇔移動のような基本ループの土台ができています。",
+          "instruction": "往復Transitionがある場合は、さらに次の遷移で元のStateへ戻ることも確認し、グラフが循環して再生し続けることを見ます。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "STOP_AND_SAVE_BOTH",
+          "hint": "ControllerはAsset、配置はSceneと、保存対象が2系統あるのがAnimator作業の特徴です。",
+          "instruction": "Playを止め、Consoleにエラーがないことを確認し、SceneとControllerの両方を保存して終えます。",
+          "location": "Console"
+        }
+      ],
+      "title": "Play検証"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "新規Controllerが割り当てられている",
+            "StateとMotionが揃っている",
+            "DefaultとTransitionが設定されている",
+            "Playで遷移が再現できた"
+          ],
+          "description": "Controller作成からState遷移のPlay確認までを通しで再現し、保存・再オープン後も遷移が再現できている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 16,
+      "explanation": "UN-24の総仕上げです。Controllerの新規作成から、Componentへの割当、State配置、Motion設定、Default指定、Transition作成、Play検証までを通しで行います。UN-23で自動生成されていた構成を、今度は全て自分の手で組み上げることがゴールです。",
+      "id": "UN-24-SUMMARY",
+      "lesson_id": "UN-24",
+      "notes": "通しで詰まった場合は『Controller割当→Motion→Default→Transitionの向き→Exit Time』の順に点検してください。再生系の不具合はこの5点に集約されます。",
+      "objective": "Animator Controllerの8 Moduleを統合し、操作を通しで再現する。",
+      "prerequisites": [
+        "UN-24-01",
+        "UN-24-02",
+        "UN-24-03",
+        "UN-24-04",
+        "UN-24-05",
+        "UN-24-06",
+        "UN-24-07",
+        "UN-24-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE / PROPERTY / STRUCTURE + 必要なVISUAL・MANUAL",
+      "steps": [
+        {
+          "expected_action": "SUMMARY_CREATE_AND_ASSIGN",
+          "focus": {
+            "kind": "asset",
+            "path": "Assets/Animations/SummaryAnimator.controller"
+          },
+          "hint": "作成と割当は別操作です。両方終わって初めて次のState設計に意味が出ます。",
+          "instruction": "Projectウィンドウ > Assets > Animations で Create > Animator Controller から『SummaryAnimator』を作成し、Hierarchyの新規オブジェクト『SummaryCharacter』に Animator Component を追加して割り当てます。",
+          "location": "Inspector > Animator"
+        },
+        {
+          "expected_action": "SUMMARY_BUILD_STATES",
+          "hint": "ドラッグ方式とEmpty＋手動割当の両方を使うのが、UN-24-04と05の統合確認です。",
+          "instruction": "SummaryAnimator を開き、MoveUp ClipをドラッグしてState化し、もう1つEmpty Stateを作ってMotionに別Clip（無ければMoveUp複製）を割り当て、2つのStateを用意します。",
+          "location": "Animatorウィンドウ"
+        },
+        {
+          "expected_action": "SUMMARY_DEFAULT_AND_TRANSITION",
+          "hint": "DefaultとTransitionが揃って初めて『切り替わるアニメーション』になります。",
+          "instruction": "最初に再生したいStateを Set as Layer Default State でDefault（オレンジ）にし、2つのState間に往復のTransitionを作り、Has Exit Time=ON、Exit Time=1、Duration=0.25 を設定します。",
+          "location": "Animatorウィンドウ"
+        },
+        {
+          "expected_action": "SUMMARY_PLAY_CYCLE",
+          "hint": "片方の画面だけでは不十分です。動きとグラフの対応が取れていることが統合の証拠です。",
+          "instruction": "Animatorウィンドウを開いたままPlayし、Defaultから始まってClip終了で次Stateへ移り、さらに戻ってくる循環遷移をGameビューとグラフの両方で確認します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "SUMMARY_SAVE_REOPEN",
+          "hint": "再オープン後の再現が最終条件です。保存漏れはこの段階で必ず露呈します。",
+          "instruction": "Playを止めて Scene と Controller を保存し、Consoleにエラーが無いことを確認します。続けて開き直して再度Playし、同じ遷移が再現されることを確認して終えます。",
+          "location": "Console"
+        }
+      ],
+      "title": "Summary｜Lesson Summary課題"
+    }
+  ],
+  "objective": "Animator ControllerとState/Transitionを作成しClipを再生する。開始状態：Unity 6.3 LTS / Windows / URP。専用Practice SceneまたはProjectコピーを使用。終了状態：当Lessonの規定Asset/Component/コードと操作確認が保存され、Consoleに未解決Errorがない。",
+  "prerequisites": [],
+  "title": "Animator Controller"
+}

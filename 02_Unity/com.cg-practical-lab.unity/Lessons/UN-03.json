@@ -1,0 +1,410 @@
+{
+  "lesson_id": "UN-03",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Sceneが場面の単位でファイルだと説明できる",
+            "開いているSceneとファイルの対応を確認した"
+          ],
+          "description": "Sceneの単位とファイルの対応を理解した",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 5,
+      "explanation": "Sceneは、GameObjectの配置や設定をまとめた「場面」のデータで、1つのファイル（.unity）として保存されます。タイトル画面、ステージ1、ステージ2のように、場面ごとにSceneを分けるのが基本です。今開いている画面も、1つのSceneを表示している状態です。",
+      "id": "UN-03-01",
+      "lesson_id": "UN-03",
+      "notes": "Sceneを切り替えると、Hierarchyの中身もそのSceneの内容に入れ替わります。",
+      "objective": "Sceneがゲームの場面を保存する単位であり、ファイルとして保存されることを理解する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "CHECK_CURRENT_SCENE_NAME",
+          "hint": "初期状態では「SampleScene」という名前のことが多いです。",
+          "instruction": "現在開いているSceneの名前が、Editor画面上部やHierarchy上部に表示されていることを確認します。"
+        },
+        {
+          "expected_action": "FIND_SCENE_FILE",
+          "hint": "SceneはAssetの一種です。「開いているScene＝ファイルを開いている状態」という対応を意識してください。",
+          "instruction": "Projectウィンドウで、そのSceneと同じ名前のファイル（.unity）がAssets内にあることを確認します。"
+        }
+      ],
+      "title": "Sceneとは"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "description": "練習用Scene「PracticeScene」が開かれている",
+          "operator": "==",
+          "property": "name",
+          "target": "scene",
+          "type": "STATE",
+          "value": "PracticeScene"
+        },
+        {
+          "checklist": [
+            "New Sceneから作成できた",
+            "ScenesフォルダにPracticeScene.unityができた"
+          ],
+          "description": "新規Sceneを作成し、名前を付けて保存できた",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "SceneはFile > New Sceneから新規作成できます。作成した直後はまだファイルとして保存されていない「無題」の状態なので、名前を付けて保存するまでが1セットです。このModuleでは教材用の練習Sceneを作ります。",
+      "id": "UN-03-02",
+      "lesson_id": "UN-03",
+      "notes": "以後のUnity編の練習は、基本的にこのPracticeScene（またはLessonごとの練習エリア）で行います。元のSampleSceneは残しておいてください。",
+      "objective": "新しいSceneを作成し、名前を付けて開けるようになる。",
+      "prerequisites": [
+        "UN-03-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE / MANUAL",
+      "steps": [
+        {
+          "expected_action": "CREATE_NEW_SCENE",
+          "hint": "Unity 6と2022 LTSでダイアログの見た目は少し異なりますが、「New Scene→テンプレート選択→Create」の流れは共通です。",
+          "instruction": "File（ファイル）> New Scene（新規Scene）を開き、テンプレート（3D向けのもの）を選んで「Create」（作成）を押します。保存を促すダイアログが出たら、現在のSceneを保存してから進みます。"
+        },
+        {
+          "expected_action": "SAVE_SCENE_AS_PRACTICE",
+          "hint": "保存先はAssets内のScenesフォルダを選んでください。名前は半角英数字が無難です。",
+          "instruction": "Ctrl+S（MacではCmd+S）で保存ダイアログを開き、Scenesフォルダの中に「PracticeScene」という名前で保存します。"
+        }
+      ],
+      "title": "Sceneの作成"
+    },
+    {
+      "allow_manual_completion": false,
+      "clear_conditions": [
+        {
+          "description": "練習用Scene「PracticeScene」が開かれている",
+          "operator": "==",
+          "property": "name",
+          "target": "scene",
+          "type": "STATE",
+          "value": "PracticeScene"
+        },
+        {
+          "description": "Sceneが保存済み（未保存の変更がない）",
+          "operator": "==",
+          "property": "scene_dirty",
+          "target": "project",
+          "type": "STATE",
+          "value": false
+        }
+      ],
+      "estimated_minutes": 5,
+      "explanation": "Sceneの内容を変更すると未保存状態になり、Scene名の横などに印が付きます。保存（Ctrl+S）するとファイルに書き込まれます。「変更したのに保存していない」状態に気付けることが、事故を防ぐ第一歩です。",
+      "id": "UN-03-03",
+      "lesson_id": "UN-03",
+      "notes": "保存していない変更は、Editorを閉じると失われます。区切りごとに保存する習慣を付けてください。",
+      "objective": "Sceneの変更を保存でき、未保存の状態を見分けられるようになる。",
+      "prerequisites": [
+        "UN-03-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "MAKE_SCENE_DIRTY",
+          "hint": "変更した数値は次の手順の保存後に戻しても構いません。まず「未保存の印」を目で確認することが目的です。",
+          "instruction": "PracticeSceneでMain Cameraを選び、Positionの数値を少し変更して、Sceneが未保存の状態（印が付く）になることを確認します。"
+        },
+        {
+          "expected_action": "SAVE_SCENE",
+          "hint": "保存はファイルへの書き込みです。印が消えれば保存完了です。",
+          "instruction": "Ctrl+S（MacではCmd+S）を押して保存し、未保存の印が消えることを確認します。"
+        }
+      ],
+      "title": "Sceneの保存"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "空のGameObjectを作成できた",
+            "最小構成がTransformだけだと確認した"
+          ],
+          "description": "空のGameObjectを作成し、最小構成を確認できた",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 5,
+      "explanation": "GameObjectは、Sceneに配置する全ての「物」の入れ物です。立方体や光やカメラも、元はGameObjectです。形も機能も持たない「空のGameObject」も作れ、そこにComponentを付けて役割を与えていきます（ComponentはUN-05）。",
+      "id": "UN-03-04",
+      "lesson_id": "UN-03",
+      "notes": "このModuleの空GameObjectは確認用なので、削除までが手順です。残しておく必要はありません。",
+      "objective": "GameObjectがSceneに置く「物」の単位であり、空のGameObjectも作れることを理解する。",
+      "prerequisites": [
+        "UN-03-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "CREATE_EMPTY_GAMEOBJECT",
+          "hint": "名前は「GameObject」という初期名で追加されます。",
+          "instruction": "メニューのGameObject > Create Empty（空のGameObjectを作成）を選び、空のGameObjectがHierarchyに追加されることを確認します。"
+        },
+        {
+          "expected_action": "INSPECT_AND_DELETE_EMPTY",
+          "hint": "空でもTransform（位置情報）だけは必ず付いています。これがGameObjectの最小構成です。",
+          "instruction": "追加したGameObjectを選び、InspectorにTransformだけが表示されることを確認したら、そのGameObjectを削除します（右クリック→Delete（削除））。"
+        }
+      ],
+      "title": "GameObject"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "check": "gameobject_exists",
+          "description": "CubeがSceneに存在する",
+          "name_pattern": "^Cube$",
+          "operator": ">=",
+          "type": "STRUCTURE",
+          "value": 1
+        },
+        {
+          "check": "gameobject_exists",
+          "description": "SphereがSceneに存在する",
+          "name_pattern": "^Sphere$",
+          "operator": ">=",
+          "type": "STRUCTURE",
+          "value": 1
+        },
+        {
+          "checklist": [
+            "CubeとSphereを追加できた",
+            "重ならない位置に配置した"
+          ],
+          "description": "Primitiveを追加し、重ならない位置に配置できた",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "Primitiveは、Unityが最初から用意している基本形状（Cube、Sphereなど）です。モデルが無い段階でも、Primitiveを置けばSceneの見た目と操作の練習ができます。追加はGameObjectメニューから行います。",
+      "id": "UN-03-05",
+      "lesson_id": "UN-03",
+      "notes": "Primitiveは練習と仮置き（プロトタイプ）に最適です。見た目の作り込みは後のLessonで行います。",
+      "objective": "立方体や球などの基本形状（Primitive）をSceneに追加できるようになる。",
+      "prerequisites": [
+        "UN-03-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE / MANUAL",
+      "steps": [
+        {
+          "expected_action": "ADD_CUBE",
+          "hint": "Hierarchyで右クリック→3D Object > Cubeでも追加できます。",
+          "instruction": "GameObject > 3D Object（3Dの物）> Cube（立方体）を選び、Cubeを追加します。"
+        },
+        {
+          "expected_action": "ADD_SPHERE_AND_MOVE",
+          "hint": "PositionはInspectorのTransformで数値を入れるか、Scene Viewで移動ツール（W）を使って動かします。",
+          "instruction": "同じ手順でGameObject > 3D Object > Sphere（球）を追加し、TransformのPositionを変更してCubeと重ならない位置へ動かします。"
+        }
+      ],
+      "title": "Primitiveの追加"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "check": "gameobject_exists",
+          "description": "Cube系のGameObjectが2つ以上ある",
+          "name_pattern": "^Cube",
+          "operator": ">=",
+          "type": "STRUCTURE",
+          "value": 2
+        },
+        {
+          "checklist": [
+            "複製してCubeを2つにできた",
+            "Sphereを削除できた"
+          ],
+          "description": "複製と削除の操作ができた",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "似た物を並べたいときは、複製（Duplicate）が基本です。選択してCtrl+Dを押すと、その場にコピーが作られます。削除はDeleteキーまたは右クリックメニューから行います。",
+      "id": "UN-03-06",
+      "lesson_id": "UN-03",
+      "notes": "複製は「完全に同じコピー」です。元と複製は別々のGameObjectとして独立しています（Prefabとの違いはUN-06）。",
+      "objective": "GameObjectの複製（Ctrl+D）と削除ができるようになる。",
+      "prerequisites": [
+        "UN-03-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE / MANUAL",
+      "steps": [
+        {
+          "expected_action": "DUPLICATE_CUBE",
+          "hint": "複製は元の真上に重なって作られます。Scene Viewでは1つに見えるので、Hierarchyで数を確認してください。",
+          "instruction": "HierarchyでCubeを選び、Ctrl+D（MacではCmd+D）を押して複製し、「Cube (1)」が追加されることを確認します。"
+        },
+        {
+          "expected_action": "OFFSET_DUPLICATED_CUBE",
+          "hint": "数値入力でずらすと確実です。",
+          "instruction": "複製したCube (1)を選び、InspectorのPositionでXを2ずらして、2つのCubeが見える状態にします。"
+        },
+        {
+          "expected_action": "DELETE_SPHERE",
+          "hint": "間違えて消した場合はCtrl+Zで戻せます。今回は削除したままで構いません。",
+          "instruction": "Sphereを選択し、Deleteキーで削除できることを確認します。"
+        }
+      ],
+      "title": "GameObjectの複製・削除"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Hierarchyで名前変更ができた",
+            "検索で対象を絞り込めた"
+          ],
+          "description": "Hierarchyで名前変更と検索ができる",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 5,
+      "explanation": "Hierarchyは一覧であるだけでなく、管理の場所でもあります。分かりやすい名前を付ける、検索で探す、といった管理が、物が増えたSceneでの作業効率を決めます。",
+      "id": "UN-03-07",
+      "lesson_id": "UN-03",
+      "notes": "名前変更はF2キーでもできます。関連付けには内部IDが使われるため、名前を変えてもUnity内部の結び付きは壊れません。",
+      "objective": "Hierarchyで名前変更・検索を使い、GameObjectを管理できるようになる。",
+      "prerequisites": [
+        "UN-03-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "RENAME_IN_HIERARCHY",
+          "hint": "名前は役割が分かるものにするのが基本です。半角英数字にすると後の連携で安全です。",
+          "instruction": "HierarchyでCubeを選び、ゆっくり2回クリック（またはF2キー）で名前を「Block」に変更します。"
+        },
+        {
+          "expected_action": "SEARCH_IN_HIERARCHY",
+          "hint": "UN-01-04で触れた検索の実践です。",
+          "instruction": "Hierarchyの検索欄に「Block」と入力し、絞り込まれることを確認したら検索を空に戻します。"
+        }
+      ],
+      "title": "Hierarchyによる管理"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "check": "gameobject_exists",
+          "description": "「Block」がSceneに存在する",
+          "name_pattern": "^Block$",
+          "operator": ">=",
+          "type": "STRUCTURE",
+          "value": 1
+        },
+        {
+          "check": "gameobject_exists",
+          "description": "「Ball」がSceneに存在する",
+          "name_pattern": "^Ball$",
+          "operator": ">=",
+          "type": "STRUCTURE",
+          "value": 1
+        },
+        {
+          "check": "gameobject_exists",
+          "description": "「Pillar」がSceneに存在する",
+          "name_pattern": "^Pillar$",
+          "operator": ">=",
+          "type": "STRUCTURE",
+          "value": 1
+        },
+        {
+          "checklist": [
+            "3つのPrimitiveを配置し名前を付けた",
+            "Sceneを保存した"
+          ],
+          "description": "基本オブジェクトを配置し、名前を付けて保存できた",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 12,
+      "explanation": "このLessonの総仕上げです。Primitiveを複数配置し、位置をずらし、名前を付けて整理する、というScene作成の基本を通して行います。",
+      "id": "UN-03-SUMMARY",
+      "lesson_id": "UN-03",
+      "notes": "Summaryは通常ModuleのClearを自動で引き継ぎません。実際に配置と保存を行ってから確認してください。",
+      "objective": "基本オブジェクトを配置し、名前を付けて管理されたSceneを作成できるようになる。",
+      "prerequisites": [
+        "UN-03-01",
+        "UN-03-02",
+        "UN-03-03",
+        "UN-03-04",
+        "UN-03-05",
+        "UN-03-06",
+        "UN-03-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE / MANUAL",
+      "steps": [
+        {
+          "expected_action": "SUMMARY_ADD_PRIMITIVES",
+          "hint": "Cylinder（円柱）はGameObject > 3D Object > Cylinderから追加できます。既に同名の物がある場合は、追加分を対象に名前を付け直してください。",
+          "instruction": "PracticeSceneを開き（Scenesフォルダのファイルをダブルクリック）、CubeとSphereとCylinderを1つずつ追加します。"
+        },
+        {
+          "expected_action": "SUMMARY_ARRANGE_AND_NAME",
+          "hint": "名前は役割や見た目が分かるものにします。",
+          "instruction": "3つが重ならないようPositionをずらし、それぞれ「Block」「Ball」「Pillar」に名前を変更します。"
+        },
+        {
+          "expected_action": "SUMMARY_SAVE_SCENE",
+          "hint": "保存までが1セットです。",
+          "instruction": "Ctrl+SでSceneを保存します。"
+        }
+      ],
+      "title": "Summary｜基本オブジェクトを配置してSceneを作成"
+    }
+  ],
+  "objective": "Sceneの作成・保存と、GameObjectの追加・複製・削除・Hierarchyでの管理という、Unity編集の最も基本的な操作ができるようになる。",
+  "prerequisites": [],
+  "title": "Scene・GameObject"
+}

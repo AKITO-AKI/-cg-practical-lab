@@ -1,0 +1,565 @@
+{
+  "lesson_id": "UN-21",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "直接移動と物理落下の両方をPlayで見た",
+            "Physicsが重力や衝突を自動計算すると説明できた"
+          ],
+          "description": "Transformで直接動かす方法とPhysicsで動く物体の違いを比べ、Physicsの役割を説明できている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "UnityのPhysicsは、重力・衝突・摩擦といった現実の物理らしい動きを自動で計算する仕組みです。Transformをコードで直接動かす方法と違い、Rigidbodyを付けた物体は『押せば動く・落ちれば加速する』挙動をエンジンが肩代わりします。このモジュールでは両方の動かし方を見比べ、Physicsが担当する範囲を掴みます。",
+      "id": "UN-21-01",
+      "lesson_id": "UN-21",
+      "notes": "Physicsで動かす物体のTransformを毎フレーム直接書き換えると、衝突判定と競合してすり抜けや震えが起きます。役割分担（物理はRigidbody、見た目だけの物はTransform）が基本です。",
+      "objective": "Physicsの役割を自力で説明・操作する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "RAISE_CUBE_MANUALLY",
+          "focus": {
+            "kind": "object",
+            "name": "Cube"
+          },
+          "hint": "Transformの変更は『瞬間移動』です。落ちる理由（重力）は誰も計算していません。",
+          "instruction": "Practice Sceneで、Rigidbodyの付いていない Cube を選び、Inspector > Transform の Position Y を手で 0→3 に変えると、その場に浮いたまま静止することをSceneビューで確認します。",
+          "location": "Inspector > Transform"
+        },
+        {
+          "expected_action": "PLAY_NO_PHYSICS",
+          "hint": "浮いたままなのは正常です。落としたいなら次のモジュール以降のRigidbodyが必要です。",
+          "instruction": "PlayしてもそのCubeが落ちてこないことをGameビューで確認します。これが『Physicsなし』の状態です。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "OBSERVE_PHYSICS_FALL",
+          "hint": "落ちながら速くなるのが重力加速度の計算結果です。等速で落ちるアニメーションとは違います。",
+          "instruction": "続いてRigidbody付きの練習物体（無ければ次のモジュールで作る前提として、既存の物理デモ物体）をPlayで落下させ、加速しながら落ちて地面で止まる様子を観察します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "SUMMARIZE_PHYSICS_ROLE",
+          "hint": "直接移動＝自分で計算、Physics＝エンジンが計算、という対比で言えれば十分です。",
+          "instruction": "2つの違いを『誰が動きを計算しているか』という観点で言葉にし、Consoleにエラーがないことを確認して終えます。",
+          "location": "Console"
+        }
+      ],
+      "title": "Physicsの役割"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "対象物体のInspectorにRigidbodyがある",
+            "Playで重力落下が始まる"
+          ],
+          "description": "練習物体にRigidbodyが追加され、InspectorにRigidbodyコンポーネントが表示されている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 7,
+      "explanation": "Rigidbodyは、GameObjectを『物理の世界の住人』にするComponentです。これを付けた瞬間から、その物体は重力を受け、他の物体と衝突し、力で押せるようになります。逆に言えば、Rigidbodyの無い物体は物理演算の対象外で、壁としてすら正しく扱われません。",
+      "id": "UN-21-02",
+      "lesson_id": "UN-21",
+      "notes": "Rigidbodyを付けてもColliderが無ければ、落下しても地面をすり抜けます。物理で『触れる』にはRigidbodyとColliderの両方が必要です。",
+      "objective": "Rigidbody追加を自力で説明・操作する。",
+      "prerequisites": [
+        "UN-21-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "PREPARE_PHYSICS_CUBE",
+          "focus": {
+            "kind": "object",
+            "name": "PhysicsCube"
+          },
+          "hint": "地面（Ground）があるSceneで実施してください。地面が無いと落下し続けて確認できません。",
+          "instruction": "Hierarchyで練習用の Cube を選び（無ければ GameObject > 3D Object > Cube で作成し『PhysicsCube』という名前にします）、Sceneビューで Position Y=3 の高さに置きます。",
+          "location": "Hierarchy"
+        },
+        {
+          "expected_action": "ADD_RIGIDBODY",
+          "focus": {
+            "component": "Rigidbody",
+            "kind": "inspector",
+            "name": "PhysicsCube"
+          },
+          "hint": "追加直後の初期値は Mass=1、Use Gravity=ON です。この初期状態のまま次へ進みます。",
+          "instruction": "Inspector下部の Add Component ボタンを押し、検索欄に『Rigidbody』と入力して Rigidbody を追加します。Inspectorに Rigidbody の項目（Mass、Drag等）が現れることを確認します。",
+          "location": "Inspector > Rigidbody"
+        },
+        {
+          "expected_action": "PLAY_RIGIDBODY_FALL",
+          "hint": "止まらずすり抜ける場合はCollider不足です。Cubeには最初からBox Colliderが付いているかInspectorで確認してください。",
+          "instruction": "Playすると、PhysicsCubeが落下を始め、地面の上で止まることをGameビューで確認します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "SAVE_WITH_RIGIDBODY",
+          "hint": "Play中の追加は停止時に消えます。必ず停止状態で追加・保存するのが鉄則です。",
+          "instruction": "Playを止め、Ctrl+SでSceneを保存します。HierarchyとInspectorの両方でRigidbodyが残っていることを確認して終えます。",
+          "location": "Hierarchy"
+        }
+      ],
+      "title": "Rigidbody追加"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "2つの物体に異なるMassを設定した",
+            "衝突で軽い方が大きく弾かれる様子を見た"
+          ],
+          "description": "Massの値を変更し、重い物体と軽い物体で衝突時の挙動が変わることを確認できている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 9,
+      "explanation": "MassはRigidbodyの質量で、単位はkg相当の相対値です。質量そのものは落下速度を変えません（重力加速度は質量によらないため）が、他の物体とぶつかったときの『押し負けにくさ』や、同じ力を加えたときの加速のしにくさを決めます。重い物と軽い物をぶつけて違いを体感します。",
+      "id": "UN-21-03",
+      "lesson_id": "UN-21",
+      "notes": "『重い物ほど速く落ちる』は誤解です。空気抵抗を無視するUnityの標準設定では、Mass=1もMass=10も同じ速さで落ちます。差が出るのは衝突と力への反応です。",
+      "objective": "Massを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-21-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "DUPLICATE_FOR_MASS",
+          "focus": {
+            "kind": "object",
+            "name": "HeavyCube"
+          },
+          "hint": "複製するとRigidbodyごとコピーされます。位置だけずらせば比較の準備完了です。",
+          "instruction": "PhysicsCube を Ctrl+D で複製し、名前を HeavyCube に変えます。元のPhysicsCubeの Mass は 1 のまま、HeavyCube は Sceneビューで少し横にずらして両方を Y=3 に置きます。",
+          "location": "Hierarchy"
+        },
+        {
+          "expected_action": "SET_MASS_10",
+          "focus": {
+            "component": "Rigidbody",
+            "kind": "inspector",
+            "name": "HeavyCube"
+          },
+          "hint": "Massは0以下にはできません。極端な差（1対10）で比べると効果がはっきり見えます。",
+          "instruction": "HeavyCube を選び、Inspector > Rigidbody の Mass を 10 に変更します。PhysicsCube の Mass が 1 のままであることも合わせて確認します。",
+          "location": "Inspector > Rigidbody"
+        },
+        {
+          "expected_action": "PLAY_MASS_COLLISION",
+          "hint": "落下速度が同じ・衝突の反応が違う、の2点セットでMassの意味が掴めます。片方だけでは不十分です。",
+          "instruction": "Playし、両方が同じ速さで落ちることをまず確認します。次に横から別の物体をぶつける、または坂で転がす等で衝突させ、軽いPhysicsCubeの方が大きく押し出されることを観察します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "SAVE_MASS_SETTING",
+          "hint": "後のモジュールで使う物体はMass=1が前提です。HeavyCubeは比較専用として残してください。",
+          "instruction": "Playを止め、HeavyCubeの Mass を 1 に戻すか、比較用の設定のまま保存するかを決めて Ctrl+S で保存します。",
+          "location": "Inspector > Rigidbody"
+        }
+      ],
+      "title": "Mass"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "ONで落下しOFFで静止することを両方見た",
+            "最終状態をONに戻して保存した"
+          ],
+          "description": "Use GravityのON/OFFを切り替え、重力落下の有無が変わることを確認できている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 7,
+      "explanation": "Use Gravityは、そのRigidbodyが重力を受けるかどうかを決めるチェックボックスです。ONなら落下し、OFFなら空中で静止したまま力や衝突だけに反応します。宇宙空間の浮遊物や、ホバーする敵などはOFFの使いどころです。チェック1つで挙動が切り替わることを確認します。",
+      "id": "UN-21-04",
+      "lesson_id": "UN-21",
+      "notes": "Use GravityをOFFにしても物理演算自体は有効です。衝突やAddForceには反応するので、『物理を切る』チェックではない点に注意してください。",
+      "objective": "Use Gravityを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-21-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "PLAY_GRAVITY_ON",
+          "focus": {
+            "component": "Rigidbody",
+            "kind": "inspector",
+            "name": "PhysicsCube"
+          },
+          "hint": "基準の確認です。この落下が次のOFFとの比較対象になります。",
+          "instruction": "PhysicsCube を選び、Inspector > Rigidbody の Use Gravity にチェックが入っている（ON）ことを確認してからPlayし、落下することを見ます。",
+          "location": "Inspector > Rigidbody"
+        },
+        {
+          "expected_action": "PLAY_GRAVITY_OFF",
+          "hint": "浮いたままなのがOFFの証拠です。ゆっくり落ちる場合はDrag等の別要因なので、まずチェック状態を再確認してください。",
+          "instruction": "Playを止め、Use Gravity のチェックを外して（OFF）から再びPlayします。今度は PhysicsCube が Y=3 の空中に浮いたまま静止することをGameビューで確認します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "CHECK_OFF_STILL_COLLIDES",
+          "hint": "『重力だけOFF、物理は生きている』という理解がこのモジュールの核心です。",
+          "instruction": "Play中に横から力を受ける想定として、OFFでも衝突には反応する（押せば動く）ことを、他の物体をぶつけて確認します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "RESTORE_GRAVITY_ON",
+          "hint": "戻し忘れると後の全モジュールで落下実験ができなくなります。チェックの入りを目で見て終えてください。",
+          "instruction": "Playを止め、Use Gravity をONに戻して Ctrl+S で保存します。",
+          "location": "Inspector > Rigidbody"
+        }
+      ],
+      "title": "Use Gravity"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Drag 0と大きな値の両方でPlayした",
+            "滑走距離や止まり方の違いを説明できた"
+          ],
+          "description": "Drag／Dampingの値を変えて比較し、減速の仕方が変わることを確認できている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 9,
+      "explanation": "Drag（Unity 6ではLinear Dampingとも表示されます）は、移動に対する空気抵抗のような減速係数です。0なら勢いがほぼ衰えず、大きくするとブレーキがかかったようにすぐ止まります。回転版の Angular Drag も同じ考え方で、転がりや回転の収まり具合を調整します。",
+      "id": "UN-21-05",
+      "lesson_id": "UN-21",
+      "notes": "Dampingを上げても初速は変わりません。変わるのは『減速の速さ』です。比較では落下の到達点ではなく、滑って止まるまでの距離で比べてください。",
+      "objective": "Drag/Dampingを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-21-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "PLAY_DRAG_ZERO",
+          "focus": {
+            "component": "Rigidbody",
+            "kind": "inspector",
+            "name": "PhysicsCube"
+          },
+          "hint": "比較の基準作りです。止まるまでの距離や時間を大まかに覚えておいてください。",
+          "instruction": "PhysicsCube を選び、Inspector > Rigidbody の Linear Damping（Drag）を 0 に設定します。Playして坂や初速のある状態で、勢いが衰えず長く滑ることを確認します。",
+          "location": "Inspector > Rigidbody"
+        },
+        {
+          "expected_action": "PLAY_DRAG_TWO",
+          "hint": "2は体感用の大きな値です。0との差が分からない場合は5まで上げて比べて構いません。",
+          "instruction": "Playを止め、Linear Damping を 2 に上げて同じ条件でPlayします。今度は短い距離でスッと止まることをGameビューで確認します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "COMPARE_ANGULAR_DRAG",
+          "hint": "回転の収まりは転がり実験でしか見えません。落下だけではAngular側の効果は分かりません。",
+          "instruction": "次に Angular Drag を 0 と 1 で比べ、転がっているCubeの回転が収まる速さが変わることを確認します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "RESTORE_DAMPING_DEFAULT",
+          "hint": "後のForce実験は初期値前提です。実験値を残すと結果がずれて比較できなくなります。",
+          "instruction": "Playを止め、Linear Damping と Angular Drag を初期値（0 と 0.05）に戻して保存します。",
+          "location": "Inspector > Rigidbody"
+        }
+      ],
+      "title": "Drag/Damping"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "AddForceのコードが書かれている",
+            "ForceとImpulseの両方を試した",
+            "Impulseで即座に跳ねる挙動を見た"
+          ],
+          "description": "AddForceを使い、ForceMode.ForceとImpulseで加速の仕方が違うことをコードとPlayで確認できている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 10,
+      "explanation": "物体を力で動かす基本APIが Rigidbody.AddForce です。第2引数の ForceMode で意味が変わり、Forceは『一定時間押し続ける力』、Impulseは『一瞬の衝撃』です。同じ大きさでも、Forceは徐々に加速し、Impulseはその場で速度が跳ね上がります。ジャンプにはImpulse、推進にはForceが定番です。",
+      "id": "UN-21-06",
+      "lesson_id": "UN-21",
+      "notes": "AddForceの第1引数は方向×大きさのVector3です。(0, 10, 0) なら上向きの力になります。Massが大きいほど同じ力での加速は小さくなります。",
+      "objective": "ForceとImpulseを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-21-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "CREATE_PHYSICS_MOVER",
+          "focus": {
+            "kind": "asset",
+            "name": "PhysicsMover"
+          },
+          "hint": "スクリプト名とクラス名は自動で一致します。作成後に名前を変えるとクラス名とずれるので、この場では改名しないでください。",
+          "instruction": "Projectウィンドウ > Assets で右クリック > Create > MonoBehaviour Script で『PhysicsMover』を作成し、PhysicsCube に Add Component で付けます。",
+          "location": "Projectウィンドウ > Assets"
+        },
+        {
+          "expected_action": "WRITE_IMPULSE_JUMP",
+          "hint": "GetKeyDownは『押した瞬間1回』です。押しっぱなしで連続ジャンプさせないための定番の書き方です。",
+          "instruction": "外部エディタで PhysicsMover を開き、private Rigidbody rb; と Start内の rb = GetComponent<Rigidbody>(); 、そして Update で Input.GetKeyDown(KeyCode.Space) のときに rb.AddForce(Vector3.up * 10f, ForceMode.Impulse); と書いて保存します。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "PLAY_IMPULSE",
+          "hint": "跳ね上がりが弱い場合は * 10f の数字を大きくします。Mass=1なら10で十分跳びます。",
+          "instruction": "Playし、Spaceを押すたびにPhysicsCubeがその場で跳ね上がることをGameビューで確認します。これがImpulse（一瞬の衝撃）の挙動です。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "COMPARE_FORCE_MODE",
+          "hint": "Forceは『押している間だけ効く力』です。1フレームだけでは効果が小さいのが正常な違いです。",
+          "instruction": "ForceMode.Impulse を ForceMode.Force に書き換えて再Playし、Spaceを押しても一瞬では跳ばず、押し続け（GetKeyに変えた場合）で徐々に加速する違いを確認したら、Impulseに戻して保存します。",
+          "location": "外部エディタ（IDE）"
+        }
+      ],
+      "title": "ForceとImpulse"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "AddForceがFixedUpdate内にある",
+            "入力検知と物理適用の分担を説明できた"
+          ],
+          "description": "物理処理がFixedUpdateの中に書かれ、Updateとの役割分担ができている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 9,
+      "explanation": "物理演算は一定間隔（既定では0.02秒ごと）で進むため、力を加える処理は Update ではなく FixedUpdate に書くのがUnityの約束です。Updateは描画フレーム依存で回数が揺れるため、物理処理を書くと環境によって挙動が変わってしまいます。AddForceの置き場所を移して、その理由を体で覚えます。",
+      "id": "UN-21-07",
+      "lesson_id": "UN-21",
+      "notes": "FixedUpdateの中で Input.GetKeyDown を読むと、フレームの境目で入力を取りこぼすことがあります。入力の検知はUpdate、力の適用はFixedUpdate、と分けるのが実務の型です。",
+      "objective": "FixedUpdateを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-21-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "MOVE_TO_FIXEDUPDATE",
+          "focus": {
+            "kind": "asset",
+            "name": "PhysicsMover"
+          },
+          "hint": "GetKey（長押し判定）に変えるのは、FixedUpdateが一定間隔で繰り返し呼ばれるためです。単発ジャンプならImpulse＋フラグ方式にします。",
+          "instruction": "外部エディタで PhysicsMover を開き、力を加える処理を void FixedUpdate() の中に移します。Space長押しで押し続ける形として Input.GetKey(KeyCode.Space) を条件にし、rb.AddForce(Vector3.up * 30f, ForceMode.Force); を毎FixedUpdate呼ぶ形にします。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "PLAY_FIXED_FORCE",
+          "hint": "一定間隔で力が積み重なるため、押し続けで加速していくのがFixedUpdate＋Forceの典型挙動です。",
+          "instruction": "保存してPlayし、Spaceを押し続けるとPhysicsCubeがふわりと浮き上がり続け、離すと落ちることをGameビューで確認します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "CHECK_FIXED_TIMESTEP",
+          "hint": "Edit > Project Settings > Time で見られます。1秒に50回という物理の刻みがここで決まっています。",
+          "instruction": "Project Settings の Time > Fixed Timestep が 0.02 であることを確認し、この間隔でFixedUpdateが呼ばれる仕組みを読みます（変更はしません）。",
+          "location": "Projectウィンドウ > Assets"
+        },
+        {
+          "expected_action": "SAVE_FIXEDUPDATE",
+          "hint": "メソッド名の綴りは FixedUpdate です。FixUpdate等にすると呼ばれず、無言で動かなくなります。",
+          "instruction": "Consoleにエラーがないことを確認し、スクリプトとSceneを保存して終えます。",
+          "location": "Console"
+        }
+      ],
+      "title": "FixedUpdate"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "3項目以上の設定変更と結果を記録した",
+            "設定値と挙動の対応を自分の言葉で説明できた"
+          ],
+          "description": "複数の物理設定を変えてPlayし、落下・加速・停止の結果を設定値と結び付けて説明できている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 10,
+      "explanation": "ここまでの Mass、Gravity、Damping、Force を組み替えると、同じCubeでもまったく違う『手ざわり』の動きになります。このモジュールでは条件を1つずつ変えてPlayし、落下・加速・停止の結果を記録して、設定値と挙動の対応表を自分の言葉で作ります。設定を感覚ではなく言葉で説明できることがゴールです。",
+      "id": "UN-21-08",
+      "lesson_id": "UN-21",
+      "notes": "比較記録は『変えた項目・変えた値・結果』の3点セットで残してください。値だけ、結果だけでは後から検証できません。",
+      "objective": "物理挙動比較を自力で説明・操作する。",
+      "prerequisites": [
+        "UN-21-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "RECORD_BASELINE",
+          "focus": {
+            "kind": "object",
+            "name": "PhysicsCube"
+          },
+          "hint": "基準がない比較は感想になります。まず素の状態を1回きちんと見ることが記録の出発点です。",
+          "instruction": "PhysicsCubeについて、基準条件（Mass=1、Gravity ON、Damping初期値）でPlayし、落下の速さと着地後の様子を基準としてメモします。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "RECORD_MASS_CHANGE",
+          "hint": "UN-21-03の再確認です。『落下は同じ、衝突は違う』と書けていれば正確です。",
+          "instruction": "Massだけを10に変えてPlayし、落下速度は変わらず、衝突時の押し負けにくさだけが変わることを記録します。",
+          "location": "Inspector > Rigidbody"
+        },
+        {
+          "expected_action": "RECORD_DAMPING_GRAVITY",
+          "hint": "変えるのは常に1項目ずつです。同時に変えた記録は原因が特定できないため比較として無効です。",
+          "instruction": "Linear Dampingだけを2に変えてPlayし、滑走が短くなることを記録したら、Dampingを戻し、次にGravity OFFで静止することも1行で記録します。",
+          "location": "Inspector > Rigidbody"
+        },
+        {
+          "expected_action": "SUMMARIZE_BEHAVIOR_TABLE",
+          "hint": "要望→設定の変換ができれば、数値を暗記していなくても物理調整の入口に立てています。",
+          "instruction": "記録した対応表をもとに、『重くしたい』『ふわりと浮かせたい』『すぐ止めたい』の各要望にどの設定を触るか答えられるか自己確認し、Sceneを保存して終えます。",
+          "location": "Console"
+        }
+      ],
+      "title": "物理挙動比較"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Rigidbodyと各設定値が揃っている",
+            "FixedUpdate＋AddForceのコードがある",
+            "Playで落下と力の反応が両方確認できた",
+            "再オープン後もエラーがない"
+          ],
+          "description": "Rigidbody付き物体にMass・Gravity・Dampingが設定され、FixedUpdateのAddForceで動く一連が保存・再オープン後も再現できている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 15,
+      "explanation": "UN-21の総仕上げです。素のCubeにRigidbodyを付け、Mass・Gravity・Dampingを設定し、FixedUpdate＋AddForceで動かすまでを初期状態から通しで再現します。個別モジュールの設定が1つの物理オブジェクトとして矛盾なく揃っているかを確認する課題です。",
+      "id": "UN-21-SUMMARY",
+      "lesson_id": "UN-21",
+      "notes": "通し確認で動かない場合は『Rigidbody有無→Gravity→コードの置き場所（FixedUpdate）→Consoleのエラー』の順に切り分けてください。",
+      "objective": "Physics基礎の8 Moduleを統合し、操作を通しで再現する。",
+      "prerequisites": [
+        "UN-21-01",
+        "UN-21-02",
+        "UN-21-03",
+        "UN-21-04",
+        "UN-21-05",
+        "UN-21-06",
+        "UN-21-07",
+        "UN-21-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE / PROPERTY / STRUCTURE + 必要なVISUAL・MANUAL",
+      "steps": [
+        {
+          "expected_action": "SUMMARY_SETUP_RIGIDBODY",
+          "focus": {
+            "kind": "object",
+            "name": "SummaryCube"
+          },
+          "hint": "Summaryは初期状態からの再現です。既存のPhysicsCubeを流用せず、新規で作ることが条件です。",
+          "instruction": "新規の Cube を『SummaryCube』という名前で Y=3 に置き、Add Component から Rigidbody を追加します。Mass=2、Use Gravity=ON、Linear Damping=0 に設定します。",
+          "location": "Inspector > Rigidbody"
+        },
+        {
+          "expected_action": "SUMMARY_WRITE_MOVER",
+          "hint": "過去モジュールのコードを写すのではなく、構造（取得→FixedUpdate→AddForce）を思い出して書くのが再現の確認になります。",
+          "instruction": "PhysicsMover を SummaryCube に付け（無ければ新規作成し）、Startで GetComponent<Rigidbody>()、FixedUpdateで Space長押し時に AddForce(Vector3.up * 30f, ForceMode.Force) を呼ぶコードを書いて保存します。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "SUMMARY_PLAY_BOTH",
+          "hint": "落下（Gravity）と浮上（Force）が同じ物体で両立していることが、統合できている証拠です。",
+          "instruction": "Playし、何もしなければ落下して着地すること、Space長押しで浮き上がることの両方を1回のPlayで確認します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "SUMMARY_SAVE_CONSOLE",
+          "hint": "コンパイルエラーがあると古いコードでPlayできてしまう場合があります。赤0件を必ず目で見てください。",
+          "instruction": "Playを止めて Ctrl+S で保存し、Consoleに未解決Errorが無いことを確認します。",
+          "location": "Console"
+        },
+        {
+          "expected_action": "SUMMARY_REOPEN",
+          "hint": "開き直しは『保存された状態だけで再現できるか』の最終検査です。ここが通ればSummary完了です。",
+          "instruction": "Sceneを閉じて開き直し、SummaryCubeのRigidbody設定とスクリプトが残っていることを確認して、再度Playして同じ挙動を再現して終えます。",
+          "location": "ツールバー（Playボタン）"
+        }
+      ],
+      "title": "Summary｜Lesson Summary課題"
+    }
+  ],
+  "objective": "Rigidbodyと力・重力・物理更新の基本を理解する。開始状態：Unity 6.3 LTS / Windows / URP。専用Practice SceneまたはProjectコピーを使用。終了状態：当Lessonの規定Asset/Component/コードと操作確認が保存され、Consoleに未解決Errorがない。",
+  "prerequisites": [],
+  "title": "Physics基礎"
+}

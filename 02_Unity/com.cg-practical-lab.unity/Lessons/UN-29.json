@@ -1,0 +1,514 @@
+{
+  "lesson_id": "UN-29",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "SourceとListenerの役割を説明できる",
+            "音の種類を例で1つ以上挙げられる"
+          ],
+          "description": "Audioの役割分担（鳴らすAudio Source／聞くAudio Listener）を説明でき、BGM・効果音・位置を持つ音の違いを例で挙げられている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 6,
+      "explanation": "ゲームの音は、BGMのように全体へ流す音、効果音のように出来事に合わせて鳴らす音、足音や環境音のように発生源の位置を持つ音に分けられます。Unityでは「鳴らす側」のAudio Sourceと「聞く側」のAudio Listenerの2役で音を扱います。ここではその全体像を掴み、以降でClip、Source、Listenerへ分解します。",
+      "id": "UN-29-01",
+      "lesson_id": "UN-29",
+      "notes": "聞こえる音量はPCやヘッドホンの設定にも左右されます。このレッスンの確認は「鳴る／鳴らない」「近づくと大きくなる」といった相対変化で判断してください。",
+      "objective": "Audioの役割を自力で説明・操作する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "CHECK_AUDIO_ROLES",
+          "hint": "音源と耳が別オブジェクトなのがUnityの音響の基本構造です。2役を混同すると後の設定場所を間違えます。",
+          "instruction": "Practice Sceneを開き、Hierarchyを見ます。Main Cameraに耳役の部品が付いている想定であること、音源用のオブジェクトが別に用意されていることを確認し、鳴らす側と聞く側が別物だと把握します。",
+          "location": "Hierarchy"
+        },
+        {
+          "expected_action": "CLASSIFY_AUDIO_TYPES",
+          "hint": "性質の違いはUN-29-07のSpatial Blendで実際に切り替えます。分類がそのまま設定の判断軸になります。",
+          "instruction": "音の種類を整理します。BGMは位置を持たない全体音、効果音は出来事への反応、環境音は発生源へ近づくと大きくなる位置音です。このレッスンでは主に1つの音源で3役の性質を切り替えて学びます。",
+          "location": "Hierarchy"
+        },
+        {
+          "expected_action": "CHECK_UNMUTED",
+          "hint": "Gameビュー上部の音声ミュートは見落としやすい原因です。音が出ないときは真っ先にここを見てください。",
+          "instruction": "再生確認の前提として、PCの音量がミュートでないこと、Gameビューのスピーカーアイコン（Mute）が有効になっていないことを確認します。",
+          "location": "Gameビュー"
+        }
+      ],
+      "title": "Audioの役割"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "ProjectウィンドウにAudioClipが表示されている",
+            "Inspectorで波形プレビューが確認できる"
+          ],
+          "description": "AudioClip AssetがProject内にImportされ、選択するとInspectorに波形と長さが表示される",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 7,
+      "explanation": "AudioClipは、音そのもののデータ（Asset）です。wavやmp3等の音声ファイルをプロジェクトへ取り込むとAudioClipとして扱われ、Audio Sourceへ割り当てて初めて鳴らせます。ここでは配布ClipをAssetsへImportし、Projectウィンドウ上で波形プレビューが見える状態にします。",
+      "id": "UN-29-02",
+      "lesson_id": "UN-29",
+      "notes": "元の音声ファイルをAssetsの外で移動・改名すると参照が切れます。Import後はProjectウィンドウ内での管理に統一してください。",
+      "objective": "AudioClip Assetを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-29-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "IMPORT_AUDIO_CLIP",
+          "hint": "ドラッグ先はUnityのProjectウィンドウです。OSのフォルダへ直接コピーした場合もUnityに戻れば自動で取り込まれます。",
+          "instruction": "配布された音声ファイルを、Projectウィンドウ > AssetsのAudio用フォルダへドラッグ＆ドロップします。コピーが終わるとファイル名のAssetが一覧に現れます。",
+          "location": "Projectウィンドウ > Assets"
+        },
+        {
+          "expected_action": "PREVIEW_IMPORTED_CLIP",
+          "focus": {
+            "kind": "asset",
+            "name": "AudioClip"
+          },
+          "hint": "波形が見えれば音データとして正しく取り込まれています。アイコンだけの場合は取り込み形式を確認してください。",
+          "instruction": "取り込んだAudioClipをクリックして選び、Inspectorに波形のプレビューと再生時間（Length）が表示されることを確認します。プレビューの再生ボタンで短く鳴らせる場合もあります。",
+          "location": "Inspector"
+        },
+        {
+          "expected_action": "RENAME_CLIP_IF_NEEDED",
+          "hint": "改名はProjectウィンドウ内で行えば参照は維持されます。OS側で直接変えるのは避けてください。",
+          "instruction": "Clipの名前が分かりやすいかを確認し、必要ならF2で短い名前（例：SE_Practice）へ改名します。以後の割当で選び間違えないための整えです。",
+          "location": "Projectウィンドウ > Assets"
+        }
+      ],
+      "title": "AudioClip Asset"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Audio Sourceコンポーネントが付いている",
+            "AudioClip欄がNoneでない"
+          ],
+          "description": "GameObjectにAudio Sourceが追加され、AudioClip欄へ対象Clipが割り当てられている（Noneでない）",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "Audio Sourceは、GameObjectに付けて音を鳴らすコンポーネントです。OutputやAudioClip欄、再生方法の設定を持ち、「どのClipを、どう鳴らすか」を一手に担います。ここでは音源用GameObjectへAudio Sourceを追加し、UN-29-02のClipを割り当てます。",
+      "id": "UN-29-03",
+      "lesson_id": "UN-29",
+      "notes": "Audio Sourceを付けただけでは音は鳴りません。Clipの割当と、Play On AwakeまたはScriptからの再生指示のどちらかが必要です。",
+      "objective": "Audio Sourceを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-29-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "ADD_AUDIO_SOURCE",
+          "focus": {
+            "kind": "object",
+            "name": "SoundSource"
+          },
+          "hint": "Audio Sourceは1オブジェクトに複数付けられますが、このレッスンでは1つに絞って設定を追います。",
+          "instruction": "Hierarchyで音源用GameObject（無ければ空オブジェクトを作成し名前をSoundSourceとします）を選び、Inspector下部のAdd ComponentからAudio Sourceを追加します。",
+          "location": "Inspector > Audio Source"
+        },
+        {
+          "expected_action": "ASSIGN_CLIP_TO_SOURCE",
+          "focus": {
+            "component": "Audio Source",
+            "kind": "inspector",
+            "name": "SoundSource"
+          },
+          "hint": "欄がNoneのままが「鳴らない」原因の筆頭です。割当直後に表示名を読み合わせてください。",
+          "instruction": "Audio Source最上部のAudioClip欄の右端ボタンから、UN-29-02でImportしたClipを選びます。またはProjectウィンドウからClipを欄へドラッグします。欄にClip名が表示されれば割当完了です。",
+          "location": "Inspector > Audio Source"
+        },
+        {
+          "expected_action": "SURVEY_SOURCE_SETTINGS",
+          "hint": "この先UN-29-05〜07は全部このInspector内で完結します。場所の地図をここで作っておいてください。",
+          "instruction": "ついでにコンポーネント内の項目構成を見ます。Play On Awake、Loop、Volume、Spatial Blendといった以後のモジュールで触る設定がすべてこの1枚に並んでいることを確認します。",
+          "location": "Inspector > Audio Source"
+        }
+      ],
+      "title": "Audio Source"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Main CameraのInspectorにAudio Listenerがある",
+            "Scene内のListenerが1つだけである"
+          ],
+          "description": "Scene内にAudio Listenerが1つ存在し、Main Cameraに付いていることを確認できている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 6,
+      "explanation": "Audio Listenerは、Scene内の「耳」です。音量や左右のバランス、3D音響の距離感はすべてListenerの位置を基準に計算されます。通常はMain Cameraに1つだけ付けます。ここではListenerの所在を確認し、2つあると警告になることも併せて押さえます。",
+      "id": "UN-29-04",
+      "lesson_id": "UN-29",
+      "notes": "Listenerをカメラ以外へ付けると、見ている画面と聞こえ方が食い違います。特別な理由が無い限りMain CameraのListenerを正としてください。",
+      "objective": "Audio Listenerを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-29-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE",
+      "steps": [
+        {
+          "expected_action": "CHECK_CAMERA_LISTENER",
+          "focus": {
+            "component": "Audio Listener",
+            "kind": "inspector",
+            "name": "Main Camera"
+          },
+          "hint": "Flare Layer等と並んで表示されます。小さいコンポーネントなので見落とさないよう一覧を下まで見てください。",
+          "instruction": "HierarchyでMain Cameraを選び、InspectorにAudio Listenerコンポーネントがあることを確認します。既定のCameraには最初から付いているのが標準です。",
+          "location": "Inspector > Audio Listener"
+        },
+        {
+          "expected_action": "VERIFY_SOURCE_HAS_NO_LISTENER",
+          "hint": "音源側に耳がある構成は誤りです。付いていたら削除してCamera側だけに残します。",
+          "instruction": "音源オブジェクト側（SoundSource）のInspectorも開き、こちらにはListenerが付いていないことを確認します。耳は1つ、音源とは別、という配置が正形です。",
+          "location": "Inspector"
+        },
+        {
+          "expected_action": "CHECK_LISTENER_WARNING",
+          "hint": "この警告はPlay中にConsoleへ出ます。重複時は聞こえ方が不安定になるため必ず解消してください。",
+          "instruction": "Consoleを確認し、「2つ以上のListenerがある」旨の警告が出ていないことを見ます。警告がある場合は重複したListenerをどちらか1つに絞ります。",
+          "location": "Console"
+        }
+      ],
+      "title": "Audio Listener"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "ONで開始直後に音が出る",
+            "OFFでは開始しても音が出ない"
+          ],
+          "description": "Play On AwakeのONでは再生開始と同時に鳴り、OFFでは自動再生されないことを両方確認できている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 7,
+      "explanation": "Play On Awakeは、Sceneが再生された瞬間にClipを自動で鳴らすスイッチです。BGMのように開始と同時に流したい音には便利ですが、効果音のように合図で鳴らしたい音ではOFFにしておかないと勝手に鳴ってしまいます。ここではON／OFF両方の挙動をPlayで比べます。",
+      "id": "UN-29-05",
+      "lesson_id": "UN-29",
+      "notes": "Play On AwakeがONでも、AudioClip未割当やListener不在では鳴りません。鳴らない場合はスイッチ以外の前提（UN-29-03／04）も併せて確認してください。",
+      "objective": "Play On Awakeを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-29-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "TEST_PLAY_ON_AWAKE_ON",
+          "focus": {
+            "component": "Audio Source",
+            "kind": "inspector",
+            "name": "SoundSource"
+          },
+          "hint": "LoopがOFFの場合、Clipの長さ分だけ鳴って止まります。鳴り始めの有無が判定ポイントです。",
+          "instruction": "SoundSourceのAudio SourceでPlay On Awakeにチェックを入れ、ツールバーのPlayボタンを押します。操作しなくてもClipが鳴り始めることを確認し、Playを停止します。",
+          "location": "Inspector > Audio Source"
+        },
+        {
+          "expected_action": "TEST_PLAY_ON_AWAKE_OFF",
+          "hint": "これが効果音向けの待機状態です。ScriptのPlay()で初めて鳴る形がUN-29-08のテストにつながります。",
+          "instruction": "今度はPlay On Awakeのチェックを外してPlayします。開始しても音が出ず、静かなままであることを確認します。",
+          "location": "ツールバー（Playボタン）"
+        },
+        {
+          "expected_action": "RESTORE_AWAKE_SETTING",
+          "hint": "どちらの状態で終えたかを覚えておいてください。次モジュールのLoop確認は鳴っている前提で進みます。",
+          "instruction": "最後にレッスンの続きで使いやすいよう、Play On AwakeをONに戻すか、配布手順の指定通りの状態にしてPlayを停止します。",
+          "location": "Inspector > Audio Source"
+        }
+      ],
+      "title": "Play On Awake"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Volumeの値が設定されている",
+            "Loopにチェックが入っている",
+            "繰り返し再生を確認した"
+          ],
+          "description": "Volumeが指定値に設定され、LoopがONの状態でClipが繰り返し再生されることを確認できている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 7,
+      "explanation": "Volumeは0〜1の音量、LoopはClipの終わりで先頭へ戻って繰り返す設定です。BGMはLoop ONが前提になり、効果音は通常Loop OFFで一度だけ鳴らします。ここではVolumeを0.5へ下げた変化と、Loop ONで繰り返し続ける様子を聞き比べます。",
+      "id": "UN-29-06",
+      "lesson_id": "UN-29",
+      "notes": "VolumeはClip自体の音量ではなくSource単位の倍率です。複数の音源でバランスを取る場合は、Clipを編集せずSource側のVolumeで揃えるのが基本です。",
+      "objective": "音量/Loopを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-29-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "SET_VOLUME_HALF",
+          "focus": {
+            "component": "Audio Source",
+            "kind": "inspector",
+            "name": "SoundSource"
+          },
+          "hint": "0.5は半分の倍率です。0にすると無音になるため、確認中は0にしないでください。",
+          "instruction": "Audio SourceのVolumeスライダーを0.5へ設定します。Playして、UN-29-05のときより音が小さくなったことを耳で比べます。",
+          "location": "Inspector > Audio Source"
+        },
+        {
+          "expected_action": "ENABLE_LOOP_AND_PLAY",
+          "hint": "繰り返しの継ぎ目は波形の終わりと始まりで判断します。短いClipほど継ぎ目が分かりやすいです。",
+          "instruction": "Volumeを1へ戻し、今度はLoopにチェックを入れます。Play On AwakeがONの状態でPlayし、Clipの長さを超えても音が途切れず先頭から繰り返すことを確認します。",
+          "location": "ツールバー（Playボタン）"
+        },
+        {
+          "expected_action": "VERIFY_VOLUME_LOOP",
+          "hint": "Play中の変更は停止すると戻る場合があります。最終値は停止後のInspector表示で判定してください。",
+          "instruction": "Playを停止し、VolumeとLoopがレッスン指定の値（特に指定が無ければVolume 1、Loop ON）で残っていることをInspectorで最終確認します。",
+          "location": "Inspector > Audio Source"
+        }
+      ],
+      "title": "音量/Loop"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Spatial Blend 0と1の両方を設定した",
+            "3D側で距離による音量変化を確認した",
+            "2D側では距離で変化しないことを確認した"
+          ],
+          "description": "Spatial Blendを0（2D）と1（3D）で切り替え、3D側では音源へ近づくと大きく、離れると小さくなることを確認できている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 9,
+      "explanation": "Spatial Blendは、音の「位置感」の割合です。0は2D音（位置に関係なく一定の音量で鳴るBGM向き）、1は3D音（Listenerとの距離や方向で聞こえ方が変わる足音・環境音向き）です。ここでは両端へ振って聞き比べ、中間の値の意味まで掴みます。",
+      "id": "UN-29-07",
+      "lesson_id": "UN-29",
+      "notes": "3D音ではMin Distance／Max DistanceやRolloffの設定も聞こえ方に効きます。今回はBlend値の比較が目的で、距離曲線の作り込みは扱いません。",
+      "objective": "2D/3D Spatial Blendを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-29-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "TEST_SPATIAL_2D",
+          "focus": {
+            "component": "Audio Source",
+            "kind": "inspector",
+            "name": "SoundSource"
+          },
+          "hint": "2D音は画面表示のBGMと同じ扱いです。位置を無視するのがこの設定の意味です。",
+          "instruction": "Audio SourceのSpatial Blendスライダーを0に合わせ、Playします。Sceneビューで音源とカメラ（Listener）を離したり近づけたりしても音量が変わらないことを確認し、Playを止めます。",
+          "location": "Inspector > Audio Source"
+        },
+        {
+          "expected_action": "TEST_SPATIAL_3D",
+          "hint": "Play中もSceneビューでオブジェクトを動かせます。距離変化と音量変化が連動すれば3D音として機能しています。",
+          "instruction": "Spatial Blendを1へ動かしてPlayし直します。今度は音源オブジェクトをSceneビューでカメラから遠ざけると音が小さく、近づけると大きくなることを確認します。",
+          "location": "Sceneビュー"
+        },
+        {
+          "expected_action": "DECIDE_SPATIAL_VALUE",
+          "hint": "中間の0.5は両方の性質を半々に混ぜる設定です。用途がはっきりしている今回は端の値で覚えるのが確実です。",
+          "instruction": "Playを停止し、Spatial Blendの使い分けを整理します。BGMやUI音は0、発生源を持つ音は1、という判断をこのレッスンの対象Clipに当てはめ、指定値を設定して終えます。",
+          "location": "Inspector > Audio Source"
+        }
+      ],
+      "title": "2D/3D Spatial Blend"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "手動の合図で音が鳴る",
+            "停止で音が止まる",
+            "距離による音量変化を確認した"
+          ],
+          "description": "合図で再生が始まり、停止操作で音が止まることを確認でき、距離を変えたときの音量変化も併せて確認できている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 9,
+      "explanation": "最後は再生・停止の手動テストです。Play On AwakeをOFFにした状態で、ScriptのAudioSource.Play()／Stop()や、Inspector経由の確認を通じて「合図で鳴らし、合図で止める」制御を確かめます。併せて3D音の距離変化も最終確認し、音が出ないときの点検順序を身に付けます。",
+      "id": "UN-29-08",
+      "lesson_id": "UN-29",
+      "notes": "テストはヘッドホン推奨です。スピーカーだと距離による変化や小音量の差が聞き取りにくい場合があります。",
+      "objective": "再生・停止テストを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-29-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "WRITE_PLAY_STOP_SCRIPT",
+          "hint": "Play()は先頭から、Stop()は即時停止です。一時停止のPause()とは別メソッドなので混同しないでください。",
+          "instruction": "Audio SourceのPlay On AwakeをOFFにします。外部エディタ（IDE）でテスト用Scriptに AudioSource型の参照と、キー入力時に source.Play(); を呼ぶ処理、別キーで source.Stop(); を呼ぶ処理を書いて音源オブジェクトへアタッチします。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "MANUAL_PLAY_TEST",
+          "hint": "開始直後の無音はPlay On Awake OFFの証拠です。ここで鳴ってしまう場合はチェックの外し忘れです。",
+          "instruction": "Playボタンを押し、開始直後は無音であることを確認してから再生キーを押します。Clipが鳴り始めれば手動再生の成功です。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "MANUAL_STOP_TEST",
+          "hint": "Stop後のPlayは先頭から再生されます。途中再開したい用途ではPause／UnPauseの出番です（今回は扱いません）。",
+          "instruction": "停止キーを押して音が止まることを確認します。もう一度再生キーを押し、止めた後に再び先頭から鳴ることも確かめます。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "FINAL_DISTANCE_CHECK",
+          "hint": "距離確認はUN-29-07の再確認です。連動しなければListenerの位置（Main Camera）を見直してください。",
+          "instruction": "Spatial Blendが1の状態で、再生しながら音源を遠ざけ・近づけし、音量が連動することを最終確認します。Playを停止し、Consoleにエラーが無いことを見て終えます。",
+          "location": "Console"
+        }
+      ],
+      "title": "再生・停止テスト"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "AudioClipが割り当てられている",
+            "ListenerがMain Cameraに1つある",
+            "Play On Awake／Volume／Loop／Spatial Blendが設定されている",
+            "再生・停止テストを通過した"
+          ],
+          "description": "新規音源にClip割当済みのAudio Sourceが構築され、再生・停止と距離による変化を通しで確認でき、Consoleに未解決Errorがない",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 14,
+      "explanation": "Summaryでは、新しい音源オブジェクトへClipのImport確認からAudio Source追加、Listener確認、Play On Awake／Volume／Loop／Spatial Blendの設定、再生・停止テストまでを通しで行います。音は目に見えない分、設定の取りこぼしが結果に直結するので、鳴る状態を自分の手で一から組み上げられるかがゴールです。",
+      "id": "UN-29-SUMMARY",
+      "lesson_id": "UN-29",
+      "notes": "Summaryは各モジュールのClear引き継ぎでは完了しません。新しい音源オブジェクト上で通し操作し、実際に音が鳴る／止まる／距離で変わるまで確認してください。",
+      "objective": "Audioの8 Moduleを統合し、操作を通しで再現する。",
+      "prerequisites": [
+        "UN-29-01",
+        "UN-29-02",
+        "UN-29-03",
+        "UN-29-04",
+        "UN-29-05",
+        "UN-29-06",
+        "UN-29-07",
+        "UN-29-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE / PROPERTY / STRUCTURE + 必要なVISUAL・MANUAL",
+      "steps": [
+        {
+          "expected_action": "SUMMARY_SETUP_SOURCE",
+          "focus": {
+            "kind": "object",
+            "name": "SummarySound"
+          },
+          "hint": "土台の3点（Clip／Source／割当）を最初にそろえます。割当欄がNoneでないことを必ず読み合わせてください。",
+          "instruction": "Projectウィンドウ > Assetsで配布ClipがImport済みであることを確認し、Hierarchyに新しい空オブジェクト（名前：SummarySound）を作ってAdd ComponentからAudio Sourceを追加、AudioClip欄へClipを割り当てます。",
+          "location": "Inspector > Audio Source"
+        },
+        {
+          "expected_action": "SUMMARY_CHECK_LISTENER",
+          "hint": "耳の確認を飛ばすと、後の全テストが無音のまま原因不明になります。順序通り先に済ませます。",
+          "instruction": "Main CameraにAudio Listenerが1つだけあることを確認し、ConsoleにListener重複の警告が無いことを見ます。",
+          "location": "Console"
+        },
+        {
+          "expected_action": "SUMMARY_PLAY_SETTINGS",
+          "hint": "4つの設定が1枚のInspectorに並んでいます。上から順に目で追うと設定漏れを防げます。",
+          "instruction": "Audio SourceでPlay On AwakeをON、Volumeを1、LoopをON、Spatial Blendを1に設定します。Playして開始と同時に鳴り、繰り返し続けることを確認します。",
+          "location": "ツールバー（Playボタン）"
+        },
+        {
+          "expected_action": "SUMMARY_DISTANCE_AND_STOP",
+          "hint": "距離変化と停止の両方が通れば、音響の基礎操作は一通り再現できています。",
+          "instruction": "Play中に音源をカメラから遠ざけて小さく、近づけて大きくなることを確認します。続いてPlay On AwakeをOFF側の運用を想定し、停止操作で音が止まることも（Play停止で）確認します。",
+          "location": "Sceneビュー"
+        },
+        {
+          "expected_action": "SUMMARY_SAVE_REOPEN",
+          "hint": "設定値の保持まで見てSummary完了です。Play中の変更は戻ることがあるため、停止後の表示で判定してください。",
+          "instruction": "Playを停止し、Consoleに未解決Errorが無いことを確認してCtrl+Sで保存します。Sceneを開き直してもClip割当と各設定値が保持されていることを最終確認します。",
+          "location": "Console"
+        }
+      ],
+      "title": "Summary｜Lesson Summary課題"
+    }
+  ],
+  "objective": "Audio Source/Listenerと再生・音量・空間音響の基礎を扱う。開始状態：Unity 6.3 LTS / Windows / URP。専用Practice SceneまたはProjectコピーを使用。終了状態：当Lessonの規定Asset/Component/コードと操作確認が保存され、Consoleに未解決Errorがない。",
+  "prerequisites": [],
+  "title": "Audio"
+}

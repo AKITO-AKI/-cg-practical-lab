@@ -1,0 +1,370 @@
+{
+  "lesson_id": "UN-08",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Materialが表面の見た目を決めるAssetだと説明できる",
+            "現在のMaterial Assetの場所を確認できた"
+          ],
+          "description": "Materialの役割を理解した",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 5,
+      "explanation": "Materialは、物の表面の見た目を決めるAssetです。色、つや、金属感などがここに入ります。形はMesh、見た目はMaterial、という分担で、同じ形に違うMaterialを割り当てると見た目だけが変わります。",
+      "id": "UN-08-01",
+      "lesson_id": "UN-08",
+      "notes": "Materialは複数のGameObjectで共有できます。共有Materialを変更すると全ての物に反映される点は、Prefabの考え方と似ています。",
+      "objective": "Materialが「表面の見た目（色・質感）」を決めるAssetであることを理解する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "CHECK_CURRENT_MATERIAL",
+          "hint": "初期状態ではURPの標準Material（Lit系の名前）が入っています。",
+          "instruction": "Cubeを1つ選び、InspectorのMesh RendererのMaterials欄を確認し、現在割り当てられているMaterialの名前を読みます。"
+        },
+        {
+          "expected_action": "LOCATE_MATERIAL_ASSET",
+          "hint": "MaterialはSceneの中ではなく、Assetとして存在しています。この対応がMaterial管理の土台です。",
+          "instruction": "Materials欄のMaterial名をクリックし、ProjectウィンドウでそのMaterial Assetが選択されることを確認します。"
+        }
+      ],
+      "title": "Materialとは"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "ShaderとMaterialの関係を説明できる",
+            "Shaderを変えると調整項目が変わることを理解した"
+          ],
+          "description": "ShaderとMaterialの関係を理解した",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 5,
+      "explanation": "Shaderは、光や色をどう計算して画面に描くかを決めるプログラム（描画ルール）です。Materialは「どのShaderを使うか」と「そのShaderに渡す設定値（色や数値）」の組み合わせです。Shaderを変えると、Materialで調整できる項目そのものが変わります。",
+      "id": "UN-08-02",
+      "lesson_id": "UN-08",
+      "notes": "Shader自体の作成（Shader Graph等）はUN-11で扱います。ここでは仕組みの理解までです。",
+      "objective": "ShaderがMaterialの「描画ルール」であり、MaterialはShaderとその設定値の組み合わせであることを理解する。",
+      "prerequisites": [
+        "UN-08-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "CHECK_SHADER_DROPDOWN",
+          "hint": "URPのプロジェクトでは「Universal Render Pipeline/Lit」が標準です。ここでは開いて確認するだけにし、変更はしません。",
+          "instruction": "任意のMaterial Assetを選び、Inspector上部のShaderドロップダウンを確認します。"
+        },
+        {
+          "expected_action": "RELATE_SHADER_AND_PROPERTIES",
+          "hint": "「Shader＝項目の設計図、Material＝項目に値を入れた実物」という対応で考えると掴みやすいです。",
+          "instruction": "Shader名の下に並ぶ項目（Base MapやMetallicなど）が、そのShaderが受け取る設定値であることを確認します。"
+        }
+      ],
+      "title": "Shaderの仕組み"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Materialを作成してPracticeRedと名付けた",
+            "作成しただけでは割り当てられないことを理解した"
+          ],
+          "description": "Materialを作成し、名前を付けられた",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "MaterialはAssetとして作成します。ProjectウィンドウのCreateメニューから作り、名前を付けて管理します。作っただけでは何にも割り当てられていない点に注意してください。",
+      "id": "UN-08-03",
+      "lesson_id": "UN-08",
+      "notes": "Materialの作成と割り当ては別の操作です。割り当てはUN-08-07で行います。",
+      "objective": "Projectウィンドウから新しいMaterialを作成し、名前を付けられるようになる。",
+      "prerequisites": [
+        "UN-08-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "CREATE_MATERIAL",
+          "hint": "MaterialsフォルダはUN-02-07で作成しました。無い場合はAssets直下でも構いません。",
+          "instruction": "ProjectウィンドウでMaterialsフォルダを右クリックし、Create > Materialを選びます。"
+        },
+        {
+          "expected_action": "NAME_MATERIAL",
+          "hint": "名前入力状態のまま「PracticeRed」と入力してEnterで確定します。色が分かる名前付けが後の管理を楽にします。",
+          "instruction": "作成されたMaterialの名前を「PracticeRed」に変更します。"
+        }
+      ],
+      "title": "Materialの作成"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Base Colorを変更してプレビューの色が変わった",
+            "色欄の場所を説明できる"
+          ],
+          "description": "Base Colorを変更できた",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "Materialの基本色は、URPのLit Shaderでは「Base Map」の色（Base Color）で決まります。カラーピッカーで色を選ぶと、その場でプレビューに反映されます。",
+      "id": "UN-08-04",
+      "lesson_id": "UN-08",
+      "notes": "色は「光が当たったときの表面色」です。暗い場所では暗く見えるため、プレビューと実Sceneで印象が違うことがあります。",
+      "objective": "MaterialのBase Color（Base Mapの色）を変更して、表面の色を設定できるようになる。",
+      "prerequisites": [
+        "UN-08-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "OPEN_BASE_COLOR",
+          "hint": "バージョンにより項目の表示名が異なる場合があります。色の付いた四角が色欄です。",
+          "instruction": "PracticeRedを選び、InspectorのBase Mapの色欄をクリックしてカラーピッカーを開きます。"
+        },
+        {
+          "expected_action": "SET_RED_COLOR",
+          "hint": "プレビューはMaterial単体の見え方です。実際のSceneでの見え方は、割り当て後に確認します。",
+          "instruction": "色を赤系に設定し、Inspector下部のプレビュー（球の表示）の色が変わることを確認します。"
+        }
+      ],
+      "title": "Base Color"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "MetallicとSmoothnessの役割の違いを説明できる",
+            "両方を操作してプレビューの変化を確認した"
+          ],
+          "description": "MetallicとSmoothnessの役割を理解した",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "質感の基本は2つのスライダーです。Metallicは金属らしさ（0で非金属、1で金属）、Smoothnessは表面の滑らかさ（0でざらざら、1でつるつる）です。この2つの組み合わせで、プラスチック・金属・ゴムなどの大まかな質感が決まります。",
+      "id": "UN-08-05",
+      "lesson_id": "UN-08",
+      "notes": "質感は「色×Metallic×Smoothness」の組み合わせで考えます。1項目ずつ変えて観察するのが理解の近道です。",
+      "objective": "Metallic（金属感）とSmoothness（滑らかさ）の2項目が、質感をどう変えるかを理解する。",
+      "prerequisites": [
+        "UN-08-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "TRY_METALLIC",
+          "hint": "金属は周囲の映り込みで色が決まります。真っ赤な金属に見えないのは正常な挙動です。",
+          "instruction": "PracticeRedのMetallicを1に上げ、プレビューの見え方（反射の出方）が変わることを確認します。"
+        },
+        {
+          "expected_action": "TRY_SMOOTHNESS",
+          "hint": "確認後は指定の値に戻してください。後のModuleでこのMaterialを使います。",
+          "instruction": "Smoothnessを0と1に振ってみて、反射の締まり具合の違いを確認したら、最終的にMetallic=0、Smoothness=0.5に戻します。"
+        }
+      ],
+      "title": "Metallic・Smoothness"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Base MapにTextureを適用してプレビューで確認できた",
+            "Textureを外して元の状態に戻せた"
+          ],
+          "description": "Textureの適用と解除ができた",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "Base Mapには、色だけでなく画像（Texture）も指定できます。画像を指定すると表面に画像が貼られ、色は画像への「染め」のように効きます。UN-02で取り込んだ画像がここで使えます。",
+      "id": "UN-08-06",
+      "lesson_id": "UN-08",
+      "notes": "Textureの貼られ方はMeshのUVという情報に依存します。Primitiveでは単純な貼られ方になります。",
+      "objective": "MaterialのBase MapにTexture（画像）を適用し、色と画像を組み合わせられるようになる。",
+      "prerequisites": [
+        "UN-08-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "ASSIGN_TEXTURE",
+          "hint": "画像が一覧に出ない場合は、その画像のImport SettingsでTexture Typeが「Default」になっているか確認してください。",
+          "instruction": "PracticeRedのBase Mapの右にある選択ボタン（◎）を押し、UN-02で取り込んだ画像を選びます。"
+        },
+        {
+          "expected_action": "REMOVE_TEXTURE",
+          "hint": "外す操作までがこのModuleの内容です。次のModuleでは色のMaterialとして使います。",
+          "instruction": "プレビューに画像が反映されることを確認したら、選択ボタンから「None」を選んでTextureを外し、色だけの状態に戻します。"
+        }
+      ],
+      "title": "Textureの適用"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "component": "MeshRenderer",
+          "description": "MaterialCubeにMaterial「PracticeRed」が割り当てられている",
+          "name_pattern": "^MaterialCube$",
+          "operator": "==",
+          "property": "m_Materials.Array.data[0]",
+          "target": "gameobject",
+          "type": "PROPERTY",
+          "value": "PracticeRed"
+        },
+        {
+          "checklist": [
+            "ドラッグで割り当てられた",
+            "Game Viewで赤く表示された"
+          ],
+          "description": "Materialを割り当てて見た目を確認できた",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "Materialの割り当ては、対象GameObjectのMesh RendererのMaterials欄へMaterial Assetをドラッグする方法が基本です。割り当てると、その場でSceneの見た目が変わります。",
+      "id": "UN-08-07",
+      "lesson_id": "UN-08",
+      "notes": "Materials欄への直接ドラッグのほか、欄の選択ボタンから選ぶ方法もあります。結果は同じです。",
+      "objective": "作成したMaterialをGameObjectに割り当て、見た目が変わることを確認できるようになる。",
+      "prerequisites": [
+        "UN-08-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / MANUAL",
+      "steps": [
+        {
+          "expected_action": "CREATE_MATERIAL_CUBE",
+          "hint": "割り当て先は専用の物を用意します。",
+          "instruction": "Cubeを追加し、名前を「MaterialCube」に変更します。"
+        },
+        {
+          "expected_action": "DRAG_MATERIAL_ONTO_OBJECT",
+          "hint": "Hierarchyの名前へドラッグしても割り当てられます。Mesh RendererのMaterials欄にPracticeRedが入ったかでも確認できます。",
+          "instruction": "ProjectウィンドウのPracticeRedを、Scene ViewのMaterialCubeへドラッグして割り当てます。"
+        },
+        {
+          "expected_action": "VERIFY_IN_GAME_VIEW",
+          "hint": "Scene ViewとGame Viewで見え方が少し違う場合は、照明の違いによるものです。",
+          "instruction": "Game ViewでMaterialCubeが赤く表示されることを確認します。"
+        }
+      ],
+      "title": "Materialの割り当て"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "component": "MeshRenderer",
+          "description": "MaterialSphereにMaterial「SummaryBlue」が割り当てられている",
+          "name_pattern": "^MaterialSphere$",
+          "operator": "==",
+          "property": "m_Materials.Array.data[0]",
+          "target": "gameobject",
+          "type": "PROPERTY",
+          "value": "SummaryBlue"
+        },
+        {
+          "checklist": [
+            "Materialの作成から割り当てまでを通して実施した",
+            "Sceneを保存した"
+          ],
+          "description": "Material操作の基本サイクルを通して実施できた",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 12,
+      "explanation": "このLessonの総仕上げです。Materialの作成→Base Colorと質感の設定→GameObjectへの割り当て、というMaterial操作の基本サイクルを通して行います。",
+      "id": "UN-08-SUMMARY",
+      "lesson_id": "UN-08",
+      "notes": "Summaryは通常ModuleのClearを自動で引き継ぎません。実際に作成と割り当てを行ってから確認してください。",
+      "objective": "Materialを新規作成し、色と質感を設定して、オブジェクトに割り当てるまでを通して実施できるようになる。",
+      "prerequisites": [
+        "UN-08-01",
+        "UN-08-02",
+        "UN-08-03",
+        "UN-08-04",
+        "UN-08-05",
+        "UN-08-06",
+        "UN-08-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / MANUAL",
+      "steps": [
+        {
+          "expected_action": "SUMMARY_CREATE_MATERIAL",
+          "hint": "手順はUN-08-03と同じです。Materialsフォルダの中に作成してください。",
+          "instruction": "新しいMaterialを作成し、「SummaryBlue」と名付けます。"
+        },
+        {
+          "expected_action": "SUMMARY_SET_PROPERTIES",
+          "hint": "Smoothnessを高めると、つるっとした質感になります。",
+          "instruction": "Base Colorを青系に設定し、Metallic=0、Smoothness=0.8に設定します。"
+        },
+        {
+          "expected_action": "SUMMARY_ASSIGN_AND_VERIFY",
+          "hint": "保存までが1セットです。",
+          "instruction": "Sphereを追加して「MaterialSphere」と名付け、SummaryBlueを割り当ててGame Viewで確認したら、Ctrl+SでSceneを保存します。"
+        }
+      ],
+      "title": "Summary｜オブジェクトにMaterialを設定"
+    }
+  ],
+  "objective": "MaterialとShaderの関係を理解し、Materialの作成・色や質感の設定・Textureの適用・GameObjectへの割り当てができるようになる。",
+  "prerequisites": [],
+  "title": "Material・Shader基礎"
+}

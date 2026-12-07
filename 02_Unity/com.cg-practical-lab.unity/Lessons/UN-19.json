@@ -1,0 +1,598 @@
+{
+  "lesson_id": "UN-19",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "PlayerオブジェクトがSceneに存在する",
+            "Main Cameraが配置されている",
+            "PlayerMove Scriptが作成され付いている"
+          ],
+          "description": "Playerオブジェクト・Camera・移動ScriptがSceneにそろっている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "3Dキャラクター操作は「Playerオブジェクト」「それを映すCamera」「移動ロジックを持つScript」の3点セットで構成されます。いきなり複雑な処理を書く前に、この構成を最小形で用意し、移動処理が流れる場所を確保することがこのモジュールの目的です。以後のモジュールはすべてこの土台の上に積み上がります。",
+      "id": "UN-19-01",
+      "lesson_id": "UN-19",
+      "notes": "物理（Rigidbody/Collider）の詳細はUN-21/22の範囲です。このLessonではCharacter Controller方式に絞り、Rigidbodyは追加しません。",
+      "objective": "Player・Camera・移動Scriptの構成を作り、移動処理の流れを確認する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "CREATE_GROUND_AND_PLAYER",
+          "focus": {
+            "kind": "object",
+            "name": "Player"
+          },
+          "hint": "床が無いと後の移動確認でPlayerが落下してしまいます。検証は「広い床＋Playerだけ」の単純な構成から始めるのが鉄則です。",
+          "instruction": "Hierarchyで3D Object > Planeを作成して床にし、続けて3D Object > Capsuleを作成して名前を「Player」に変更、Positionを (0, 1, 0) にして床の上に置きます。",
+          "location": "Hierarchy"
+        },
+        {
+          "expected_action": "POSITION_MAIN_CAMERA",
+          "focus": {
+            "kind": "object",
+            "name": "Main Camera"
+          },
+          "hint": "カメラの位置調整はSceneビューで見ながら行うと速いです。GameビューでPlayerが見えていれば配置は成功です。",
+          "instruction": "HierarchyのMain Cameraを選択し、Positionを (0, 3, -6) 程度、RotationのXを20程度にして、Playerを斜め後ろから見下ろす位置に配置します。",
+          "location": "Inspector > Transform"
+        },
+        {
+          "expected_action": "CREATE_PLAYERMOVE_SCRIPT",
+          "focus": {
+            "kind": "asset",
+            "name": "PlayerMove"
+          },
+          "hint": "移動Scriptの名前は仕様で「PlayerMove」と決まっています。ファイル名とクラス名を一致させてください。",
+          "instruction": "Projectウィンドウで右クリックし Create > C# Script で、名前を「PlayerMove」にしたScriptを作成します。",
+          "location": "Projectウィンドウ > Assets"
+        },
+        {
+          "expected_action": "ATTACH_AND_VERIFY_STRUCTURE",
+          "focus": {
+            "component": "PlayerMove",
+            "kind": "inspector",
+            "name": "Player"
+          },
+          "hint": "構成確認は「Hierarchyに何があるか」「Playerに何が付いているか」の2点で十分です。この状態が後続モジュールの開始点になります。",
+          "instruction": "PlayerMoveをPlayerにAttachし、Hierarchy（Player / Plane / Main Camera）とPlayerのInspector（Transform / Capsule Collider等＋PlayerMove）を目視で確認します。",
+          "location": "Inspector"
+        },
+        {
+          "expected_action": "SAVE_SCENE",
+          "hint": "Sceneを保存していないと、再起動時に構成ごと消えます。モジュールの区切りで保存する習慣を付けてください。",
+          "instruction": "Ctrl+SでSceneを保存します。",
+          "location": "ツールバー（Playボタン）"
+        }
+      ],
+      "title": "キャラクター移動の基本構造"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Character ControllerがPlayerに付いている",
+            "Center/Height/Radius/Slope Limitの値を確認した",
+            "SceneビューでCapsule形状が表示された"
+          ],
+          "description": "Character ControllerがPlayerに付与され、形状と主要な設定値を確認できている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 7,
+      "explanation": "Character Controllerは、Rigidbodyを使わずにキャラクターを移動させるための専用Componentです。Capsule形状の当たり判定を内蔵し、Move()メソッドで移動量を渡すだけで、壁への衝突や段差・坂道の処理をUnity側が引き受けてくれます。形状パラメータの意味を先に押さえます。",
+      "id": "UN-19-02",
+      "lesson_id": "UN-19",
+      "notes": "Character Controller方式とRigidbody方式は混在させません。このLessonの間、PlayerにRigidbodyは追加しないでください（Capsuleに標準で付いているCapsule Colliderはそのままで構いません）。",
+      "objective": "Character Controller Componentを追加し、Inspector設定を確認する。",
+      "prerequisites": [
+        "UN-19-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "SELECT_PLAYER_OBJECT",
+          "focus": {
+            "kind": "object",
+            "name": "Player"
+          },
+          "hint": "追加先を間違えると後の全モジュールが動かなくなります。HierarchyでPlayerが選択状態（青くハイライト）になっていることを必ず確認してください。",
+          "instruction": "HierarchyでPlayerを選択します。",
+          "location": "Hierarchy"
+        },
+        {
+          "expected_action": "ADD_CHARACTER_CONTROLLER",
+          "focus": {
+            "component": "Character Controller",
+            "kind": "inspector",
+            "name": "Player"
+          },
+          "hint": "検索欄に「Character Controller」と入力すると素早く見つかります。似た名前の「Character Joint」と間違えないでください。",
+          "instruction": "Inspector下部のAdd Componentを押し、「Character Controller」を検索して追加します。",
+          "location": "Inspector > Character Controller"
+        },
+        {
+          "expected_action": "CHECK_CONTROLLER_PARAMS",
+          "hint": "HeightはCapsule全体の高さ、Radiusは太さ、Slope Limitは登れる坂の角度上限です。カプセル型の見た目（高さ約2）にHeight=2前後が目安になります。",
+          "instruction": "InspectorのCharacter Controller欄で、Center、Radius、Height、Slope Limit、Step Offset、Skin Widthの各値を確認し、HeightがCapsuleの見た目と大きくずれていないことを見ます。",
+          "location": "Inspector > Character Controller"
+        },
+        {
+          "expected_action": "VIEW_COLLIDER_SHAPE",
+          "hint": "緑のワイヤーフレームがCharacter Controllerの当たり判定範囲です。見た目のCapsuleとほぼ重なっていれば形状設定は妥当です。",
+          "instruction": "SceneビューでPlayerを見て、Character ControllerのCapsule形状（緑色のワイヤーフレーム表示）がCapsuleメッシュに沿って表示されていることを確認します。",
+          "location": "Sceneビュー"
+        }
+      ],
+      "title": "Character Controller"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "入力Vectorを取得するコードを書いた",
+            "Transform基準で移動方向を計算した",
+            "CharacterController.Moveで移動させた",
+            "WASDで4方向へ動くことを確認した"
+          ],
+          "description": "WASD（指定キー）でPlayerが前後左右へ移動できている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 11,
+      "explanation": "移動の核は「入力をVector2で受け取り、キャラクターの向きを基準にしたVector3の移動量に変換して、CharacterController.Move()へ渡す」という3段の流れです。入力そのままの方向で動かすと、キャラクターが回転したときに操作と動きがずれるため、「Transform基準」の変換が重要になります。",
+      "id": "UN-19-03",
+      "lesson_id": "UN-19",
+      "notes": "Move()へ渡す移動量にはTime.deltaTimeを掛けて「1フレーム分の移動量」にしてください。掛け忘れるとフレームレートによって移動速度が変わってしまいます。教材コードの扱いに合わせることが前提です。",
+      "objective": "入力値を使って前後左右へCharacter Controllerを動かす。",
+      "prerequisites": [
+        "UN-19-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "PREPARE_INPUT_ACTIONS",
+          "focus": {
+            "kind": "asset",
+            "name": "PlayerInputActions"
+          },
+          "hint": "UN-18で作ったアセットをそのまま再利用します。Moveアクション（Vector2）が無い場合は先にUN-18-03/04へ戻って用意してください。",
+          "instruction": "UN-18で作成したPlayerInputActions（Gameplay MapのMoveアクション、WASD Binding）を用意し、Generate C# Classが有効になっていることを確認します。",
+          "location": "Projectウィンドウ > Assets"
+        },
+        {
+          "expected_action": "READ_INPUT_VECTOR",
+          "hint": "using UnityEngine.InputSystem; と、actionsの生成・Enable（Awake/OnEnable）が前提です。Moveの値は「右=+X、前=+Y」のVector2で返ります。",
+          "instruction": "外部エディタでPlayerMoveを開き、Update()内で `Vector2 input = actions.Gameplay.Move.ReadValue<Vector2>();` と書いて入力を取得します。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "CALCULATE_MOVE_DIRECTION",
+          "hint": "入力のY（前後）をTransformのforward、入力のX（左右）をrightに対応させるのが対応表です。ここがずれると「Wで横に動く」ような症状になります。",
+          "instruction": "続けて `Vector3 direction = transform.right * input.x + transform.forward * input.y;` と書き、Playerの向きを基準にした移動方向ベクトルを計算します。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "CALL_CONTROLLER_MOVE",
+          "hint": "GetComponentはAwakeやStartで一度だけ行い、Field（controller）に保持するのが定石です。Update内で毎回呼ぶのは無駄になります。",
+          "instruction": "`controller.Move(direction * moveSpeed * Time.deltaTime);` と書いてMoveを呼び出します（controllerはCharacterController型FieldにGetComponentで取得済みにし、moveSpeedは当面5f程度の固定値で構いません）。保存してコンパイルを通します。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "VERIFY_FOUR_DIRECTION_MOVE",
+          "focus": {
+            "kind": "object",
+            "name": "Player"
+          },
+          "hint": "まず1方向ずつ小さく試し、入力と移動方向の対応が合っているかを確認してから、自由に動かしてください。",
+          "instruction": "PlayしてW/A/S/Dを押し、Playerが前・左・後・右へそれぞれ移動することをGameビューで確認します。",
+          "location": "Gameビュー"
+        }
+      ],
+      "title": "前後左右の移動"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "[SerializeField]のspeed変数を定義した",
+            "Inspectorで速度値を設定した",
+            "値を変えて移動速度の差を確認した",
+            "速度を指定値に戻した"
+          ],
+          "description": "Inspectorの速度値を変更すると、実際の移動速度に反映されている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "移動速度をコードに直書きすると、調整のたびにコンパイルが必要になります。[SerializeField]で変数をInspectorに出しておけば、Playしながら数値を変えて「ちょうどいい速度」を探せます。ゲームの手触り調整はほぼすべてこの方式で行われるため、早いうちに型として覚えます。",
+      "id": "UN-19-04",
+      "lesson_id": "UN-19",
+      "notes": "Play中にInspectorで変更した値は、Playを停止すると元の値に戻ります。決めた値はメモしておき、停止後に改めて設定し直してください。",
+      "objective": "速度変数をInspectorから調整し、移動差を確認する。",
+      "prerequisites": [
+        "UN-19-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "DEFINE_SERIALIZED_SPEED",
+          "hint": "変数名はmoveSpeedのように役割が分かる名前にします。Inspectorでは「Move Speed」とスペース区切りで表示されます。",
+          "instruction": "外部エディタのPlayerMoveに `[SerializeField] private float moveSpeed = 5f;` と書き、前モジュールで固定値にしていた速度をこの変数に置き換えます。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "SET_SPEED_IN_INSPECTOR",
+          "focus": {
+            "component": "PlayerMove",
+            "kind": "inspector",
+            "name": "Player"
+          },
+          "hint": "欄が表示されない場合は、[SerializeField]の書き方（角括弧と位置）とコンパイルエラー有無を確認してください。",
+          "instruction": "保存してUnityに戻り、PlayerのInspectorに「Move Speed」欄が表示されていることを確認し、値を5に設定します。",
+          "location": "Inspector > Player Move"
+        },
+        {
+          "expected_action": "COMPARE_SPEED_VALUES",
+          "hint": "値は一度に一段階ずつ変えて比べてください。極端な値（例: 50）にすると壁をすり抜けるような挙動が見える場合があります。",
+          "instruction": "Playして移動の速さを体感した後、PlayのままMove Speedを2に下げて遅くなること、10に上げて速くなることをそれぞれ確認します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "RESTORE_SPEED_VALUE",
+          "hint": "Play中の変更は停止で消えます。「決めた値を停止後に入れ直す」までが調整作業の完了です。",
+          "instruction": "Playを停止し、InspectorのMove Speedを決めた値（例: 5）に設定し直して、Sceneを保存します。",
+          "location": "Inspector > Player Move"
+        }
+      ],
+      "title": "移動速度"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Jump入力とジャンプ初速の計算をコードに追加した",
+            "接地判定の条件を設定した",
+            "地上でジャンプが発動することを確認した"
+          ],
+          "description": "接地している条件を満たしたときにジャンプし、上昇→落下の挙動が起きている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 10,
+      "explanation": "Character Controllerのジャンプは物理エンジン任せにはできず、「上方向の速度（verticalVelocity）を自分で管理する」方式で実装します。ジャンプ入力があったら初速を与え、以降は重力で減速・落下させる——この速度管理の型が、重力処理（次モジュール）とセットで移動処理の中心になります。",
+      "id": "UN-19-05",
+      "lesson_id": "UN-19",
+      "notes": "接地判定と重力の実装方法は教材コードの方式に従ってください。物理演算の詳細な仕組みはUN-21/22で扱い、ここでは「接地しているときだけ跳べる」構造の理解に絞ります。",
+      "objective": "ジャンプ入力で上方向の速度/移動を与える構造を確認する。",
+      "prerequisites": [
+        "UN-19-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "ADD_JUMP_INPUT_AND_VELOCITY",
+          "hint": "verticalVelocityは「上下方向の速度」を保持するFieldです。水平移動（direction）とは別に管理するのがCharacter Controller方式の型です。",
+          "instruction": "外部エディタのPlayerMoveに `[SerializeField] private float jumpHeight = 1.2f;` と `private float verticalVelocity;` を追加し、Jumpアクションのperformedで接地時に `verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);` と初速を与える処理を書きます（gravityは次モジュールで定義する負の値です）。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "SET_GROUNDED_CONDITION",
+          "hint": "isGroundedは直前のMove()の結果で更新されます。「Moveの後に判定が確定する」という順序を意識してください。",
+          "instruction": "ジャンプ発動の条件に `controller.isGrounded` を使い、Update()内でMove()を呼んだ結果として接地状態が得られる構成になっていることを確認します。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "VERIFY_GROUND_JUMP",
+          "focus": {
+            "kind": "object",
+            "name": "Player"
+          },
+          "hint": "空中で再度ジャンプできてしまう場合は、isGroundedの条件が効いていません。条件式とMove呼び出しの順序を見直してください。",
+          "instruction": "Playして床の上でSpaceキー（Jump Binding）を押し、Playerが跳び上がって着地することをGameビューで確認します。空中でもう一度押しても二段ジャンプにならないことも確かめます。",
+          "location": "Gameビュー"
+        }
+      ],
+      "title": "ジャンプ"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "grounded判定とgravity値の役割を確認した",
+            "Playで落下と着地を観察した",
+            "重力値を変えて落下の速さの差を比べた"
+          ],
+          "description": "着地時に接地状態が検出され、重力によって床を抜けずに止まる構成を確認できている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 9,
+      "explanation": "重力もCharacter Controllerでは自前実装です。毎フレームverticalVelocityに重力加速度を加算し続け、その速度でMoveすることで落下が生まれます。接地中は速度を小さな負値に保つことで床へ張り付き、isGroundedが安定して検出できるようになります。「接地」と「重力」は別々の役割であることを分けて理解します。",
+      "id": "UN-19-06",
+      "lesson_id": "UN-19",
+      "notes": "Character ControllerはRigidbodyとは異なる移動方式で、重力は自動では働きません。「落ちない」場合は物理設定ではなく、自分のコードで重力加算とMoveが行われているかを確認してください。",
+      "objective": "接地状態と重力処理の役割を分けて確認する。",
+      "prerequisites": [
+        "UN-19-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "CHECK_GRAVITY_CODE",
+          "hint": "接地中に速度を -2f 程度に留める処理は「張り付き」のための定石です。これが無いとisGroundedが点滅してジャンプが不安定になります。",
+          "instruction": "外部エディタのPlayerMoveで、`[SerializeField] private float gravity = -20f;` の定義と、Update()内で `verticalVelocity += gravity * Time.deltaTime;` と加算し、接地時は `if (controller.isGrounded && verticalVelocity < 0f) verticalVelocity = -2f;` と抑える処理があることを確認します。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "PLACE_PLAYER_ABOVE_GROUND",
+          "focus": {
+            "kind": "object",
+            "name": "Player"
+          },
+          "hint": "高い位置から落とすことで、落下→着地の一連の流れが目で追えるようになります。",
+          "instruction": "PlayerのPositionのYを3程度に上げて、床から浮いた状態にします。",
+          "location": "Inspector > Transform"
+        },
+        {
+          "expected_action": "OBSERVE_FALL_AND_LAND",
+          "hint": "着地後にPlayerが床を突き抜けず、その場で静止し続ければ接地処理は正常です。跳ねたり沈んだりする場合は張り付き値を見直してください。",
+          "instruction": "Playし、Playerが落下して床に着地し、止まる様子をGameビューで観察します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "COMPARE_GRAVITY_VALUES",
+          "hint": "重力値を変えると着地までの時間と勢いが変わります。ジャンプの高さにも影響するため、両方の挙動を見て値を決めてください。",
+          "instruction": "Playを停止し、InspectorでGravityを-10に変えて再Playし、落下が緩やかになることを確認します。比較したら教材指定の値（例: -20）に戻します。",
+          "location": "Inspector > Player Move"
+        }
+      ],
+      "title": "重力と接地"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Run入力（キー）を設定した",
+            "通常速度とRun速度を切り替えるコードを書いた",
+            "歩行と走行で速度差を確認した"
+          ],
+          "description": "走行入力の間だけ通常より速く移動し、速度差が確認できている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "走行は、新しい移動処理を作るのではなく「使う速度の値を切り替える」ことで実現します。歩行速度と走行速度の2つの値を用意し、Run入力の状態でどちらを使うかを選ぶ——この「状態でパラメータを差し替える」発想は、しゃがみ・泳ぎなど他の動作拡張にも共通する型です。",
+      "id": "UN-19-07",
+      "lesson_id": "UN-19",
+      "notes": "走行中はカメラの追随や入力の効きに異常が出ないかも合わせて見てください。速度だけ上げると、カメラが静止したままで違和感が出る場合があります。",
+      "objective": "走行入力またはキー状態で速度を切り替える。",
+      "prerequisites": [
+        "UN-19-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "DEFINE_RUN_SPEED",
+          "hint": "runSpeedを別変数にする方式と、倍率（例: ×1.8）にする方式があります。ここではInspectorで両方の値を直接見比べられる別変数方式を取ります。",
+          "instruction": "外部エディタのPlayerMoveに `[SerializeField] private float runSpeed = 9f;` を追加し、Move呼び出しの速度を `float speed = isRunning ? runSpeed : moveSpeed;` のように条件で選ぶ形に書き換えます。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "ADD_RUN_INPUT",
+          "hint": "IsPressed()は「今押されているか」を毎フレーム読む方式で、押している間だけ走る挙動に合っています。",
+          "instruction": "PlayerInputActionsのGameplay Mapに「Run」アクション（Button）を追加して左Shiftキー（<Keyboard>/leftShift）をBindingし、Script側で `bool isRunning = actions.Gameplay.Run.IsPressed();` と状態を読む処理を書いて保存します。",
+          "location": "Input Actionsエディター"
+        },
+        {
+          "expected_action": "COMPARE_WALK_AND_RUN",
+          "hint": "同じ距離（例: 床の端から端）を歩行と走行で移動し、所要時間の差で比べると速度差が客観的に分かります。",
+          "instruction": "Playし、Wキーだけでは通常速度、W＋左Shiftで明らかに速くなることをGameビューで確認します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "ADJUST_RUN_SPEED_VALUE",
+          "hint": "速すぎると操作が追いつかず、遅すぎると歩行との差が感じられません。「差がはっきり分かるが制御できる」範囲が目安です。",
+          "instruction": "InspectorでRun Speedの値を変えて再確認し、歩行との差が自然に感じられる値に決めて、停止後に設定し直します。",
+          "location": "Inspector > Player Move"
+        }
+      ],
+      "title": "走行"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Input Actionsの参照がすべて割り当てられている",
+            "通常移動・Run・Jumpが1つのScriptに統合されている",
+            "全入力をPlayで試して動作した",
+            "Consoleに重大なエラーがない"
+          ],
+          "description": "前後左右・走行・ジャンプが想定どおりに動き、重大なエラーがない",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 12,
+      "explanation": "統合モジュールでは、入力（Input System）、移動、速度切替、ジャンプ、重力・接地を1つのPlayerMoveにまとめ、実際に「操作できるキャラクター」として成立させます。個別に動いた処理同士は、変数の共有（verticalVelocityや速度選択）で干渉し合うため、組み合わせた状態での確認が不可欠です。",
+      "id": "UN-19-08",
+      "lesson_id": "UN-19",
+      "notes": "統合確認では、Input Actions側の設定とCharacter Controller側の設定の両方を見直してください。PlayerにRigidbodyが追加されていないことも再確認します（追加すると方式が混在します）。",
+      "objective": "Input System・速度・ジャンプ・走行を統合し操作可能なPlayerを作る。",
+      "prerequisites": [
+        "UN-19-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "VERIFY_INPUT_ACTIONS_COMPLETE",
+          "focus": {
+            "kind": "asset",
+            "name": "PlayerInputActions"
+          },
+          "hint": "アセットの未保存変更があると、Script側の生成クラスと内容がずれることがあります。まずアセットを保存し直してください。",
+          "instruction": "Input ActionsエディターでPlayerInputActionsを開き、Gameplay MapにMove / Jump / Runの3アクションと各Binding（WASD、Space、左Shift）がそろい、保存済みであることを確認します。",
+          "location": "Input Actionsエディター"
+        },
+        {
+          "expected_action": "VERIFY_SCRIPT_REFERENCES",
+          "focus": {
+            "component": "PlayerMove",
+            "kind": "inspector",
+            "name": "Player"
+          },
+          "hint": "Move Speed / Run Speed / Jump Height / Gravityの4値がInspectorで見えることが、調整可能な統合状態の証拠です。",
+          "instruction": "Playerを選択し、PlayerMoveとCharacter Controllerが付いていること、Inspectorに速度・ジャンプ・重力の各値が表示されていることを確認します。",
+          "location": "Inspector"
+        },
+        {
+          "expected_action": "REVIEW_INTEGRATED_CODE",
+          "hint": "統合コードの読み方のコツは「入力→方向計算→速度選択→上下速度→Move」の一本の流れで追うことです。途中で古い固定値処理が残っていないかも見てください。",
+          "instruction": "外部エディタでPlayerMove全体を通読し、入力取得→方向計算→歩行/走行の速度選択→重力加算とジャンプ初速→controller.Move()の1回呼び出し、という流れに統合されていることを確認します。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "TEST_EACH_FUNCTION",
+          "hint": "機能ごとに試してから同時操作（走りながらジャンプ等）に進んでください。問題が出たとき、どの機能の組み合わせで起きたか切り分けられます。",
+          "instruction": "Playし、まずWASD移動だけ、次にShift走行だけ、次にSpaceジャンプだけを順に試し、それぞれ単独で想定どおり動くことを確認します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "TEST_COMBINED_AND_CONSOLE",
+          "hint": "エラーが出た場合は最初の1件だけを見てください。後続のエラーは最初のエラーの連鎖であることがほとんどです。",
+          "instruction": "走りながらジャンプするなど同時操作も試し、Consoleに赤いエラーが無いことを確認します。",
+          "location": "Console"
+        },
+        {
+          "expected_action": "SAVE_INTEGRATED_SCENE",
+          "hint": "保存前にPlayを停止してください。再生中の状態はSceneに正しく残りません。",
+          "instruction": "Playを停止し、Ctrl+SでSceneを保存して統合を完了します。",
+          "location": "ツールバー（Playボタン）"
+        }
+      ],
+      "title": "操作と移動の統合"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "操作可能な3D PlayerがSceneに保存されている",
+            "前後左右・走行・ジャンプがすべて機能した",
+            "Consoleに重大なエラーがない"
+          ],
+          "description": "操作可能な3D PlayerがSceneに保存され、主要入力が機能し、Consoleに重大なエラーがない",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 12,
+      "explanation": "Summaryでは、UN-19で構築したPlayer（Character Controller＋Input System接続＋移動/速度/ジャンプ/重力/走行の統合）を、保存済みのSceneとして再実行し、すべての操作が一通り機能することを最終確認します。ゼロから操作できる3Dプレイヤーが完成した状態が、このLessonのゴールです。",
+      "id": "UN-19-SUMMARY",
+      "lesson_id": "UN-19",
+      "notes": "Summaryは通常ModuleのClearを自動継承しません。保存したSceneを再実行して独立に確認してください。なお物理・Collider・Rigidbodyの本格的な学習はここには含めず、UN-21/22へ進みます。",
+      "objective": "Character Controllerを持つPlayerへInput Systemを接続し、前後左右・速度調整・ジャンプ・重力/接地・走行を統合して動作確認する。",
+      "prerequisites": [
+        "UN-19-01",
+        "UN-19-02",
+        "UN-19-03",
+        "UN-19-04",
+        "UN-19-05",
+        "UN-19-06",
+        "UN-19-07",
+        "UN-19-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE＋STATE＋MANUAL（Lessonに応じPROPERTY/VISUALを併用）",
+      "steps": [
+        {
+          "expected_action": "OPEN_SAVED_SCENE",
+          "focus": {
+            "kind": "object",
+            "name": "Player"
+          },
+          "hint": "開き直した直後の状態が「保存された成果物」そのものです。ここで構成が崩れていたら、保存時点の問題です。",
+          "instruction": "保存したSceneを開き直し、HierarchyにPlayer（Character Controller＋PlayerMove付き）、床、Main Cameraがそろっていることを確認します。",
+          "location": "Hierarchy"
+        },
+        {
+          "expected_action": "VERIFY_ALL_INPUTS",
+          "hint": "操作確認は単独→同時の順です。走行ジャンプまで問題なければ、基本操作の統合は成立しています。",
+          "instruction": "Playし、WASD移動、Shift走行、Spaceジャンプを順に試し、最後に走りながらジャンプする同時操作まで確認します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "VERIFY_NO_ERRORS",
+          "hint": "黄色の警告は動作に直ちに影響しないものも多いですが、赤いエラーが1件でもあれば未達です。最初のエラーから直してください。",
+          "instruction": "Consoleを開き、赤いエラーが無いことを確認します。",
+          "location": "Console"
+        },
+        {
+          "expected_action": "FINAL_SAVE",
+          "hint": "これでUN-19の成果物は固定されました。次のLesson（物理系）へ進む前の区切りとして保存しておきましょう。",
+          "instruction": "Playを停止し、Ctrl+SでSceneを最終保存します。",
+          "location": "ツールバー（Playボタン）"
+        }
+      ],
+      "title": "Summary｜基本的な3Dプレイヤー操作を実装"
+    }
+  ],
+  "objective": "Character Controllerを持つPlayerへInput Systemを接続し、前後左右・速度調整・ジャンプ・重力/接地・走行を統合して動作確認する。",
+  "prerequisites": [],
+  "title": "Character Controller"
+}

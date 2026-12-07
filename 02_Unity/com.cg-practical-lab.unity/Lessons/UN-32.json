@@ -1,0 +1,568 @@
+{
+  "lesson_id": "UN-32",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "教材画像をAssetsへImportした",
+            "Sprite Modeを Multiple にした（Sheetの場合）",
+            "Sprite EditorでSliceしてApplyした",
+            "フレームが分割表示されることを確認した"
+          ],
+          "description": "複数Sprite画像が個別Sprite、またはSprite SheetとしてImportされ、必要なフレームがProject上に分割表示されている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 9,
+      "explanation": "パラパラ漫画のように複数枚のSpriteを切り替えるには、まずコマになる画像をUnityへ取り込み、1枚絵のSprite Sheetなら格子状に切り分ける必要があります。Sliceが済むと各コマが個別のSpriteとして選べるようになり、アニメーション作りの材料がそろいます。",
+      "id": "UN-32-01",
+      "lesson_id": "UN-32",
+      "notes": "Sliceの格子サイズは教材画像の寸法に合わせてください。画像の作りと違うセルサイズで切ると、コマの途中で切れてしまいます。",
+      "objective": "複数Sprite画像が個別SpriteまたはSprite SheetとしてImportされている。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "IMPORT_ANIM_SPRITES",
+          "hint": "単体の画像が複数枚ある場合は、この手順を各画像に行い、次のSliceは不要な場合もあります。",
+          "instruction": "教材のアニメーション用画像をProjectウィンドウのAssetsへドラッグしてImportし、選択してInspectorのTexture Typeが「Sprite (2D and UI)」であることを確認します。",
+          "location": "Projectウィンドウ > Assets"
+        },
+        {
+          "expected_action": "SET_SPRITE_MODE_MULTIPLE",
+          "hint": "Singleのままだとシート全体が1つのSpriteとして扱われ、コマごとに切り替えられません。",
+          "instruction": "1枚にコマが並んだSprite Sheetの場合は、Inspectorの「Sprite Mode」を「Multiple」に切り替えてApplyを押します。",
+          "location": "Inspector（Import Settings） > Sprite Mode"
+        },
+        {
+          "expected_action": "OPEN_SPRITE_EDITOR",
+          "hint": "Sprite Editorが開かない場合は、2D Spriteパッケージの状態を確認してください。通常は標準で入っています。",
+          "instruction": "Inspectorの「Sprite Editor」ボタンを押し、Sprite Editorウィンドウを開きます。シート全体が表示され、切り分けの作業画面になることを確認します。",
+          "location": "Sprite Editor"
+        },
+        {
+          "expected_action": "SLICE_SPRITE_SHEET",
+          "hint": "自動で切る Automatic は余白のある画像でずれることがあります。教材画像では格子指定が確実です。",
+          "instruction": "Sprite Editor上部の「Slice」を開き、Typeを教材指定（例: Grid By Cell Size）にしてセルサイズを画像のコマ寸法に合わせ、「Slice」ボタンを押して格子が各コマに沿うことを確認します。",
+          "location": "Sprite Editor > Slice"
+        },
+        {
+          "expected_action": "APPLY_AND_CHECK_FRAMES",
+          "hint": "コマが並んで見えれば材料準備は完了です。並ばない場合はApplyの押し忘れを疑ってください。",
+          "instruction": "Sprite Editor右上の「Apply」を押し、Projectウィンドウで元の画像を展開（▶）すると、切り分けたコマが子として並んで表示されることを確認します。",
+          "location": "Projectウィンドウ > Assets"
+        }
+      ],
+      "title": "Spriteの複数素材準備"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Animation Windowを開いた",
+            "対象Objectが編集対象として表示されている",
+            "Idle.anim を Assets/Animations に保存した"
+          ],
+          "description": "Animation Windowが開き、対象Objectに対して「Idle.anim」がAssets/Animationsに作成されて編集対象として表示されている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 7,
+      "explanation": "Animation Windowは、時間の流れに沿ってプロパティの変化を記録する編集画面です。ここでClipという「動きのデータ」を作り、対象のGameObjectと結びつけます。まず窓の場所と、CreateからClip保存までの流れを掴むことが目的です。",
+      "id": "UN-32-02",
+      "lesson_id": "UN-32",
+      "notes": "Animation Clipの保存時は、Assets内の専用フォルダ（Animations）を選んでください。散らかすと後のController設定で探す手間が増えます。",
+      "objective": "Animation Windowを開き、対象ObjectのAnimation編集場所を識別できる。",
+      "prerequisites": [
+        "UN-32-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "SELECT_ANIM_TARGET",
+          "focus": {
+            "kind": "object",
+            "name": "Player"
+          },
+          "hint": "別の物を選んだまま作ると、その物専用のClipになってしまいます。対象確認が先です。",
+          "instruction": "HierarchyでアニメーションさせたいキャラクターObject（Player）を選択します。選択した物がAnimation Windowの編集対象になります。",
+          "location": "Hierarchy"
+        },
+        {
+          "expected_action": "OPEN_ANIMATION_WINDOW",
+          "hint": "ウィンドウはドラッグで下部などにドッキングできます。作業しやすい位置に置いてください。",
+          "instruction": "メニューの「Window > Animation > Animation」を開き、Animation WindowをEditor内に表示します。タイムラインとプロパティ一覧の枠が見える状態にします。",
+          "location": "メニュー > Window > Animation > Animation"
+        },
+        {
+          "expected_action": "CREATE_IDLE_CLIP",
+          "focus": {
+            "kind": "asset",
+            "path": "Assets/Animations/Idle.anim"
+          },
+          "hint": "Createを押した時点で、対象ObjectにはAnimator Componentが自動で付くことがあります。",
+          "instruction": "Animation Window中央の「Create」ボタンを押し、保存ダイアログでAssets内の「Animations」フォルダ（無ければ作成）を選び、ファイル名「Idle.anim」で保存します。",
+          "location": "Animation Window"
+        },
+        {
+          "expected_action": "VERIFY_CLIP_TARGET",
+          "hint": "Clip名と対象の両方が合っていることを見るのがポイントです。片方だけでは不十分です。",
+          "instruction": "Animation Windowの左上にClip名「Idle」が表示され、対象がPlayerであることを確認します。これ以降のキーフレーム編集はこのClipに対して行われます。",
+          "location": "Animation Window"
+        }
+      ],
+      "title": "Animation Windowの確認"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Spriteプロパティに複数時刻のキーが打たれている",
+            "各キーに別フレームのSpriteが入っている",
+            "Previewで切り替わりながら再生される"
+          ],
+          "description": "Idle.animに複数のSpriteフレームが時系列で登録され、Previewでループ再生できる",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 10,
+      "explanation": "Idle（待機）アニメーションは、キャラクターが止まっている間も小さく動き続けることで「生きている」感じを作ります。仕組みは単純で、時刻ごとにSprite Rendererの絵を差し替えるキーを打つだけです。ここではそのキーの打ち方とプレビュー確認を身につけます。",
+      "id": "UN-32-03",
+      "lesson_id": "UN-32",
+      "notes": "録画ボタン（赤丸）がONの間は、触ったプロパティが意図せず記録され得ます。Sprite以外の値を動かさないよう注意し、終わったら必ず録画を止めてください。",
+      "objective": "Idle ClipにSpriteフレームが時系列で登録されている。",
+      "prerequisites": [
+        "UN-32-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "ENABLE_RECORD_AND_FIND_SPRITE",
+          "hint": "録画ONの間にSceneで値を変えるとキーが自動で打たれます。まずは行の場所だけ把握してください。",
+          "instruction": "Animation Windowで録画ボタンがON（赤く点灯）になっていることを確認し、左側のプロパティ一覧で「Sprite Renderer > Sprite」の行を選べる状態にします。",
+          "location": "Animation Window"
+        },
+        {
+          "expected_action": "SET_FIRST_FRAME_KEY",
+          "focus": {
+            "component": "Sprite Renderer",
+            "kind": "inspector",
+            "name": "Player"
+          },
+          "hint": "キーはダイヤ形のマークで表示されます。出ない場合は録画がOFFになっています。",
+          "instruction": "タイムラインの再生ヘッドを時刻0に置き、InspectorのSprite Rendererの「Sprite」欄へ1コマ目のフレームをProjectからドラッグして設定します。時刻0にキーが打たれることを確認します。",
+          "location": "Inspector > Sprite Renderer"
+        },
+        {
+          "expected_action": "SET_FOLLOWING_FRAME_KEYS",
+          "hint": "時刻の間隔がそのまま切り替えの速さになります。等間隔に置くのが基本です。",
+          "instruction": "再生ヘッドを次の時刻（例: 0:15や0:30）へ移動し、Sprite欄へ2コマ目、3コマ目と順に別フレームを設定してキーを増やします。コマの順番が動きの順番になります。",
+          "location": "Animation Window（タイムライン）"
+        },
+        {
+          "expected_action": "STOP_RECORDING",
+          "hint": "止め忘れて位置などを触ると、Transformまで記録されてキャラクターが勝手に動く原因になります。",
+          "instruction": "録画ボタンを押して録画を停止します。これ以降の変更はClipに記録されません。",
+          "location": "Animation Window"
+        },
+        {
+          "expected_action": "PREVIEW_IDLE_LOOP",
+          "hint": "ループしない場合はClipのLoop Time設定が関係します。まずは切り替わり自体が見えることを優先して確認してください。",
+          "instruction": "Animation WindowのPreview再生ボタンを押し、SceneビューでSpriteがコマ送りで切り替わり、最後まで行くと最初に戻ってループすることを確認します。",
+          "location": "Animation Window（Preview）"
+        }
+      ],
+      "title": "Idle Animation Clip作成"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Samplesを変えてPreviewで速度差を見た",
+            "必要に応じてキーフレーム間隔も調整した",
+            "最後に指定値へ戻した"
+          ],
+          "description": "Samplesまたはキーフレーム間隔を変更して再生速度の違いを比較でき、最後に指定値で再生される状態に戻っている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 7,
+      "explanation": "同じコマ数でも、1秒間に何コマ進めるかで動きの印象は大きく変わります。Samplesはその「1秒あたりのキー密度」を決める値で、上げるほど速く、滑らか寄りの再生になります。間隔を広げる方法との違いも含めて、速度の調整手段を持つことが目的です。",
+      "id": "UN-32-04",
+      "lesson_id": "UN-32",
+      "notes": "速度調整時は、フレーム数とClip全体の長さの両方を見てください。片方だけ変えると意図しない間延びや詰まりが起きます。",
+      "objective": "ClipのSamplesまたは時間配置を変更して再生速度を調整できる。",
+      "prerequisites": [
+        "UN-32-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "CHECK_CURRENT_SAMPLES",
+          "focus": {
+            "kind": "asset",
+            "path": "Assets/Animations/Idle.anim"
+          },
+          "hint": "SamplesはAnimation Window右側の歯車付近やClip表示部に出ます。見当たらない場合はウィンドウ幅を広げてください。",
+          "instruction": "Projectウィンドウで「Idle.anim」を選択するか、Animation WindowのClipプルダウンでIdleを選び、現在の「Samples」値（例: 12）を確認します。",
+          "location": "Animation Window"
+        },
+        {
+          "expected_action": "COMPARE_SAMPLES_SPEED",
+          "hint": "数値を2倍・半分と大きく振ると違いがはっきり分かります。小刻みだと体感しにくくなります。",
+          "instruction": "Samplesを例えば「24」に上げてPreviewを再生し、切り替えが速くなることを確認します。次に「6」に下げて、ゆっくりになることも比べます。",
+          "location": "Animation Window（Preview）"
+        },
+        {
+          "expected_action": "ADJUST_KEYFRAME_SPACING",
+          "hint": "キー間隔の変更は「一部だけ速い・遅い」を作れます。全体の速度変更はSamplesの方が向いています。",
+          "instruction": "Samplesを元に戻し、今度はタイムラインでキーフレームをドラッグして間隔を広げたり狭めたりして、部分的に速度が変わることも確認します。",
+          "location": "Animation Window（タイムライン）"
+        },
+        {
+          "expected_action": "RESTORE_SPEED_SETTINGS",
+          "hint": "戻し忘れると次のAnimator確認で「速さが違う」という別問題に見えてしまいます。",
+          "instruction": "Samplesとキー配置を教材指定の状態に戻し、Previewで指定どおりの速さでループ再生されることを最終確認します。",
+          "location": "Animation Window"
+        }
+      ],
+      "title": "Animation速度調整"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Player2D.controller を Assets/Animations に作成した",
+            "Animator ComponentのControllerに割り当てた",
+            "Animator Windowで開けることを確認した"
+          ],
+          "description": "「Player2D.controller」が作成され、キャラクターのAnimator ComponentのController欄に割り当てられている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 7,
+      "explanation": "Animator Controllerは、どのClipをいつ再生するかを管理する司令塔のAssetです。Clipそのものとは別物で、キャラクターのAnimator ComponentにこのControllerを差すことで、初めてゲーム中にアニメーションが再生されます。この「Clip／Controller／Component」の3点セットを区別することが要点です。",
+      "id": "UN-32-05",
+      "lesson_id": "UN-32",
+      "notes": "Animation ClipとAnimator Controllerは別のAssetです。ファイルのアイコンと拡張子（.animと.controller）で見分けてください。",
+      "objective": "Animator Controllerがキャラクターに割り当てられている。",
+      "prerequisites": [
+        "UN-32-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "CREATE_ANIMATOR_CONTROLLER",
+          "focus": {
+            "kind": "asset",
+            "path": "Assets/Animations/Player2D.controller"
+          },
+          "hint": "作成直後の名前入力で決めるのが安全です。後からの改名は参照切れの原因になることがあります。",
+          "instruction": "ProjectウィンドウのAssets/Animationsフォルダを右クリックし、「Create > Animator Controller」を選んで、名前を「Player2D.controller」にします。",
+          "location": "Projectウィンドウ > Assets/Animations"
+        },
+        {
+          "expected_action": "CHECK_ANIMATOR_COMPONENT",
+          "focus": {
+            "component": "Animator",
+            "kind": "inspector",
+            "name": "Player"
+          },
+          "hint": "UN-32-02でClipを作った際に自動で付いていることが多いです。まず有無の確認から行ってください。",
+          "instruction": "HierarchyでPlayerを選択し、Inspectorに「Animator」Componentがあることを確認します。無い場合はAdd ComponentからAnimatorを追加します。",
+          "location": "Inspector > Animator"
+        },
+        {
+          "expected_action": "ASSIGN_CONTROLLER",
+          "hint": "欄が None のままだと、Clipがあってもゲーム中には何も再生されません。",
+          "instruction": "Animator Componentの「Controller」欄へ、Project内のPlayer2D.controllerをドラッグして割り当てます。欄に名前が表示されることを確認します。",
+          "location": "Inspector > Animator > Controller"
+        },
+        {
+          "expected_action": "OPEN_ANIMATOR_WINDOW",
+          "hint": "この時点ではStateが空で正常です。Clipの配置は次のモジュールで行います。",
+          "instruction": "Player2D.controllerをダブルクリックしてAnimator Windowを開き、EntryやAny Stateのノードがある空のグラフ画面が表示されることを確認します。",
+          "location": "Animator Window"
+        }
+      ],
+      "title": "Animator Controllerの作成"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Idle.animをStateとして配置した",
+            "EntryからIdleへの遷移を確認した",
+            "IdleをDefault Stateに設定した",
+            "Playで再生を確認した"
+          ],
+          "description": "IdleがEntryからつながるDefault State（オレンジ色）になっており、PlayでIdleアニメーションが再生される",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "Controllerの中にClipを置くとState（状態）になり、Entryからの矢印が「ゲーム開始時に最初に再生する動き」を決めます。IdleをDefault Stateにすると、特別な操作なしで待機アニメーションが流れ続けます。色と矢印で構造を読むことが、Animator編集の基礎リテラシーです。",
+      "id": "UN-32-06",
+      "lesson_id": "UN-32",
+      "notes": "Stateの色と矢印でDefaultと遷移を確認してください。オレンジ色のStateがDefault（開始時の状態）の目印です。",
+      "objective": "Idle StateをEntryから再生する基本構造がある。",
+      "prerequisites": [
+        "UN-32-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "DRAG_IDLE_INTO_CONTROLLER",
+          "hint": "Clipをグラフに置くことで初めてStateになります。Projectにあるだけでは再生対象になりません。",
+          "instruction": "Animator Windowの空白部分へ、Project内の「Idle.anim」をドラッグ＆ドロップします。「Idle」という名前のState（箱）がグラフ上に現れることを確認します。",
+          "location": "Animator Window"
+        },
+        {
+          "expected_action": "CHECK_ENTRY_TRANSITION",
+          "hint": "矢印が無い場合は、IdleをDefaultに設定すると自動でつながります。次の手順と合わせて確認してください。",
+          "instruction": "緑色の「Entry」ノードからIdle Stateへ矢印が伸びていることを確認します。これが開始時の遷移です。",
+          "location": "Animator Window"
+        },
+        {
+          "expected_action": "SET_IDLE_AS_DEFAULT",
+          "hint": "オレンジ色がDefaultの証拠です。灰色のままでは開始時に再生されません。",
+          "instruction": "Idle Stateを右クリックし、「Set as Layer Default State」を選びます。Idleの箱がオレンジ色に変わり、Default Stateになったことを確認します。",
+          "location": "Animator Window（右クリックメニュー）"
+        },
+        {
+          "expected_action": "PLAY_VERIFY_IDLE",
+          "hint": "再生されない場合は、AnimatorのController割り当てとDefault設定の2点を先に疑ってください。",
+          "instruction": "ツールバーのPlayを押し、GameビューでPlayerのIdleアニメーションが自動でループ再生されることを確認して停止します。",
+          "location": "Gameビュー"
+        }
+      ],
+      "title": "Stateと遷移の設定"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "GridとTilemapがHierarchyに生成された",
+            "Tile Paletteウィンドウを開いた",
+            "新規Paletteを作成した",
+            "SpriteをTileとしてPaletteに登録した"
+          ],
+          "description": "Grid配下にTilemapがあり、Tile Paletteに教材タイルが登録されて描ける状態になっている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 10,
+      "explanation": "Tilemapは、タイルと呼ばれる小さな絵を格子状に並べてマップを作る仕組みで、Gridがその格子の土台、Tilemapが描く層、Tile Paletteがタイルの道具箱です。床や壁を1枚絵で描くより、後からの直しや広げ方が圧倒的に楽になります。ここでは描くための器をそろえます。",
+      "id": "UN-32-07",
+      "lesson_id": "UN-32",
+      "notes": "Tile Assetの作成先はAssets内の専用フォルダにしてください。Paletteへ登録するとTileが自動生成されるため、置き場を決めておくと整理が楽です。",
+      "objective": "Grid配下にTilemapがあり、Tile Paletteからタイルを配置できる。",
+      "prerequisites": [
+        "UN-32-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "CREATE_TILEMAP_GRID",
+          "focus": {
+            "kind": "object",
+            "name": "Tilemap"
+          },
+          "hint": "Tilemap単体ではなくGridごと作るのが正しい入口です。Gridが無いと格子の基準が定まりません。",
+          "instruction": "Hierarchyの空白を右クリックし、「2D Object > Tilemap > Rectangular」を選びます。Hierarchyに「Grid」が親、「Tilemap」が子として自動生成されることを確認します。",
+          "location": "Hierarchy"
+        },
+        {
+          "expected_action": "OPEN_TILE_PALETTE",
+          "hint": "ウィンドウはEditorの下部などにドッキングすると、Sceneを見ながら描けて便利です。",
+          "instruction": "メニューの「Window > 2D > Tile Palette」を開き、Tile Paletteウィンドウを表示します。ブラシや消しゴムのツールアイコンが並ぶ画面が描画の道具箱です。",
+          "location": "Tile Palette"
+        },
+        {
+          "expected_action": "CREATE_NEW_PALETTE",
+          "hint": "保存先はAssets内のTiles用フォルダを指定してください。後でTileが増えても迷子になりません。",
+          "instruction": "Tile PaletteのPaletteプルダウンから「Create New Palette」を選び、名前を付けて、Tileの保存先フォルダを指定してPaletteを作成します。空の格子がPaletteに表示される状態にします。",
+          "location": "Tile Palette > Create New Palette"
+        },
+        {
+          "expected_action": "REGISTER_SPRITE_AS_TILE",
+          "hint": "SpriteをPaletteへ入れる操作が、そのままTile化です。複数枚ある場合は1枚ずつ登録してください。",
+          "instruction": "Project内の床・壁用Spriteを、Tile Paletteの空の格子へドラッグします。Tile Assetが生成され、Palette上にタイルの絵が並ぶことを確認します。",
+          "location": "Tile Palette"
+        }
+      ],
+      "title": "TilemapとGridの作成"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "床タイルで横方向の床を描いた",
+            "壁タイルで壁を描いた",
+            "Eraseで不要なタイルを消した",
+            "Gameビューで全体を確認した"
+          ],
+          "description": "Tilemap上に床と壁のマップが構成され、Gameビューで欠けや不要なタイルが無いことが確認できる",
+          "type": "VISUAL"
+        }
+      ],
+      "estimated_minutes": 9,
+      "explanation": "用意したTile Paletteを使って、実際に床と壁を描く演習です。ブラシで塗り、間違えたら消しゴムで直す、という絵を描く感覚の操作でマップが組み上がります。Gameビューで最終的な見え方を確認するまでがタイル配置の作業です。",
+      "id": "UN-32-EX01",
+      "lesson_id": "UN-32",
+      "notes": "描画対象のTilemapが選択されているか、Tile Paletteの「Active Tilemap」を確認してください。対象が違うと、描いても別の層に入ってしまいます。",
+      "objective": "Tilemap上に簡単な床と壁のマップが構成されている。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "SELECT_FLOOR_TILE_AND_BRUSH",
+          "hint": "描く前の3点セットは「Tileの選択・ブラシ・Active Tilemap」です。どれか欠けると描けません。",
+          "instruction": "Tile Paletteで床用のTileをクリックして選び、ブラシツールを選んだ状態にします。Active Tilemapが描きたいTilemapになっていることも確認します。",
+          "location": "Tile Palette"
+        },
+        {
+          "expected_action": "PAINT_FLOOR_ROW",
+          "hint": "Sceneビューで描くのがTilemapの基本です。Gameビューでは描けません。",
+          "instruction": "Sceneビュー（2D）で、キャラクターの立つ高さに合わせて横一列にドラッグし、床を帯状に描きます。Shiftを押しながら引くと直線を保ちやすくなります。",
+          "location": "Sceneビュー（2D）"
+        },
+        {
+          "expected_action": "PAINT_WALL_TILES",
+          "hint": "床と壁でTileを替えることで、見た目でも役割が区別できるようになります。",
+          "instruction": "Tile Paletteで壁用のTileに切り替え、床の端や段差になる位置へ縦方向にタイルを置いて壁を作ります。床とのつながりが途切れていないか見ながら描きます。",
+          "location": "Sceneビュー（2D）"
+        },
+        {
+          "expected_action": "ERASE_WRONG_TILES",
+          "hint": "ブラシのままクリックすると上書きで増えてしまいます。消すときは必ずツールを切り替えてください。",
+          "instruction": "はみ出したり間違えて置いたりしたタイルは、Tile PaletteのErase（消しゴム）ツールを選んでSceneビューでクリックし、消します。",
+          "location": "Tile Palette > Erase"
+        },
+        {
+          "expected_action": "VERIFY_MAP_IN_GAME_VIEW",
+          "hint": "カメラの範囲外はGameビューに出ません。見えない部分はCamera側の範囲も合わせて確認してください。",
+          "instruction": "Gameタブを開いてGameビューで全体を見ます。床と壁の形が意図どおりで、浮いたタイルや欠けが無いことを確認します。",
+          "location": "Gameビュー"
+        }
+      ],
+      "supplementary": true,
+      "title": "Tilemapの床・壁配置"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "SpriteフレームとIdle.animのキー設定を確認した",
+            "ControllerのDefault Stateを確認した",
+            "Tilemapの床・壁が表示されることを確認した",
+            "Gameビューでアニメーションとマップを同時に確認した"
+          ],
+          "description": "UN-32の総合成果が保存され、Idleアニメーションの再生とTilemapの床・壁表示を確認済みである",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 10,
+      "explanation": "UN-32の総まとめとして、保存済みのキャラクターとマップを使い、Idleアニメーションの再生とTilemapの床・壁が同じSceneでそろって見えるかを点検します。アニメーション側とマップ側は独立した仕組みなので、片方ずつ切り分けて確認できることが大切です。",
+      "id": "UN-32-SUMMARY",
+      "lesson_id": "UN-32",
+      "notes": "Summaryは通常モジュールのClearの自動継承ではありません。Gameビューでのアニメーション再生とマップ表示を実際に確認してからClearとしてください。",
+      "objective": "Lesson内の主要操作を自分で順番に実施し、成果SceneまたはBuildを再確認できる。",
+      "prerequisites": [
+        "UN-32-01",
+        "UN-32-02",
+        "UN-32-03",
+        "UN-32-04",
+        "UN-32-05",
+        "UN-32-06",
+        "UN-32-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE＋STATE＋MANUAL（必要な個別要素はVISUAL/PROPERTYを併用）",
+      "steps": [
+        {
+          "expected_action": "RECHECK_SLICED_FRAMES",
+          "hint": "フレームが見当たらない場合はImportとSliceのやり直しが必要です。ここが全ての材料の出発点です。",
+          "instruction": "保存済みのSceneを開き、Projectでアニメーション用Spriteを展開して、Slice済みのフレームが並んでいることを確認します。",
+          "location": "Projectウィンドウ > Assets"
+        },
+        {
+          "expected_action": "RECHECK_IDLE_AND_CONTROLLER",
+          "hint": "Previewで動くのにPlayで動かない場合は、Controller側の問題と切り分けられます。",
+          "instruction": "Playerを選択し、Animation WindowでIdle.animを開いて、SpriteキーとPreview再生を確認します。続けてAnimator WindowでIdleがオレンジ色のDefault Stateになっていることも見ます。",
+          "location": "Animator Window"
+        },
+        {
+          "expected_action": "RECHECK_TILEMAP_CONTENTS",
+          "focus": {
+            "kind": "object",
+            "name": "Tilemap"
+          },
+          "hint": "タイルが消えているように見える場合は、Tilemapの表示や選択違いを先に確認してください。",
+          "instruction": "HierarchyでGrid配下のTilemapを確認し、Sceneビューで床と壁のタイルが描かれた範囲を眺めます。PaletteのActive TilemapがこのTilemapであることも確かめます。",
+          "location": "Hierarchy"
+        },
+        {
+          "expected_action": "FINAL_GAME_VIEW_CHECK",
+          "hint": "アニメーションとマップが同じ画面でそろうことが、このレッスンの完成形です。",
+          "instruction": "Gameタブを開き、タイルの床・壁を背景にPlayerのIdleがループ再生されていることを確認します。問題が無ければCtrl+Sで保存して終えます。",
+          "location": "Gameビュー"
+        }
+      ],
+      "title": "Summary｜Lesson Summary課題"
+    }
+  ],
+  "objective": "Sprite AnimationとTilemapを用いて、2Dキャラクターの簡単な動きとタイルベースの床・壁を作成する。",
+  "prerequisites": [],
+  "title": "2D Animation・Tilemap"
+}

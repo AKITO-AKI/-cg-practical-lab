@@ -1,0 +1,402 @@
+{
+  "lesson_id": "UN-02",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Assets／Library／ProjectSettingsの役割の違いを説明できる",
+            "プロジェクトの保存先フォルダを確認できた"
+          ],
+          "description": "プロジェクトフォルダの構成を理解した",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 5,
+      "explanation": "Unityプロジェクトは、PC上の1つのフォルダです。中身は大きく、素材を入れるAssets、Unityが自動生成するLibrary、プロジェクト設定のProjectSettingsなどに分かれます。自分が触るのは基本的にAssetsの中だけ、という区別が大切です。",
+      "id": "UN-02-01",
+      "lesson_id": "UN-02",
+      "notes": "LibraryフォルダはUnityが自動で作り直すため、バックアップや共有の対象から外すのが一般的です。",
+      "objective": "プロジェクトフォルダがAssets／Library／ProjectSettingsなどから構成されることを理解する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "INSPECT_ASSETS_ROOT",
+          "hint": "テンプレートによって初期構成は少し異なります。ScenesやSettingsなどのフォルダが見えるはずです。",
+          "instruction": "Projectウィンドウで、Assets直下にどんなフォルダやファイルがあるかを確認します。"
+        },
+        {
+          "expected_action": "CHECK_PROJECT_FOLDER",
+          "hint": "プロジェクトの保存先は、Unity Hubのプロジェクト一覧でパスを確認できます。",
+          "instruction": "OSのエクスプローラー／Finderでプロジェクトの保存先フォルダを開き、Assets／Library（Unityが自動生成する作業フォルダ）／ProjectSettings（プロジェクトの設定）のフォルダが実在することを確認します（中身の変更はしません）。"
+        }
+      ],
+      "title": "Projectの構造"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Assetsフォルダの役割を説明できる",
+            "Sceneファイルを見分けられる"
+          ],
+          "description": "Assetsフォルダの役割を理解した",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 5,
+      "explanation": "ゲームで使う画像・3Dモデル・音・Script・Sceneなどは、全てAssetsフォルダの中に置きます。Projectウィンドウの表示はAssetsフォルダの中身そのもので、ここで行った作成や移動は実際のフォルダにも反映されます。",
+      "id": "UN-02-02",
+      "lesson_id": "UN-02",
+      "notes": "Assetsの外（Library等）に自分でファイルを作ることはありません。素材は必ずAssetsの中へ入れます。",
+      "objective": "Assetsフォルダが全てのAssetの置き場であり、Projectウィンドウと実フォルダが対応することを理解する。",
+      "prerequisites": [
+        "UN-02-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "VIEW_ASSETS_CONTENTS",
+          "hint": "左のツリーで選んだフォルダの中身が右に表示されます。",
+          "instruction": "ProjectウィンドウでAssetsを選択し、右側に中身が一覧表示されることを確認します。"
+        },
+        {
+          "expected_action": "IDENTIFY_SCENE_ASSET",
+          "hint": "Assetの種類はアイコンと、選択したときのInspector表示で判別できます。",
+          "instruction": "Assets内のSceneファイル（.unity）を1つ選び、アイコンと拡張子から「Sceneのファイル」だと判別します。"
+        }
+      ],
+      "title": "Assetsフォルダ"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "フォルダの作成・名前変更・削除をProjectウィンドウで行えた",
+            "Asset操作をProjectウィンドウで行う理由を説明できる"
+          ],
+          "description": "Projectウィンドウでフォルダの作成・変更・削除ができる",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "Assetの整理はProjectウィンドウの中で行うのが原則です。Unityは各Assetに内部ID（.metaファイル）を対応付けて管理しているため、OS側で直接移動すると関連付けが壊れることがあります。",
+      "id": "UN-02-03",
+      "lesson_id": "UN-02",
+      "notes": "練習用の作成・削除は、空フォルダや練習用Assetだけで行います。本番のAssetで試さないでください。",
+      "objective": "Projectウィンドウ内でフォルダ作成・名前変更・移動・削除の基本操作ができるようになる。",
+      "prerequisites": [
+        "UN-02-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "CREATE_FOLDER",
+          "hint": "名前入力状態になるので、そのまま「Practice」と入力してEnterで確定します。",
+          "instruction": "ProjectウィンドウでAssetsを右クリックし、Create（作成）> Folder（フォルダ）で「Practice」フォルダを作成します。"
+        },
+        {
+          "expected_action": "RENAME_FOLDER",
+          "hint": "選択してF2キーでも名前変更できます。",
+          "instruction": "作成したPracticeフォルダを右クリックしてRename（名前変更）を選び、「MyPractice」に名前を変更します。"
+        },
+        {
+          "expected_action": "DELETE_FOLDER",
+          "hint": "削除したAssetは元に戻せません。大事なAssetを消す前には必ず中身を確認してください。今回は空フォルダなので問題ありません。",
+          "instruction": "MyPracticeフォルダを選択し、Deleteで削除します（確認ダイアログが出たらDelete（削除）を選びます）。"
+        }
+      ],
+      "title": "ファイル・フォルダ管理"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "画像AssetのImport Settingsを表示できた",
+            "値を変更してApplyし、再Importされることを確認した"
+          ],
+          "description": "Import Settingsの確認と変更ができる",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "Unityは、画像や3DモデルなどのファイルをAssetsに入れたとき、そのまま使うのではなく「取り込み（Import）」という変換を行います。その変換の条件がImport Settingsで、Assetを選ぶとInspectorに表示されます。設定を変えると再Importが走り、結果が変わります。",
+      "id": "UN-02-04",
+      "lesson_id": "UN-02",
+      "notes": "Import SettingsはAssetの種類ごとに項目が大きく異なります。種類別の詳しい設定は、該当するLesson（モデルはUN-07、画像はUN-08等）で扱います。",
+      "objective": "AssetごとにImport Settings（取り込み設定）があり、Inspectorで確認・変更できることを理解する。",
+      "prerequisites": [
+        "UN-02-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "IMPORT_SAMPLE_IMAGE",
+          "hint": "手元にある画像で構いません。この後の確認用に使うだけの練習素材です。",
+          "instruction": "PCにある任意の画像ファイル（スクリーンショット等）を、ProjectウィンドウのAssetsへドラッグ＆ドロップして取り込みます。"
+        },
+        {
+          "expected_action": "VIEW_IMPORT_SETTINGS",
+          "hint": "Sceneファイル自体にはImport Settingsは表示されません。画像やモデルなどの「素材系」Assetで表示されるものです。",
+          "instruction": "取り込んだ画像を選び、InspectorにImport Settings（取り込み設定。Texture Type（画像の種類）やMax Size（最大サイズ）など）が表示されることを確認します。"
+        },
+        {
+          "expected_action": "CHANGE_AND_APPLY_IMPORT",
+          "hint": "Applyを押すまで設定は確定しません。変更→Apply→結果確認が基本の流れです。",
+          "instruction": "Max Sizeの値を1段階変更して「Apply」（適用）を押し、再Importが走ることを確認したら、値を元に戻して再度Applyします。"
+        }
+      ],
+      "title": "Import Settings"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Package Managerを開ける",
+            "In ProjectとUnity Registryの違いを説明できる"
+          ],
+          "description": "Package Managerの役割と開き方を理解した",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 5,
+      "explanation": "Packageは、Unity本体とは別に配布される機能のまとまりです。Package Manager（Window > Package Manager）から追加・更新・削除を管理します。Assetsとは別の仕組みで管理され、プロジェクトの「部品表」にあたります。",
+      "id": "UN-02-05",
+      "lesson_id": "UN-02",
+      "notes": "Packageの追加はプロジェクトの構成を変える操作です。この教材で指定されたもの以外は、むやみに追加しないでください。",
+      "objective": "Package Managerがプロジェクトへの機能追加を管理する仕組みであることを理解し、開けるようになる。",
+      "prerequisites": [
+        "UN-02-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "OPEN_PACKAGE_MANAGER",
+          "hint": "開くまで少し時間がかかることがあります。",
+          "instruction": "メニューのWindow（ウィンドウ）> Package Manager（パッケージ管理）を開きます。"
+        },
+        {
+          "expected_action": "SWITCH_PACKAGE_LIST",
+          "hint": "In Projectは導入済み、Unity Registryは入手可能な公式Packageの一覧です。",
+          "instruction": "左上の切り替えで、表示対象を「In Project」と「Unity Registry」に切り替え、一覧の内容が変わることを確認します。"
+        }
+      ],
+      "title": "Package Manager"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "RegistryからPackageを選んでInstallできた",
+            "In Projectで導入済みを確認できた"
+          ],
+          "description": "Packageを導入し、導入済みを確認できた",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 10,
+      "explanation": "Packageの導入は「Registryから選ぶ→Install→In Projectに入る」という流れです。導入したPackageはプロジェクト単位で記録され、他の環境で開いたときも同じ構成が再現されます。",
+      "id": "UN-02-06",
+      "lesson_id": "UN-02",
+      "notes": "学校や企業のPCでは、ネットワーク制限で導入できない場合があります。その場合は手順を理解したうえで、実施は可能な環境で行ってください。",
+      "objective": "Package ManagerからPackageを1つ導入し、In Projectに表示されることを確認できるようになる。",
+      "prerequisites": [
+        "UN-02-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "FIND_TEXTMESHPRO_PACKAGE",
+          "hint": "TextMeshProは文字表示を強化する、よく使われる公式Packageです。",
+          "instruction": "Package Managerで「Unity Registry」を表示し、検索欄に「TextMeshPro」と入力して選択します。"
+        },
+        {
+          "expected_action": "INSTALL_PACKAGE",
+          "hint": "導入にはインターネット接続が必要です。オフライン環境では、この手順は流れの確認のみとし、接続できる環境で実施してください。",
+          "instruction": "右下の「Install」（インストール）を押し、導入が完了するまで待ちます。"
+        },
+        {
+          "expected_action": "VERIFY_PACKAGE_INSTALLED",
+          "hint": "バージョン番号も一緒に表示されます。導入済みかどうかはこの一覧が確実な確認方法です。",
+          "instruction": "表示を「In Project」に切り替え、TextMeshProが一覧に加わっていることを確認します。"
+        }
+      ],
+      "title": "Packageの導入"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "種類別フォルダを作成できた",
+            "Assetの移動をProjectウィンドウ内で行えた"
+          ],
+          "description": "種類別フォルダへの整理ができる",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "Assetが増えるほど、「どこに何があるか」が制作速度を左右します。種類ごとにフォルダを分け、名前の付け方をそろえるのが基本です。整理は後からまとめてやるより、作るたびに置き場所を決める方が楽に続きます。",
+      "id": "UN-02-07",
+      "lesson_id": "UN-02",
+      "notes": "フォルダ構成に唯一の正解はありません。この教材では「種類別に分ける・半角英数字・置き場所を決める」の3点を基本ルールとします。",
+      "objective": "フォルダ分けと命名の基本ルールを使って、Assetを整理された状態に保つ考え方を理解する。",
+      "prerequisites": [
+        "UN-02-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "CREATE_CATEGORY_FOLDERS",
+          "hint": "フォルダ名は半角英数字にすると、後のツール連携や書き出しで問題が起きにくくなります。",
+          "instruction": "ProjectウィンドウでAssets直下に「Materials」と「Textures」のフォルダを作成します（既にある場合はそのままで構いません）。"
+        },
+        {
+          "expected_action": "MOVE_ASSET_INTO_FOLDER",
+          "hint": "Projectウィンドウ内での移動は、Unityが関連付けを保ったまま行います。OS側で直接動かさないことが大切です。",
+          "instruction": "UN-02-04で取り込んだ画像を、Texturesフォルダへドラッグして移動し、移動後もダブルクリック等で開けることを確認します。"
+        }
+      ],
+      "title": "Assetの整理"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "プロジェクトフォルダを日付付きで複製できた",
+            "Libraryを除外してよい理由を説明できる"
+          ],
+          "description": "プロジェクトのバックアップを作成できた",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "Unityプロジェクトのバックアップは、プロジェクトフォルダ全体のコピーが基本です。ただしLibraryフォルダはUnityが自動生成する作業データで容量も大きいため、除外してもプロジェクトは開けます（初回起動時に再生成されます）。",
+      "id": "UN-02-08",
+      "lesson_id": "UN-02",
+      "notes": "バックアップは「区切りの時点」で取るのが習慣化のコツです。大きな変更の前に取る、と決めておくと安全です。",
+      "objective": "プロジェクトをフォルダごと複製する方法と、Libraryを除外できる理由を理解する。",
+      "prerequisites": [
+        "UN-02-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "OPEN_PROJECT_LOCATION",
+          "hint": "Editorを開いたままコピーすると、保存中のファイルと競合することがあります。必ず終了してから行ってください。",
+          "instruction": "Unity Editorを終了し、OSのエクスプローラー／Finderでプロジェクトフォルダの場所を開きます。"
+        },
+        {
+          "expected_action": "COPY_PROJECT_FOLDER",
+          "hint": "フォルダごとコピー＆貼り付けで複製できます。容量が大きい場合は、まずLibraryを除いた複製から試してください。",
+          "instruction": "プロジェクトフォルダを複製し、名前に日付を付けます（例：プロジェクト名_backup_2026-01-01）。その際、Libraryフォルダは複製対象から外して構いません。"
+        }
+      ],
+      "title": "プロジェクトのバックアップ"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "画像を取り込み、Import Settingsを確認できた",
+            "種類別フォルダへ移動して整理できた"
+          ],
+          "description": "取り込みから整理までを通して実施できた",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 15,
+      "explanation": "このLessonの総仕上げです。画像Assetの取り込み→Import Settingsの確認→種類別フォルダへの移動、というAsset管理の基本の流れを通して行います。",
+      "id": "UN-02-SUMMARY",
+      "lesson_id": "UN-02",
+      "notes": "Summaryは通常ModuleのClearを自動で引き継ぎません。実際に取り込みと整理を行ってからClearにしてください。",
+      "objective": "Assetを1つ取り込み、フォルダへ整理し、Import Settingsを確認するまでを通して実施できるようになる。",
+      "prerequisites": [
+        "UN-02-01",
+        "UN-02-02",
+        "UN-02-03",
+        "UN-02-04",
+        "UN-02-05",
+        "UN-02-06",
+        "UN-02-07",
+        "UN-02-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "SUMMARY_IMPORT_IMAGE",
+          "hint": "スクリーンショットなど、手元にある画像で構いません。",
+          "instruction": "PCにある新しい画像ファイル（UN-02-04で使ったものとは別のもの）を、ProjectウィンドウのAssetsへドラッグ＆ドロップして取り込みます。"
+        },
+        {
+          "expected_action": "SUMMARY_CHECK_IMPORT_SETTINGS",
+          "hint": "UN-02-04で確認した内容の復習です。",
+          "instruction": "取り込んだ画像を選び、InspectorでImport Settings（Texture TypeやMax Size）が表示されることを確認します。"
+        },
+        {
+          "expected_action": "SUMMARY_ORGANIZE_ASSET",
+          "hint": "置き場所を決めてから移動する、が整理の基本です。",
+          "instruction": "取り込んだ画像をTexturesフォルダへドラッグして移動し、整理された状態にします。"
+        }
+      ],
+      "title": "Summary｜Assetを読み込み、整理・管理"
+    }
+  ],
+  "objective": "プロジェクトのフォルダ構造とAssetの管理方法を理解し、フォルダ作成・名前変更・Import Settingsの確認・Package Managerの操作・バックアップといった基本管理ができるようになる。",
+  "prerequisites": [],
+  "title": "Project・Asset管理"
+}

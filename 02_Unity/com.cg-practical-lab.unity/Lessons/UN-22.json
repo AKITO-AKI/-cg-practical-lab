@@ -1,0 +1,562 @@
+{
+  "lesson_id": "UN-22",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Colliderなしですり抜ける様子を見た",
+            "Colliderの役割を自分の言葉で言えた"
+          ],
+          "description": "Colliderが当たり判定の形であり、無い物体はすり抜けることを実演で確認できている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 7,
+      "explanation": "Colliderは、目に見えるメッシュとは別に用意される『当たり判定の形』です。物理エンジンはこの形同士の重なりで接触を判断するため、Colliderの無い物体は幽霊のようにすり抜けます。逆に、判定だけ欲しい場所には見た目なしでColliderだけを置くこともできます。",
+      "id": "UN-22-01",
+      "lesson_id": "UN-22",
+      "notes": "Colliderは『形』、Rigidbodyは『物理で動く資格』と役割を分けて覚えてください。このモジュールで扱うのは形の方です。",
+      "objective": "Collider役割を自力で説明・操作する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "REMOVE_COLLIDER_PREP",
+          "focus": {
+            "kind": "object",
+            "name": "ColliderCube"
+          },
+          "hint": "『判定なし』の状態をわざと作る実験です。戻し方（Add Component > Box Collider）も先に確認しておいてください。",
+          "instruction": "Hierarchyで Cube を1つ作り『ColliderCube』と名付け、もう1つを下に Ground として薄く広げて置きます。ColliderCube の Inspector で Box Collider のチェックを外し（またはRemove Componentし）、Y=3から落とせるよう Rigidbody を付けます。",
+          "location": "Inspector > Box Collider"
+        },
+        {
+          "expected_action": "PLAY_PASS_THROUGH",
+          "hint": "すり抜けはエラーではありません。判定の形が無いので、物理エンジンには『何も無い場所』として扱われています。",
+          "instruction": "Playすると、ColliderCube が Ground をすり抜けて落ち続けることをGameビューで確認します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "REATTACH_COLLIDER",
+          "hint": "緑の枠が当たり判定の実物です。メッシュより大きくも小さくも作れる点が後の調整につながります。",
+          "instruction": "Playを止め、ColliderCube に Add Component > Box Collider を付け直し、緑色のワイヤーフレーム枠がCubeの表面に一致して表示されることをSceneビューで確認します。",
+          "location": "Sceneビュー"
+        },
+        {
+          "expected_action": "PLAY_COLLIDE_AGAIN",
+          "hint": "止まる・すり抜けるの差が、Collider1個の有無だけで生まれることがこのモジュールの収穫です。",
+          "instruction": "再びPlayし、今度は Ground の上で止まることを確認して、Colliderの役割を『接触を判断するための形』と言葉にして終えます。",
+          "location": "Gameビュー"
+        }
+      ],
+      "title": "Collider役割"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "3種すべてのColliderを試した",
+            "転がり方の違いを形と結び付けて説明できた"
+          ],
+          "description": "Box・Sphere・Capsuleの3種のColliderを付け替え、形によって接触や転がりが変わることを確認できている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 9,
+      "explanation": "Colliderの形には代表的な3種類があります。四角い物にはBox Collider、丸い物にはSphere Collider、キャラクターのような縦長の物にはCapsule Colliderです。形が実物に近いほど自然な接触になり、転がり方や引っかかり方も変わります。3種を付け替えて転がり具合を比べます。",
+      "id": "UN-22-02",
+      "lesson_id": "UN-22",
+      "notes": "プリミティブ（Cube/Sphere/Capsule）には最初から同形のColliderが付いています。付け替え実験では古いColliderをRemoveしてから新しい方をAddしてください。二重付けは判定が重なります。",
+      "objective": "Box/Sphere/Capsuleを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-22-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "ROLL_SPHERE",
+          "focus": {
+            "kind": "object",
+            "name": "Ball"
+          },
+          "hint": "球＋Sphere Colliderは最も素直に転がります。これが比較の基準です。",
+          "instruction": "坂（傾けた Cube を Slope とする）の上に Ball という名前の Sphere を置き、Sphere Collider ＋ Rigidbody の状態でPlayし、坂を転がり落ちることを確認します。",
+          "location": "Sceneビュー"
+        },
+        {
+          "expected_action": "ROLL_WITH_BOX",
+          "focus": {
+            "component": "Box Collider",
+            "kind": "inspector",
+            "name": "Ball"
+          },
+          "hint": "見た目は球でも判定は四角、という不一致が不自然な転がりの原因です。判定と見た目は別物だと体感してください。",
+          "instruction": "Playを止め、Ball の Sphere Collider を Remove Component し、代わりに Box Collider を付けます。再Playすると、角が引っかかってゴトゴトと転がり、時には止まることを確認します。",
+          "location": "Inspector > Box Collider"
+        },
+        {
+          "expected_action": "ROLL_CAPSULE",
+          "focus": {
+            "kind": "object",
+            "name": "CapsuleBody"
+          },
+          "hint": "Capsuleは『縦は丸く、端は半球』という人型の歩行判定の定番形です。キャラクターに多用される理由が見えます。",
+          "instruction": "今度は Capsule 型の対象（GameObject > 3D Object > Capsule で作り『CapsuleBody』と命名）を坂に寝かせ、Capsule Collider のまま転がすと、軸方向には転がり端では引っかかる様子を観察します。",
+          "location": "Sceneビュー"
+        },
+        {
+          "expected_action": "RESTORE_SPHERE_COLLIDER",
+          "hint": "戻し忘れると後のCollision実験で転がり方が変わってしまいます。最後にInspectorで種類名を確認してください。",
+          "instruction": "Ball の Collider を Sphere Collider に戻し、3種の違いを『形が実物に近いほど自然』と整理して保存します。",
+          "location": "Inspector > Sphere Collider"
+        }
+      ],
+      "title": "Box/Sphere/Capsule"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Rigidbodyなし同士ではイベントが起きないことを見た",
+            "動く側へRigidbodyを付けると接触が成立することを見た"
+          ],
+          "description": "接触判定には少なくとも一方のRigidbodyが必要な構成を理解し、実演で確認できている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "接触イベントが正しく発生するには、Collider同士というだけでは不十分で、少なくとも一方にRigidbodyが必要です。両方ともRigidbodyなしのColliderは『静的な障害物同士』として扱われ、OnCollisionEnterなどは呼ばれません。この要件を、付ける・外すの実験で確認します。",
+      "id": "UN-22-03",
+      "lesson_id": "UN-22",
+      "notes": "地面や壁のような動かない物にはRigidbodyを付けないのが原則です。動く側にだけ付けることで、物理演算の負荷と安定性が保たれます。",
+      "objective": "Rigidbody要件を自力で説明・操作する。",
+      "prerequisites": [
+        "UN-22-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "STATIC_PAIR_NO_REACTION",
+          "focus": {
+            "kind": "object",
+            "name": "StaticCube"
+          },
+          "hint": "静的同士は『世界の固定物』扱いです。めり込みが直らないこと自体が、物理が関与していない証拠です。",
+          "instruction": "Ground（Rigidbodyなし・Box Colliderあり）の上に、Rigidbodyを外した Cube『StaticCube』を重ねて置き、Playしても互いに何の反応もなくめり込んだままになることを確認します。",
+          "location": "Sceneビュー"
+        },
+        {
+          "expected_action": "ADD_RB_TO_CUBE",
+          "focus": {
+            "component": "Rigidbody",
+            "kind": "inspector",
+            "name": "StaticCube"
+          },
+          "hint": "付けるのは動かしたい側だけです。Groundには付けないでください。",
+          "instruction": "Playを止め、StaticCube に Rigidbody を追加し、名前の意味が変わること（動的物体になること）をInspectorで確認します。Use GravityはONのままにします。",
+          "location": "Inspector > Rigidbody"
+        },
+        {
+          "expected_action": "PLAY_MINIMUM_CONFIG",
+          "hint": "この最小構成が、以降のOnCollision/OnTrigger実験すべての土台になります。",
+          "instruction": "Cubeを Y=3 に持ち上げてPlayし、落下して Ground に着地・停止することを確認します。これで『Collider両方＋Rigidbody一方』の最小構成が成立しました。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "VERIFY_GROUND_RB_FALLS",
+          "hint": "『静物にRigidbodyを付けると落ちる』は典型的な事故です。なぜ地面に付けないのかを身をもって確認する実験です。",
+          "instruction": "おまけとして Ground 側にも Rigidbody を付けると地面自体が落ち始めることをPlayで確認し、付けたらすぐ外して保存します。",
+          "location": "Inspector > Rigidbody"
+        }
+      ],
+      "title": "Rigidbody要件"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "落下物体が地面で止まる様子を見た",
+            "壁への衝突で進めなくなる様子を見た"
+          ],
+          "description": "Is Trigger OFFの2物体が接触面で止まり、めり込まずに接触している状態を確認できている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "Collisionは『ぶつかって跳ね返る・止まる』タイプの接触です。Is Trigger がOFFのCollider同士がRigidbodyを介して出会うと、物理エンジンが押し戻しを計算し、物体同士がめり込まずに接触面で止まります。ボールが床で止まり、壁にぶつかって進めなくなる、あの挙動がCollisionです。",
+      "id": "UN-22-04",
+      "lesson_id": "UN-22",
+      "notes": "Collisionの押し戻しは物理エンジンが自動で行います。コードで位置を戻す必要はありません。コードの仕事は『ぶつかった事実を受け取る』ことです（次々モジュール）。",
+      "objective": "Collision接触を自力で説明・操作する。",
+      "prerequisites": [
+        "UN-22-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "DROP_AND_STOP_ON_SURFACE",
+          "hint": "止まる位置が表面と一致しているかは、Sceneビューで拡大しないと分かりません。Gameビューの印象だけで判定しないでください。",
+          "instruction": "UN-22-03の構成（Ground＋Rigidbody付きCube）を使い、Cubeを Y=4 から落としてPlayし、Groundの表面ぴったりで止まり、めり込んでいないことをSceneビューを寄せて確認します。",
+          "location": "Sceneビュー"
+        },
+        {
+          "expected_action": "HIT_WALL",
+          "focus": {
+            "kind": "object",
+            "name": "Wall"
+          },
+          "hint": "壁も Is Trigger OFF・Rigidbodyなし が正しい構成です。壁が動いてしまったらRigidbodyの付け間違いを疑ってください。",
+          "instruction": "次に Cube の横に壁（薄い Cube を Wall と命名）を立て、Cubeに横向きの初速や力を与えてPlayし、壁にぶつかって止まる・跳ねることを確認します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "OBSERVE_VELOCITY_LOSS",
+          "hint": "接触＝速度の書き換え、でもあります。跳ね返りの強さはPhysics Materialの担当で、このモジュールでは扱いません。",
+          "instruction": "Play中に Cube を選び、Inspector > Rigidbody の Velocity（速度表示があれば）や Scene の動きから、接触の瞬間に速度が失われる様子を観察します。",
+          "location": "Inspector > Rigidbody"
+        },
+        {
+          "expected_action": "RESET_AND_SAVE_COLLISION",
+          "hint": "次のTrigger実験との差は、このチェック1つの有無だけです。OFFであることがCollision側の前提条件です。",
+          "instruction": "Playを止め、Cubeを開始位置に戻して保存します。Is Trigger が両方ともOFFであることを最後に確認します。",
+          "location": "Inspector > Box Collider"
+        }
+      ],
+      "title": "Collision接触"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Is Trigger ONで物体がすり抜ける様子を見た",
+            "OFFに戻すと再びぶつかることを見た"
+          ],
+          "description": "Is TriggerをONにしたColliderがすり抜け可能なセンサーになることを確認できている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 7,
+      "explanation": "Colliderの Is Trigger にチェックを入れると、そのColliderは『すり抜けるが、出入りを知らせるセンサー』に変わります。壁としては機能しなくなり、代わりに OnTriggerEnter などの通知が使えるようになります。ゴール判定やアイテム取得範囲、敵の索敵範囲はこのTriggerで作ります。",
+      "id": "UN-22-05",
+      "lesson_id": "UN-22",
+      "notes": "Trigger側だけでは通知は発生しません。入ってくる側にRigidbodyが必要です（UN-22-03の要件はTriggerでも同じです）。",
+      "objective": "Trigger設定を自力で説明・操作する。",
+      "prerequisites": [
+        "UN-22-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "CREATE_TRIGGER_ZONE",
+          "focus": {
+            "kind": "object",
+            "name": "TriggerZone"
+          },
+          "hint": "TriggerZoneは見た目を半透明にするか、後でMesh Rendererを切っても構いません。判定はColliderだけが担当します。",
+          "instruction": "Ground とは別に、空中に薄い Cube を作って『TriggerZone』と名付け、Box Collider の Is Trigger にチェックを入れます。Sceneビューで緑枠が表示されることを確認します。",
+          "location": "Inspector > Box Collider"
+        },
+        {
+          "expected_action": "PLAY_PASS_TRIGGER_ZONE",
+          "hint": "止まってしまったらIs Triggerのチェック漏れです。Playを止めてInspectorを再確認してください。",
+          "instruction": "Rigidbody付きの Ball を TriggerZone 目がけて落下／転がし、Playで Ball が止まらずにすり抜けて通過することをGameビューで確認します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "PLAY_AS_WALL_WHEN_OFF",
+          "hint": "チェック1つでセンサー⇔壁が切り替わることが、Trigger設定の本質です。",
+          "instruction": "Playを止め、Is Trigger のチェックを外して再Playし、今度は同じZoneが『壁』としてBallを止めることを確認します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "SAVE_TRIGGER_ON",
+          "hint": "ONに戻すのが次のOnTrigger実験の前提です。チェック状態を目で見てから保存してください。",
+          "instruction": "Is Trigger をONに戻して保存します。次のモジュールでこのZoneへの出入りをログで受け取ります。",
+          "location": "Inspector > Box Collider"
+        }
+      ],
+      "title": "Trigger設定"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "OnCollisionEnterメソッドがある",
+            "Playで接触ログがConsoleに出た"
+          ],
+          "description": "OnCollisionEnterが書かれ、接触時に相手の名前がConsoleへログ出力されている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 10,
+      "explanation": "OnCollisionEnter は、Collision接触が始まった瞬間にUnityから呼ばれるコールバックメソッドです。引数の Collision collision から、相手の名前（collision.gameObject.name）や接触点が取れます。着地音を鳴らす、ダメージを受ける、といった『ぶつかったときの処理』はここに書きます。",
+      "id": "UN-22-06",
+      "lesson_id": "UN-22",
+      "notes": "メソッド名は OnCollisionEnter と正確に書く必要があります。引数の型は Collision です（Trigger側の Collider と混同しないでください）。綴りが違うと呼ばれず、エラーにもなりません。",
+      "objective": "OnCollisionイベントを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-22-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "CREATE_COLLISION_LOGGER",
+          "focus": {
+            "kind": "asset",
+            "name": "CollisionLogger"
+          },
+          "hint": "付けるのは『ぶつかる側』の物体です。地面に付けても同じ接触は検出できますが、まずは動く側で統一します。",
+          "instruction": "Projectウィンドウ > Assets で『CollisionLogger』スクリプトを作成し、落下する Cube（またはBall）に付けます。",
+          "location": "Projectウィンドウ > Assets"
+        },
+        {
+          "expected_action": "WRITE_ONCOLLISIONENTER",
+          "hint": "引数名 collision から相手のGameObjectを辿るのが定型です。Enterは『始まった瞬間』だけ呼ばれる点も覚えてください。",
+          "instruction": "外部エディタで開き、private void OnCollisionEnter(Collision collision) { Debug.Log(\"Hit: \" + collision.gameObject.name); } と書いて保存します。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "PLAY_HIT_LOG",
+          "hint": "ログが出ない場合は、メソッド名の綴りと、どちらかにRigidbodyがあるかを順に確認してください。",
+          "instruction": "Playして物体を Ground に落とし、Consoleに『Hit: Ground』のようなログが出ることを確認します。壁にぶつけた場合も相手名が変わって出ることを試します。",
+          "location": "Console"
+        },
+        {
+          "expected_action": "NOTE_STAY_EXIT",
+          "hint": "Stayは毎物理ステップ呼ばれ続けるため、ログを出すとConsoleが埋まります。実験ではEnterに絞るのが安全です。",
+          "instruction": "ついでに OnCollisionStay（接触中ずっと）と OnCollisionExit（離れた瞬間）も名前だけ確認し、今回はEnterのみ残して保存します。",
+          "location": "外部エディタ（IDE）"
+        }
+      ],
+      "title": "OnCollisionイベント"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "OnTriggerEnterメソッドがある",
+            "侵入ログと退出（Exit）の違いを確認した"
+          ],
+          "description": "OnTriggerEnterが書かれ、TriggerZoneへの侵入時にログが出力されている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 10,
+      "explanation": "OnTriggerEnter は、Triggerへの侵入を知らせるコールバックです。引数は Collider other で、相手の情報は other.gameObject から辿ります。すり抜ける代わりに通知が来るため、ゴール到達・アイテム取得・エリア入場といった『通過の検知』に使います。OnCollision版との違いは、引数の型と、押し戻しが無いことです。",
+      "id": "UN-22-07",
+      "lesson_id": "UN-22",
+      "notes": "Triggerの通知を受けるには、Zone側か侵入側のどちらかにRigidbodyが必要です。また相手側のColliderがTriggerでない通常のColliderでも、侵入は検出できます。",
+      "objective": "OnTriggerイベントを自力で説明・操作する。",
+      "prerequisites": [
+        "UN-22-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "CREATE_TRIGGER_LOGGER",
+          "focus": {
+            "kind": "asset",
+            "name": "TriggerLogger"
+          },
+          "hint": "Zone側に付けるのが分かりやすい構成です。『この範囲に入ったら』という主語がZoneになるためです。",
+          "instruction": "Projectウィンドウ > Assets で『TriggerLogger』スクリプトを作成し、UN-22-05の TriggerZone に付けます。",
+          "location": "Projectウィンドウ > Assets"
+        },
+        {
+          "expected_action": "WRITE_ONTRIGGER",
+          "hint": "引数の型が Collider である点がOnCollisionとの最大の違いです。コピペで Collision のままにしないよう注意してください。",
+          "instruction": "外部エディタで private void OnTriggerEnter(Collider other) { Debug.Log(\"Enter: \" + other.gameObject.name); } と書き、続けて OnTriggerExit にも「Exit: 」＋名前のログを書いて保存します。",
+          "location": "外部エディタ（IDE）"
+        },
+        {
+          "expected_action": "PLAY_ENTER_EXIT_LOG",
+          "hint": "Enterだけ出てExitが出ない場合は、BallがZone内で止まっています。通過しきるコースで試してください。",
+          "instruction": "Playし、Rigidbody付きBallをZoneに通過させ、Consoleに『Enter: Ball』→『Exit: Ball』の順でログが出ることを確認します。",
+          "location": "Console"
+        },
+        {
+          "expected_action": "VERIFY_RB_REQUIREMENT",
+          "hint": "『Triggerなのに反応しない』の原因の筆頭がRigidbody不足です。切り分け手順として覚えてください。",
+          "instruction": "Ball側のRigidbodyを一時的に外すと通知が来なくなることを確認し、外したら戻して保存します。要件（UN-22-03）がTriggerでも効いていることの再証明です。",
+          "location": "Inspector > Rigidbody"
+        }
+      ],
+      "title": "OnTriggerイベント"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "縁ぎりぎりの接触を試した",
+            "Zone重なりのログ順を確認した",
+            "Collider無効化時の挙動を記録した"
+          ],
+          "description": "境界・重なり・無効化の3ケースをPlayで検証し、結果を記録できている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 11,
+      "explanation": "判定の境界は、実務で最もバグが出る場所です。Colliderの縁ぎりぎりの接触、2つのZoneが重なる場所、Colliderを無効化した瞬間など、境界条件を意図的に踏んで挙動を記録します。『だいたい動く』ではなく『境界でも説明できる』状態にするための検証演習です。",
+      "id": "UN-22-EX01",
+      "lesson_id": "UN-22",
+      "notes": "境界テストでは、起きた現象を『想定通り／想定外』で記録してください。想定外が見つかること自体が演習の成果です。",
+      "objective": "判定境界テストを自力で説明・操作する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "TEST_EDGE_OVERLAP",
+          "hint": "重なりの深さは問いません。判定は『重なっているか否か』の二値です。縁の実験でそれが実感できます。",
+          "instruction": "Ball を TriggerZone の縁に半分だけ重なる位置へ置いてPlayし、Enterログが出るか（＝少しでも重なれば侵入扱いか）をConsoleで確認します。",
+          "location": "Console"
+        },
+        {
+          "expected_action": "TEST_OVERLAPPING_ZONES",
+          "hint": "重なりでは両方のZoneがそれぞれ通知します。片方しか出ない場合は複製側のLogger付け忘れを疑ってください。",
+          "instruction": "TriggerZone を複製して少しずらして重ね、Ballを両方の重なり部分へ通過させ、Enterログが2件（Zone名違い）出ることを確認します。",
+          "location": "Console"
+        },
+        {
+          "expected_action": "TEST_DISABLE_COLLIDER",
+          "focus": {
+            "component": "Box Collider",
+            "kind": "inspector",
+            "name": "TriggerZone"
+          },
+          "hint": "Enabled OFFは『判定の消滅』です。Is Trigger OFF（壁化）とは結果が違う点に注目してください。",
+          "instruction": "Play中に TriggerZone の Box Collider の Enabled チェックを外すと、その場でExit相当の扱いになるか、Ballがどうなるかを観察して記録します。",
+          "location": "Inspector > Box Collider"
+        },
+        {
+          "expected_action": "RECORD_BOUNDARY_RESULTS",
+          "hint": "戻し忘れるとSummaryの通し確認が失敗します。EnabledとIs Triggerの両方を目で確認して終えてください。",
+          "instruction": "3ケースの結果を『想定通り／想定外』付きでメモし、Colliderを有効な状態に戻して保存します。",
+          "location": "Hierarchy"
+        }
+      ],
+      "supplementary": true,
+      "title": "判定境界テスト"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "床で止まるCollisionが成立している",
+            "OnCollisionEnterのログが出る",
+            "TriggerZoneのEnter/Exitログが出る",
+            "再オープン後もエラーがない"
+          ],
+          "description": "Collision接触とTrigger通知が1つのSceneで通しに動作し、保存・再オープン後も再現できている",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 15,
+      "explanation": "UN-22の総仕上げです。床とのCollision、壁との衝突、TriggerZoneへの出入りログまでを1つのSceneで通しに再現します。Colliderの形・Rigidbody要件・Is Trigger・2種のコールバックが、矛盾なく組み合わさっているかを確認する課題です。",
+      "id": "UN-22-SUMMARY",
+      "lesson_id": "UN-22",
+      "notes": "通しで失敗した場合は『形（Collider有無）→Rigidbody要件→Is Trigger→メソッド名の綴り』の順に切り分けてください。ログ系の不具合は綴りが最多原因です。",
+      "objective": "Collision・Triggerの8 Moduleを統合し、操作を通しで再現する。",
+      "prerequisites": [
+        "UN-22-01",
+        "UN-22-02",
+        "UN-22-03",
+        "UN-22-04",
+        "UN-22-05",
+        "UN-22-06",
+        "UN-22-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STATE / PROPERTY / STRUCTURE + 必要なVISUAL・MANUAL",
+      "steps": [
+        {
+          "expected_action": "SUMMARY_CHECK_SETUP",
+          "hint": "不足がある場合は該当モジュールに戻って補います。Summaryで新規に作り足さないのが切り分けの原則です。",
+          "instruction": "Sceneを確認します。Ground（Colliderのみ）、落下物（Rigidbody＋Collider＋CollisionLogger）、TriggerZone（Is Trigger ON＋TriggerLogger）の3役が揃っていることをHierarchyとInspectorで点検します。",
+          "location": "Hierarchy"
+        },
+        {
+          "expected_action": "SUMMARY_PLAY_COLLISION",
+          "hint": "『止まる』と『ログが出る』は別の仕組み（物理とコールバック）です。両方の成立がCollision側の合格条件です。",
+          "instruction": "Playし、落下物をGroundへ落として、表面で止まることと Console に『Hit: Ground』が出ることを同時に確認します。",
+          "location": "Console"
+        },
+        {
+          "expected_action": "SUMMARY_PLAY_TRIGGER",
+          "hint": "CollisionとTriggerを同じPlayで両方通すことが統合確認です。別々にPlayし直さないでください。",
+          "instruction": "続けて同じPlayの中で、落下物をTriggerZoneへ通過させ、『Enter』→『Exit』のログが順に出ることを確認します。",
+          "location": "Console"
+        },
+        {
+          "expected_action": "SUMMARY_SAVE",
+          "hint": "保存はPlay停止後に行います。Play中のInspector変更は保存対象にならない場合があります。",
+          "instruction": "Playを止め、Ctrl+Sで保存し、Consoleに未解決Errorが無いことを確認します。",
+          "location": "Console"
+        },
+        {
+          "expected_action": "SUMMARY_REOPEN",
+          "hint": "開き直し後にログが出ない場合は、スクリプトの付け忘れ保存漏れを疑ってください。",
+          "instruction": "Sceneを閉じて開き直し、再度PlayしてCollisionとTriggerの両ログが再現されることを確認して終えます。",
+          "location": "ツールバー（Playボタン）"
+        }
+      ],
+      "title": "Summary｜Lesson Summary課題"
+    }
+  ],
+  "objective": "Collider接触とTrigger通知を区別し、イベントを検証する。開始状態：Unity 6.3 LTS / Windows / URP。専用Practice SceneまたはProjectコピーを使用。終了状態：当Lessonの規定Asset/Component/コードと操作確認が保存され、Consoleに未解決Errorがない。",
+  "prerequisites": [],
+  "title": "Collision・Trigger"
+}

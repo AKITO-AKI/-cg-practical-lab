@@ -1,0 +1,439 @@
+{
+  "lesson_id": "UN-04",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "component": "Transform",
+          "description": "MoveCubeのPosition Xが3になっている",
+          "name_pattern": "^MoveCube$",
+          "operator": "==",
+          "property": "m_LocalPosition.x",
+          "target": "gameobject",
+          "type": "PROPERTY",
+          "value": 3
+        },
+        {
+          "component": "Transform",
+          "description": "MoveCubeのPosition Yが1になっている",
+          "name_pattern": "^MoveCube$",
+          "operator": "==",
+          "property": "m_LocalPosition.y",
+          "target": "gameobject",
+          "type": "PROPERTY",
+          "value": 1
+        },
+        {
+          "component": "Transform",
+          "description": "MoveCubeのPosition Zが0になっている",
+          "name_pattern": "^MoveCube$",
+          "operator": "==",
+          "property": "m_LocalPosition.z",
+          "target": "gameobject",
+          "type": "PROPERTY",
+          "value": 0
+        },
+        {
+          "checklist": [
+            "Positionの数値を入力して移動できた",
+            "X／Y／Zと方向の対応を説明できる"
+          ],
+          "description": "Positionの数値指定で移動できた",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "Positionは、GameObjectの位置をX（横）・Y（高さ）・Z（奥行き）の3つの数値で表したものです。UnityではYが上方向です。数値を直接入力すれば、正確な位置に置けます。",
+      "id": "UN-04-01",
+      "lesson_id": "UN-04",
+      "notes": "Positionの基準はGameObjectの中心（Pivot）です。地面に置くときは大きさの半分だけYを上げる、といった計算が要ります。",
+      "objective": "TransformのPositionで、GameObjectを座標指定の位置へ移動できるようになる。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / MANUAL",
+      "steps": [
+        {
+          "expected_action": "CREATE_MOVECUBE",
+          "hint": "GameObject > 3D Object > Cubeで追加し、Hierarchyで名前を変更します。",
+          "instruction": "PracticeSceneでCubeを1つ追加し、名前を「MoveCube」に変更します（既存のCubeを使う場合は、その名前を変更しても構いません）。"
+        },
+        {
+          "expected_action": "SET_POSITION",
+          "hint": "数値欄をクリックして入力し、Enterで確定します。Y=1にすると、中心が基準のためCubeが少し浮いた位置になります。",
+          "instruction": "InspectorのTransformで、MoveCubeのPositionをX=3、Y=1、Z=0に設定します。"
+        }
+      ],
+      "title": "Position"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "component": "Transform",
+          "description": "MoveCubeのRotation Yが45になっている",
+          "name_pattern": "^MoveCube$",
+          "operator": "==",
+          "property": "m_LocalEulerAnglesHint.y",
+          "target": "gameobject",
+          "type": "PROPERTY",
+          "value": 45
+        },
+        {
+          "checklist": [
+            "Y=45に回転できた",
+            "Xの傾きを確認して0に戻した"
+          ],
+          "description": "Rotationの数値指定で回転できた",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "Rotationは、GameObjectの向きをX・Y・Z各軸まわりの角度（度）で表したものです。Inspectorに表示されるのはオイラー角という角度表現で、Yを変えると左右の向き、Xを変えると上下の傾きが変わります。",
+      "id": "UN-04-02",
+      "lesson_id": "UN-04",
+      "notes": "内部的にはQuaternionという別の形式で保持されますが、初心者の段階ではInspectorの角度表示で考えて問題ありません。",
+      "objective": "TransformのRotationで、GameObjectを指定した角度に回転できるようになる。",
+      "prerequisites": [
+        "UN-04-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / MANUAL",
+      "steps": [
+        {
+          "expected_action": "SET_ROTATION_Y",
+          "hint": "Scene ViewでCubeの角が斜めを向くようになります。数値入力が確実です。",
+          "instruction": "MoveCubeを選び、TransformのRotation（回転）のYを45に設定します。"
+        },
+        {
+          "expected_action": "TRY_ROTATION_X",
+          "hint": "複数の軸を同時に回すと向きの直感が難しくなります。練習では1軸ずつ変えるのが基本です。",
+          "instruction": "RotationのXを30に設定し、傾きが加わることを確認したら、Xは0に戻します。"
+        }
+      ],
+      "title": "Rotation"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "component": "Transform",
+          "description": "MoveCubeのScale Xが2になっている",
+          "name_pattern": "^MoveCube$",
+          "operator": "==",
+          "property": "m_LocalScale.x",
+          "target": "gameobject",
+          "type": "PROPERTY",
+          "value": 2
+        },
+        {
+          "component": "Transform",
+          "description": "MoveCubeのScale Yが1になっている",
+          "name_pattern": "^MoveCube$",
+          "operator": "==",
+          "property": "m_LocalScale.y",
+          "target": "gameobject",
+          "type": "PROPERTY",
+          "value": 1
+        },
+        {
+          "checklist": [
+            "Scaleを倍率で指定できた",
+            "Scale=1が元の大きさだと説明できる"
+          ],
+          "description": "Scaleの倍率指定ができた",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "Scaleは、元の大きさを1とした倍率です。X=2なら横幅が2倍、という指定方法で、単位はありません。大きさの変更は見た目だけでなく、当たり判定や子の大きさにも影響します。",
+      "id": "UN-04-03",
+      "lesson_id": "UN-04",
+      "notes": "Scaleに0や負の値を入れると、形が潰れたり反転したりします。練習以外では基本的に正の値を使います。",
+      "objective": "TransformのScaleで、GameObjectの大きさを倍率指定で変更できるようになる。",
+      "prerequisites": [
+        "UN-04-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY / MANUAL",
+      "steps": [
+        {
+          "expected_action": "SET_SCALE",
+          "hint": "RotationはこのModuleでは変更しません。前Moduleで設定したY=45はそのままで構いません。",
+          "instruction": "MoveCubeのScale（大きさの倍率）をX=2、Y=1、Z=1に設定し、横に伸びることを確認します。"
+        },
+        {
+          "expected_action": "NOTE_SCALE_RESET",
+          "hint": "ResetはComponentを初期状態に戻す操作です（UN-05-02でも扱います）。",
+          "instruction": "Scaleの値をすべて1に戻す方法として、Transformの歯車メニューにReset（初期状態に戻す）があることを確認します（このModuleでは2、1、1のまま進めて構いません）。"
+        }
+      ],
+      "title": "Scale"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "ワールド座標とローカル座標の違いを説明できる",
+            "Global／Localを切り替えて矢印の向きの違いを確認した"
+          ],
+          "description": "ワールド座標とローカル座標の違いを理解した",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "座標には2つの見方があります。ワールド座標はScene全体の原点（0,0,0）を基準にした位置、ローカル座標は親GameObjectを基準にした相対位置です。InspectorのTransformに表示されるのは、親がいる場合はローカル座標です。この違いは親子関係（次のModule）で効いてきます。",
+      "id": "UN-04-04",
+      "lesson_id": "UN-04",
+      "notes": "どちらの座標系でも、物の実際の位置は変わりません。「測り方」が違うだけです。",
+      "objective": "ワールド座標（Scene全体の基準）とローカル座標（親を基準）の違いを理解する。",
+      "prerequisites": [
+        "UN-04-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "FIND_COORDINATE_TOGGLES",
+          "hint": "Scene Viewの左上付近にある「Global」と表示された切り替えが座標系の選択です。",
+          "instruction": "Scene View上部のツール設定で、Pivot（基準点）／Center（中心）とGlobal（Scene全体の基準）／Local（物自身の基準）の切り替えボタンがあることを確認します。"
+        },
+        {
+          "expected_action": "COMPARE_GLOBAL_LOCAL",
+          "hint": "Globalでは矢印は常にSceneの軸方向、Localでは物の回転に合わせて矢印も傾きます。",
+          "instruction": "GlobalとLocalを切り替え、MoveCubeの移動ツールの矢印の向きが変わることを確認します（回転しているCubeでは違いが分かりやすいです）。"
+        }
+      ],
+      "title": "ローカル座標とワールド座標"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "check": "child_of",
+          "description": "ChildCubeがParentCubeの子になっている",
+          "name_pattern": "^ChildCube$",
+          "operator": ">=",
+          "parent_pattern": "^ParentCube$",
+          "type": "STRUCTURE",
+          "value": 1
+        },
+        {
+          "checklist": [
+            "親子関係を作れた",
+            "親を動かすと子も付いてくることを確認した"
+          ],
+          "description": "親子関係を作り、親子で動くことを確認できた",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "GameObject同士は親子関係を結べます。子は親のTransformを基準に配置され、親を動かすと子も一緒に動きます。「キャラクター（親）と、その手に持つ剣（子）」のような、まとめて動かしたい組み合わせで使います。",
+      "id": "UN-04-05",
+      "lesson_id": "UN-04",
+      "notes": "親子関係は見た目の並びではなく、Transformの基準を決める仕組みです。整理目的で空のGameObjectを親にする方法もあります。",
+      "objective": "Hierarchyでドラッグして親子関係を作り、子は親に付いて動くことを確認できるようになる。",
+      "prerequisites": [
+        "UN-04-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE / MANUAL",
+      "steps": [
+        {
+          "expected_action": "PREPARE_PARENT_CHILD",
+          "hint": "GameObject > 3D Object > Cubeで追加し、Hierarchyで名前を変更します。",
+          "instruction": "Cubeを2つ用意し、名前をそれぞれ「ParentCube」「ChildCube」に変更します。"
+        },
+        {
+          "expected_action": "MAKE_CHILD",
+          "hint": "子になると名前が親の下にインデントされて表示されます。外したいときは、子をHierarchyの空白部分へドラッグします。",
+          "instruction": "HierarchyでChildCubeをドラッグし、ParentCubeの上に重ねて離します。ChildCubeがParentCubeの子（一段下がった表示）になることを確認します。"
+        },
+        {
+          "expected_action": "MOVE_PARENT",
+          "hint": "子のInspectorのPositionは変わっていないのに画面上では動く、という点がポイントです（ローカル座標のため）。",
+          "instruction": "ParentCubeのPositionを変更し、ChildCubeも一緒に動くことを確認します。"
+        }
+      ],
+      "title": "親子関係"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "親のScale変更が子に影響することを確認した",
+            "子の見た目は親と子の合成だと説明できる",
+            "親のScaleを1に戻した"
+          ],
+          "description": "Transformの継承の効果を確認できた",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "子の最終的な位置・向き・大きさは、親のTransformと子のローカルTransformを合成したものになります。親のScaleが2倍なら、子も2倍の大きさで表示され、子の移動量も2倍に効きます。この「継承」を知らないと、子の数値と見た目が合わずに混乱します。",
+      "id": "UN-04-06",
+      "lesson_id": "UN-04",
+      "notes": "親にScaleの倍率が掛かった状態は、回転や物理の挙動が分かりにくくなる原因になります。特別な理由がなければ親のScaleは1に保つのが基本です。",
+      "objective": "親のPosition／Rotation／Scaleが子へ継承され、子の表示が「親×子」の合成になることを理解する。",
+      "prerequisites": [
+        "UN-04-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "SCALE_PARENT",
+          "hint": "ChildCube自身のScaleは変更していません。それでも大きく見えるのが継承の効果です。",
+          "instruction": "ParentCubeのScaleを2、2、2に設定し、ChildCubeの見た目が大きくなることを確認します。"
+        },
+        {
+          "expected_action": "OBSERVE_INHERITANCE",
+          "hint": "確認後は継承の影響を消すため、親のScaleを1に戻してください。",
+          "instruction": "ChildCubeのPositionのXを1変更し、移動量が親のScaleの影響で大きく効くことを確認したら、ParentCubeのScaleを1、1、1に戻します。"
+        }
+      ],
+      "title": "Transformの継承"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "3つのCubeを等間隔（X=0、3、6）に並べられた",
+            "数値指定で整列する利点を説明できる"
+          ],
+          "description": "数値指定で等間隔に整列できた",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "整列の基本は「感覚でドラッグ」ではなく「数値で指定」です。Positionに規則的な値を入れれば正確に並びます。また、移動ツールには一定量ずつ動かすスナップ機能があり、格子状の配置に便利です。",
+      "id": "UN-04-07",
+      "lesson_id": "UN-04",
+      "notes": "スナップの細かい設定はEdit > Grid and Snap Settings等から変更できます。まずは数値入力による整列を確実にしてください。",
+      "objective": "数値入力とスナップを使って、複数のGameObjectを等間隔に整列できるようになる。",
+      "prerequisites": [
+        "UN-04-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "MANUAL",
+      "steps": [
+        {
+          "expected_action": "ALIGN_BY_NUMBERS",
+          "hint": "既存のCubeを複製（Ctrl+D）してから数値を変えると速いです。",
+          "instruction": "Cubeを3つ用意し、PositionのXをそれぞれ0、3、6に設定して等間隔に並べます（YとZは0にそろえます）。"
+        },
+        {
+          "expected_action": "CHECK_ALIGNMENT_TOPVIEW",
+          "hint": "視点を戻すときは、同じギズモで斜め視点に戻せます。",
+          "instruction": "Scene View右上の軸ギズモでYをクリックして真上からの視点に切り替え、並びが一直線になっていることを確認します。"
+        }
+      ],
+      "title": "オブジェクトの整列"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "check": "child_of",
+          "description": "TopがBaseの子になっている",
+          "name_pattern": "^Top$",
+          "operator": ">=",
+          "parent_pattern": "^Base$",
+          "type": "STRUCTURE",
+          "value": 1
+        },
+        {
+          "component": "Transform",
+          "description": "TopのローカルPosition Yが1になっている",
+          "name_pattern": "^Top$",
+          "operator": "==",
+          "property": "m_LocalPosition.y",
+          "target": "gameobject",
+          "type": "PROPERTY",
+          "value": 1
+        },
+        {
+          "checklist": [
+            "親子構造を作り数値指定で配置できた",
+            "ローカル座標で位置を決めたことを説明できる"
+          ],
+          "description": "親子構造を数値指定で配置できた",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 12,
+      "explanation": "このLessonの総仕上げです。親子構造を作り、親と子の両方にTransformの数値指定を行って、意図した配置を再現します。",
+      "id": "UN-04-SUMMARY",
+      "lesson_id": "UN-04",
+      "notes": "Summaryは通常ModuleのClearを自動で引き継ぎません。実際に配置を行ってから確認してください。",
+      "objective": "親子関係を持つGameObject群を、数値指定で正確に配置できるようになる。",
+      "prerequisites": [
+        "UN-04-01",
+        "UN-04-02",
+        "UN-04-03",
+        "UN-04-04",
+        "UN-04-05",
+        "UN-04-06",
+        "UN-04-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE / PROPERTY / MANUAL",
+      "steps": [
+        {
+          "expected_action": "SUMMARY_CREATE_BASE",
+          "hint": "土台になる板状の形をイメージしてください。",
+          "instruction": "Cubeを追加して「Base」と名付け、PositionをX=0、Y=0.5、Z=0、ScaleをX=4、Y=1、Z=4に設定します。"
+        },
+        {
+          "expected_action": "SUMMARY_CREATE_CHILD",
+          "hint": "子のPositionは親基準（ローカル座標）です。Baseの上に乗る位置になるか、Scene Viewで確認してください。",
+          "instruction": "もう1つCubeを追加して「Top」と名付け、Baseの子にして、子のPositionをX=0、Y=1、Z=0に設定します。"
+        },
+        {
+          "expected_action": "SUMMARY_VERIFY",
+          "hint": "Game ViewはMain Cameraの位置によって見え方が変わります。必要ならCameraの位置も調整してください。",
+          "instruction": "Scene ViewとGame Viewの両方で、配置が意図通りかを確認します。"
+        }
+      ],
+      "title": "Summary｜親子関係を持つオブジェクトを正確に配置"
+    }
+  ],
+  "objective": "TransformのPosition／Rotation／Scaleと座標系の考え方、親子関係によるTransformの継承を理解し、狙った位置・向き・大きさに正確に配置できるようになる。",
+  "prerequisites": [],
+  "title": "Transform・Hierarchy"
+}

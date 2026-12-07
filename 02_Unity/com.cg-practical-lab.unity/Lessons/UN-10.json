@@ -1,0 +1,601 @@
+{
+  "lesson_id": "UN-10",
+  "modules": [
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Scene内にLightが1つ以上ある",
+            "Gameビューで明るさの変化を確認した"
+          ],
+          "description": "SceneにLightがあり、Gameビューで照明の変化を見比べられる",
+          "type": "VISUAL"
+        }
+      ],
+      "estimated_minutes": 6,
+      "explanation": "Sceneの明るさは、置かれたLightが決めています。Lightを消したり弱めたりすると、物の色そのものは変わっていないのに画面全体の見え方が変わることが分かります。まずはこの「照明だけが変わる」感覚を掴むのが、このレッスン全体の土台です。",
+      "id": "UN-10-01",
+      "lesson_id": "UN-10",
+      "notes": "明るさ変更でMaterial自体が変わったと誤認しないこと。変わっているのは当たる光の量であり、物の色設定はそのままです。",
+      "objective": "Scene内のLightを確認し、照明の有効/無効と見え方を比較する。",
+      "prerequisites": [],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "SELECT_OR_CREATE_LIGHT",
+          "focus": {
+            "kind": "object",
+            "name": "Directional Light"
+          },
+          "hint": "最初から入っているDirectional Lightを使うのが手早いです。新規作成した場合は二重に明るくならないよう、どちらか一方で実験してください。",
+          "instruction": "Hierarchyで既存のLight（例: Directional Light）をクリックして選択するか、無ければメニューバー > GameObject > Light > Directional Lightで新規作成し、名前がHierarchyに現れることを確認します。",
+          "location": "Hierarchy"
+        },
+        {
+          "expected_action": "TOGGLE_LIGHT_ENABLED",
+          "focus": {
+            "component": "Light",
+            "kind": "inspector",
+            "name": "Directional Light"
+          },
+          "hint": "チェックを外してもLightは削除されません。再度オンに戻せば元の明るさに戻ります。",
+          "instruction": "選択したLightのInspectorで、Lightコンポーネント左上のチェックボックスがオン（有効）になっていることを確認し、一度オフにしてGameビューが暗くなる様子を見ます。",
+          "location": "Inspector > Light"
+        },
+        {
+          "expected_action": "SWITCH_SCENE_GAME_VIEW",
+          "hint": "照明の最終判断はGameビューで行います。Sceneビューは作業用に明るく補正されて見えることがあります。",
+          "instruction": "画面上部のタブでSceneビューとGameビューを切り替え、同じ場面でも編集用の見え方と実際のゲーム画面の見え方が異なることを確認します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "COMPARE_INTENSITY",
+          "focus": {
+            "component": "Light",
+            "kind": "inspector",
+            "name": "Directional Light"
+          },
+          "hint": "一気に最大まで上げると真っ白に飛びやすいです。0.2→1→2のように段階を踏むと変化の幅が掴めます。",
+          "instruction": "Inspector > LightのIntensityスライダーを小さく（例: 0.2）してから大きく（例: 2）へ動かし、Gameビューの明るさがそれに追随して変わることを見比べます。最後に元の値へ戻します。",
+          "location": "Inspector > Light"
+        }
+      ],
+      "title": "Lightingの基本"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Directional LightのRotationを変更した",
+            "面の明暗や影の向きの変化を確認した",
+            "初期角度へ戻した"
+          ],
+          "description": "Rotationを変えると照明の方向と陰影が変わる",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 6,
+      "explanation": "Directional Lightは太陽光と同じ考え方の光で、Scene全体を一方向から照らします。そのため効くのは位置ではなく向き（Rotation）です。角度を変えると面ごとの明暗と影の伸び方が一斉に変わることを確認します。",
+      "id": "UN-10-02",
+      "lesson_id": "UN-10",
+      "notes": "Directional Lightは太陽光のように距離減衰を扱いません。オブジェクトから遠ざけても暗くはならず、向きだけが結果を決めます。",
+      "objective": "Directional Lightの向きで全体の照明方向を変える。",
+      "prerequisites": [
+        "UN-10-01"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "SELECT_DIRECTIONAL_LIGHT",
+          "focus": {
+            "kind": "object",
+            "name": "Directional Light"
+          },
+          "hint": "この後の比較のため、変更前のRotationの値をメモしておくと戻すときに迷いません。",
+          "instruction": "HierarchyでDirectional Lightを選択し、InspectorのTransformに現在のRotation（X/Y/Z）が表示されていることを確認します。",
+          "location": "Hierarchy"
+        },
+        {
+          "expected_action": "CHANGE_LIGHT_ROTATION",
+          "focus": {
+            "component": "Transform",
+            "kind": "inspector",
+            "name": "Directional Light"
+          },
+          "hint": "Sceneビューに表示される光の向きの線が、Rotationに連動して回ります。位置（Position）を動かしてもこの線は変わりません。",
+          "instruction": "Inspector > TransformのRotation Yを例えば0から90へ変更し、光の当たる方向が横からに切り替わることをSceneビューの矢印（光の向き）で確認します。",
+          "location": "Inspector > Transform"
+        },
+        {
+          "expected_action": "COMPARE_FACE_SHADING",
+          "hint": "一番分かりやすいのは立方体の側面です。正面が暗くなり側面が明るくなれば、方向が変わった証拠です。",
+          "instruction": "Gameビューに切り替え、Cubeなどの面のうち明るい面と暗い面が入れ替わり、影の落ちる側が変わったことを変更前と見比べます。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "RESTORE_ROTATION",
+          "focus": {
+            "component": "Transform",
+            "kind": "inspector",
+            "name": "Directional Light"
+          },
+          "hint": "Transformの数値を直接クリックして入力すると、正確に初期値へ戻せます。",
+          "instruction": "Inspector > TransformのRotationをメモしておいた初期値へ戻し、Gameビューの明暗が最初の状態に戻ることを確認します。",
+          "location": "Inspector > Transform"
+        }
+      ],
+      "title": "Directional Light"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Point Lightを配置した",
+            "RangeとIntensityを変更した",
+            "照射範囲の変化を確認した"
+          ],
+          "description": "Point Lightの位置とRangeに応じて、周囲の照らされる範囲が変わる",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 7,
+      "explanation": "Point Lightは電球のように、置いた場所から全方向へ光が広がり、距離とともに弱くなる光です。届く範囲はRangeで決まります。近くの物だけを照らす局所照明を作ることで、全体光との役割の違いが見えてきます。",
+      "id": "UN-10-03",
+      "lesson_id": "UN-10",
+      "notes": "ライト数や強度を過剰に増やさないこと。Point Lightを増やすほど描画負荷も上がるため、必要な場所に絞って置くのが基本です。",
+      "objective": "Point Lightを配置し、位置とRangeで局所照明を作る。",
+      "prerequisites": [
+        "UN-10-02"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "CREATE_POINT_LIGHT",
+          "hint": "作成直後は原点付近に置かれます。まずは既存のオブジェクトの近くへ持っていくのが次の手順です。",
+          "instruction": "メニューバー > GameObject > Light > Point Lightを選んでPoint Lightを作成し、Hierarchyに「Point Light」が追加されることを確認します。",
+          "location": "メニューバー > GameObject > Light"
+        },
+        {
+          "expected_action": "POSITION_POINT_LIGHT",
+          "focus": {
+            "kind": "object",
+            "name": "Point Light"
+          },
+          "hint": "オブジェクトにめり込ませると光が届きません。表面から少し離して置くのがコツです。",
+          "instruction": "SceneビューでPoint Lightをドラッグ、またはInspectorのPositionを入力して、照らしたいオブジェクトの少し上・少し横へ移動させ、周囲だけが明るくなることを確認します。",
+          "location": "Sceneビュー"
+        },
+        {
+          "expected_action": "CHANGE_RANGE_INTENSITY",
+          "focus": {
+            "component": "Light",
+            "kind": "inspector",
+            "name": "Point Light"
+          },
+          "hint": "Rangeは「どこまで届くか」、Intensityは「どれだけ強く照らすか」です。役割を分けて1つずつ変えてください。",
+          "instruction": "Inspector > LightのRangeを小さい値（例: 2）から大きい値（例: 10）へ変え、さらにIntensityも上げ下げして、明るくなる範囲の広がり方が変わることを確認します。",
+          "location": "Inspector > Light"
+        },
+        {
+          "expected_action": "VERIFY_ATTENUATION",
+          "hint": "Directional Lightとの決定的な違いがこの減衰です。近づけるほど差がはっきり出ます。",
+          "instruction": "Point Lightの位置をオブジェクトに近づけた場合と遠ざけた場合でGameビューを見比べ、近い面ほど明るく、遠い面は暗くなる距離減衰を確認してから、収まりの良い位置に戻します。",
+          "location": "Gameビュー"
+        }
+      ],
+      "title": "Point Light"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Spot Lightを作成し対象へ向けた",
+            "Spot AngleとRangeを変更した",
+            "照射形状の変化を確認した"
+          ],
+          "description": "対象の面に円錐状の光が届き、角度を変えた効果を確認できる",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 7,
+      "explanation": "Spot Lightは舞台のスポットライトのように、1方向へ円錐状に光を投げるライトです。向き・開き具合（Spot Angle）・届く距離（Range）の3つで照射形状が決まります。床にできる光の円がどう変わるかを追うと仕組みが掴めます。",
+      "id": "UN-10-04",
+      "lesson_id": "UN-10",
+      "notes": "Spot AngleとRangeは別の設定です。Angleは円の広がり（開き具合）、Rangeは円が届くまでの距離を決めます。",
+      "objective": "Spot Lightの向き・角度・Rangeで円錐状の照明を作る。",
+      "prerequisites": [
+        "UN-10-03"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "CREATE_SPOT_LIGHT",
+          "hint": "作成直後は下向きとは限らないので、次の手順で必ず対象へ向け直します。",
+          "instruction": "メニューバー > GameObject > Light > Spot LightでSpot Lightを作成し、Hierarchyに追加されることを確認します。",
+          "location": "メニューバー > GameObject > Light"
+        },
+        {
+          "expected_action": "AIM_SPOT_LIGHT",
+          "focus": {
+            "kind": "object",
+            "name": "Spot Light"
+          },
+          "hint": "円錐のガイドが対象に重なっているかが目安です。Gameビューだけで合わせようとすると向きが掴みにくくなります。",
+          "instruction": "SceneビューでSpot Lightを対象オブジェクトの上方へ移動し、Inspector > TransformのRotationを調整して、Sceneビューに表示される円錐のガイドが対象の面を捉えるように向けます。",
+          "location": "Sceneビュー"
+        },
+        {
+          "expected_action": "CHANGE_SPOT_ANGLE_RANGE",
+          "focus": {
+            "component": "Light",
+            "kind": "inspector",
+            "name": "Spot Light"
+          },
+          "hint": "Angleを変えると円の大きさ、Rangeを変えると円までの到達距離が変わります。混同しないよう1項目ずつ動かしてください。",
+          "instruction": "Inspector > LightのSpot Angleを狭い値（例: 20）から広い値（例: 60）へ変え、床や壁にできる光の円が大きくなることを確認します。続いてRangeも変え、届く距離が変わることを見ます。",
+          "location": "Inspector > Light"
+        },
+        {
+          "expected_action": "VERIFY_SPOT_SHAPE",
+          "hint": "円の輪郭が硬すぎる場合はAngleを広げると柔らかく見えます。まずは形状が再現できたことを確認してください。",
+          "instruction": "Gameビューで円錐状の明るい領域が対象面にできていることを最終確認し、端のぼけ具合まで含めて意図した照射形状になっているか見ます。",
+          "location": "Gameビュー"
+        }
+      ],
+      "title": "Spot Light"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "LightのColorを変更した",
+            "Intensityを段階的に変更した",
+            "比較の記録を残した",
+            "指定値へ戻した"
+          ],
+          "description": "色と強度の変更が照明結果に反映され、指定した値へ戻せる",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 7,
+      "explanation": "光の色と強さは、同じSceneでも印象を大きく変えます。暖色にすれば夕方らしく、強度を上げれば真昼らしくなります。1項目ずつ変えて差を記録することで、「どの設定が何を変えたか」を自分の言葉で掴めるようになります。",
+      "id": "UN-10-05",
+      "lesson_id": "UN-10",
+      "notes": "色味の評価は画面やColor Space環境で異なります。他人の画面と全く同じ色に見えるとは限らない前提で調整してください。",
+      "objective": "色とIntensityを変え、照明の印象を調整する。",
+      "prerequisites": [
+        "UN-10-04"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "SELECT_LIGHT_FOR_COLOR",
+          "focus": {
+            "kind": "object",
+            "name": "Directional Light"
+          },
+          "hint": "複数Lightを同時に変えると、どれが効いたか分からなくなります。対象は1つに絞ってください。",
+          "instruction": "Hierarchyで調整したいLightを1つ選択し、Inspector > LightにColorとIntensityの現在値が表示されていることを確認します。",
+          "location": "Hierarchy"
+        },
+        {
+          "expected_action": "CHANGE_LIGHT_COLOR",
+          "focus": {
+            "component": "Light",
+            "kind": "inspector",
+            "name": "Directional Light"
+          },
+          "hint": "白（初期値）から少しずらすだけでも印象は変わります。極端な色は比較用と割り切って試してください。",
+          "instruction": "Inspector > LightのColor欄をクリックしてカラーピッカーを開き、例えばオレンジ寄りの暖色に変え、Gameビューの光が夕方のような色味になることを確認します。",
+          "location": "Inspector > Light"
+        },
+        {
+          "expected_action": "CHANGE_INTENSITY_STEPS",
+          "focus": {
+            "component": "Light",
+            "kind": "inspector",
+            "name": "Directional Light"
+          },
+          "hint": "色と強度を同時に変えると差の原因が追えません。この手順ではIntensity以外触らないでください。",
+          "instruction": "ColorはそのままにIntensityだけを0.5→1→2と段階的に上げ、色味は同じまま明るさだけが増えていくことをGameビューで確認します。",
+          "location": "Inspector > Light"
+        },
+        {
+          "expected_action": "RECORD_COMPARISON",
+          "hint": "数値をメモしておくと、後で「あの雰囲気」を数値で再現できます。スクリーンショットだけでは設定値は復元できません。",
+          "instruction": "一番印象が変わった組み合わせでスクリーンショットを撮るか、ColorとIntensityの値をメモに残し、比較の記録として手元に残します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "RESTORE_COLOR_INTENSITY",
+          "focus": {
+            "component": "Light",
+            "kind": "inspector",
+            "name": "Directional Light"
+          },
+          "hint": "カラーピッカーの数値入力欄に直接値を打つと、正確に戻せます。",
+          "instruction": "Colorを白、Intensityを元の指定値へ戻し、Gameビューが最初の見え方に戻ったことを確認します。",
+          "location": "Inspector > Light"
+        }
+      ],
+      "title": "光の色と強度"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "LightのShadowsを有効にした",
+            "Renderer側の影設定を確認した",
+            "影の表示と非表示を見比べた"
+          ],
+          "description": "Shadow設定に応じて影の表示と非表示を切り替えて確認できる",
+          "type": "VISUAL"
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "影はLight側の設定だけでは出ません。光を受ける側・落とす側のRenderer設定とそろって初めて表示されます。影が出る／出ないを切り替えて比較することで、関係する設定が3か所に分かれていることが分かります。",
+      "id": "UN-10-06",
+      "lesson_id": "UN-10",
+      "notes": "影の対応状況はRender Pipelineとその設定に依存します。設定が正しくてもPipeline側で無効だと影は出ません。",
+      "objective": "LightのShadow設定と対象Rendererで影の有無を確認する。",
+      "prerequisites": [
+        "UN-10-05"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "VISUAL",
+      "steps": [
+        {
+          "expected_action": "ENABLE_SHADOWS",
+          "focus": {
+            "component": "Light",
+            "kind": "inspector",
+            "name": "Directional Light"
+          },
+          "hint": "初期値がNo Shadowsのままだと、他の設定を揃えても影は一切出ません。まずここを確認してください。",
+          "instruction": "HierarchyでLightを選択し、Inspector > LightのShadow Typeを「Soft Shadows」（またはHard Shadows）に切り替え、影生成が有効になることを確認します。",
+          "location": "Inspector > Light"
+        },
+        {
+          "expected_action": "CHECK_CAST_SHADOWS",
+          "hint": "Cast Shadowsは「影を落とす側」の設定です。オフだとその物だけ影が落ちません。",
+          "instruction": "影を落としたいオブジェクト（例: Cube）を選択し、Inspector > Mesh RendererのCast ShadowsがOnになっていることを確認します。",
+          "location": "Inspector > Mesh Renderer"
+        },
+        {
+          "expected_action": "CHECK_RECEIVE_SHADOWS",
+          "hint": "Receive Shadowsは「影を受ける側」の設定です。落とす側と受ける側の両方が必要です。",
+          "instruction": "地面になるオブジェクトを選択し、Inspector > Mesh RendererのReceive Shadowsにチェックが入っていることを確認します。",
+          "location": "Inspector > Mesh Renderer"
+        },
+        {
+          "expected_action": "COMPARE_SHADOW_ON_OFF",
+          "hint": "影が消えても物自体は消えません。「影だけ」の表示・非表示が切り替わる点に注目してください。",
+          "instruction": "Gameビューでオブジェクトの影が地面に落ちていることを確認し、次にLightのShadow TypeをNo Shadowsへ戻して影だけが消えることを見比べ、最後にShadowsを有効へ戻します。",
+          "location": "Gameビュー"
+        }
+      ],
+      "title": "Shadow"
+    },
+    {
+      "allow_manual_completion": false,
+      "clear_conditions": [
+        {
+          "check": "component_exists",
+          "checklist": [
+            "Reflection Probeを作成した",
+            "Box Sizeで影響範囲を調整した",
+            "Bake／更新の状態を確認した"
+          ],
+          "component": "ReflectionProbe",
+          "description": "Reflection ProbeがSceneにあり、範囲と更新・Bakeの状態を確認できる",
+          "operator": ">=",
+          "type": "STRUCTURE",
+          "value": 1
+        }
+      ],
+      "estimated_minutes": 8,
+      "explanation": "Reflection Probeは、周囲の景色をその場で写し取って、金属やツヤのあるMaterialに映り込みを与える仕組みです。置いた場所と影響範囲（Box Size）によって映り方が変わります。映り込みの「撮影地点」を自分で置く感覚を掴みます。",
+      "id": "UN-10-07",
+      "lesson_id": "UN-10",
+      "notes": "Reflection Probeの反映はMaterialやPipeline設定にも依存します。ツヤのないMaterialでは変化が見えにくいことがあります。",
+      "objective": "Reflection Probeの役割を確認し、配置/範囲を調整する。",
+      "prerequisites": [
+        "UN-10-06"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE",
+      "steps": [
+        {
+          "expected_action": "CREATE_REFLECTION_PROBE",
+          "hint": "Probeは光源ではなく映り込みの取得装置です。Lightとは別物として追加されます。",
+          "instruction": "メニューバー > GameObject > Light > Reflection ProbeでReflection Probeを作成し、Hierarchyに追加されることを確認します。",
+          "location": "メニューバー > GameObject > Light"
+        },
+        {
+          "expected_action": "POSITION_REFLECTION_PROBE",
+          "focus": {
+            "kind": "object",
+            "name": "Reflection Probe"
+          },
+          "hint": "Probeの位置が「映り込みの視点」になります。見たい物の近くに置くほど、その物の映りが自然になります。",
+          "instruction": "SceneビューでReflection Probeを、金属質のオブジェクトなど映り込みを見たい物の近くへ移動させ、球状の影響ガイドがその物を含む位置に置きます。",
+          "location": "Sceneビュー"
+        },
+        {
+          "expected_action": "ADJUST_PROBE_BOX_SIZE",
+          "focus": {
+            "component": "ReflectionProbe",
+            "kind": "inspector",
+            "name": "Reflection Probe"
+          },
+          "hint": "枠の外にある物にはこのProbeの映り込みが効きません。対象が枠に収まっているかをSceneビューで見てください。",
+          "instruction": "Inspector > Reflection ProbeのSize（Box Size）を編集し、Sceneビューの枠（Gizmo）が対象オブジェクト全体を包む大きさに広がるよう調整します。",
+          "location": "Inspector > Reflection Probe"
+        },
+        {
+          "expected_action": "BAKE_REFLECTION_PROBE",
+          "focus": {
+            "component": "ReflectionProbe",
+            "kind": "inspector",
+            "name": "Reflection Probe"
+          },
+          "hint": "Bake前は仮の映り込みのことがあります。Bake後に初めて、その場所の景色が映るようになります。",
+          "instruction": "Inspector > Reflection ProbeのBakeボタン（またはRefresh Mode設定）を確認し、Bakeを実行して映り込み情報が更新されること、対象Materialの見え方が変わることをGameビューで見比べます。",
+          "location": "Inspector > Reflection Probe"
+        }
+      ],
+      "title": "Reflection"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "Lightingウィンドウを開いた",
+            "Environment項目を確認した",
+            "Source／Color／Intensityを指定値に設定した",
+            "環境光の変化を確認した"
+          ],
+          "description": "Lighting設定が指定値になり、環境光の変化を画面で確認できる",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 7,
+      "explanation": "Environment Lightingは、特定のLightがなくてもScene全体を底上げする環境光の設定です。空の色や環境色が全体の明るさと色味を決めます。直接光と環境光の役割分担を知ると、暗部が真っ黒に潰れない調整ができるようになります。",
+      "id": "UN-10-08",
+      "lesson_id": "UN-10",
+      "notes": "Lighting設定のUIはUnityのバージョンで配置が異なる場合があります。項目名（Environment等）を手がかりに探してください。",
+      "objective": "環境光設定を確認し、Scene全体の明るさを整える。",
+      "prerequisites": [
+        "UN-10-07"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "PROPERTY",
+      "steps": [
+        {
+          "expected_action": "OPEN_LIGHTING_WINDOW",
+          "hint": "LightingウィンドウはScene単位の設定画面です。開いたSceneごとに設定が保存されます。",
+          "instruction": "メニューバーのWindow > Rendering > Lightingを開き、Lightingウィンドウが表示されることを確認します。",
+          "location": "Window > Rendering > Lighting"
+        },
+        {
+          "expected_action": "CHECK_ENVIRONMENT_SECTION",
+          "hint": "まず現在値を控えておくと、変えた後に元の状態へ戻せます。スクリーンショットでも構いません。",
+          "instruction": "LightingウィンドウのEnvironmentタブ（項目）を開き、Environment LightingのSourceやAmbient Color、Intensity Multiplierなどの現在の設定値を確認します。",
+          "location": "Window > Rendering > Lighting"
+        },
+        {
+          "expected_action": "SET_ENVIRONMENT_VALUES",
+          "hint": "環境光は影の中にも届く光です。暗部の変化に注目すると効果が一番分かりやすいです。",
+          "instruction": "Environment LightingのSource／Color／Intensityを指定された値に設定し、Lightを置いていない暗い部分の明るさが底上げされる方向に変わることを確認します。",
+          "location": "Window > Rendering > Lighting"
+        },
+        {
+          "expected_action": "VERIFY_ENVIRONMENT_RESULT",
+          "hint": "直接光の当たる面より、影になっている面の明るさの変化を見ると環境光の効きが確認できます。",
+          "instruction": "Gameビューで設定前と設定後を見比べ、Scene全体の明るさと色味が意図どおりに整ったことを確認します。",
+          "location": "Gameビュー"
+        }
+      ],
+      "title": "Environment Lighting"
+    },
+    {
+      "allow_manual_completion": true,
+      "clear_conditions": [
+        {
+          "checklist": [
+            "3種のLightを使い分けて配置した",
+            "色・強度・Shadow・Reflection／Environmentを調整した",
+            "意図した見え方をGameビューで確認した",
+            "Sceneを保存した"
+          ],
+          "description": "3種のLightの役割を説明でき、意図した明暗・色・影が確認できるSceneを保存している",
+          "operator": "==",
+          "property": "confirmation",
+          "target": "self",
+          "type": "MANUAL",
+          "value": true
+        }
+      ],
+      "estimated_minutes": 12,
+      "explanation": "このSummaryでは、これまでの8モジュールで作ったDirectional／Point／Spotの3種のLight、色と強度、Shadow、Reflection Probe、Environment設定を1つの小規模Sceneに統合します。個別にできた操作を組み合わせて、意図した明暗・色・影のある画面を再現し、保存まで行います。",
+      "id": "UN-10-SUMMARY",
+      "lesson_id": "UN-10",
+      "notes": "Summaryは通常ModuleのClearを自動継承しません。統合した状態・保存・再確認をこのモジュール内で独立に行ってください。",
+      "objective": "小規模SceneへDirectional/Point/Spot Lightを使い分け、色・強度・Shadow・Reflection/Environment設定を調整して保存。",
+      "prerequisites": [
+        "UN-10-01",
+        "UN-10-02",
+        "UN-10-03",
+        "UN-10-04",
+        "UN-10-05",
+        "UN-10-06",
+        "UN-10-07",
+        "UN-10-08"
+      ],
+      "retry_policy": "FAILED_ITEMS_ONLY",
+      "source_judgment": "STRUCTURE＋STATE＋MANUAL（Lessonに応じPROPERTY/VISUALを併用）",
+      "steps": [
+        {
+          "expected_action": "CHECK_THREE_LIGHT_TYPES",
+          "hint": "3種が揃っていることが統合の前提です。どれが全体光・局所光・スポットかを口頭で言い分けられるかも確認してください。",
+          "instruction": "これまでのモジュールで使ったSceneを開き、HierarchyにDirectional Light、Point Light、Spot Lightの3種が揃っていることを確認します。不足があればGameObject > Lightメニューから追加します。",
+          "location": "Hierarchy"
+        },
+        {
+          "expected_action": "TUNE_THREE_LIGHTS",
+          "hint": "1つのLightを調整したらGameビューで確認、を繰り返すと、どの光が画面のどこを担当しているか崩れません。",
+          "instruction": "Directional LightのRotationで全体の光の向きを決め、Point LightのRangeで局所の明かり、Spot LightのSpot Angleで狙った面の照射範囲を、それぞれ最終調整します。",
+          "location": "Inspector > Light"
+        },
+        {
+          "expected_action": "VERIFY_INTEGRATED_LIGHTING",
+          "hint": "どれか1つが崩れている場合は、その設定を担当したモジュールの手順に戻って直してください。",
+          "instruction": "LightのColorとIntensity、Shadowの有効化、Reflection Probeの配置とBake、Environment Lightingの値を一通り見直し、暗部・色味・影・映り込みが意図どおりかGameビューで統合確認します。",
+          "location": "Gameビュー"
+        },
+        {
+          "expected_action": "SAVE_AND_REOPEN_SCENE",
+          "hint": "タイトルバーに未保存を示す印が残っていないかも確認してください。保存して初めてSummaryの成果になります。",
+          "instruction": "Ctrl+S（またはFile > Save）でSceneを保存し、Unityを再起動するかSceneを開き直して、照明の状態が保存後も再現されることを確認します。",
+          "location": "メニューバー > File > Save"
+        }
+      ],
+      "title": "Summary｜3D空間の照明を設定"
+    }
+  ],
+  "objective": "小規模SceneへDirectional/Point/Spot Lightを使い分け、色・強度・Shadow・Reflection/Environment設定を調整して保存。",
+  "prerequisites": [],
+  "title": "Lighting"
+}

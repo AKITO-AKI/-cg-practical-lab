@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CG PRACTICAL LAB — 統合アプリ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <h1>CG PRACTICAL LAB</h1>
+    <p class="tagline">Blender / Unity / After Effects を実操作で学ぶ初心者向け教材 — 統合アプリ</p>
+    <div class="total-progress">
+      <div class="total-progress-head">
+        <span>全体の進み具合</span>
+        <span id="total-progress-text">進捗データ未読み込み</span>
+      </div>
+      <div class="bar bar-large"><div class="bar-fill" id="total-progress-fill" style="width:0%"></div></div>
+      <p class="note">※ 進み具合は「番号付きModule + Summary」の合計（888件）を分母に計算します。補足演習（EX）は任意課題のため含めません。</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="dashboard">
+    <h2>ダッシュボード</h2>
+    <div class="domain-cards" id="domain-cards"><!-- app.js が生成 --></div>
+  </section>
+
+  <section id="getting-started">
+    <h2>はじめに — 各ソフトの準備</h2>
+    <p>教材は3つのソフトの中で動きます。まず使うソフトの準備をして、パネルを開いてください。詳しい手順は各フォルダの README にあります。</p>
+    <div class="host-cards">
+      <article class="host-card domain-blender">
+        <h3>Blender 編（全33 Lessons）</h3>
+        <ol>
+          <li><code>blender_practical_lab</code> フォルダを ZIP に圧縮する</li>
+          <li>Blender（4.5 LTS）を起動し、Edit &gt; Preferences &gt; Add-ons を開く</li>
+          <li>「Install…」から ZIP を選び、「CG PRACTICAL LAB」を有効化する</li>
+          <li>3D Viewport で <strong>Nキー</strong> を押し、サイドバーの <strong>「PRACTICAL LAB」</strong> タブを開く</li>
+        </ol>
+        <p class="progress-path">進捗ファイル: Blender のユーザーフォルダ内 <code>cg_practical_lab/progress.json</code></p>
+      </article>
+      <article class="host-card domain-unity">
+        <h3>Unity 編（全37 Lessons）</h3>
+        <ol>
+          <li><code>com.cg-practical-lab.unity</code> フォルダをプロジェクトの <code>Packages/</code> にコピーする（または Package Manager の「Add package from disk...」で <code>package.json</code> を指定）</li>
+          <li>Unity Editor（6.3 LTS）でプロジェクトを開く</li>
+          <li>メニュー <strong>Window &gt; PRACTICAL LAB</strong> からウィンドウを開く</li>
+        </ol>
+        <p class="progress-path">進捗ファイル: <code>Documents/CG_Practical_Lab/progress_unity.json</code>（旧バージョンの進捗がプロジェクト内 <code>Library/CgPracticalLab/progress.json</code> にある場合は、Unity を開いたときに自動で移行されます。移行前のファイルもそのまま読み込めます）</p>
+      </article>
+      <article class="host-card domain-aftereffects">
+        <h3>After Effects 編（全29 Lessons）</h3>
+        <ol>
+          <li><code>panel/</code> の中身（<code>CG_Practical_Lab.jsx</code> と <code>Lessons/</code>）を AE の <code>Scripts/ScriptUI Panels</code> フォルダへコピーする</li>
+          <li>After Effects（2024 / 2025 想定）を再起動する</li>
+          <li><strong>ウィンドウ</strong> メニューから <strong>「CG_Practical_Lab.jsx」</strong> を開く（ドッキング可能）</li>
+        </ol>
+        <p class="progress-path">進捗ファイル: <code>Documents/CG_Practical_Lab/progress.json</code></p>
+      </article>
+    </div>
+
+    <h3>おすすめの学習順序</h3>
+    <ol class="order-list">
+      <li>各領域の中では、Lesson 番号の小さい順に進めてください（前の Module を Clear すると次が解放されます）。</li>
+      <li>領域の間は <strong>Blender → Unity → After Effects</strong> の順がおすすめです。特に接続点として、<strong>BL-30「FBX Export」→ BL-31「Unity連携」→ UN-07「3DモデルのImport」</strong> は地続きになっています。Blender で書き出した FBX を Unity に取り込む流れを、この3つで通して体験できます。</li>
+      <li>BL-32「アセット制作・管理」は Unity 用アセットの準備も扱うので、Unity 編に入る直前にやると効果的です。</li>
+      <li>After Effects 編は他2つと独立しているので、映像の仕上げに興味が出たタイミングで並行して始めても構いません。</li>
+    </ol>
+  </section>
+
+  <section id="progress-import">
+    <h2>進捗の読み込み</h2>
+    <p>各ソフトで記録された進捗ファイル（<code>progress.json</code>／Unity は <code>progress_unity.json</code>）を読み込むと、このページに3領域ぶんの進捗がまとめて表示されます。読み込んだ内容はこのブラウザに保存され、次回開いたときも残ります（データが外部に送信されることはありません）。</p>
+    <div class="import-grid">
+      <label class="import-box domain-blender">
+        <span class="import-title">Blender の進捗</span>
+        <span class="import-status" id="import-status-blender">未読み込み</span>
+        <input type="file" accept=".json,application/json" data-domain="blender">
+      </label>
+      <label class="import-box domain-unity">
+        <span class="import-title">Unity の進捗</span>
+        <span class="import-status" id="import-status-unity">未読み込み</span>
+        <input type="file" accept=".json,application/json" data-domain="unity">
+      </label>
+      <label class="import-box domain-aftereffects">
+        <span class="import-title">After Effects の進捗</span>
+        <span class="import-status" id="import-status-aftereffects">未読み込み</span>
+        <input type="file" accept=".json,application/json" data-domain="aftereffects">
+      </label>
+    </div>
+    <div id="drop-zone" tabindex="0">
+      ここに進捗ファイル（progress.json / progress_unity.json）をドラッグ＆ドロップしても読み込めます（複数まとめて可。ファイルの中身から領域を自動判定します）
+    </div>
+    <p id="import-message" role="status"></p>
+    <div class="import-actions">
+      <button type="button" id="export-button">統合した進捗を JSON で書き出す</button>
+      <button type="button" id="reset-button" class="danger">このブラウザに保存した進捗を消す</button>
+    </div>
+    <p class="note">読み込んだファイル同士で同じ Module の記録が食い違う場合は、より進んでいる状態（Clear &gt; 進行中 &gt; 未着手）を採用します。各ソフト側の進捗ファイル自体は変更されません。</p>
+  </section>
+
+  <section id="curriculum">
+    <h2>カリキュラム</h2>
+    <div class="filters">
+      <input type="search" id="search-box" placeholder="キーワードで探す（例: FBX、ライティング、UN-07）">
+      <div class="chip-row" id="domain-filter" role="group" aria-label="領域で絞り込み">
+        <button type="button" class="chip is-active" data-domain="all">すべて</button>
+        <button type="button" class="chip" data-domain="blender">Blender</button>
+        <button type="button" class="chip" data-domain="unity">Unity</button>
+        <button type="button" class="chip" data-domain="aftereffects">After Effects</button>
+      </div>
+      <label class="status-filter">進捗で絞り込み:
+        <select id="status-filter">
+          <option value="all">すべて</option>
+          <option value="CLEARED">Clear 済み</option>
+          <option value="IN_PROGRESS">進行中</option>
+          <option value="NOT_STARTED">未着手</option>
+        </select>
+      </label>
+    </div>
+    <p id="result-count" class="note"></p>
+    <div id="lesson-list"><!-- app.js が生成 --></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>CG PRACTICAL LAB — カリキュラム全 99 Lessons（Blender 33 / Unity 37 / After Effects 29）</p>
+    <p class="note">このページはインターネット接続なしで動作します。進捗データはこのブラウザの中にだけ保存されます。</p>
+  </div>
+</footer>
+
+<script src="data/curriculum.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
